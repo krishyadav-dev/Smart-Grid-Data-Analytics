@@ -1,0 +1,328 @@
+{
+  "stage": "Stage 5 dataset v2, commit A (bands fixed before any v2 data is generated)",
+  "created": "2026-11-20 05:05",
+  "pass_rule": "the simulated statistic lies inside the eMARC band (closed interval)",
+  "simulated_side": "per simulated honest household one value (V1: the median of its household-months); the median within each source household, then the median over source households (V2: mean at both levels)",
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 20261118,
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "unit": "eMARC household, resampled with replacement"
+  },
+  "emarc_side": {
+    "sources": 56,
+    "households": [
+      "H001",
+      "H002",
+      "H003",
+      "H004",
+      "H005",
+      "H006",
+      "H007",
+      "H008",
+      "H009",
+      "H010",
+      "H011",
+      "H012",
+      "H013",
+      "H014",
+      "H015",
+      "H016",
+      "H017",
+      "H018",
+      "H019",
+      "H020",
+      "H021",
+      "H022",
+      "H023",
+      "H024",
+      "H025",
+      "H026",
+      "H027",
+      "H028",
+      "H029",
+      "H030",
+      "H031",
+      "H032",
+      "H033",
+      "H034",
+      "H036",
+      "H037",
+      "H038",
+      "H040",
+      "H041",
+      "H042",
+      "H043",
+      "H044",
+      "H070",
+      "H071",
+      "H072",
+      "H073",
+      "H075",
+      "H078",
+      "H080",
+      "H082",
+      "H084",
+      "H085",
+      "H086",
+      "H090",
+      "H091",
+      "H096"
+    ],
+    "complete_days": 33980,
+    "window": "2018-01-01..2020-02-29, lockdown 2020-03-01..06-30 excluded",
+    "cleaning": "supply-cut dates removed per region (either count, >= 3 reporting); source_checks.json pool_56",
+    "zero_energy_days": 911,
+    "day_types": "weekday / weekend, Maharashtra public holidays folded into weekend"
+  },
+  "deviations": {
+    "pool": "56 sources (Pune city 42 + 14 Pune with no shortfall), user decision 2026-11-19",
+    "V2_mean": "V2 = mean over households (not median), bootstrap and simulated side as means; approved deviation, user decision 2026-11-19 (as a median V2 is 0 on the eMARC side)",
+    "V5_anomaly": "V5 = r between energy and temperature anomalies (minus the +/-30-day mean over the household's own complete days); user decision 2026-11-20",
+    "V5_edges": "days whose +/-30-day window is cut off by an edge of the household's series excluded, both sides [our choice], user decision 2026-11-20",
+    "V5_null_rule": "V5 keeps its pass rule only if the real and year-swap null eMARC bands do not overlap; fixed 2026-11-20 before the bands were computed"
+  },
+  "V1": {
+    "name": "within-month shape correlation (addendum J1)",
+    "pass_rule": true,
+    "statistic": 0.5120080504780491,
+    "stat": "median",
+    "band": [
+      0.48522656424458205,
+      0.5371080805882436
+    ],
+    "width": 0.051881516343661505,
+    "units": 56,
+    "values": 1124,
+    "resamples": 2000,
+    "seed": 20261118,
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "per_unit": {
+      "n": 1124,
+      "min": 0.14820296484719783,
+      "p10": 0.3505978936798328,
+      "p25": 0.4308863184551891,
+      "median": 0.5120080504780491,
+      "p75": 0.6059803658907478,
+      "p90": 0.7181398778680671,
+      "max": 0.8699812392494607,
+      "mean": 0.5201010114012962
+    }
+  },
+  "V2": {
+    "name": "share of complete days with zero energy",
+    "pass_rule": true,
+    "statistic": 0.0275960807820704,
+    "stat": "mean",
+    "band": [
+      0.01312346740062513,
+      0.04523275991831353
+    ],
+    "width": 0.0321092925176884,
+    "units": 56,
+    "values": 56,
+    "resamples": 2000,
+    "seed": 20261118,
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "per_unit": {
+      "n": 56,
+      "min": 0.0,
+      "p10": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.026256963957964494,
+      "p90": 0.0982998630762209,
+      "max": 0.4020771513353116,
+      "mean": 0.0275960807820704
+    }
+  },
+  "V3": {
+    "name": "lag-1 autocorrelation of daily energy (consecutive complete days)",
+    "pass_rule": true,
+    "statistic": 0.8052822698763125,
+    "stat": "median",
+    "band": [
+      0.7697963767198469,
+      0.8465580286026122
+    ],
+    "width": 0.07676165188276529,
+    "units": 56,
+    "values": 56,
+    "resamples": 2000,
+    "seed": 20261118,
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "per_unit": {
+      "n": 56,
+      "min": 0.38877641019896136,
+      "p10": 0.5298581723956773,
+      "p25": 0.7053484839441432,
+      "median": 0.8052822698763125,
+      "p75": 0.8892366322892276,
+      "p90": 0.9184090718618962,
+      "max": 0.9469615507307619,
+      "mean": 0.770237581133747
+    }
+  },
+  "V4": {
+    "name": "weekend / weekday ratio of mean daily energy",
+    "pass_rule": true,
+    "statistic": 1.019141271598075,
+    "stat": "median",
+    "band": [
+      1.0080511207096627,
+      1.0380149299559505
+    ],
+    "width": 0.02996380924628772,
+    "units": 56,
+    "values": 56,
+    "resamples": 2000,
+    "seed": 20261118,
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "per_unit": {
+      "n": 56,
+      "min": 0.9271058367900002,
+      "p10": 0.9828487897175338,
+      "p25": 0.9948301087378151,
+      "median": 1.019141271598075,
+      "p75": 1.0566201312915806,
+      "p90": 1.0812232514374234,
+      "max": 1.1938474463630462,
+      "mean": 1.0288523330449724
+    }
+  },
+  "V5": {
+    "name": "r(daily energy anomaly, temperature anomaly), +/-30-day window, edge days excluded (eMARC: Pune ERA5; simulated: Delhi ERA5)",
+    "pass_rule": true,
+    "rule_applied": "pass rule kept: the real and year-swap null eMARC bands do not overlap",
+    "edge_days_excluded": 3239,
+    "days_used": 30741,
+    "statistic": 0.15399748892253268,
+    "stat": "median",
+    "band": [
+      0.09804159374482908,
+      0.21325267118474947
+    ],
+    "width": 0.11521107743992039,
+    "units": 56,
+    "values": 56,
+    "resamples": 2000,
+    "seed": 20261118,
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "per_unit": {
+      "n": 56,
+      "min": -0.13081738645118277,
+      "p10": -0.02944465357593011,
+      "p25": 0.04774315741902127,
+      "median": 0.15399748892253268,
+      "p75": 0.27273572765280335,
+      "p90": 0.33215761451280384,
+      "max": 0.4344930437143048,
+      "mean": 0.15753723634435174
+    }
+  },
+  "V5_null_year_swap": {
+    "name": "V5 with the Pune temperature of the same calendar date in another year (2018->2019, 2019->2018, Jan-Feb 2020->2019; 2020-02-29->2019-02-28 [our choice])",
+    "pass_rule": false,
+    "statistic": 0.024437126680708635,
+    "stat": "median",
+    "band": [
+      0.0059438539353111105,
+      0.05018256688529698
+    ],
+    "width": 0.04423871294998587,
+    "units": 56,
+    "values": 56,
+    "resamples": 2000,
+    "seed": 20261118,
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "per_unit": {
+      "n": 56,
+      "min": -0.16399565428252133,
+      "p10": -0.06352042734113239,
+      "p25": -0.015194459783227459,
+      "median": 0.024437126680708635,
+      "p75": 0.07069908581240042,
+      "p90": 0.12624206577040217,
+      "max": 0.19444704544996264,
+      "mean": 0.029830638455379303
+    }
+  },
+  "V5_raw_r": {
+    "name": "r(daily energy, daily mean temperature), all complete days (original V5)",
+    "pass_rule": false,
+    "statistic": 0.46945645125660057,
+    "stat": "median",
+    "band": [
+      0.3687940276253388,
+      0.6069429947904009
+    ],
+    "width": 0.23814896716506212,
+    "units": 56,
+    "values": 56,
+    "resamples": 2000,
+    "seed": 20261118,
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "per_unit": {
+      "n": 56,
+      "min": -0.5982762605289519,
+      "p10": 0.03650613433999141,
+      "p25": 0.25132404671314246,
+      "median": 0.46945645125660057,
+      "p75": 0.6839158586749811,
+      "p90": 0.7516775918639753,
+      "max": 0.8479462633952517,
+      "mean": 0.4269862243289286
+    }
+  },
+  "V6": {
+    "name": "feeder load-duration-curve shape against Delhi SLDC 2024-25 (v1 shape_validation, unchanged)",
+    "note": "partly calibrated: the seasonal calibration uses Delhi 2023-24 monthly energy (user decision 2026-11-20)"
+  },
+  "temperature": {
+    "pune_point": {
+      "geonames_id": 1259229,
+      "lat": 18.51957,
+      "lon": 73.85535,
+      "geonames_url": "https://www.geonames.org/1259229/pune.html",
+      "wikipedia_lat": 18.52111,
+      "wikipedia_lon": 73.85528,
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Pune",
+      "geonames_vs_wikipedia_km": 0.17,
+      "grid_point": [
+        18.5,
+        73.75
+      ],
+      "distance_km": 11.32,
+      "grid_point_from_wikipedia": [
+        18.5,
+        73.75
+      ],
+      "column": "18.50N_73.75E"
+    },
+    "conversion": "K - 273.15; daily mean of the 24 hourly values whose IST time (UTC + 5:30) falls on the IST day"
+  }
+}

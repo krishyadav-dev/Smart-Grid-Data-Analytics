@@ -1,0 +1,2097 @@
+{
+  "audit": {
+    "info": {
+      "source": "Prayas (Energy Group) eMARC, doi:10.7910/DVN/YJ5SP1, CC0 1.0",
+      "mainline_households": 116,
+      "households_with_complete_days": 116,
+      "complete_days": 49236,
+      "zero_energy_days": 2031,
+      "window": [
+        "2018-01-01",
+        "2020-02-29"
+      ],
+      "lockdown_excluded": [
+        "2020-03-01",
+        "2020-06-30"
+      ]
+    },
+    "rule_mostly_zero": "share of complete days with 0 kWh > 0.5 (sgcc.MOSTLY_ZERO_FRACTION)",
+    "mostly_zero_households": [
+      "H100",
+      "H111"
+    ],
+    "mostly_zero_detail": {
+      "H100": {
+        "region": "Kanpur rural",
+        "complete_days": 280,
+        "zero_energy_days": 206,
+        "zero_energy_share": 0.7357142857142858
+      },
+      "H111": {
+        "region": "Kanpur rural",
+        "complete_days": 212,
+        "zero_energy_days": 166,
+        "zero_energy_share": 0.7830188679245284
+      }
+    },
+    "eligible_households": 114,
+    "by_region": {
+      "Aurangabad": {
+        "households": 27,
+        "mostly_zero": 0,
+        "complete_days": 6767,
+        "zero_energy_days": 214,
+        "holiday_days": 402,
+        "weekday_days": 4531,
+        "weekend_days": 2236
+      },
+      "Gonda": {
+        "households": 12,
+        "mostly_zero": 0,
+        "complete_days": 3220,
+        "zero_energy_days": 198,
+        "holiday_days": 194,
+        "weekday_days": 2141,
+        "weekend_days": 1079
+      },
+      "Kanpur rural": {
+        "households": 10,
+        "mostly_zero": 2,
+        "complete_days": 2457,
+        "zero_energy_days": 611,
+        "holiday_days": 149,
+        "weekday_days": 1637,
+        "weekend_days": 820
+      },
+      "Pune": {
+        "households": 25,
+        "mostly_zero": 0,
+        "complete_days": 7135,
+        "zero_energy_days": 231,
+        "holiday_days": 465,
+        "weekday_days": 4739,
+        "weekend_days": 2396
+      },
+      "Pune city": {
+        "households": 42,
+        "mostly_zero": 0,
+        "complete_days": 29657,
+        "zero_energy_days": 777,
+        "holiday_days": 1930,
+        "weekday_days": 19734,
+        "weekend_days": 9923
+      }
+    },
+    "holiday_note": "holidays folded into the weekend type (user decision 2026-11-19); holiday_days counted from config/holidays_v2.yaml category public",
+    "table": "results/layer3_v2/emarc_audit.csv"
+  },
+  "check_1a_shortfall": {
+    "definition": "short = fewer than K = 5 same-type (weekday / weekend incl. holidays) complete days of the same household within +/-30 calendar days of the 2024 day of year, any source year; distances on the 2024 calendar, circular",
+    "eligible_sources": 114,
+    "short_source_days": 3533,
+    "sources_with_short_days": 58,
+    "source_days_total": 41724,
+    "min_candidates_any": 0,
+    "short_by_region": {
+      "Aurangabad": {
+        "sources": 27,
+        "sources_in_region": 27,
+        "short_source_days": 1922,
+        "short_by_month_2024": {
+          "2": 18,
+          "3": 265,
+          "4": 810,
+          "5": 710,
+          "6": 119
+        },
+        "candidates_within_window": {
+          "n": 1922,
+          "min": 0.0,
+          "p10": 0.0,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p90": 2.0,
+          "max": 4.0,
+          "mean": 0.5135275754422477
+        },
+        "distance_kth_nearest": {
+          "n": 1922,
+          "min": 31.0,
+          "p10": 34.0,
+          "p25": 39.0,
+          "median": 48.0,
+          "p75": 56.0,
+          "p90": 63.0,
+          "max": 80.0,
+          "mean": 48.43496357960458
+        },
+        "distance_all_fills": {
+          "n": 9610,
+          "min": 19.0,
+          "p10": 30.0,
+          "p25": 36.0,
+          "median": 44.0,
+          "p75": 54.0,
+          "p90": 61.0,
+          "max": 80.0,
+          "mean": 45.06607700312175
+        },
+        "kth_nearest_distance_buckets": {
+          "(0,30]": 0,
+          "(30,45]": 830,
+          "(45,60]": 801,
+          "(60,90]": 291,
+          "(90,120]": 0,
+          "(120,183]": 0
+        },
+        "fill_share_by_month": {
+          "1": 0.0259,
+          "2": 0.4714,
+          "6": 0.2455,
+          "7": 0.2572
+        }
+      },
+      "Gonda": {
+        "sources": 12,
+        "sources_in_region": 12,
+        "short_source_days": 599,
+        "short_by_month_2024": {
+          "1": 31,
+          "2": 29,
+          "3": 119,
+          "4": 331,
+          "5": 82,
+          "12": 7
+        },
+        "candidates_within_window": {
+          "n": 599,
+          "min": 0.0,
+          "p10": 0.0,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 2.0,
+          "p90": 4.0,
+          "max": 4.0,
+          "mean": 1.1485809682804675
+        },
+        "distance_kth_nearest": {
+          "n": 599,
+          "min": 31.0,
+          "p10": 33.0,
+          "p25": 37.0,
+          "median": 43.0,
+          "p75": 50.0,
+          "p90": 68.0,
+          "max": 98.0,
+          "mean": 46.35559265442404
+        },
+        "distance_all_fills": {
+          "n": 2995,
+          "min": 0.0,
+          "p10": 23.0,
+          "p25": 31.0,
+          "median": 38.0,
+          "p75": 47.0,
+          "p90": 63.0,
+          "max": 98.0,
+          "mean": 40.200667779632724
+        },
+        "kth_nearest_distance_buckets": {
+          "(0,30]": 0,
+          "(30,45]": 352,
+          "(45,60]": 173,
+          "(60,90]": 64,
+          "(90,120]": 10,
+          "(120,183]": 0
+        },
+        "fill_share_by_month": {
+          "2": 0.3289,
+          "4": 0.0878,
+          "5": 0.0878,
+          "6": 0.383,
+          "11": 0.0431,
+          "12": 0.0694
+        }
+      },
+      "Kanpur rural": {
+        "sources": 8,
+        "sources_in_region": 8,
+        "short_source_days": 459,
+        "short_by_month_2024": {
+          "3": 62,
+          "4": 206,
+          "5": 68,
+          "6": 36,
+          "7": 72,
+          "8": 15
+        },
+        "candidates_within_window": {
+          "n": 459,
+          "min": 0.0,
+          "p10": 0.0,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 2.0,
+          "p90": 3.0,
+          "max": 4.0,
+          "mean": 0.971677559912854
+        },
+        "distance_kth_nearest": {
+          "n": 459,
+          "min": 31.0,
+          "p10": 33.0,
+          "p25": 37.0,
+          "median": 43.0,
+          "p75": 51.0,
+          "p90": 74.19999999999999,
+          "max": 99.0,
+          "mean": 48.03485838779957
+        },
+        "distance_all_fills": {
+          "n": 2295,
+          "min": 0.0,
+          "p10": 27.0,
+          "p25": 32.0,
+          "median": 39.0,
+          "p75": 49.0,
+          "p90": 71.59999999999991,
+          "max": 99.0,
+          "mean": 42.898910675381266
+        },
+        "kth_nearest_distance_buckets": {
+          "(0,30]": 0,
+          "(30,45]": 274,
+          "(45,60]": 109,
+          "(60,90]": 59,
+          "(90,120]": 17,
+          "(120,183]": 0
+        },
+        "fill_share_by_month": {
+          "2": 0.41,
+          "4": 0.0453,
+          "5": 0.1015,
+          "6": 0.227,
+          "7": 0.0148,
+          "8": 0.0288,
+          "9": 0.1725
+        }
+      },
+      "Pune": {
+        "sources": 11,
+        "sources_in_region": 25,
+        "short_source_days": 553,
+        "short_by_month_2024": {
+          "1": 40,
+          "2": 35,
+          "3": 99,
+          "4": 213,
+          "5": 76,
+          "6": 30,
+          "7": 7,
+          "11": 22,
+          "12": 31
+        },
+        "candidates_within_window": {
+          "n": 553,
+          "min": 0.0,
+          "p10": 0.0,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 2.0,
+          "p90": 4.0,
+          "max": 4.0,
+          "mean": 0.9529837251356239
+        },
+        "distance_kth_nearest": {
+          "n": 553,
+          "min": 31.0,
+          "p10": 33.0,
+          "p25": 36.0,
+          "median": 45.0,
+          "p75": 59.0,
+          "p90": 73.0,
+          "max": 87.0,
+          "mean": 49.14647377938517
+        },
+        "distance_all_fills": {
+          "n": 2765,
+          "min": 0.0,
+          "p10": 27.0,
+          "p25": 32.0,
+          "median": 42.0,
+          "p75": 56.0,
+          "p90": 70.0,
+          "max": 87.0,
+          "mean": 44.31609403254973
+        },
+        "kth_nearest_distance_buckets": {
+          "(0,30]": 0,
+          "(30,45]": 284,
+          "(45,60]": 134,
+          "(60,90]": 135,
+          "(90,120]": 0,
+          "(120,183]": 0
+        },
+        "fill_share_by_month": {
+          "2": 0.2676,
+          "3": 0.1273,
+          "4": 0.0231,
+          "5": 0.0879,
+          "6": 0.2184,
+          "8": 0.0948,
+          "10": 0.0799,
+          "12": 0.1009
+        }
+      }
+    },
+    "short_by_month_2024": {
+      "1": 71,
+      "2": 82,
+      "3": 545,
+      "4": 1560,
+      "5": 936,
+      "6": 185,
+      "7": 79,
+      "8": 15,
+      "11": 22,
+      "12": 38
+    },
+    "short_with_fewer_than_K_same_type_days_in_total": 0
+  },
+  "check_1b_1c_supply_cut": {
+    "definition": "per region, date and block: n = eligible households with a complete day on that date; share = households reading exactly 0 kW / n. 'most' = share > 0.5, 'all' = share = 1; both shown for n >= 2 and n >= 3 (n = 1 is trivially all). Descriptive only: no threshold set, nothing removed",
+    "regions": {
+      "Aurangabad": {
+        "households": 27,
+        "dates": 268,
+        "households_per_date": {
+          "n": 268,
+          "min": 2.0,
+          "p10": 24.700000000000003,
+          "p25": 26.0,
+          "median": 27.0,
+          "p75": 27.0,
+          "p90": 27.0,
+          "max": 27.0,
+          "mean": 25.25
+        },
+        "household_days": 6767,
+        "blocks": 25728,
+        "share_zero_per_block": {
+          "n": 25728,
+          "min": 0.0,
+          "p10": 0.0,
+          "p25": 0.037037037037037035,
+          "median": 0.1111111111111111,
+          "p75": 0.18518518518518517,
+          "p90": 0.2692307692307692,
+          "max": 1.0,
+          "mean": 0.1400954333077097
+        },
+        "share_zero_histogram": {
+          "0.0-0.1": 11626,
+          "0.1-0.2": 9232,
+          "0.2-0.3": 2872,
+          "0.3-0.4": 706,
+          "0.4-0.5": 355,
+          "0.5-0.6": 159,
+          "0.6-0.7": 63,
+          "0.7-0.8": 133,
+          "0.8-0.9": 33,
+          "0.9-1.0": 549
+        },
+        "reading_zero_share_all_blocks": 0.12292651839810846,
+        "most_zero_n_ge_2": {
+          "blocks": 926,
+          "eligible_blocks": 25728,
+          "share_of_eligible_blocks": 0.03599191542288557,
+          "blocks_on_dates_where_all_present_households_have_a_zero_energy_day": 480,
+          "dates_with_any": 57,
+          "flagged_blocks_per_affected_date": {
+            "n": 57,
+            "min": 1.0,
+            "p10": 1.0,
+            "p25": 1.0,
+            "median": 4.0,
+            "p75": 16.0,
+            "p90": 60.19999999999999,
+            "max": 96.0,
+            "mean": 16.24561403508772
+          },
+          "by_hour_of_day": {
+            "0": 52,
+            "1": 53,
+            "2": 53,
+            "3": 48,
+            "4": 46,
+            "5": 45,
+            "6": 39,
+            "7": 32,
+            "8": 32,
+            "9": 34,
+            "10": 47,
+            "11": 47,
+            "12": 58,
+            "13": 47,
+            "14": 44,
+            "15": 45,
+            "16": 39,
+            "17": 38,
+            "18": 25,
+            "19": 20,
+            "20": 20,
+            "21": 21,
+            "22": 21,
+            "23": 20
+          },
+          "check_1c_household_days_affected": 1290,
+          "check_1c_share_of_region_complete_days": 0.19063100339884734,
+          "check_1c_affected_excluding_zero_energy_days": 0.18602166946436746
+        },
+        "all_zero_n_ge_2": {
+          "blocks": 548,
+          "eligible_blocks": 25728,
+          "share_of_eligible_blocks": 0.021299751243781095,
+          "blocks_on_dates_where_all_present_households_have_a_zero_energy_day": 480,
+          "dates_with_any": 8,
+          "flagged_blocks_per_affected_date": {
+            "n": 8,
+            "min": 1.0,
+            "p10": 1.7000000000000002,
+            "p25": 49.25,
+            "median": 96.0,
+            "p75": 96.0,
+            "p90": 96.0,
+            "max": 96.0,
+            "mean": 68.5
+          },
+          "by_hour_of_day": {
+            "0": 24,
+            "1": 24,
+            "2": 24,
+            "3": 24,
+            "4": 24,
+            "5": 25,
+            "6": 25,
+            "7": 24,
+            "8": 24,
+            "9": 24,
+            "10": 25,
+            "11": 24,
+            "12": 24,
+            "13": 24,
+            "14": 24,
+            "15": 24,
+            "16": 21,
+            "17": 20,
+            "18": 20,
+            "19": 20,
+            "20": 20,
+            "21": 20,
+            "22": 20,
+            "23": 20
+          },
+          "check_1c_household_days_affected": 34,
+          "check_1c_share_of_region_complete_days": 0.005024383035318457,
+          "check_1c_affected_excluding_zero_energy_days": 0.0036624446818251184
+        },
+        "most_zero_n_ge_3": {
+          "blocks": 381,
+          "eligible_blocks": 25152,
+          "share_of_eligible_blocks": 0.015147900763358778,
+          "blocks_on_dates_where_all_present_households_have_a_zero_energy_day": 0,
+          "dates_with_any": 51,
+          "flagged_blocks_per_affected_date": {
+            "n": 51,
+            "min": 1.0,
+            "p10": 1.0,
+            "p25": 1.0,
+            "median": 3.0,
+            "p75": 6.0,
+            "p90": 24.0,
+            "max": 57.0,
+            "mean": 7.470588235294118
+          },
+          "by_hour_of_day": {
+            "0": 28,
+            "1": 29,
+            "2": 29,
+            "3": 24,
+            "4": 22,
+            "5": 21,
+            "6": 15,
+            "7": 8,
+            "8": 8,
+            "9": 10,
+            "10": 23,
+            "11": 23,
+            "12": 34,
+            "13": 23,
+            "14": 20,
+            "15": 21,
+            "16": 18,
+            "17": 18,
+            "18": 5,
+            "21": 1,
+            "22": 1
+          },
+          "check_1c_household_days_affected": 1278,
+          "check_1c_share_of_region_complete_days": 0.18885769173932318,
+          "check_1c_affected_excluding_zero_energy_days": 0.18571646574088205
+        },
+        "all_zero_n_ge_3": {
+          "blocks": 3,
+          "eligible_blocks": 25152,
+          "share_of_eligible_blocks": 0.00011927480916030534,
+          "blocks_on_dates_where_all_present_households_have_a_zero_energy_day": 0,
+          "dates_with_any": 2,
+          "flagged_blocks_per_affected_date": {
+            "n": 2,
+            "min": 1.0,
+            "p10": 1.1,
+            "p25": 1.25,
+            "median": 1.5,
+            "p75": 1.75,
+            "p90": 1.9,
+            "max": 2.0,
+            "mean": 1.5
+          },
+          "by_hour_of_day": {
+            "5": 1,
+            "6": 1,
+            "10": 1
+          },
+          "check_1c_household_days_affected": 22,
+          "check_1c_share_of_region_complete_days": 0.0032510713757942958,
+          "check_1c_affected_excluding_zero_energy_days": 0.003357240958339692
+        }
+      },
+      "Gonda": {
+        "households": 12,
+        "dates": 298,
+        "households_per_date": {
+          "n": 298,
+          "min": 1.0,
+          "p10": 10.0,
+          "p25": 11.0,
+          "median": 12.0,
+          "p75": 12.0,
+          "p90": 12.0,
+          "max": 12.0,
+          "mean": 10.805369127516778
+        },
+        "household_days": 3220,
+        "blocks": 28608,
+        "share_zero_per_block": {
+          "n": 28608,
+          "min": 0.0,
+          "p10": 0.0,
+          "p25": 0.08333333333333333,
+          "median": 0.2,
+          "p75": 0.4166666666666667,
+          "p90": 0.5833333333333334,
+          "max": 1.0,
+          "mean": 0.25552573766185344
+        },
+        "share_zero_histogram": {
+          "0.0-0.1": 10244,
+          "0.1-0.2": 3766,
+          "0.2-0.3": 3881,
+          "0.3-0.4": 2968,
+          "0.4-0.5": 2623,
+          "0.5-0.6": 3007,
+          "0.6-0.7": 944,
+          "0.7-0.8": 522,
+          "0.8-0.9": 278,
+          "0.9-1.0": 256
+        },
+        "reading_zero_share_all_blocks": 0.2745309265010352,
+        "most_zero_n_ge_2": {
+          "blocks": 3566,
+          "eligible_blocks": 27264,
+          "share_of_eligible_blocks": 0.13079518779342722,
+          "blocks_on_dates_where_all_present_households_have_a_zero_energy_day": 0,
+          "dates_with_any": 256,
+          "flagged_blocks_per_affected_date": {
+            "n": 256,
+            "min": 1.0,
+            "p10": 3.0,
+            "p25": 6.0,
+            "median": 10.0,
+            "p75": 17.0,
+            "p90": 29.0,
+            "max": 66.0,
+            "mean": 13.9296875
+          },
+          "by_hour_of_day": {
+            "0": 36,
+            "1": 58,
+            "2": 50,
+            "3": 76,
+            "4": 89,
+            "5": 86,
+            "6": 100,
+            "7": 184,
+            "8": 212,
+            "9": 283,
+            "10": 335,
+            "11": 285,
+            "12": 245,
+            "13": 244,
+            "14": 267,
+            "15": 292,
+            "16": 289,
+            "17": 162,
+            "18": 59,
+            "19": 36,
+            "20": 42,
+            "21": 57,
+            "22": 41,
+            "23": 38
+          },
+          "check_1c_household_days_affected": 2974,
+          "check_1c_share_of_region_complete_days": 0.9236024844720497,
+          "check_1c_affected_excluding_zero_energy_days": 0.9209133024487095
+        },
+        "all_zero_n_ge_2": {
+          "blocks": 45,
+          "eligible_blocks": 27264,
+          "share_of_eligible_blocks": 0.0016505281690140845,
+          "blocks_on_dates_where_all_present_households_have_a_zero_energy_day": 0,
+          "dates_with_any": 14,
+          "flagged_blocks_per_affected_date": {
+            "n": 14,
+            "min": 1.0,
+            "p10": 1.0,
+            "p25": 1.0,
+            "median": 2.5,
+            "p75": 4.0,
+            "p90": 6.400000000000002,
+            "max": 10.0,
+            "mean": 3.2142857142857144
+          },
+          "by_hour_of_day": {
+            "0": 4,
+            "1": 4,
+            "2": 2,
+            "3": 1,
+            "4": 2,
+            "6": 2,
+            "7": 3,
+            "8": 1,
+            "9": 5,
+            "10": 4,
+            "11": 3,
+            "12": 3,
+            "13": 2,
+            "16": 2,
+            "17": 2,
+            "18": 2,
+            "23": 3
+          },
+          "check_1c_household_days_affected": 164,
+          "check_1c_share_of_region_complete_days": 0.05093167701863354,
+          "check_1c_affected_excluding_zero_energy_days": 0.048643282594308404
+        },
+        "most_zero_n_ge_3": {
+          "blocks": 3566,
+          "eligible_blocks": 26592,
+          "share_of_eligible_blocks": 0.13410048134777378,
+          "blocks_on_dates_where_all_present_households_have_a_zero_energy_day": 0,
+          "dates_with_any": 256,
+          "flagged_blocks_per_affected_date": {
+            "n": 256,
+            "min": 1.0,
+            "p10": 3.0,
+            "p25": 6.0,
+            "median": 10.0,
+            "p75": 17.0,
+            "p90": 29.0,
+            "max": 66.0,
+            "mean": 13.9296875
+          },
+          "by_hour_of_day": {
+            "0": 36,
+            "1": 58,
+            "2": 50,
+            "3": 76,
+            "4": 89,
+            "5": 86,
+            "6": 100,
+            "7": 184,
+            "8": 212,
+            "9": 283,
+            "10": 335,
+            "11": 285,
+            "12": 245,
+            "13": 244,
+            "14": 267,
+            "15": 292,
+            "16": 289,
+            "17": 162,
+            "18": 59,
+            "19": 36,
+            "20": 42,
+            "21": 57,
+            "22": 41,
+            "23": 38
+          },
+          "check_1c_household_days_affected": 2974,
+          "check_1c_share_of_region_complete_days": 0.9236024844720497,
+          "check_1c_affected_excluding_zero_energy_days": 0.9209133024487095
+        },
+        "all_zero_n_ge_3": {
+          "blocks": 45,
+          "eligible_blocks": 26592,
+          "share_of_eligible_blocks": 0.0016922382671480144,
+          "blocks_on_dates_where_all_present_households_have_a_zero_energy_day": 0,
+          "dates_with_any": 14,
+          "flagged_blocks_per_affected_date": {
+            "n": 14,
+            "min": 1.0,
+            "p10": 1.0,
+            "p25": 1.0,
+            "median": 2.5,
+            "p75": 4.0,
+            "p90": 6.400000000000002,
+            "max": 10.0,
+            "mean": 3.2142857142857144
+          },
+          "by_hour_of_day": {
+            "0": 4,
+            "1": 4,
+            "2": 2,
+            "3": 1,
+            "4": 2,
+            "6": 2,
+            "7": 3,
+            "8": 1,
+            "9": 5,
+            "10": 4,
+            "11": 3,
+            "12": 3,
+            "13": 2,
+            "16": 2,
+            "17": 2,
+            "18": 2,
+            "23": 3
+          },
+          "check_1c_household_days_affected": 164,
+          "check_1c_share_of_region_complete_days": 0.05093167701863354,
+          "check_1c_affected_excluding_zero_energy_days": 0.048643282594308404
+        }
+      },
+      "Kanpur rural": {
+        "households": 8,
+        "dates": 328,
+        "households_per_date": {
+          "n": 328,
+          "min": 1.0,
+          "p10": 1.0,
+          "p25": 4.0,
+          "median": 8.0,
+          "p75": 8.0,
+          "p90": 8.0,
+          "max": 8.0,
+          "mean": 5.990853658536586
+        },
+        "household_days": 1965,
+        "blocks": 31488,
+        "share_zero_per_block": {
+          "n": 31488,
+          "min": 0.0,
+          "p10": 0.0,
+          "p25": 0.0,
+          "median": 0.25,
+          "p75": 0.5,
+          "p90": 0.625,
+          "max": 1.0,
+          "mean": 0.28748778824283777
+        },
+        "share_zero_histogram": {
+          "0.0-0.1": 9186,
+          "0.1-0.2": 2651,
+          "0.2-0.3": 5858,
+          "0.3-0.4": 4567,
+          "0.4-0.5": 1086,
+          "0.5-0.6": 3889,
+          "0.6-0.7": 1650,
+          "0.7-0.8": 814,
+          "0.8-0.9": 336,
+          "0.9-1.0": 1124
+        },
+        "reading_zero_share_all_blocks": 0.30418256997455473,
+        "most_zero_n_ge_2": {
+          "blocks": 3321,
+          "eligible_blocks": 27936,
+          "share_of_eligible_blocks": 0.11887886597938144,
+          "blocks_on_dates_where_all_present_households_have_a_zero_energy_day": 0,
+          "dates_with_any": 261,
+          "flagged_blocks_per_affected_date": {
+            "n": 261,
+            "min": 1.0,
+            "p10": 2.0,
+            "p25": 5.0,
+            "median": 10.0,
+            "p75": 19.0,
+            "p90": 27.0,
+            "max": 54.0,
+            "mean": 12.724137931034482
+          },
+          "by_hour_of_day": {
+            "0": 28,
+            "1": 37,
+            "2": 31,
+            "3": 41,
+            "4": 39,
+            "5": 43,
+            "6": 54,
+            "7": 74,
+            "8": 240,
+            "9": 372,
+            "10": 412,
+            "11": 279,
+            "12": 165,
+            "13": 167,
+            "14": 182,
+            "15": 252,
+            "16": 422,
+            "17": 240,
+            "18": 65,
+            "19": 45,
+            "20": 34,
+            "21": 34,
+            "22": 36,
+            "23": 29
+          },
+          "check_1c_household_days_affected": 1779,
+          "check_1c_share_of_region_complete_days": 0.9053435114503817,
+          "check_1c_affected_excluding_zero_energy_days": 0.8962920046349943
+        },
+        "all_zero_n_ge_2": {
+          "blocks": 113,
+          "eligible_blocks": 27936,
+          "share_of_eligible_blocks": 0.004044959908361971,
+          "blocks_on_dates_where_all_present_households_have_a_zero_energy_day": 0,
+          "dates_with_any": 33,
+          "flagged_blocks_per_affected_date": {
+            "n": 33,
+            "min": 1.0,
+            "p10": 1.0,
+            "p25": 1.0,
+            "median": 2.0,
+            "p75": 4.0,
+            "p90": 7.600000000000001,
+            "max": 19.0,
+            "mean": 3.4242424242424243
+          },
+          "by_hour_of_day": {
+            "0": 4,
+            "1": 4,
+            "2": 4,
+            "3": 9,
+            "4": 4,
+            "6": 1,
+            "7": 1,
+            "8": 1,
+            "9": 8,
+            "10": 12,
+            "11": 8,
+            "12": 6,
+            "13": 6,
+            "14": 8,
+            "15": 8,
+            "16": 17,
+            "17": 6,
+            "18": 2,
+            "20": 1,
+            "22": 3
+          },
+          "check_1c_household_days_affected": 198,
+          "check_1c_share_of_region_complete_days": 0.10076335877862595,
+          "check_1c_affected_excluding_zero_energy_days": 0.0984936268829664
+        },
+        "most_zero_n_ge_3": {
+          "blocks": 3302,
+          "eligible_blocks": 27264,
+          "share_of_eligible_blocks": 0.12111208920187794,
+          "blocks_on_dates_where_all_present_households_have_a_zero_energy_day": 0,
+          "dates_with_any": 260,
+          "flagged_blocks_per_affected_date": {
+            "n": 260,
+            "min": 1.0,
+            "p10": 2.0,
+            "p25": 4.75,
+            "median": 10.0,
+            "p75": 19.0,
+            "p90": 27.099999999999994,
+            "max": 54.0,
+            "mean": 12.7
+          },
+          "by_hour_of_day": {
+            "0": 24,
+            "1": 33,
+            "2": 27,
+            "3": 37,
+            "4": 38,
+            "5": 43,
+            "6": 54,
+            "7": 73,
+            "8": 239,
+            "9": 372,
+            "10": 412,
+            "11": 279,
+            "12": 165,
+            "13": 167,
+            "14": 182,
+            "15": 252,
+            "16": 422,
+            "17": 240,
+            "18": 65,
+            "19": 45,
+            "20": 34,
+            "21": 34,
+            "22": 36,
+            "23": 29
+          },
+          "check_1c_household_days_affected": 1777,
+          "check_1c_share_of_region_complete_days": 0.9043256997455471,
+          "check_1c_affected_excluding_zero_energy_days": 0.895712630359212
+        },
+        "all_zero_n_ge_3": {
+          "blocks": 94,
+          "eligible_blocks": 27264,
+          "share_of_eligible_blocks": 0.003447769953051643,
+          "blocks_on_dates_where_all_present_households_have_a_zero_energy_day": 0,
+          "dates_with_any": 32,
+          "flagged_blocks_per_affected_date": {
+            "n": 32,
+            "min": 1.0,
+            "p10": 1.0,
+            "p25": 1.0,
+            "median": 2.0,
+            "p75": 3.25,
+            "p90": 6.0,
+            "max": 10.0,
+            "mean": 2.9375
+          },
+          "by_hour_of_day": {
+            "3": 5,
+            "4": 3,
+            "6": 1,
+            "9": 8,
+            "10": 12,
+            "11": 8,
+            "12": 6,
+            "13": 6,
+            "14": 8,
+            "15": 8,
+            "16": 17,
+            "17": 6,
+            "18": 2,
+            "20": 1,
+            "22": 3
+          },
+          "check_1c_household_days_affected": 196,
+          "check_1c_share_of_region_complete_days": 0.09974554707379135,
+          "check_1c_affected_excluding_zero_energy_days": 0.09791425260718424
+        }
+      },
+      "Pune": {
+        "households": 25,
+        "dates": 363,
+        "households_per_date": {
+          "n": 363,
+          "min": 1.0,
+          "p10": 7.0,
+          "p25": 18.0,
+          "median": 23.0,
+          "p75": 24.0,
+          "p90": 25.0,
+          "max": 25.0,
+          "mean": 19.65564738292011
+        },
+        "household_days": 7135,
+        "blocks": 34848,
+        "share_zero_per_block": {
+          "n": 34848,
+          "min": 0.0,
+          "p10": 0.0,
+          "p25": 0.041666666666666664,
+          "median": 0.07692307692307693,
+          "p75": 0.125,
+          "p90": 0.2608695652173913,
+          "max": 1.0,
+          "mean": 0.1331980114000908
+        },
+        "share_zero_histogram": {
+          "0.0-0.1": 23496,
+          "0.1-0.2": 6387,
+          "0.2-0.3": 2025,
+          "0.3-0.4": 634,
+          "0.4-0.5": 151,
+          "0.5-0.6": 260,
+          "0.6-0.7": 65,
+          "0.7-0.8": 25,
+          "0.8-0.9": 9,
+          "0.9-1.0": 1789
+        },
+        "reading_zero_share_all_blocks": 0.09227838121934127,
+        "most_zero_n_ge_2": {
+          "blocks": 356,
+          "eligible_blocks": 33120,
+          "share_of_eligible_blocks": 0.010748792270531401,
+          "blocks_on_dates_where_all_present_households_have_a_zero_energy_day": 0,
+          "dates_with_any": 43,
+          "flagged_blocks_per_affected_date": {
+            "n": 43,
+            "min": 1.0,
+            "p10": 1.0,
+            "p25": 2.0,
+            "median": 4.0,
+            "p75": 7.0,
+            "p90": 21.00000000000002,
+            "max": 64.0,
+            "mean": 8.279069767441861
+          },
+          "by_hour_of_day": {
+            "0": 8,
+            "1": 12,
+            "2": 14,
+            "3": 14,
+            "4": 15,
+            "5": 18,
+            "6": 17,
+            "7": 13,
+            "8": 12,
+            "9": 14,
+            "10": 8,
+            "11": 15,
+            "12": 26,
+            "13": 35,
+            "14": 37,
+            "15": 30,
+            "16": 30,
+            "17": 8,
+            "18": 5,
+            "19": 6,
+            "20": 3,
+            "21": 7,
+            "22": 4,
+            "23": 5
+          },
+          "check_1c_household_days_affected": 881,
+          "check_1c_share_of_region_complete_days": 0.12347582340574632,
+          "check_1c_affected_excluding_zero_energy_days": 0.12297219003476245
+        },
+        "all_zero_n_ge_2": {
+          "blocks": 60,
+          "eligible_blocks": 33120,
+          "share_of_eligible_blocks": 0.0018115942028985507,
+          "blocks_on_dates_where_all_present_households_have_a_zero_energy_day": 0,
+          "dates_with_any": 2,
+          "flagged_blocks_per_affected_date": {
+            "n": 2,
+            "min": 1.0,
+            "p10": 6.800000000000001,
+            "p25": 15.5,
+            "median": 30.0,
+            "p75": 44.5,
+            "p90": 53.2,
+            "max": 59.0,
+            "mean": 30.0
+          },
+          "by_hour_of_day": {
+            "0": 4,
+            "1": 4,
+            "2": 4,
+            "3": 4,
+            "4": 4,
+            "5": 4,
+            "6": 4,
+            "7": 4,
+            "8": 4,
+            "9": 4,
+            "10": 4,
+            "11": 4,
+            "12": 4,
+            "13": 4,
+            "14": 3,
+            "15": 1
+          },
+          "check_1c_household_days_affected": 28,
+          "check_1c_share_of_region_complete_days": 0.003924316748423266,
+          "check_1c_affected_excluding_zero_energy_days": 0.003910776361529548
+        },
+        "most_zero_n_ge_3": {
+          "blocks": 356,
+          "eligible_blocks": 33024,
+          "share_of_eligible_blocks": 0.010780038759689923,
+          "blocks_on_dates_where_all_present_households_have_a_zero_energy_day": 0,
+          "dates_with_any": 43,
+          "flagged_blocks_per_affected_date": {
+            "n": 43,
+            "min": 1.0,
+            "p10": 1.0,
+            "p25": 2.0,
+            "median": 4.0,
+            "p75": 7.0,
+            "p90": 21.00000000000002,
+            "max": 64.0,
+            "mean": 8.279069767441861
+          },
+          "by_hour_of_day": {
+            "0": 8,
+            "1": 12,
+            "2": 14,
+            "3": 14,
+            "4": 15,
+            "5": 18,
+            "6": 17,
+            "7": 13,
+            "8": 12,
+            "9": 14,
+            "10": 8,
+            "11": 15,
+            "12": 26,
+            "13": 35,
+            "14": 37,
+            "15": 30,
+            "16": 30,
+            "17": 8,
+            "18": 5,
+            "19": 6,
+            "20": 3,
+            "21": 7,
+            "22": 4,
+            "23": 5
+          },
+          "check_1c_household_days_affected": 881,
+          "check_1c_share_of_region_complete_days": 0.12347582340574632,
+          "check_1c_affected_excluding_zero_energy_days": 0.12297219003476245
+        },
+        "all_zero_n_ge_3": {
+          "blocks": 60,
+          "eligible_blocks": 33024,
+          "share_of_eligible_blocks": 0.001816860465116279,
+          "blocks_on_dates_where_all_present_households_have_a_zero_energy_day": 0,
+          "dates_with_any": 2,
+          "flagged_blocks_per_affected_date": {
+            "n": 2,
+            "min": 1.0,
+            "p10": 6.800000000000001,
+            "p25": 15.5,
+            "median": 30.0,
+            "p75": 44.5,
+            "p90": 53.2,
+            "max": 59.0,
+            "mean": 30.0
+          },
+          "by_hour_of_day": {
+            "0": 4,
+            "1": 4,
+            "2": 4,
+            "3": 4,
+            "4": 4,
+            "5": 4,
+            "6": 4,
+            "7": 4,
+            "8": 4,
+            "9": 4,
+            "10": 4,
+            "11": 4,
+            "12": 4,
+            "13": 4,
+            "14": 3,
+            "15": 1
+          },
+          "check_1c_household_days_affected": 28,
+          "check_1c_share_of_region_complete_days": 0.003924316748423266,
+          "check_1c_affected_excluding_zero_energy_days": 0.003910776361529548
+        }
+      },
+      "Pune city": {
+        "households": 42,
+        "dates": 788,
+        "households_per_date": {
+          "n": 788,
+          "min": 3.0,
+          "p10": 32.0,
+          "p25": 37.0,
+          "median": 40.0,
+          "p75": 41.0,
+          "p90": 42.0,
+          "max": 42.0,
+          "mean": 37.63578680203046
+        },
+        "household_days": 29657,
+        "blocks": 75648,
+        "share_zero_per_block": {
+          "n": 75648,
+          "min": 0.0,
+          "p10": 0.0,
+          "p25": 0.0,
+          "median": 0.025,
+          "p75": 0.05714285714285714,
+          "p90": 0.1,
+          "max": 0.9523809523809523,
+          "mean": 0.037878814920645286
+        },
+        "share_zero_histogram": {
+          "0.0-0.1": 67752,
+          "0.1-0.2": 7542,
+          "0.2-0.3": 292,
+          "0.3-0.4": 47,
+          "0.4-0.5": 6,
+          "0.5-0.6": 3,
+          "0.6-0.7": 2,
+          "0.7-0.8": 1,
+          "0.8-0.9": 0,
+          "0.9-1.0": 3
+        },
+        "reading_zero_share_all_blocks": 0.03699871306380731,
+        "most_zero_n_ge_2": {
+          "blocks": 7,
+          "eligible_blocks": 75648,
+          "share_of_eligible_blocks": 9.253384094754653e-05,
+          "blocks_on_dates_where_all_present_households_have_a_zero_energy_day": 0,
+          "dates_with_any": 2,
+          "flagged_blocks_per_affected_date": {
+            "n": 2,
+            "min": 3.0,
+            "p10": 3.1,
+            "p25": 3.25,
+            "median": 3.5,
+            "p75": 3.75,
+            "p90": 3.9,
+            "max": 4.0,
+            "mean": 3.5
+          },
+          "by_hour_of_day": {
+            "7": 1,
+            "8": 3,
+            "10": 3
+          },
+          "check_1c_household_days_affected": 54,
+          "check_1c_share_of_region_complete_days": 0.001820818019354621,
+          "check_1c_affected_excluding_zero_energy_days": 0.0018005540166204986
+        },
+        "all_zero_n_ge_2": {
+          "blocks": 0,
+          "eligible_blocks": 75648,
+          "share_of_eligible_blocks": 0.0,
+          "blocks_on_dates_where_all_present_households_have_a_zero_energy_day": 0,
+          "dates_with_any": 0,
+          "flagged_blocks_per_affected_date": {
+            "n": 0
+          },
+          "by_hour_of_day": {},
+          "check_1c_household_days_affected": 0,
+          "check_1c_share_of_region_complete_days": 0.0,
+          "check_1c_affected_excluding_zero_energy_days": 0.0
+        },
+        "most_zero_n_ge_3": {
+          "blocks": 7,
+          "eligible_blocks": 75648,
+          "share_of_eligible_blocks": 9.253384094754653e-05,
+          "blocks_on_dates_where_all_present_households_have_a_zero_energy_day": 0,
+          "dates_with_any": 2,
+          "flagged_blocks_per_affected_date": {
+            "n": 2,
+            "min": 3.0,
+            "p10": 3.1,
+            "p25": 3.25,
+            "median": 3.5,
+            "p75": 3.75,
+            "p90": 3.9,
+            "max": 4.0,
+            "mean": 3.5
+          },
+          "by_hour_of_day": {
+            "7": 1,
+            "8": 3,
+            "10": 3
+          },
+          "check_1c_household_days_affected": 54,
+          "check_1c_share_of_region_complete_days": 0.001820818019354621,
+          "check_1c_affected_excluding_zero_energy_days": 0.0018005540166204986
+        },
+        "all_zero_n_ge_3": {
+          "blocks": 0,
+          "eligible_blocks": 75648,
+          "share_of_eligible_blocks": 0.0,
+          "blocks_on_dates_where_all_present_households_have_a_zero_energy_day": 0,
+          "dates_with_any": 0,
+          "flagged_blocks_per_affected_date": {
+            "n": 0
+          },
+          "by_hour_of_day": {},
+          "check_1c_household_days_affected": 0,
+          "check_1c_share_of_region_complete_days": 0.0,
+          "check_1c_affected_excluding_zero_energy_days": 0.0
+        }
+      }
+    }
+  },
+  "check_4_diversity": {
+    "definition": "Early diversity check (user item 4, 2026-11-19), no temperature, two pools:\n'all_114' (every eligible source) and 'no_shortfall_56' (sources with >= K same-type\ncandidates within +/-30 days on every 2024 day).\n\nV-a counts: N_bus = round(P_bus / (h_bar x s_design)) (households.household_counts).\nWithout the temperature-matched selection the pool-average 15-min series is a PROXY:\non each 2024 day, each source contributes the mean 96-block profile of its candidate\ndays (same type within +/-30 days; where fewer than K, its K nearest same-type days),\nsources weighted equally (uniform assignment).  h_bar = the series mean; s_design =\nseries max / h_bar, so N depends only on the series peak.  The source-mean h_bar\n(mean over sources of their complete-day mean kWh / 24) is reported alongside.",
+    "pinned_v1_counts": {
+      "634": 926,
+      "645": 393,
+      "646": 532,
+      "652": 296,
+      "671": 2673,
+      "675": 1951,
+      "692": 393,
+      "611": 393,
+      "670": 463
+    },
+    "pinned_v1_total": 8020,
+    "pools": {
+      "all_114": {
+        "sources": 114,
+        "sources_by_region": {
+          "Aurangabad": 27,
+          "Gonda": 12,
+          "Kanpur rural": 8,
+          "Pune": 25,
+          "Pune city": 42
+        },
+        "h_bar_kw_series_mean": 0.19999289281945704,
+        "h_bar_kw_source_mean": 0.19730813851516749,
+        "pool_avg_peak_kw": 0.3346341399037052,
+        "peak_at": "2024-05-17 23:00:00",
+        "s_design": 1.6732301592626853,
+        "counts": {
+          "634": 1195,
+          "645": 508,
+          "646": 687,
+          "652": 383,
+          "671": 3452,
+          "675": 2519,
+          "692": 508,
+          "611": 508,
+          "670": 598
+        },
+        "total_households": 10358,
+        "copies_per_source": 90.85964912280701,
+        "distinct_candidates_per_source_day": {
+          "source_days": 41724,
+          "min": 0,
+          "median": 39.0,
+          "p10": 7.0,
+          "max": 126,
+          "share_below_5": 0.08467548653053399,
+          "share_below_10": 0.11890039305915061,
+          "share_below_20": 0.23619499568593616
+        }
+      },
+      "no_shortfall_56": {
+        "sources": 56,
+        "sources_by_region": {
+          "Pune": 14,
+          "Pune city": 42
+        },
+        "h_bar_kw_series_mean": 0.20012763273826523,
+        "h_bar_kw_source_mean": 0.19749343089399446,
+        "pool_avg_peak_kw": 0.3526317318131737,
+        "peak_at": "2024-05-06 23:15:00",
+        "s_design": 1.762034192821135,
+        "counts": {
+          "634": 1134,
+          "645": 482,
+          "646": 652,
+          "652": 363,
+          "671": 3275,
+          "675": 2391,
+          "692": 482,
+          "611": 482,
+          "670": 567
+        },
+        "total_households": 9828,
+        "copies_per_source": 175.5,
+        "distinct_candidates_per_source_day": {
+          "source_days": 20496,
+          "min": 6,
+          "median": 48.0,
+          "p10": 22.0,
+          "max": 126,
+          "share_below_5": 0.0,
+          "share_below_10": 0.005025370804059329,
+          "share_below_20": 0.06913544106167056
+        }
+      }
+    }
+  },
+  "pool_56": {
+    "decision": "2026-11-19: pool = Pune city 42 + the 14 Pune households with no shortfall; Gonda, Kanpur rural (supply-cut signature, checks 1b/1c) and Aurangabad + 11 short Pune households (no pre-monsoon coverage, check 1a) excluded",
+    "households": [
+      "H001",
+      "H002",
+      "H003",
+      "H004",
+      "H005",
+      "H006",
+      "H007",
+      "H008",
+      "H009",
+      "H010",
+      "H011",
+      "H012",
+      "H013",
+      "H014",
+      "H015",
+      "H016",
+      "H017",
+      "H018",
+      "H019",
+      "H020",
+      "H021",
+      "H022",
+      "H023",
+      "H024",
+      "H025",
+      "H026",
+      "H027",
+      "H028",
+      "H029",
+      "H030",
+      "H031",
+      "H032",
+      "H033",
+      "H034",
+      "H036",
+      "H037",
+      "H038",
+      "H040",
+      "H041",
+      "H042",
+      "H043",
+      "H044",
+      "H070",
+      "H071",
+      "H072",
+      "H073",
+      "H075",
+      "H078",
+      "H080",
+      "H082",
+      "H084",
+      "H085",
+      "H086",
+      "H090",
+      "H091",
+      "H096"
+    ],
+    "by_region": {
+      "Pune": 14,
+      "Pune city": 42
+    },
+    "excluded_short_pune": [
+      "H074",
+      "H077",
+      "H079",
+      "H081",
+      "H087",
+      "H089",
+      "H092",
+      "H093",
+      "H094",
+      "H097",
+      "H098"
+    ],
+    "cleaning_rule": "(amended 2026-11-20) a block is flagged if every reporting household reads exactly 0 kW with >= 3 reporting [our choice], counted EITHER over all the region's mainline households OR over the region's pool households alone; a flagged block marks its date incomplete for every household of that region; reporting = has a reading for the block (complete day or not)",
+    "cut_dates": [
+      {
+        "region": "Pune",
+        "date": "2019-03-19",
+        "flagged_blocks": 59,
+        "block_times": [
+          "00:00-14:45"
+        ],
+        "blocks_fired_all_households": 59,
+        "blocks_fired_pool_households": 0,
+        "reporting_all": [
+          3
+        ],
+        "reporting_pool": [],
+        "pool_complete_days_removed": 1
+      },
+      {
+        "region": "Pune",
+        "date": "2019-09-26",
+        "flagged_blocks": 2,
+        "block_times": [
+          "10:45-11:00",
+          "11:30-11:45"
+        ],
+        "blocks_fired_all_households": 0,
+        "blocks_fired_pool_households": 2,
+        "reporting_all": [],
+        "reporting_pool": [
+          14
+        ],
+        "pool_complete_days_removed": 14
+      },
+      {
+        "region": "Pune",
+        "date": "2019-10-04",
+        "flagged_blocks": 1,
+        "block_times": [
+          "15:15-15:30"
+        ],
+        "blocks_fired_all_households": 1,
+        "blocks_fired_pool_households": 1,
+        "reporting_all": [
+          25
+        ],
+        "reporting_pool": [
+          14
+        ],
+        "pool_complete_days_removed": 14
+      }
+    ],
+    "complete_days_after_cleaning": 33980,
+    "zero_energy_days_after_cleaning": 911,
+    "candidates_after_cleaning": {
+      "min": 6,
+      "median": 48.0,
+      "share_below_10": 0.005025370804059329,
+      "share_below_20": 0.06947697111631537
+    }
+  },
+  "truncation_56": {
+    "definition": "Item 5: per pool source and 2024 day, is Delhi's daily mean temperature above the\nmaximum (or below the minimum) of the source's same-type cleaned candidate days within\n+/-30 days (Pune ERA5 daily mean)?  Shares of source-days by 2024 month.",
+    "pune_point": {
+      "geonames_id": 1259229,
+      "lat": 18.51957,
+      "lon": 73.85535,
+      "geonames_url": "https://www.geonames.org/1259229/pune.html",
+      "wikipedia_lat": 18.52111,
+      "wikipedia_lon": 73.85528,
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Pune",
+      "geonames_vs_wikipedia_km": 0.17,
+      "grid_point": [
+        18.5,
+        73.75
+      ],
+      "distance_km": 11.32,
+      "grid_point_from_wikipedia": [
+        18.5,
+        73.75
+      ],
+      "column": "18.50N_73.75E"
+    },
+    "source_days": 20496,
+    "share_outside": 0.7366803278688525,
+    "share_above": 0.48219164715066354,
+    "share_below": 0.2544886807181889,
+    "by_month": {
+      "1": {
+        "source_days": 1736.0,
+        "share_outside": 1.0,
+        "share_above": 0.0,
+        "share_below": 1.0,
+        "delhi_mean_c": 11.0827,
+        "cand_max_median_c": 24.605,
+        "cand_min_median_c": 16.4553,
+        "median_abs_excess_c_when_outside": 5.7867
+      },
+      "2": {
+        "source_days": 1624.0,
+        "share_outside": 0.5647,
+        "share_above": 0.0,
+        "share_below": 0.5647,
+        "delhi_mean_c": 16.5742,
+        "cand_max_median_c": 26.2766,
+        "cand_min_median_c": 16.4553,
+        "median_abs_excess_c_when_outside": 1.1606
+      },
+      "3": {
+        "source_days": 1736.0,
+        "share_outside": 0.2851,
+        "share_above": 0.0,
+        "share_below": 0.2851,
+        "delhi_mean_c": 22.1889,
+        "cand_max_median_c": 29.1295,
+        "cand_min_median_c": 21.0446,
+        "median_abs_excess_c_when_outside": 0.7188
+      },
+      "4": {
+        "source_days": 1680.0,
+        "share_outside": 0.1625,
+        "share_above": 0.1482,
+        "share_below": 0.0143,
+        "delhi_mean_c": 29.3338,
+        "cand_max_median_c": 31.3741,
+        "cand_min_median_c": 24.7005,
+        "median_abs_excess_c_when_outside": 0.2754
+      },
+      "5": {
+        "source_days": 1736.0,
+        "share_outside": 0.9067,
+        "share_above": 0.9067,
+        "share_below": 0.0,
+        "delhi_mean_c": 34.8266,
+        "cand_max_median_c": 31.3741,
+        "cand_min_median_c": 25.0469,
+        "median_abs_excess_c_when_outside": 4.6138
+      },
+      "6": {
+        "source_days": 1680.0,
+        "share_outside": 1.0,
+        "share_above": 1.0,
+        "share_below": 0.0,
+        "delhi_mean_c": 35.3672,
+        "cand_max_median_c": 29.5116,
+        "cand_min_median_c": 22.4833,
+        "median_abs_excess_c_when_outside": 6.2219
+      },
+      "7": {
+        "source_days": 1736.0,
+        "share_outside": 0.8767,
+        "share_above": 0.8767,
+        "share_below": 0.0,
+        "delhi_mean_c": 31.2806,
+        "cand_max_median_c": 26.1833,
+        "cand_min_median_c": 22.2744,
+        "median_abs_excess_c_when_outside": 5.672
+      },
+      "8": {
+        "source_days": 1736.0,
+        "share_outside": 1.0,
+        "share_above": 1.0,
+        "share_below": 0.0,
+        "delhi_mean_c": 29.6263,
+        "cand_max_median_c": 25.4738,
+        "cand_min_median_c": 22.2554,
+        "median_abs_excess_c_when_outside": 4.305
+      },
+      "9": {
+        "source_days": 1680.0,
+        "share_outside": 0.95,
+        "share_above": 0.95,
+        "share_below": 0.0,
+        "delhi_mean_c": 28.6217,
+        "cand_max_median_c": 25.9517,
+        "cand_min_median_c": 21.9895,
+        "median_abs_excess_c_when_outside": 2.9137
+      },
+      "10": {
+        "source_days": 1736.0,
+        "share_outside": 0.879,
+        "share_above": 0.879,
+        "share_below": 0.0,
+        "delhi_mean_c": 27.1898,
+        "cand_max_median_c": 25.9517,
+        "cand_min_median_c": 21.8536,
+        "median_abs_excess_c_when_outside": 1.1759
+      },
+      "11": {
+        "source_days": 1680.0,
+        "share_outside": 0.2917,
+        "share_above": 0.0,
+        "share_below": 0.2917,
+        "delhi_mean_c": 21.0003,
+        "cand_max_median_c": 25.7147,
+        "cand_min_median_c": 19.9183,
+        "median_abs_excess_c_when_outside": 0.6297
+      },
+      "12": {
+        "source_days": 1736.0,
+        "share_outside": 0.8952,
+        "share_above": 0.0,
+        "share_below": 0.8952,
+        "delhi_mean_c": 14.5537,
+        "cand_max_median_c": 23.8785,
+        "cand_min_median_c": 16.8699,
+        "median_abs_excess_c_when_outside": 2.9025
+      }
+    },
+    "delhi_days_outside_for_all_sources": 258,
+    "delhi_days_outside_for_any_source": 317
+  },
+  "zmatch_56": {
+    "definition": "Item 1 of 2026-11-20: standardised-anomaly matching.  Per pool source, 2024 day d\nand same-type cleaned candidate c within +/-30 days: |z_D(d) - z_P(c)|, z_D on Delhi\n2024, z_P on Pune ERA5 in c's own year (dataset_v2.temperature_z).  Distribution of\nthe k-th smallest distance (k = 5) by 2024 month; also the nearest one, and whether\nz_D lies outside the candidates' z range (compare item 5).",
+    "z_rule": "Standardised temperature anomaly for selection (user decision 2026-11-20, approved\ndeviation [our choice]): z(d) = (T(d) - mean T over d +/- ``window`` days) / SD over the\nsame window (sample SD, ddof = 1 [our choice]), the day itself included.  The window\nis restricted to d's own calendar year (Delhi: 2024; Pune: candidate c's source\nyear) and to the days in the series; at the year edges it is one-sided, no wrap\n[our choice].  ``temp``: daily means indexed by date.",
+    "z_delhi_2024": {
+      "min": -2.558,
+      "max": 1.967
+    },
+    "z_pune": {
+      "min": -2.641,
+      "max": 2.721
+    },
+    "source_days": 20496,
+    "k": 5,
+    "kth_all": {
+      "p10": 0.0457,
+      "median": 0.1252,
+      "p90": 0.3947,
+      "p99": 0.979,
+      "max": 1.6865
+    },
+    "share_zd_outside_candidate_z_range": 0.0207,
+    "by_month": {
+      "1": {
+        "source_days": 1736,
+        "kth_p10": 0.0385,
+        "kth_median": 0.0967,
+        "kth_p90": 0.2783,
+        "kth_p99": 0.5151,
+        "kth_max": 0.5858,
+        "first_median": 0.0134,
+        "share_kth_gt_0.5": 0.0179,
+        "share_kth_gt_1.0": 0.0,
+        "share_zd_outside_candidate_z_range": 0.0
+      },
+      "2": {
+        "source_days": 1624,
+        "kth_p10": 0.0307,
+        "kth_median": 0.0853,
+        "kth_p90": 0.2819,
+        "kth_p99": 0.9715,
+        "kth_max": 1.0587,
+        "first_median": 0.0116,
+        "share_kth_gt_0.5": 0.0351,
+        "share_kth_gt_1.0": 0.0074,
+        "share_zd_outside_candidate_z_range": 0.0
+      },
+      "3": {
+        "source_days": 1736,
+        "kth_p10": 0.0364,
+        "kth_median": 0.122,
+        "kth_p90": 0.7623,
+        "kth_p99": 1.4852,
+        "kth_max": 1.6865,
+        "first_median": 0.0177,
+        "share_kth_gt_0.5": 0.1665,
+        "share_kth_gt_1.0": 0.0547,
+        "share_zd_outside_candidate_z_range": 0.0294
+      },
+      "4": {
+        "source_days": 1680,
+        "kth_p10": 0.044,
+        "kth_median": 0.1171,
+        "kth_p90": 0.4862,
+        "kth_p99": 0.8781,
+        "kth_max": 1.3814,
+        "first_median": 0.0216,
+        "share_kth_gt_0.5": 0.0958,
+        "share_kth_gt_1.0": 0.0054,
+        "share_zd_outside_candidate_z_range": 0.0
+      },
+      "5": {
+        "source_days": 1736,
+        "kth_p10": 0.073,
+        "kth_median": 0.143,
+        "kth_p90": 0.3726,
+        "kth_p99": 0.725,
+        "kth_max": 0.8329,
+        "first_median": 0.0254,
+        "share_kth_gt_0.5": 0.0495,
+        "share_kth_gt_1.0": 0.0,
+        "share_zd_outside_candidate_z_range": 0.0115
+      },
+      "6": {
+        "source_days": 1680,
+        "kth_p10": 0.0408,
+        "kth_median": 0.1465,
+        "kth_p90": 0.5208,
+        "kth_p99": 0.8583,
+        "kth_max": 1.4696,
+        "first_median": 0.0282,
+        "share_kth_gt_0.5": 0.1286,
+        "share_kth_gt_1.0": 0.0042,
+        "share_zd_outside_candidate_z_range": 0.1304
+      },
+      "7": {
+        "source_days": 1736,
+        "kth_p10": 0.0561,
+        "kth_median": 0.1984,
+        "kth_p90": 0.4957,
+        "kth_p99": 0.979,
+        "kth_max": 1.4492,
+        "first_median": 0.023,
+        "share_kth_gt_0.5": 0.0818,
+        "share_kth_gt_1.0": 0.004,
+        "share_zd_outside_candidate_z_range": 0.0449
+      },
+      "8": {
+        "source_days": 1736,
+        "kth_p10": 0.0626,
+        "kth_median": 0.1522,
+        "kth_p90": 0.3727,
+        "kth_p99": 0.7016,
+        "kth_max": 1.2342,
+        "first_median": 0.0206,
+        "share_kth_gt_0.5": 0.0599,
+        "share_kth_gt_1.0": 0.0012,
+        "share_zd_outside_candidate_z_range": 0.0029
+      },
+      "9": {
+        "source_days": 1680,
+        "kth_p10": 0.0692,
+        "kth_median": 0.1795,
+        "kth_p90": 0.6889,
+        "kth_p99": 1.2904,
+        "kth_max": 1.4979,
+        "first_median": 0.0273,
+        "share_kth_gt_0.5": 0.1482,
+        "share_kth_gt_1.0": 0.0357,
+        "share_zd_outside_candidate_z_range": 0.031
+      },
+      "10": {
+        "source_days": 1736,
+        "kth_p10": 0.0413,
+        "kth_median": 0.1187,
+        "kth_p90": 0.2759,
+        "kth_p99": 0.3853,
+        "kth_max": 0.5891,
+        "first_median": 0.0172,
+        "share_kth_gt_0.5": 0.0012,
+        "share_kth_gt_1.0": 0.0,
+        "share_zd_outside_candidate_z_range": 0.0
+      },
+      "11": {
+        "source_days": 1680,
+        "kth_p10": 0.0431,
+        "kth_median": 0.0917,
+        "kth_p90": 0.2279,
+        "kth_p99": 0.3084,
+        "kth_max": 0.3577,
+        "first_median": 0.0163,
+        "share_kth_gt_0.5": 0.0,
+        "share_kth_gt_1.0": 0.0,
+        "share_zd_outside_candidate_z_range": 0.0
+      },
+      "12": {
+        "source_days": 1736,
+        "kth_p10": 0.0516,
+        "kth_median": 0.1211,
+        "kth_p90": 0.3529,
+        "kth_p99": 0.5829,
+        "kth_max": 0.8466,
+        "first_median": 0.0186,
+        "share_kth_gt_0.5": 0.0202,
+        "share_kth_gt_1.0": 0.0,
+        "share_zd_outside_candidate_z_range": 0.0
+      }
+    }
+  },
+  "v5_emarc_preview": {
+    "definition": "Item 2 of 2026-11-20: V5 on the eMARC side (56 cleaned pool sources, Pune ERA5),\namended (anomaly r) and the original raw-temperature r (reported without a pass rule).\nStatistic and household bootstrap band; NOT the committed bands file.",
+    "rule": "V5 (amended 2026-11-20): per unit, Pearson r between the daily energy anomaly and the\ntemperature anomaly, each = the day's value minus its mean over the unit's own rows\n(complete days) within +/- ``window`` days, so both anomalies use the same days.",
+    "households": 56,
+    "complete_days": 33980,
+    "v5_anomaly_r": {
+      "statistic": 0.1473,
+      "band": [
+        0.0998,
+        0.2028
+      ],
+      "width": 0.103,
+      "units": 56,
+      "values": 56,
+      "resamples": 2000,
+      "seed": 20261118,
+      "percentiles": [
+        2.5,
+        97.5
+      ],
+      "per_household": {
+        "n": 56,
+        "min": -0.10059524434483058,
+        "p10": -0.0043942350629676465,
+        "p25": 0.05072755494829492,
+        "median": 0.14725135618141216,
+        "p75": 0.2533328053672417,
+        "p90": 0.3385506192394929,
+        "max": 0.4341491020560205,
+        "mean": 0.15840871979764573
+      }
+    },
+    "v5_raw_r_no_pass_rule": {
+      "statistic": 0.4695,
+      "band": [
+        0.3688,
+        0.6069
+      ],
+      "width": 0.2381,
+      "units": 56,
+      "values": 56,
+      "resamples": 2000,
+      "seed": 20261118,
+      "percentiles": [
+        2.5,
+        97.5
+      ],
+      "per_household": {
+        "n": 56,
+        "min": -0.5982762605289519,
+        "p10": 0.03650613433999141,
+        "p25": 0.25132404671314246,
+        "median": 0.46945645125660057,
+        "p75": 0.6839158586749811,
+        "p90": 0.7516775918639753,
+        "max": 0.8479462633952517,
+        "mean": 0.4269862243289286
+      }
+    }
+  },
+  "seasonal_shares_56": {
+    "definition": "Item 3 of 2026-11-20 (measurement only; the seasonal calibration is NOT adopted):\nper calendar month, the 56 cleaned pool sources' mean daily energy (per household\nover its complete days in that month, all years, then averaged over the households\nwith such days) and its share of the 12-month sum; beside it Delhi FY 2023-24\n(Apr 2023 - Mar 2024) SLDC energy (Section 8 chart v): monthly MU, MU per day of the\nmonth, and the share of the 12-month sum of each.  Ratio = Delhi daily-mean share /\npool share.",
+    "source_file": "data\\delhi_sldc_monthly_2023_25.csv",
+    "by_month": {
+      "1": {
+        "pool_households": 56,
+        "pool_mean_daily_kwh": 3.92505,
+        "pool_share": 0.06738,
+        "delhi_2023_24_mu": 2719.23,
+        "delhi_calendar_year": 2024,
+        "delhi_mu_per_day": 87.7171,
+        "delhi_share_daily_mean": 0.07599,
+        "delhi_share_monthly_total": 0.07718,
+        "ratio_delhi_over_pool": 1.1278,
+        "overprinted_label": false
+      },
+      "2": {
+        "pool_households": 56,
+        "pool_mean_daily_kwh": 4.11361,
+        "pool_share": 0.07062,
+        "delhi_2023_24_mu": 2154.1,
+        "delhi_calendar_year": 2024,
+        "delhi_mu_per_day": 74.27931,
+        "delhi_share_daily_mean": 0.06435,
+        "delhi_share_monthly_total": 0.06114,
+        "ratio_delhi_over_pool": 0.91125,
+        "overprinted_label": true
+      },
+      "3": {
+        "pool_households": 50,
+        "pool_mean_daily_kwh": 5.32238,
+        "pool_share": 0.09137,
+        "delhi_2023_24_mu": 2198.74,
+        "delhi_calendar_year": 2024,
+        "delhi_mu_per_day": 70.9271,
+        "delhi_share_daily_mean": 0.06145,
+        "delhi_share_monthly_total": 0.06241,
+        "ratio_delhi_over_pool": 0.67251,
+        "overprinted_label": true
+      },
+      "4": {
+        "pool_households": 56,
+        "pool_mean_daily_kwh": 6.41986,
+        "pool_share": 0.11021,
+        "delhi_2023_24_mu": 2561.03,
+        "delhi_calendar_year": 2023,
+        "delhi_mu_per_day": 85.36767,
+        "delhi_share_daily_mean": 0.07396,
+        "delhi_share_monthly_total": 0.07269,
+        "ratio_delhi_over_pool": 0.67106,
+        "overprinted_label": false
+      },
+      "5": {
+        "pool_households": 56,
+        "pool_mean_daily_kwh": 7.0924,
+        "pool_share": 0.12176,
+        "delhi_2023_24_mu": 3130.1,
+        "delhi_calendar_year": 2023,
+        "delhi_mu_per_day": 100.97097,
+        "delhi_share_daily_mean": 0.08748,
+        "delhi_share_monthly_total": 0.08884,
+        "ratio_delhi_over_pool": 0.71845,
+        "overprinted_label": false
+      },
+      "6": {
+        "pool_households": 56,
+        "pool_mean_daily_kwh": 5.49007,
+        "pool_share": 0.09425,
+        "delhi_2023_24_mu": 3670.18,
+        "delhi_calendar_year": 2023,
+        "delhi_mu_per_day": 122.33933,
+        "delhi_share_daily_mean": 0.10599,
+        "delhi_share_monthly_total": 0.10417,
+        "ratio_delhi_over_pool": 1.12455,
+        "overprinted_label": false
+      },
+      "7": {
+        "pool_households": 56,
+        "pool_mean_daily_kwh": 4.59377,
+        "pool_share": 0.07886,
+        "delhi_2023_24_mu": 3897.23,
+        "delhi_calendar_year": 2023,
+        "delhi_mu_per_day": 125.7171,
+        "delhi_share_daily_mean": 0.10891,
+        "delhi_share_monthly_total": 0.11061,
+        "ratio_delhi_over_pool": 1.38107,
+        "overprinted_label": false
+      },
+      "8": {
+        "pool_households": 56,
+        "pool_mean_daily_kwh": 4.24926,
+        "pool_share": 0.07295,
+        "delhi_2023_24_mu": 4079.63,
+        "delhi_calendar_year": 2023,
+        "delhi_mu_per_day": 131.60097,
+        "delhi_share_daily_mean": 0.11401,
+        "delhi_share_monthly_total": 0.11579,
+        "ratio_delhi_over_pool": 1.56292,
+        "overprinted_label": false
+      },
+      "9": {
+        "pool_households": 56,
+        "pool_mean_daily_kwh": 4.2883,
+        "pool_share": 0.07362,
+        "delhi_2023_24_mu": 3707.45,
+        "delhi_calendar_year": 2023,
+        "delhi_mu_per_day": 123.58167,
+        "delhi_share_daily_mean": 0.10706,
+        "delhi_share_monthly_total": 0.10523,
+        "ratio_delhi_over_pool": 1.45432,
+        "overprinted_label": true
+      },
+      "10": {
+        "pool_households": 56,
+        "pool_mean_daily_kwh": 4.66362,
+        "pool_share": 0.08006,
+        "delhi_2023_24_mu": 2811.55,
+        "delhi_calendar_year": 2023,
+        "delhi_mu_per_day": 90.69516,
+        "delhi_share_daily_mean": 0.07857,
+        "delhi_share_monthly_total": 0.0798,
+        "ratio_delhi_over_pool": 0.98141,
+        "overprinted_label": false
+      },
+      "11": {
+        "pool_households": 56,
+        "pool_mean_daily_kwh": 4.24837,
+        "pool_share": 0.07293,
+        "delhi_2023_24_mu": 2090.15,
+        "delhi_calendar_year": 2023,
+        "delhi_mu_per_day": 69.67167,
+        "delhi_share_daily_mean": 0.06036,
+        "delhi_share_monthly_total": 0.05932,
+        "ratio_delhi_over_pool": 0.82761,
+        "overprinted_label": false
+      },
+      "12": {
+        "pool_households": 56,
+        "pool_mean_daily_kwh": 3.84435,
+        "pool_share": 0.066,
+        "delhi_2023_24_mu": 2213.86,
+        "delhi_calendar_year": 2023,
+        "delhi_mu_per_day": 71.41484,
+        "delhi_share_daily_mean": 0.06187,
+        "delhi_share_monthly_total": 0.06283,
+        "ratio_delhi_over_pool": 0.93747,
+        "overprinted_label": true
+      }
+    },
+    "ratio_range": [
+      0.6711,
+      1.5629
+    ]
+  }
+}

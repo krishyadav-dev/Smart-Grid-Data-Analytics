@@ -1,0 +1,68 @@
+{
+  "stage": "Stage 5 (dataset v2), branch feat/dataset-v2 from main at a04b6d6",
+  "updated": "2026-11-20 (bands computed; commit A next)",
+  "commits": "none yet",
+  "decisions": {
+    "2026-11-19 shortfall": "checks 1a-1c run on all 114 eligible sources before any choice",
+    "2026-11-19 holidays": "folded into the weekend type on both sides; LSTM holiday flag dropped",
+    "2026-11-19 source pool (approved deviation)": {
+      "pool": "56 sources: Pune city 42 + the 14 Pune households with no shortfall",
+      "excluded_gonda_kanpur_rural": "supply-cut signature (checks 1b/1c): 27.4 % / 30.4 % of readings exactly 0; more than half of households at 0 simultaneously on 256 of 298 dates (86 %, Gonda) and 261 of 328 (80 %, Kanpur rural), mostly 07-17 h; 92.4 % / 90.5 % of complete days affected",
+      "excluded_aurangabad_and_11_pune": "no pre-monsoon coverage (check 1a): April-May fills from February or June-July, 5th-nearest median 48 days (Aurangabad), 45 (Pune)",
+      "feeder": "stays Delhi: Delhi ERA5, Delhi 2024 calendar, Delhi SLDC for V6",
+      "cleaning": "amended 2026-11-20: a block is flagged if every reporting household reads exactly 0 with >= 3 reporting [our choice], counted EITHER over all the region's mainline households OR over the region's pool households alone; the date is then incomplete for every household of that region",
+      "era5": "Pune point only (GeoNames 1259229), one job at a time; check 2 dropped",
+      "holidays_used": "Delhi 2024 and Maharashtra 2018-2020; UP kept in the file, used: false"
+    },
+    "2026-11-20 stopping points": "stop after items 5 (truncation) and 6 (SLDC inventory); commit nothing before the user replies; then bands, commit A, step B, commit B, stop",
+    "2026-11-20 V6 fallback (recorded, NOT implemented)": "if V6 fails at Checkpoint V, the only permitted data-model change is a seasonal calibration from Delhi 2023-24 monthly energy (SLDC Annual Report 2024-25, Section 8): a daily multiplicative factor, interpolated smoothly between mid-month points (no month-boundary steps), so that feeder monthly energy shares match Delhi 2023-24's; validated on the 2024-25 load-duration curve as V6. Stated assumption: SLDC energy is system-wide, not residential only",
+    "2026-11-20 accepted": "state report, ERA5 handling, items 1, 4, 6, and the Kanpur correction (Gonda 86 %, Kanpur rural 80 %)",
+    "2026-11-20 selection rule (approved deviation)": "standardised-anomaly matching [our choice]: z_D(d) = (T_Delhi(d) - mean over d +/- 30 days) / SD over the same window, 2024; z_P(c) the same on Pune ERA5 in c's own source year over c +/- 30 days; candidates ranked by |z_D(d) - z_P(c)|; window, day types, k and continuation unchanged until the dry run. Implementation choices [ours]: windows stop at the calendar-year edges (one-sided, no wrap); sample SD (ddof 1); the day itself in its window (dataset_v2.temperature_z)",
+    "2026-11-20 V5 amended (before any band committed)": "Pearson r between a household's daily energy anomaly and its temperature anomaly, each minus its mean over the +/- 30-day window; eMARC Pune ERA5, simulated Delhi ERA5; bootstrap and pass rule as before; the raw-temperature r reported for both sides without a pass rule. Implementation choice [ours]: both anomalies use the household's own complete days in the window (same days), the window stops at the edges of the household's data (validation_v2.v5_anomaly_corr)",
+    "2026-11-20 seasonal calibration": "measured only (item 3), not adopted; decision after item 3",
+    "2026-11-19 V2 as the mean (approved deviation)": "V2 = mean over households of each household's share of zero-energy complete days (not the median); same household bootstrap (2,000, rng 20261118, 2.5-97.5 %); simulated side: mean within each source's copies, then mean over sources. Reason: as a median V2 is 0 on the eMARC side and tests nothing",
+    "2026-11-20 V5 amended again (before the bands were committed)": "days whose +/-30-day window is cut off by a series edge excluded, both sides [our choice]; eMARC year-swap null (Pune temperature of the same calendar date in another year: 2018->2019, 2019->2018, Jan-Feb 2020->2019; 2020-02-29->2019-02-28 [our choice]); rule fixed: V5 keeps its pass rule only if the real and null eMARC bands do not overlap, otherwise reported without a pass rule",
+    "2026-11-20 seasonal calibration ADOPTED (approved deviation)": "replaces the recorded V6 fallback (no longer applies): r_m = Delhi 2023-24 share / pool share (seasonal_shares_56); f(d) piecewise-linear between mid-month points, circular Dec-Jan [our choice]; normalised so the calibrated pool's annual mean daily energy equals the uncalibrated value; applied to all 96 blocks of each simulated household's selected source day after selection; V-a counts recomputed from the calibrated expected series (provisional until the dry run); V6 unchanged (FY 2024-25 LDC), reported as partly calibrated; assumptions: SLDC energy is system-wide, intraday shapes remain Pune's",
+    "2026-11-20 V6 fallback": "superseded by the adopted seasonal calibration"
+  },
+  "items_source_pool_decision": {
+    "1_pool": "done: 56 sources (results/layer3_v2/source_checks.json pool_56). Re-assignment at the eligible-SGCC level: 10,717 of 20,872 eligible consumers have a v1 source outside the pool (Aurangabad 4,884, Gonda 2,123, Pune short 1,918, Kanpur rural 1,792); feeder-level count at step C (depends on V-a)",
+    "2_cleaning": "amended rule applied: Pune 2019-03-19 00:00-14:45 (59 blocks, all-households count, 3 reporting); Pune 2019-09-26 10:45-11:00 and 11:30-11:45 (2 blocks, pool count only, 14 reporting); Pune 2019-10-04 15:15-15:30 (1 block, both counts, 25 / 14 reporting); Pune city none; 29 pool complete days removed (1 + 14 + 14); 33,980 complete days left; min candidates 6 (>= K = 5)",
+    "3_era5": "done: Pune 2017-12-31, 2018, 2019, 2020-01-02 downloaded and converted (grid point 18.50N 73.75E, 11.32 km from GeoNames 1259229; 790 IST days 2018-01-01..2020-02-29, no gaps or NaN)",
+    "4_holidays": "done: config/holidays_v2.yaml UP sources used: false; dataset_v2.load_holidays drops unused calendars by default",
+    "5_truncation": "done (source_checks.json truncation_56): 20,496 source-days; Delhi outside the candidate temperature range on 73.7 % (above 48.2 %, below 25.4 %); by month outside: Jan 100, Feb 57, Mar 29, Apr 16, May 91, Jun 100, Jul 88, Aug 100, Sep 95, Oct 88, Nov 29, Dec 90 %; outside for all 56 sources on 258 of 366 days. Reported, awaiting reply",
+    "6_sldc_inventory": "done (reported)",
+    "7_bands_commits": "not started (after the user's reply)",
+    "sldc_monthly_transcription": "data/delhi_sldc_monthly_2023_25.csv (uncommitted, unused): 72 values, max/min demand p. 12, energy p. 14, FY 2023-24 and 2024-25; 23 labels overprinted (13 quantity-months; corrected 2026-11-20, earlier report said 24) (visual reading not confident, value from the text layer); energy legend says 2023-24 for both series, years assigned from the p. 21 annual totals; 2024-25 max demand Nov and Feb disagree with the p. 67 table"
+  },
+  "files_uncommitted": [
+    "config/holidays_v2.yaml",
+    "scripts/download_era5.py",
+    "scripts/dataset_v2_sources.py",
+    "src/data_source/dataset_v2.py",
+    "src/data_source/validation_v2.py",
+    "tests/test_dataset_v2.py",
+    "tests/test_validation_v2.py",
+    "results/layer3_v2/*"
+  ],
+  "tests": "tests/test_dataset_v2.py 11 passed, tests/test_validation_v2.py 14 passed",
+  "next": "full suite, commit A; then step B (generator with selection switch and calibration switch, V-a provisional counts), commit B, STOP; the dry-run specification follows",
+  "items_2026_11_20_followup": {
+    "1_zmatch": "done (source_checks.json zmatch_56): k-th (5th) nearest |z_D - z_P| over 20,496 source-days median 0.125, p90 0.395, p99 0.979, max 1.687; worst months March (p90 0.76) and September (p90 0.69); z_D outside the candidates z range on 2.1 % of source-days (absolute matching: 73.7 %)",
+    "2_v5": "done: validation_v2.v5_anomaly_corr + tests; eMARC preview (source_checks.json v5_emarc_preview, NOT the bands file): anomaly r median 0.147, band [0.100, 0.203]; raw r 0.469, band [0.369, 0.607]",
+    "3_seasonal": "done (source_checks.json seasonal_shares_56): ratio Delhi 2023-24 daily-mean share / pool share 0.67 (Apr) .. 1.56 (Aug)",
+    "4_sldc_labels": "23 overprinted labels, 13 quantity-months; reading_2 == overprinted and the flag column agree row for row (23 = 23)"
+  },
+  "bands": {
+    "file": "results/layer3_v2/validation_bands.json",
+    "V1": "0.512 [0.485, 0.537]",
+    "V2 (mean)": "0.0276 [0.0131, 0.0452]",
+    "V3": "0.805 [0.770, 0.847]",
+    "V4": "1.019 [1.008, 1.038]",
+    "V5 (anomaly, edges excluded)": "0.154 [0.098, 0.213]",
+    "V5 null (year swap)": "0.024 [0.006, 0.050]",
+    "V5 rule": "pass rule kept: real and null bands do not overlap",
+    "V5 raw r (no pass rule)": "0.469 [0.369, 0.607]",
+    "V5 days": "30,741 used, 3,239 edge days excluded"
+  }
+}
