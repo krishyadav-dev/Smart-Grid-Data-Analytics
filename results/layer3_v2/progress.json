@@ -182,9 +182,18 @@
       "docs": "run_layer3_fault.py --dataset v2 docs --bursts-only: 5,600 validated burst documents (14 physical meters x 400)",
       "tuning": "tuning half only (faults_tune + quiet_tune, 2,800 documents), same grids, objectives and tie-breaks: rho* 2.00 (v1 1.70), coincidence 1 sample (v1 1), balance tolerance 0.10 (v1 0.10), delta 1.75 pp (v1 1.75); rho target faults 11, found 11; 0 faults split",
       "params_file": "config/layer3_params_v2.yaml (v1 config/layer3_params.yaml untouched)",
-      "p2_scenarios": "run_unbalance_scenarios.py --dataset v2 -> results/layer3_v2/unbalance_scenarios/ [our choice: P2 regenerated on the v2 year with the same generator, rules and seed stream] (running)",
-      "status": "D1 committed (this commit): frozen v2 parameters before any test-half run; full suite 596 passed"
+      "p2_scenarios": "regenerated on v2 [our choice]: week 2024-10-14..20 (median-energy rule; v1 2024-09-02..08); baseline check passed (taps equal, all values within half a quantum); feeder head exceeds 2 % in 1 of 30 scenarios (v1 5)",
+      "status": "D1 8298b96; D2 committed (this commit), full suite 596 passed; live replay not re-run (latency does not depend on load shape, run sheet \u00a75.1)",
+      "test_half": "run once (results/layer3_v2/fault/summary.json, test_half_opened.json): recall 100/100, precision 100/100, 0/100 quiet windows alarm (v1 same); type 90/100 (v1 91), merged 100/100; LLG 15/25 (v1 17/25); zone 91/100 [0.838, 0.952] (v1 85/100), baseline 67/100 (v1 70); errors 9 upstream (v1 9 up, 5 down, 1 wrong branch); bus 58/74 (v1 56/74); 2024 stream 0 dip alarms, 0 unbalance alarms (v1 12 at the 675 DTs); IDMT phase element within 10 ms as v1",
+      "addendum_g": "engine 100/100 before the breaker clears, flat 92/100; no-dip 11/11 vs flat 3/11 (as v1); rho margin: min head rho of the 11 no-dip test faults 2.327 (event 152) vs rho* 2.00, margin 0.327 (v1 1.768 vs 1.70, 0.068); quiet max 1.000"
     },
-    "pending_stop_5_3": "anticipated stop at 5.3: the aggregate persistence anchor (\u00a79 (a)) asks for the sum of the 56 cleaned eMARC sources per day, but no day has all 56 complete (maximum 54); definition to be asked when 5.3 is reached"
+    "pending_stop_5_3": "anticipated stop at 5.3: the aggregate persistence anchor (\u00a79 (a)) asks for the sum of the 56 cleaned eMARC sources per day, but no day has all 56 complete (maximum 54); definition to be asked when 5.3 is reached",
+    "5_2_theft": {
+      "switch": "ntl_inputs.build(dataset='v2') and reinject_theft.py --dataset v2 build from config/dataset_v2.yaml (simulation_v2.build_population_v2)",
+      "reproduction": "population hash (household, source, DT, LV phase, thief, attack, onset) 4c56ead7...daefcd equal to the generated year; theft files (households, household_daily, labels, 12 AMI months) byte-identical; ntl_inputs: real gains reproduce the metered frame and household daily exactly",
+      "injection_report": "results/layer3_v2/ntl/summary.json key injection: 497 thieves (h1 85, h2 79, h3 97, h4 82, h5 73, h6 81)",
+      "offline_sweep_inputs": "rates 0.7/2/5 %: realised 0.710/1.998/5.041 %, mean episode 3.01/2.98/3.02 days; SGCC mask (0.653 %) reproduces household_daily exactly",
+      "ltech": "running (real, ideal)"
+    }
   }
 }
