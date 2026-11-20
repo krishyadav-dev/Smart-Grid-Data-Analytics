@@ -216,6 +216,41 @@ def interpolate_days(x: np.ndarray) -> np.ndarray:
     return out
 
 
+def household_ids(n: int) -> np.ndarray:
+    return np.array([f"hh_{i + 1:05d}" for i in range(n)])
+
+
+def place_households(counts: dict[str, int], dts: pd.DataFrame, rng: np.random.Generator) -> dict:
+    """Bus, DT, LV phase and Q/P of each household (in pool order) for the given counts.
+
+    Slots: per bus (sorted), DTs by rating (largest remainder), then LV phases by the
+    bus phase P (largest remainder); one permutation from ``rng`` assigns household
+    ``perm[k]`` to slot ``k``.  Shared by v1 (:func:`build_households`) and dataset v2.
+    """
+    n_total = sum(counts.values())
+    loads = lv_phase_loads()
+    perm = rng.permutation(n_total)
+    slot_bus, slot_dt, slot_phase, slot_qp = [], [], [], []
+    for bus in sorted(counts):
+        bus_dts = dts.index[dts.bus == bus].to_numpy()
+        per_dt = largest_remainder(counts[bus], dts.loc[bus_dts, "rating_kva"])
+        p, q = loads[bus]
+        qp = np.divide(q, p, out=np.zeros(3), where=p > 0)
+        for dt_i, n_dt in zip(bus_dts, per_dt):
+            per_ph = largest_remainder(int(n_dt), p)
+            for ph, n_ph in enumerate(per_ph):
+                slot_bus += [bus] * n_ph
+                slot_dt += [dt_i] * n_ph
+                slot_phase += [ph] * n_ph
+                slot_qp += [qp[ph]] * n_ph
+    slot_dt = np.asarray(slot_dt)
+    hh = np.empty(n_total, int)
+    hh[perm] = np.arange(n_total)     # household perm[k] fills slot k; slot of each household
+    return {"bus": np.asarray(slot_bus)[hh], "dt": dts["name"].to_numpy()[slot_dt[hh]],
+            "dt_index": slot_dt[hh], "phase": np.asarray(slot_phase)[hh],
+            "qp_ratio": np.asarray(slot_qp, float)[hh]}
+
+
 def build_households(daily_kwh: np.ndarray, sgcc_rows: np.ndarray, consumer_ids: np.ndarray,
                      counts: dict[str, int], dts: pd.DataFrame, days: pd.DatetimeIndex,
                      rng: np.random.Generator, profiles: np.ndarray, profile_id: np.ndarray,
@@ -234,35 +269,16 @@ def build_households(daily_kwh: np.ndarray, sgcc_rows: np.ndarray, consumer_ids:
     n_total = sum(counts.values())
     if len(daily_kwh) != n_total:
         raise ValueError(f"{len(daily_kwh)} households given, counts need {n_total}")
-    loads = lv_phase_loads()
-    perm = rng.permutation(n_total)
-    slot_bus, slot_dt, slot_phase, slot_qp = [], [], [], []
-    for bus in sorted(counts):
-        bus_dts = dts.index[dts.bus == bus].to_numpy()
-        per_dt = largest_remainder(counts[bus], dts.loc[bus_dts, "rating_kva"])
-        p, q = loads[bus]
-        qp = np.divide(q, p, out=np.zeros(3), where=p > 0)
-        for dt_i, n_dt in zip(bus_dts, per_dt):
-            per_ph = largest_remainder(int(n_dt), p)
-            for ph, n_ph in enumerate(per_ph):
-                slot_bus += [bus] * n_ph
-                slot_dt += [dt_i] * n_ph
-                slot_phase += [ph] * n_ph
-                slot_qp += [qp[ph]] * n_ph
-    slot_dt = np.asarray(slot_dt)
-    order = perm                      # household perm[k] fills slot k
-    hh = np.empty(n_total, int)
-    hh[order] = np.arange(n_total)    # slot of each household
+    place = place_households(counts, dts, rng)
     offline = np.isnan(daily_kwh)[:, day_slice]
     true = interpolate_days(daily_kwh)[:, day_slice].astype(np.float32)
     if true.shape[1] != len(days):
         raise ValueError(f"{true.shape[1]} day columns for {len(days)} simulated days")
     s = HouseholdSet(
-        hh_id=np.array([f"hh_{i + 1:05d}" for i in range(n_total)]),
+        hh_id=household_ids(n_total),
         sgcc_row=np.asarray(sgcc_rows), consumer_id=np.asarray(consumer_ids),
-        bus=np.asarray(slot_bus)[hh], dt=dts["name"].to_numpy()[slot_dt[hh]],
-        dt_index=slot_dt[hh], phase=np.asarray(slot_phase)[hh],
-        qp_ratio=np.asarray(slot_qp, float)[hh], true_kwh=true, offline=offline,
+        bus=place["bus"], dt=place["dt"], dt_index=place["dt_index"], phase=place["phase"],
+        qp_ratio=place["qp_ratio"], true_kwh=true, offline=offline,
         days=pd.DatetimeIndex(days), profiles=np.asarray(profiles, float),
         profile_id=np.asarray(profile_id), emarc_row=np.asarray(emarc_row), n_dt=len(dts),
         mostly_zero=(np.zeros(n_total, bool) if mostly_zero is None else np.asarray(mostly_zero)),

@@ -1,7 +1,10 @@
 {
   "stage": "Stage 5 (dataset v2), branch feat/dataset-v2 from main at a04b6d6",
-  "updated": "2026-11-20 (bands computed; commit A next)",
-  "commits": "none yet",
+  "updated": "2026-11-20 (step B done; commit B next)",
+  "commits": {
+    "A": "1d3f821 feat(dataset-v2-A): sources, holidays, ERA5 Pune, audit and validation bands",
+    "B": "feat(dataset-v2-B): generator (this commit; full suite 568 passed)"
+  },
   "decisions": {
     "2026-11-19 shortfall": "checks 1a-1c run on all 114 eligible sources before any choice",
     "2026-11-19 holidays": "folded into the weekend type on both sides; LSTM holiday flag dropped",
@@ -45,8 +48,8 @@
     "tests/test_validation_v2.py",
     "results/layer3_v2/*"
   ],
-  "tests": "tests/test_dataset_v2.py 11 passed, tests/test_validation_v2.py 14 passed",
-  "next": "full suite, commit A; then step B (generator with selection switch and calibration switch, V-a provisional counts), commit B, STOP; the dry-run specification follows",
+  "tests": "tests/test_dataset_v2.py 12, tests/test_validation_v2.py 17, tests/test_generator_v2.py 15 passed; full suite 568 passed before commit B",
+  "next": "full suite, commit B, STOP; await the dry-run specification (identical twins, selection only; temperature-blind variant; uncalibrated vs calibrated approximate LDCs) before step C",
   "items_2026_11_20_followup": {
     "1_zmatch": "done (source_checks.json zmatch_56): k-th (5th) nearest |z_D - z_P| over 20,496 source-days median 0.125, p90 0.395, p99 0.979, max 1.687; worst months March (p90 0.76) and September (p90 0.69); z_D outside the candidates z range on 2.1 % of source-days (absolute matching: 73.7 %)",
     "2_v5": "done: validation_v2.v5_anomaly_corr + tests; eMARC preview (source_checks.json v5_emarc_preview, NOT the bands file): anomaly r median 0.147, band [0.100, 0.203]; raw r 0.469, band [0.369, 0.607]",
@@ -64,5 +67,14 @@
     "V5 rule": "pass rule kept: real and null bands do not overlap",
     "V5 raw r (no pass rule)": "0.469 [0.369, 0.607]",
     "V5 days": "30,741 used, 3,239 edge days excluded"
+  },
+  "step_b": {
+    "module": "src/data_source/generator_v2.py (selection with temperature_matching on/off, seasonal calibration on/off; source assignment; expected series and V-a counts; HouseholdSet builder with no SGCC energy); households.place_households split out of build_households (output identical for the pinned 8,020)",
+    "blind_variant": "temperature_matching=False keeps every same-type candidate within +/-30 days, then continuation / uniform pick as before [our choice of the blind variant, pending the dry-run specification]",
+    "seasonal_factor": "f in [0.669, 1.557]; max day-to-day step 0.015; Dec 31 -> Jan 1 step 0.006; normalisation exact; calibrated monthly shares within 0.6 points of Delhi 2023-24 (Sep 10.3 vs 10.7 %, May 9.3 vs 8.8 %)",
+    "assignment": "20,872 eligible SGCC consumers; 10,717 re-assigned (Aurangabad 4,884, Gonda 2,123, Pune short 1,918, Kanpur rural 1,792); 56 sources, 329-425 consumers each",
+    "v_a_provisional": "primary (temperature matching + calibration): 6,762 households (h_bar 0.202 kW, peak 0.513 kW at 2024-09-05 07:45, s_design 2.54); uncalibrated 8,352; blind calibrated 7,602; blind uncalibrated 9,932; pinned v1 8,020",
+    "tests": "tests/test_generator_v2.py 15 passed",
+    "data": "data/delhi_sldc_monthly_2023_25.csv now versioned (.gitignore exception), header updated: used by the calibration"
   }
 }

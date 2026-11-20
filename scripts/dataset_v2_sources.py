@@ -10,6 +10,7 @@ No generation; nothing here touches results/year_2024*/ or any engine.
     python scripts/dataset_v2_sources.py v5          # 2026-11-20 item 2: amended V5, eMARC side (preview, not the bands file)
     python scripts/dataset_v2_sources.py seasonal    # 2026-11-20 item 3: monthly energy shares vs Delhi 2023-24
     python scripts/dataset_v2_sources.py bands       # validation_bands.json (commit A)
+    python scripts/dataset_v2_sources.py generator   # step B report: f(d), assignment, provisional V-a counts
     python scripts/dataset_v2_sources.py all
 
 Writes results/layer3_v2/source_checks.json (one key per check) and
@@ -324,15 +325,8 @@ def cmd_diversity() -> dict:
 # --------------------------------------------------------------------------
 def load_temperatures() -> tuple[pd.Series, pd.Series, dict]:
     """(Pune daily mean t2m by date 2018-01-01..2020-02-29, Delhi 2024 daily mean, meta)."""
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("dl", ROOT / "scripts" / "download_era5.py")
-    dl = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(dl)
-    meta = json.loads(dl.V2_META.read_text())
-    col = meta["towns"]["pune"]["column"]
-    pune = pd.read_parquet(dl.V2_DAILY).set_index("date")[col]
-    delhi = pd.read_parquet(dl.V2_DELHI_DAILY).set_index("date").t2m_mean_c
-    return pune, delhi, meta
+    from src.data_source import generator_v2 as G
+    return G.load_era5_v2()
 
 
 def _hhmm(block: int) -> str:
@@ -615,27 +609,9 @@ def cmd_seasonal() -> dict:
     (Apr 2023 - Mar 2024) SLDC energy (Section 8 chart v): monthly MU, MU per day of the
     month, and the share of the 12-month sum of each.  Ratio = Delhi daily-mean share /
     pool share."""
+    from src.data_source import generator_v2 as G
     p = V.source_pool()
-    d = p["days"].days.assign(month=lambda x: x.date.dt.month)
-    hm = d.groupby(["household", "month"]).kwh.mean()
-    pool = hm.groupby("month").agg(["mean", "size"])
-    s = pd.read_csv(SLDC_MONTHLY, comment="#")
-    s = s[(s.quantity == "energy_mu") & (s.fy == "2023-24")].copy()
-    if len(s) != 12:
-        raise ValueError("expected 12 FY 2023-24 energy months")
-    s["month"] = s.month.map({m: i + 1 for i, m in enumerate(MONTH_ABBR)})
-    s["days_in_month"] = [pd.Period(f"{y}-{m:02d}").days_in_month for y, m in zip(s.calendar_year, s.month)]
-    s["mu_per_day"] = s.value / s.days_in_month
-    s = s.set_index("month").sort_index()
-    t = pd.DataFrame({"pool_households": pool["size"], "pool_mean_daily_kwh": pool["mean"]})
-    t["pool_share"] = t.pool_mean_daily_kwh / t.pool_mean_daily_kwh.sum()
-    t["delhi_2023_24_mu"] = s.value
-    t["delhi_calendar_year"] = s.calendar_year
-    t["delhi_mu_per_day"] = s.mu_per_day
-    t["delhi_share_daily_mean"] = s.mu_per_day / s.mu_per_day.sum()
-    t["delhi_share_monthly_total"] = s.value / s.value.sum()
-    t["ratio_delhi_over_pool"] = t.delhi_share_daily_mean / t.pool_share
-    t["overprinted_label"] = s.reading_2.eq("overprinted")
+    t = G.seasonal_shares(p["days"].days, SLDC_MONTHLY)
     res = {"definition": cmd_seasonal.__doc__.strip(),
            "source_file": str(SLDC_MONTHLY.relative_to(ROOT)),
            "by_month": {int(k): {kk: (round(float(vv), 5) if isinstance(vv, (float, np.floating)) else
@@ -643,6 +619,55 @@ def cmd_seasonal() -> dict:
                                  for kk, vv in v.items()} for k, v in t.to_dict("index").items()},
            "ratio_range": [round(float(t.ratio_delhi_over_pool.min()), 4), round(float(t.ratio_delhi_over_pool.max()), 4)]}
     _save("seasonal_shares_56", res)
+    return res
+
+
+def cmd_generator() -> dict:
+    """Step B report (no day selection over the population, no v2 data): the seasonal
+    factor f(d) and the calibrated monthly shares it gives; the v2 source assignment of
+    the eligible SGCC consumers (v1 draw + re-assignment); the provisional V-a household
+    counts from the expected pool-average series, calibrated and uncalibrated, with and
+    without temperature matching (primary: both on), beside the pinned v1 counts."""
+    from src.data_source import generator_v2 as G
+    from src.data_source import households as H
+    lib = G.build_library()
+    f = lib.factor
+    sh = lib.shares
+    month = V.YEAR_2024.month.to_numpy()
+    e = sh.pool_mean_daily_kwh.to_numpy()[month - 1]
+    cal = pd.Series(f * e).groupby(month).mean()
+    unc = pd.Series(e).groupby(month).mean()
+    fac = {int(m): {"f_mean": round(float(f[month == m].mean()), 4), "f_min": round(float(f[month == m].min()), 4),
+                    "f_max": round(float(f[month == m].max()), 4), "r_m": round(float(sh.ratio_delhi_over_pool[m]), 4),
+                    "pool_share_uncalibrated": round(float(unc[m] / unc.sum()), 4),
+                    "pool_share_calibrated": round(float(cal[m] / cal.sum()), 4),
+                    "delhi_2023_24_share": round(float(sh.delhi_share_daily_mean[m]), 4)} for m in range(1, 13)}
+    a = G.assign_sources()
+    v2 = a["v2_source"]
+    w = pd.Series(v2[v2 != ""]).value_counts()
+    variants = {}
+    for tm in (True, False):
+        for cb in (True, False):
+            o = G.GenOptions(temperature_matching=tm, calibration=cb)
+            c = G.counts_from_series(G.expected_series(lib, w, o))
+            variants[f"temperature_matching={tm},calibration={cb}"] = c
+    pinned = H.pinned_household_counts()
+    prim = variants["temperature_matching=True,calibration=True"]
+    res = {"definition": cmd_generator.__doc__.strip(),
+           "seasonal_factor": {"rule": G.seasonal_factor.__doc__.strip(),
+                               "normalisation_check": round(float((f * e).sum() / e.sum()), 6),
+                               "min": round(float(f.min()), 4), "max": round(float(f.max()), 4),
+                               "max_day_to_day_step": round(float(np.abs(np.diff(f)).max()), 5),
+                               "dec31_to_jan1_step": round(float(abs(f[0] - f[-1])), 5),
+                               "by_month": fac},
+           "assignment": {"eligible_sgcc_consumers": a["eligible"], "reassigned": a["reassigned_total"],
+                          "reassigned_by_v1_region": a["reassigned_by_v1_region"],
+                          "sources_used": int(len(w)), "consumers_per_source": _q(w.to_numpy())},
+           "v_a_counts_provisional": variants,
+           "primary": "temperature_matching=True,calibration=True",
+           "pinned_v1_counts": pinned, "pinned_v1_total": int(sum(pinned.values())),
+           "primary_minus_pinned": {b: prim["counts"][b] - pinned[b] for b in pinned}}
+    _save("step_b_generator", res)
     return res
 
 
@@ -695,7 +720,7 @@ def cmd_reports() -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["audit", "shortfall", "supplycut", "kanpur", "reports", "diversity", "pool", "truncation", "zmatch", "v5", "seasonal", "bands", "all"])
+    ap.add_argument("cmd", choices=["audit", "shortfall", "supplycut", "kanpur", "reports", "diversity", "pool", "truncation", "zmatch", "v5", "seasonal", "bands", "generator", "all"])
     args = ap.parse_args(argv)
     cmds = ["audit", "shortfall", "supplycut", "kanpur"] if args.cmd == "all" else [args.cmd]
     for c in cmds:

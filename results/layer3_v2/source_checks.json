@@ -2093,5 +2093,246 @@
       0.6711,
       1.5629
     ]
+  },
+  "step_b_generator": {
+    "definition": "Step B report (no day selection over the population, no v2 data): the seasonal\nfactor f(d) and the calibrated monthly shares it gives; the v2 source assignment of\nthe eligible SGCC consumers (v1 draw + re-assignment); the provisional V-a household\ncounts from the expected pool-average series, calibrated and uncalibrated, with and\nwithout temperature matching (primary: both on), beside the pinned v1 counts.",
+    "seasonal_factor": {
+      "rule": "f(d) on the 2024 calendar: r_m interpolated linearly between mid-month points,\ncircular across December-January, normalised so that sum_d f(d) E_m(d) = sum_d E_m(d)\nwith E_m(d) the pool's mean daily energy of d's calendar month.  ``ratio`` and\n``pool_daily_kwh`` are indexed by month 1..12.",
+      "normalisation_check": 1.0,
+      "min": 0.6686,
+      "max": 1.557,
+      "max_day_to_day_step": 0.01545,
+      "dec31_to_jan1_step": 0.00612,
+      "by_month": {
+        "1": {
+          "f_mean": 1.072,
+          "f_min": 1.0157,
+          "f_max": 1.1236,
+          "r_m": 1.1278,
+          "pool_share_uncalibrated": 0.0674,
+          "pool_share_calibrated": 0.0723,
+          "delhi_2023_24_share": 0.076
+        },
+        "2": {
+          "f_mean": 0.9052,
+          "f_min": 0.7968,
+          "f_max": 1.0085,
+          "r_m": 0.9112,
+          "pool_share_uncalibrated": 0.0706,
+          "pool_share_calibrated": 0.064,
+          "delhi_2023_24_share": 0.0644
+        },
+        "3": {
+          "f_mean": 0.7005,
+          "f_min": 0.6693,
+          "f_max": 0.7889,
+          "r_m": 0.6725,
+          "pool_share_uncalibrated": 0.0914,
+          "pool_share_calibrated": 0.064,
+          "delhi_2023_24_share": 0.0614
+        },
+        "4": {
+          "f_mean": 0.6745,
+          "f_min": 0.6686,
+          "f_max": 0.691,
+          "r_m": 0.6711,
+          "pool_share_uncalibrated": 0.1102,
+          "pool_share_calibrated": 0.0744,
+          "delhi_2023_24_share": 0.074
+        },
+        "5": {
+          "f_mean": 0.7611,
+          "f_min": 0.6925,
+          "f_max": 0.9147,
+          "r_m": 0.7184,
+          "pool_share_uncalibrated": 0.1218,
+          "pool_share_calibrated": 0.0927,
+          "delhi_2023_24_share": 0.0875
+        },
+        "6": {
+          "f_mean": 1.102,
+          "f_min": 0.928,
+          "f_max": 1.2418,
+          "r_m": 1.1246,
+          "pool_share_uncalibrated": 0.0942,
+          "pool_share_calibrated": 0.1039,
+          "delhi_2023_24_share": 0.106
+        },
+        "7": {
+          "f_mean": 1.3661,
+          "f_min": 1.2502,
+          "f_max": 1.4635,
+          "r_m": 1.3811,
+          "pool_share_uncalibrated": 0.0789,
+          "pool_share_calibrated": 0.1078,
+          "delhi_2023_24_share": 0.1089
+        },
+        "8": {
+          "f_mean": 1.5207,
+          "f_min": 1.4694,
+          "f_max": 1.557,
+          "r_m": 1.5629,
+          "pool_share_uncalibrated": 0.0729,
+          "pool_share_calibrated": 0.111,
+          "delhi_2023_24_share": 0.114
+        },
+        "9": {
+          "f_mean": 1.4042,
+          "f_min": 1.2249,
+          "f_max": 1.5003,
+          "r_m": 1.4543,
+          "pool_share_uncalibrated": 0.0736,
+          "pool_share_calibrated": 0.1034,
+          "delhi_2023_24_share": 0.1071
+        },
+        "10": {
+          "f_mean": 1.0181,
+          "f_min": 0.9024,
+          "f_max": 1.2094,
+          "r_m": 0.9814,
+          "pool_share_uncalibrated": 0.0801,
+          "pool_share_calibrated": 0.0816,
+          "delhi_2023_24_share": 0.0786
+        },
+        "11": {
+          "f_mean": 0.8568,
+          "f_min": 0.8263,
+          "f_max": 0.8973,
+          "r_m": 0.8276,
+          "pool_share_uncalibrated": 0.0729,
+          "pool_share_calibrated": 0.0625,
+          "delhi_2023_24_share": 0.0604
+        },
+        "12": {
+          "f_mean": 0.9437,
+          "f_min": 0.8801,
+          "f_max": 1.0257,
+          "r_m": 0.9375,
+          "pool_share_uncalibrated": 0.066,
+          "pool_share_calibrated": 0.0623,
+          "delhi_2023_24_share": 0.0619
+        }
+      }
+    },
+    "assignment": {
+      "eligible_sgcc_consumers": 20872,
+      "reassigned": 10717,
+      "reassigned_by_v1_region": {
+        "Aurangabad": 4884,
+        "Gonda": 2123,
+        "Pune": 1918,
+        "Kanpur rural": 1792
+      },
+      "sources_used": 56,
+      "consumers_per_source": {
+        "n": 56,
+        "min": 329.0,
+        "p10": 343.0,
+        "p25": 359.75,
+        "median": 371.0,
+        "p75": 385.25,
+        "p90": 399.0,
+        "max": 425.0,
+        "mean": 372.7142857142857
+      }
+    },
+    "v_a_counts_provisional": {
+      "temperature_matching=True,calibration=True": {
+        "h_bar_kw": 0.20197299917693393,
+        "pool_avg_peak_kw": 0.5127204601963697,
+        "s_design": 2.53855942272369,
+        "peak_at": "2024-09-05 07:45:00",
+        "counts": {
+          "634": 780,
+          "645": 332,
+          "646": 449,
+          "652": 250,
+          "671": 2253,
+          "675": 1644,
+          "692": 332,
+          "611": 332,
+          "670": 390
+        },
+        "total": 6762
+      },
+      "temperature_matching=True,calibration=False": {
+        "h_bar_kw": 0.2010475582394427,
+        "pool_avg_peak_kw": 0.4149873466165006,
+        "s_design": 2.0641252758825397,
+        "peak_at": "2024-06-15 23:45:00",
+        "counts": {
+          "634": 964,
+          "645": 410,
+          "646": 554,
+          "652": 308,
+          "671": 2783,
+          "675": 2031,
+          "692": 410,
+          "611": 410,
+          "670": 482
+        },
+        "total": 8352
+      },
+      "temperature_matching=False,calibration=True": {
+        "h_bar_kw": 0.20070316733655091,
+        "pool_avg_peak_kw": 0.4559512971780399,
+        "s_design": 2.2717693159942707,
+        "peak_at": "2024-08-16 08:45:00",
+        "counts": {
+          "634": 877,
+          "645": 373,
+          "646": 504,
+          "652": 281,
+          "671": 2533,
+          "675": 1849,
+          "692": 373,
+          "611": 373,
+          "670": 439
+        },
+        "total": 7602
+      },
+      "temperature_matching=False,calibration=False": {
+        "h_bar_kw": 0.19982120340115359,
+        "pool_avg_peak_kw": 0.3489155012541418,
+        "s_design": 1.7461385244171113,
+        "peak_at": "2024-05-06 23:15:00",
+        "counts": {
+          "634": 1146,
+          "645": 487,
+          "646": 659,
+          "652": 367,
+          "671": 3310,
+          "675": 2416,
+          "692": 487,
+          "611": 487,
+          "670": 573
+        },
+        "total": 9932
+      }
+    },
+    "primary": "temperature_matching=True,calibration=True",
+    "pinned_v1_counts": {
+      "634": 926,
+      "645": 393,
+      "646": 532,
+      "652": 296,
+      "671": 2673,
+      "675": 1951,
+      "692": 393,
+      "611": 393,
+      "670": 463
+    },
+    "pinned_v1_total": 8020,
+    "primary_minus_pinned": {
+      "634": -146,
+      "645": -61,
+      "646": -83,
+      "652": -46,
+      "671": -420,
+      "675": -307,
+      "692": -61,
+      "611": -61,
+      "670": -73
+    }
   }
 }
