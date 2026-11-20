@@ -32,29 +32,7 @@ C = config.YEAR_CACHE_DIR
 def cache():
     if not (C / S.LABELS_FILE).exists():
         pytest.skip("year cache with the P3 label file absent")
-    f = [("load_id", "==", "feeder_head_650")]
-    head_true = pd.read_parquet(C / "meter_frame_true.parquet", columns=["load_id", "active_power_kw"],
-                                filters=f).active_power_kw.sum() * S.STEP_H
-    head_met = pd.read_parquet(C / "meter_frame_metered.parquet", columns=["load_id", "active_power_kw"],
-                               filters=f).active_power_kw.sum() * S.STEP_H
-    st = pd.read_parquet(C / "state.parquet", columns=["line_losses_mw", "dt_losses_mw"])
-    hd = pd.read_parquet(C / "household_daily.parquet",
-                         columns=["household", "date", "true_kwh", "reported_kwh", "metered_kwh"])
-    lab = pd.read_parquet(C / S.LABELS_FILE)
-    acc = json.loads((C / "acceptance.json").read_text(encoding="utf-8"))
-    assert np.array_equal(hd.household.to_numpy(), lab.household.to_numpy())
-    assert np.array_equal(hd.date.to_numpy(), lab.date.to_numpy())
-    true = hd.true_kwh.to_numpy(float)
-    tol = (acc["feeder_balance_max_abs_mw"] * 1e3 * S.STEP_H * acc["steps"]
-           + 2.0 ** -23 * np.abs(true).sum())
-    return {
-        "head_true": float(head_true), "head_metered": float(head_met),
-        "losses": float((st.line_losses_mw + st.dt_losses_mw).sum() * 1e3 * S.STEP_H),
-        "true": float(true.sum()),
-        "reported": float(np.nansum(hd.reported_kwh.to_numpy(float))),
-        "billed": float(np.nansum(hd.metered_kwh.to_numpy(float))),
-        "theft": float(lab.theft_kwh.sum()), "offline": float(lab.offline_kwh.sum()),
-        "tol": float(tol)}
+    return S.energy_identity(C)
 
 
 def test_energy_identity_closes(cache):

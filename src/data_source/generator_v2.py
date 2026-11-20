@@ -420,3 +420,148 @@ def build_households_v2(lib: SourceLibrary, sel: Selection, source: np.ndarray, 
     s.info = {"households": n, "offline_household_days": int(off.sum()),
               "load": "eMARC source days (dataset v2)", **sel.info}
     return s
+
+
+# --------------------------------------------------------------------------
+# Diversity-aware household counts (approved deviation 2026-11-20, our choice of form)
+# --------------------------------------------------------------------------
+#
+# For each DT phase, n solves  n x ADMD(n) = the phase's design load, where ADMD(n) is the
+# median over draws of the max over 2024 of the mean load of n households drawn without
+# replacement from a generated population (stream ADMD_STREAM, ADMD_DRAWS draws per n).
+# ADMD between computed n is interpolated linearly in 1/n [our choice], anchored at
+# 1/n = 0 on the expected-series peak per household (the V-a rule's h_bar x s_design), so
+# the V-a rule N = P / (h_bar x s_design) is recovered as n -> large.  A DT phase's design
+# load = its bus's LV phase P x the DT's share of the bus DT rating (the split that
+# households.place_households uses).  Bus N = round(sum of its DT phases' real n)
+# [our choice: rounding at bus level, which is the V-a rule when ADMD is flat].
+
+ADMD_STREAM = "diagnosis.admd/v2"
+ADMD_DRAWS = 1000
+# The first six n are the diagnosis item 2 grid, drawn first so the stream reproduces it;
+# the rest extend the grid [our choice] so every DT phase solves by interpolation.
+ADMD_NS = (25, 50, 85, 150, 300, 1000, 5, 10, 15, 20, 35, 65, 110, 200, 450, 700, 2000, 4000)
+
+
+def admd_medians(kw: np.ndarray, rows: np.ndarray, factor: np.ndarray, ns=ADMD_NS,
+                 draws: int = ADMD_DRAWS, rng: Optional[np.random.Generator] = None) -> dict:
+    """ADMD medians of a generated population.
+
+    ``kw``: (n_source_days, 96) library kW; ``rows``: (n_hh, n_days) selected source rows;
+    ``factor``: (n_days,) f(d).  For every n in ``ns`` (in that order) ``draws`` subsets of n
+    households are drawn without replacement from ``rng``; each subset's max over the days of
+    its mean 15-min load is taken.  Returns {"ns", "calibrated", "uncalibrated"} with the
+    median over draws per n (calibrated: loads x f(d); uncalibrated: f = 1, same draws)."""
+    from scipy import sparse
+    rng = config.rng(ADMD_STREAM) if rng is None else rng
+    n_hh, n_days = rows.shape
+    ri, ci, val, lab = [], [], [], []
+    r = 0
+    for k in ns:
+        if not 1 <= k <= n_hh:
+            raise ValueError(f"n = {k} outside 1..{n_hh}")
+        for _ in range(draws):
+            idx = rng.choice(n_hh, size=k, replace=False)
+            ri.append(np.full(k, r)); ci.append(idx); val.append(np.full(k, 1.0 / k, np.float32))
+            r += 1
+        lab += [k] * draws
+    W = sparse.csr_matrix((np.concatenate(val), (np.concatenate(ri), np.concatenate(ci))),
+                          shape=(r, n_hh), dtype=np.float32)
+    lab = np.asarray(lab)
+    mu = np.full(r, -np.inf); mc = np.full(r, -np.inf)
+    kw = np.asarray(kw, np.float32)
+    for d in range(n_days):
+        m = np.asarray((W @ kw[rows[:, d]]).max(axis=1)).ravel()
+        mu = np.maximum(mu, m)
+        mc = np.maximum(mc, m * float(factor[d]))
+    ns = list(ns)
+    return {"ns": ns,
+            "calibrated": [float(np.median(mc[lab == k])) for k in ns],
+            "uncalibrated": [float(np.median(mu[lab == k])) for k in ns]}
+
+
+@dataclass(frozen=True)
+class ADMDCurve:
+    """ADMD(n): linear in 1/n through the computed (n, median) points, anchored at
+    ADMD(inf) = ``a_inf``.  No extrapolation below the smallest computed n."""
+    ns: tuple
+    admd: tuple
+    a_inf: float
+
+    def __post_init__(self):
+        n = np.asarray(self.ns, float); a = np.asarray(self.admd, float)
+        if len(n) == 0 or len(n) != len(a) or len(np.unique(n)) != len(n):
+            raise ValueError("ADMD points: need distinct n with one value each")
+        if self.a_inf <= 0 or (a <= 0).any():
+            raise ValueError("ADMD values must be positive")
+        o = np.argsort(n)
+        tot = n[o] * a[o]
+        if not (np.diff(tot) > 0).all():
+            raise ValueError("n x ADMD(n) is not increasing over the computed n")
+        object.__setattr__(self, "ns", tuple(n[o])); object.__setattr__(self, "admd", tuple(a[o]))
+
+    def _xy(self):
+        # x = 1/n ascending: anchor (0, a_inf), then the points from the largest n down
+        n = np.asarray(self.ns)[::-1]; a = np.asarray(self.admd)[::-1]
+        return np.r_[0.0, 1.0 / n], np.r_[self.a_inf, a]
+
+    def __call__(self, n) -> np.ndarray:
+        n = np.asarray(n, float)
+        if (n < self.ns[0]).any():
+            raise ValueError(f"n below the smallest computed n ({self.ns[0]:g}); no extrapolation")
+        x, y = self._xy()
+        return np.interp(1.0 / n, x, y)
+
+    def solve(self, p_kw: float) -> float:
+        """Real n with n x ADMD(n) = p_kw (exact on the piecewise form ADMD = alpha + beta / n)."""
+        n = np.asarray(self.ns); a = np.asarray(self.admd)
+        tot = n * a
+        if p_kw < tot[0]:
+            raise ValueError(f"design load {p_kw:.3f} kW below n x ADMD at the smallest n "
+                             f"({tot[0]:.3f} kW at n = {n[0]:g})")
+        i = int(np.searchsorted(tot, p_kw, side="right")) - 1
+        if i >= len(n) - 1:          # beyond the largest n: segment to the anchor
+            beta = (a[-1] - self.a_inf) * n[-1]
+            alpha = self.a_inf
+        else:
+            beta = (a[i] - a[i + 1]) / (1.0 / n[i] - 1.0 / n[i + 1])
+            alpha = a[i] - beta / n[i]
+        return float((p_kw - beta) / alpha)
+
+
+def dt_phase_design_loads(dts: pd.DataFrame, loads: Optional[dict] = None) -> pd.DataFrame:
+    """Design load (kW) per DT and LV phase: bus LV phase P (households.lv_phase_loads) x the
+    DT's share of its bus's DT rating (the placement split)."""
+    loads = H.lv_phase_loads() if loads is None else loads
+    out = []
+    for bus in sorted(loads):
+        p = np.asarray(loads[bus][0], float)
+        d = dts[dts.bus == bus]
+        if d.empty:
+            raise ValueError(f"no DT on bus {bus}")
+        share = d.rating_kva.to_numpy(float) / d.rating_kva.sum()
+        for name, s in zip(d["name"], share):
+            for ph in range(3):
+                out.append({"bus": bus, "dt": name, "phase": "abc"[ph], "design_kw": float(p[ph] * s)})
+    return pd.DataFrame(out)
+
+
+def diversity_counts(curve: ADMDCurve, dts: pd.DataFrame, loads: Optional[dict] = None) -> dict:
+    """Per DT phase real n solving n x ADMD(n) = design load; bus N = round(sum over its phases)."""
+    t = dt_phase_design_loads(dts, loads)
+    t["n"] = [curve.solve(p) if p > 0 else 0.0 for p in t.design_kw]
+    t["admd_kw"] = [float(curve(n)) if n > 0 else np.nan for n in t.n]
+    per_bus = {b: int(round(v)) for b, v in t.groupby("bus").n.sum().items()}
+    return {"per_phase": t, "counts": per_bus, "total": int(sum(per_bus.values()))}
+
+
+def frozen_admd_curve(frozen: Optional[dict] = None) -> Optional[ADMDCurve]:
+    """The ADMD curve frozen in config/dataset_v2.yaml (counts.admd) for the frozen calibration
+    choice, or None when the frozen count rule is not diversity-aware."""
+    frozen = load_frozen() if frozen is None else frozen
+    c = frozen["counts"]
+    if c.get("rule_id") != "diversity_aware":
+        return None
+    a = c["admd"]
+    key = "calibrated" if frozen["calibration"]["enabled"] else "uncalibrated"
+    return ADMDCurve(tuple(a["ns"]), tuple(a[key]), float(a[f"a_inf_{key}"]))

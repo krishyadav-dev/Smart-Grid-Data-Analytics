@@ -1,0 +1,317 @@
+{
+  "dataset": "v2",
+  "frozen_config": "config/dataset_v2.yaml",
+  "rule": "Z10",
+  "options": {
+    "temperature_matching": true,
+    "calibration": true,
+    "k": 10
+  },
+  "eligibility": {
+    "consumers": 42372,
+    "flag0": 38757,
+    "flag0_complete": 21971,
+    "excluded_incomplete": 16786,
+    "excluded_top5": 1099,
+    "eligible": 20872,
+    "top5_threshold_kwh_per_day": 16.607500076293945,
+    "median_kwh_all": {
+      "n": 42105,
+      "median": 4.654999732971191,
+      "p25": 0.8799999952316284,
+      "p75": 8.984999656677246,
+      "iqr": 8.104999661445618,
+      "p95": 20.048999404907203,
+      "p99": 61.24000152587891
+    },
+    "median_kwh_flag0_complete": {
+      "n": 21971,
+      "median": 4.404999732971191,
+      "p25": 0.9300000071525574,
+      "p75": 8.154999732971191,
+      "iqr": 7.224999725818634,
+      "p95": 16.607500076293945,
+      "p99": 42.18300094604491
+    },
+    "median_kwh_eligible": {
+      "n": 20872,
+      "median": 4.059999942779541,
+      "p25": 0.75,
+      "p75": 7.494999885559082,
+      "iqr": 6.744999885559082,
+      "p95": 12.689499568939215,
+      "p99": 15.437899532318124
+    },
+    "eligible_mostly_zero": 3567
+  },
+  "h_bar_kw": 0.20184502613369407,
+  "design_peak": {
+    "s_design": 2.4793447271749662,
+    "pool_avg_peak_kw": 0.5004434012510677,
+    "timestamp": "2024-08-23 07:30:00",
+    "source": "expected pool-average series (V-a, Z10, calibrated)"
+  },
+  "s_design": 2.4793447271749662,
+  "counts": {
+    "611": 340,
+    "634": 799,
+    "645": 340,
+    "646": 460,
+    "652": 256,
+    "670": 400,
+    "671": 2308,
+    "675": 1685,
+    "692": 340
+  },
+  "households": 6928,
+  "counts_source": "frozen, config/dataset_v2.yaml (V-a, Z10, calibrated)",
+  "assignment": {
+    "eligible": 20872,
+    "reassigned": 10717,
+    "reassigned_by_v1_region": {
+      "Aurangabad": 4884,
+      "Gonda": 2123,
+      "Pune": 1918,
+      "Kanpur rural": 1792
+    }
+  },
+  "feeder_sources": {
+    "sources": 56,
+    "per_source": {
+      "count": 56.0,
+      "mean": 123.71428571428571,
+      "std": 10.181470309456177,
+      "min": 102.0,
+      "25%": 118.0,
+      "50%": 123.5,
+      "75%": 128.0,
+      "max": 148.0
+    }
+  },
+  "feeder_mostly_zero": 0,
+  "mostly_zero_per_dt": {
+    "dt_634_1": 0,
+    "dt_645_1": 0,
+    "dt_646_1": 0,
+    "dt_652_1": 0,
+    "dt_671_1": 0,
+    "dt_671_2": 0,
+    "dt_671_3": 0,
+    "dt_675_1": 0,
+    "dt_675_2": 0,
+    "dt_675_3": 0,
+    "dt_692_1": 0,
+    "dt_611_1": 0,
+    "dt_670_1": 0
+  },
+  "theft_prevalence_p": 0.08531577456811101,
+  "thieves": 591,
+  "thieves_per_attack": {
+    "h1": 101,
+    "h2": 88,
+    "h3": 114,
+    "h4": 86,
+    "h5": 105,
+    "h6": 97
+  },
+  "thieves_mostly_zero": 0,
+  "pools": {
+    "feeder": 6928,
+    "detector_train": 28355,
+    "detector_test": 7089,
+    "detector_train_flag1": 2892,
+    "detector_test_flag1": 723
+  },
+  "emarc": {
+    "source": "Prayas (Energy Group) eMARC, doi:10.7910/DVN/YJ5SP1, CC0 1.0; 56-source pool",
+    "median_daily_kwh_by_region": {
+      "Pune": 3.2668,
+      "Pune city": 4.2832
+    },
+    "median_daily_kwh_all": 4.138719617125,
+    "sources": 56,
+    "source_days": 33980,
+    "pune_point": "18.50N_73.75E"
+  },
+  "emarc_households_used_by_feeder": 56,
+  "selection": {
+    "households": 6928,
+    "sources": 56,
+    "temperature_matching": true,
+    "calibration": true,
+    "k": 10,
+    "stream": "households.v2_day",
+    "continuation_share": 0.1991837983821098,
+    "continuation_share_after_day_1": 0.19972950741877313
+  },
+  "households_info": {
+    "households": 6928,
+    "offline_household_days": 16838,
+    "load": "eMARC source days (dataset v2)",
+    "sources": 56,
+    "temperature_matching": true,
+    "calibration": true,
+    "k": 10,
+    "stream": "households.v2_day",
+    "continuation_share": 0.1991837983821098,
+    "continuation_share_after_day_1": 0.19972950741877313
+  },
+  "thief_series_mb": 83.1,
+  "seed": 42,
+  "streams": [
+    "households.shape",
+    "households.v2_day",
+    "households.placement",
+    "sgcc.feeder_pool",
+    "sgcc.detector_split",
+    "theft.pick/v2",
+    "theft.attack/v2",
+    "meters.household",
+    "meters.dt",
+    "meters.feeder_head"
+  ],
+  "window": [
+    "2024-01-01",
+    "2024-12-31 23:45"
+  ],
+  "steps": 35136,
+  "time_population_s": 0.0,
+  "time_power_flow_s": 7818.5,
+  "s_per_step": 0.2225,
+  "time_total_s": 7907.1,
+  "peak_memory_mb": 2788.429824,
+  "feeder_head_gain": 0.9965319960418189,
+  "sweep_label": "un-netted DT-level baseline (Evaluation Plan), not the Layer 3 engine",
+  "design_precheck": [
+    {
+      "dt": "dt_634_1",
+      "rating_kva": 500,
+      "a_pct": 128.7,
+      "b_pct": 108.3,
+      "c_pct": 95.3,
+      "a_at": "2024-08-04 09:15:00",
+      "b_at": "2024-08-23 07:30:00",
+      "c_at": "2024-09-06 07:15:00"
+    },
+    {
+      "dt": "dt_645_1",
+      "rating_kva": 250,
+      "a_pct": 113.5,
+      "b_pct": 101.7,
+      "c_pct": 88.7,
+      "a_at": "2024-09-05 07:45:00",
+      "b_at": "2024-08-20 07:45:00",
+      "c_at": "2024-07-30 08:45:00"
+    },
+    {
+      "dt": "dt_646_1",
+      "rating_kva": 315,
+      "a_pct": 103.5,
+      "b_pct": 112.7,
+      "c_pct": 90.8,
+      "a_at": "2024-08-27 06:30:00",
+      "b_at": "2024-08-13 06:30:00",
+      "c_at": "2024-07-27 08:15:00"
+    },
+    {
+      "dt": "dt_652_1",
+      "rating_kva": 160,
+      "a_pct": 147.6,
+      "b_pct": 122.7,
+      "c_pct": 161.9,
+      "a_at": "2024-08-23 07:30:00",
+      "b_at": "2024-08-04 09:30:00",
+      "c_at": "2024-08-13 09:00:00"
+    },
+    {
+      "dt": "dt_671_1",
+      "rating_kva": 500,
+      "a_pct": 116.3,
+      "b_pct": 102.8,
+      "c_pct": 106.5,
+      "a_at": "2024-08-23 07:30:00",
+      "b_at": "2024-08-07 06:30:00",
+      "c_at": "2024-08-09 09:00:00"
+    },
+    {
+      "dt": "dt_671_2",
+      "rating_kva": 500,
+      "a_pct": 101.6,
+      "b_pct": 101.4,
+      "c_pct": 92.3,
+      "a_at": "2024-08-13 06:30:00",
+      "b_at": "2024-09-05 07:45:00",
+      "c_at": "2024-09-05 08:15:00"
+    },
+    {
+      "dt": "dt_671_3",
+      "rating_kva": 500,
+      "a_pct": 100.1,
+      "b_pct": 103.9,
+      "c_pct": 87.2,
+      "a_at": "2024-08-06 08:45:00",
+      "b_at": "2024-08-16 07:45:00",
+      "c_at": "2024-07-16 08:45:00"
+    },
+    {
+      "dt": "dt_675_1",
+      "rating_kva": 630,
+      "a_pct": 85.7,
+      "b_pct": 22.0,
+      "c_pct": 57.7,
+      "a_at": "2024-09-05 07:45:00",
+      "b_at": "2024-07-24 08:45:00",
+      "c_at": "2024-08-01 08:45:00"
+    },
+    {
+      "dt": "dt_675_2",
+      "rating_kva": 630,
+      "a_pct": 89.3,
+      "b_pct": 20.2,
+      "c_pct": 68.5,
+      "a_at": "2024-09-05 08:45:00",
+      "b_at": "2024-07-21 11:15:00",
+      "c_at": "2024-08-19 08:45:00"
+    },
+    {
+      "dt": "dt_675_3",
+      "rating_kva": 630,
+      "a_pct": 90.9,
+      "b_pct": 20.8,
+      "c_pct": 64.2,
+      "a_at": "2024-09-01 08:45:00",
+      "b_at": "2024-08-13 08:00:00",
+      "c_at": "2024-09-04 08:45:00"
+    },
+    {
+      "dt": "dt_692_1",
+      "rating_kva": 250,
+      "a_pct": 107.3,
+      "b_pct": 114.9,
+      "c_pct": 108.4,
+      "a_at": "2024-08-14 08:45:00",
+      "b_at": "2024-08-20 07:45:00",
+      "c_at": "2024-08-13 06:15:00"
+    },
+    {
+      "dt": "dt_611_1",
+      "rating_kva": 200,
+      "a_pct": 119.8,
+      "b_pct": 122.5,
+      "c_pct": 123.9,
+      "a_at": "2024-09-05 07:45:00",
+      "b_at": "2024-08-03 09:15:00",
+      "c_at": "2024-08-23 06:30:00"
+    },
+    {
+      "dt": "dt_670_1",
+      "rating_kva": 500,
+      "a_pct": 18.2,
+      "b_pct": 63.7,
+      "c_pct": 92.9,
+      "a_at": "2024-08-17 11:15:00",
+      "b_at": "2024-08-23 07:30:00",
+      "c_at": "2024-07-25 09:00:00"
+    }
+  ]
+}

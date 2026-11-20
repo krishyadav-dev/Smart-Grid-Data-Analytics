@@ -3,6 +3,8 @@
 # The day-selection rule (Z10) was chosen from the selection-only dry run, items a-g
 # (results/layer3_v2/dry_run/), before any V1-V6 value or SLDC 2024-25 comparison existed.
 # Change only with the user's approval and only in response to the Checkpoint V data targets.
+# Amended 2026-11-20 (commit C1, approved deviations after the step C stop on DT 652 > 1.5 pu): household
+# counts made diversity-aware (counts.rule_id), calibration kept ON by the pre-set peak-month rule.
 # Code: src/data_source/dataset_v2.py, generator_v2.py, validation_v2.py.  [our choice] marks
 # values not in a cited source.
 
@@ -72,6 +74,7 @@ selection:                           # Z10, user decision 2026-11-20 (approved d
 
 calibration:                         # user decision 2026-11-20 (approved deviation; replaces the V6 fallback)
   enabled: true
+  decision_rule: "amendment C1 (pre-set by the user before any result): FY 2023-24 monthly maximum demand (chart i, p. 12) peak month in Apr-Jun -> OFF, Jul-Sep -> ON, else stop; peak = Aug 2023, 7438 MW (label not overprinted) -> ON"
   source: data/delhi_sldc_monthly_2023_25.csv   # SLDC Annual Report 2024-25, Section 8, chart v, p. 14
   fy: "2023-24"
   ratio: "r_m = Delhi share of mean daily energy (MU / days in month) / pool share of mean daily energy"
@@ -90,15 +93,29 @@ assignment:
   eligible_sgcc_consumers: 20872
   reassigned: 10717
 
-counts:                              # V-a; under Z10, calibrated (user decision 2026-11-20)
-  rule: "N_bus = round(P_bus / (h_bar x s_design)), h_bar and s_design from the expected pool-average 15-min series"
+counts:                              # diversity-aware (approved deviation 2026-11-20, after the DT 652 stop; our choice of form)
+  rule_id: diversity_aware
+  rule: "per DT phase, real n solves n x ADMD(n) = the DT phase's design load (bus LV phase P x the DT's share of the bus DT rating); bus N = round(sum of its DT phases' n) [our choice: rounding at bus level]"
+  admd:
+    definition: "ADMD(n) = median over draws of the max over 2024 of the mean 15-min load of n households drawn without replacement from the base population; linear in 1/n between computed n [our choice], anchored at 1/n = 0 on the expected-series peak per household (the V-a rule recovered for large n)"
+    base_population: "the V-a-count population (6,928 households; per_bus_va below; Z10, streams as frozen) = the stopped step C run"
+    stream: diagnosis.admd/v2
+    draws: 1000
+    grid_note: "the first six n are the diagnosis item 2 grid (drawn first); the rest extend it [our choice]"
+    ns: [25, 50, 85, 150, 300, 1000, 5, 10, 15, 20, 35, 65, 110, 200, 450, 700, 2000, 4000]
+    calibrated: [0.8712067008018494, 0.7219685912132263, 0.6526444852352142, 0.6005712747573853, 0.5577819347381592, 0.5166341066360474, 1.5833338499069214, 1.180316150188446, 1.0278698205947876, 0.9400381147861481, 0.7936844229698181, 0.6854221224784851, 0.6251181960105896, 0.5794674754142761, 0.5381962060928345, 0.5231460928916931, 0.5071872770786285, 0.5038569867610931]
+    uncalibrated: [0.6554029881954193, 0.5390363335609436, 0.48834091424942017, 0.4484754353761673, 0.4203740209341049, 0.3983401656150818, 1.2322877645492554, 0.9113263189792633, 0.7712746262550354, 0.7037102580070496, 0.5978338718414307, 0.5100463628768921, 0.4656415283679962, 0.43390780687332153, 0.41076935827732086, 0.40230533480644226, 0.3952024281024933, 0.3939744681119919]
+    a_inf_calibrated: 0.5004434012510677
+    a_inf_uncalibrated: 0.3933695358859285
   expected_series: "per source and 2024 day the mean of its kept candidates' blocks x f(d); sources weighted by the eligible SGCC consumers assigned to them [our choice]"
   h_bar_kw: 0.201845
   pool_avg_peak_kw: 0.500443
   s_design: 2.479345
   peak_at: "2024-08-23 07:30"
-  per_bus: {"611": 340, "634": 799, "645": 340, "646": 460, "652": 256, "670": 400, "671": 2308, "675": 1685, "692": 340}
-  total: 6928
+  per_bus: {"611": 262, "634": 702, "645": 262, "646": 374, "652": 185, "670": 324, "671": 2018, "675": 1435, "692": 262}
+  total: 5824
+  per_bus_va: {"611": 340, "634": 799, "645": 340, "646": 460, "652": 256, "670": 400, "671": 2308, "675": 1685, "692": 340}   # superseded V-a counts (total 6928); step C stopped on DT 652 > 1.5 pu
+  total_va: 6928
 
 offline:                             # V-b
   primary: "SGCC missingness masks as in v1: the feeder-pool consumers' NaN days (sgcc.feeder_preprocess, simulation window)"

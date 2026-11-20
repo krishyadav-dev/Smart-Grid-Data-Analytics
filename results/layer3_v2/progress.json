@@ -1,6 +1,6 @@
 {
   "stage": "Stage 5 (dataset v2), branch feat/dataset-v2 from main at a04b6d6",
-  "updated": "2026-11-20 (rule Z10 frozen; commit C0)",
+  "updated": "2026-11-20",
   "commits": {
     "A": "1d3f821 feat(dataset-v2-A): sources, holidays, ERA5 Pune, audit and validation bands",
     "B": "fe56de6 feat(dataset-v2-B): day-selection generator with seasonal calibration",
@@ -29,7 +29,10 @@
     "2026-11-20 seasonal calibration ADOPTED (approved deviation)": "replaces the recorded V6 fallback (no longer applies): r_m = Delhi 2023-24 share / pool share (seasonal_shares_56); f(d) piecewise-linear between mid-month points, circular Dec-Jan [our choice]; normalised so the calibrated pool's annual mean daily energy equals the uncalibrated value; applied to all 96 blocks of each simulated household's selected source day after selection; V-a counts recomputed from the calibrated expected series (provisional until the dry run); V6 unchanged (FY 2024-25 LDC), reported as partly calibrated; assumptions: SLDC energy is system-wide, intraday shapes remain Pune's",
     "2026-11-20 V6 fallback": "superseded by the adopted seasonal calibration",
     "2026-11-20 commits A, B and choices 1-4 accepted": "blind variant, calibration normalisation basis, expected-series definition, 2020-02-29 null mapping",
-    "2026-11-20 rule Z10 (approved deviation)": "standardised-anomaly matching with k = 10, continuation first, chosen on dry-run items a-g only, before any V1-V6 or SLDC 2024-25 comparison; candidate_options change accepted (keep up to k within +/-30 days; stop below K = 5)"
+    "2026-11-20 rule Z10 (approved deviation)": "standardised-anomaly matching with k = 10, continuation first, chosen on dry-run items a-g only, before any V1-V6 or SLDC 2024-25 comparison; candidate_options change accepted (keep up to k within +/-30 days; stop below K = 5)",
+    "2026-11-20 V6 pass rule (approved deviation, before any v2 result)": "v2 passes if its mean absolute difference in % time above each level (load-duration curve vs SLDC 2024-25, v1 shape_validation computation unchanged) is no larger than v1's recorded 3.3515 points (3.35151 in results/year_2024/acceptance.json); reported without a pass rule: maximum difference (v1 11.30), min/peak (v1 0.282, SLDC 0.168), monthly peak time; V6 partly calibrated (seasonal calibration fitted on SLDC 2023-24 monthly energy); a fail is a stop",
+    "2026-11-20 fault events (approved deviation)": "v1 relay settings from config/relay.yaml (run sheet: relay unchanged); before the event set, the run_faults network checks on the v2 year with those settings: pickup margin (Is above the v2 maximum head load current, asserted), remote 3PH I/Is >= 1.5, earth-fault security (max |3I0| < 0.5 x EF pickup); v2 maximum head current reported next to v1's (218.29 A) and the pickup; any asserted failure is a stop, relay not re-set",
+    "2026-11-20 step E note": "ntl_inputs.py (theft-engine input builder) and scripts/reinject_theft.py rebuild the v1 population; not touched now; listed in the Checkpoint V report for Stage 5.2"
   },
   "items_source_pool_decision": {
     "1_pool": "done: 56 sources (results/layer3_v2/source_checks.json pool_56). Re-assignment at the eligible-SGCC level: 10,717 of 20,872 eligible consumers have a v1 source outside the pool (Aurangabad 4,884, Gonda 2,123, Pune short 1,918, Kanpur rural 1,792); feeder-level count at step C (depends on V-a)",
@@ -52,7 +55,7 @@
     "results/layer3_v2/*"
   ],
   "tests": "tests/test_dataset_v2.py 12, tests/test_validation_v2.py 17, tests/test_generator_v2.py 15 passed; full suite 568 passed before commit B",
-  "next": "step C: generation into results/year_2024_v2/ and results/faults_2024_v2/, Layer 1 acceptance (stop on failure), emarc_row audit, V1-V6 against the committed bands, Checkpoint V report, stop",
+  "next": "Commit C1 after the suite passes; rerun the v2 year (step C).",
   "items_2026_11_20_followup": {
     "1_zmatch": "done (source_checks.json zmatch_56): k-th (5th) nearest |z_D - z_P| over 20,496 source-days median 0.125, p90 0.395, p99 0.979, max 1.687; worst months March (p90 0.76) and September (p90 0.69); z_D outside the candidates z range on 2.1 % of source-days (absolute matching: 73.7 %)",
     "2_v5": "done: validation_v2.v5_anomaly_corr + tests; eMARC preview (source_checks.json v5_emarc_preview, NOT the bands file): anomaly r median 0.147, band [0.100, 0.203]; raw r 0.469, band [0.369, 0.607]",
@@ -106,5 +109,36 @@
       "692": 340
     },
     "total": 6928
+  },
+  "step_c_stop": {
+    "status": "STOPPED at Layer 1 acceptance (dt_loading_limit failed); nothing adjusted, faults and Checkpoint V not run, nothing committed",
+    "run": "scripts/run_year_v2.py, full 2024, finished 2026-11-20 09:11 IST, exit 1 (V2 YEAR ACCEPTANCE FAILED)",
+    "failed": "DT phase loading limit 1.5 pu (IEC 60076-7 Table 4): dt_652_1_a 1.604 pu (1 step, 2024-08-23 07:30), dt_652_1_c 1.702 pu (4 steps over 3 days: 2024-07-30 08:45, 2024-08-13 08:15 and 09:00, 2024-09-12 08:45); v1 maxima 1.327 / 1.072, no v1 step above 1.4 pu",
+    "passed": "IS 17036 band (11 kV 0.973-1.061 pu, 0 steps out); DT loss check (all 13 within 5 %); energy identity (residual -0.18 kWh, tol 1.66 kWh); VUF within limit",
+    "dt_652": "160 kVA, 256 households (v1 296), phases a/b/c 86/85/85; peak days have factor f about 1.53-1.54; 75-80 distinct (source, source day) pairs per phase, largest identical group 3",
+    "outputs": "results/year_2024_v2/ (full cache incl. acceptance.json with energy_identity, selection_v2.parquet)",
+    "diagnosis": {
+      "spec": "2026-11-20: items 1-5, no power flow, nothing changed, commit nothing",
+      "script": "scripts/dataset_v2_dt_diagnosis.py (uncommitted)",
+      "output": "results/layer3_v2/dt_diagnosis.json (uncommitted)",
+      "stream": "diagnosis.admd/v2 [our choice], 1,000 draws per n without replacement from the 6,928 generated households [our choice of reading 'simulated households']",
+      "headline": "dt_652_1_c realised peak/hh 1.685x expected (highest of 39); ADMD n=85 median 1.30x, p95 1.56x; f = 1 peaks est. 0.98 / 1.13 pu; 08-13 09:00 phase C: 6 of 85 households are H004 (largest-energy source), 34% of the phase load; v2 DT peaks all morning, v1 mostly evening"
+    }
+  },
+  "c1": {
+    "decisions_2026_11_20": [
+      "diversity-aware counts: per DT phase n x ADMD_median(n) = design load; stream diagnosis.admd/v2, 1,000 draws; linear in 1/n, anchored at the expected-series peak (V-a recovered for large n) [our choice of interpolation]; bus N = round(sum of phase n) [our choice]; grid extended below 25 and between points [our choice]",
+      "calibration rule from SLDC FY 2023-24 max demand only: peak month Aug 2023 (7438 MW, label not overprinted) -> calibration ON; overprinted labels among the 12: Apr, Sep, Nov, Jan, Mar; Jul-Sep / May-Jun mean = 1.029",
+      "prediction rule: any DT phase >= 1.5 pu stop, >= 1.4 flag"
+    ],
+    "prediction": {
+      "file": "results/layer3_v2/counts_prediction.json",
+      "a_calibration_on": "5,824 households (611 262, 634 702, 645 262, 646 374, 652 185, 670 324, 671 2018, 675 1435, 692 262); max predicted 1.057 pu (dt_634_1_a); none >= 1.4; feeder peak 2024-08-23 07:45; DT top-5 steps morning, Jul-Sep",
+      "b_calibration_off": "8,021 households; max 1.117 pu; none >= 1.4; feeder peak 2024-05-28 23:15; DT top-5 mostly night/late evening May-Jun (not chosen)",
+      "pu_conversion_bias": "median pu per kW underpredicts the stopped run's phase maxima by 1.3-8.4 % (all 39 negative); worst-case factor 1.084 applied to (a) gives 1.146 pu"
+    },
+    "config": "config/dataset_v2.yaml counts.rule_id diversity_aware, per_bus 5,824, ADMD curve frozen; V-a counts kept as per_bus_va; calibration decision_rule recorded",
+    "stopped_run_record": "results/layer3_v2/stopped_run_va_counts/{acceptance.json, run_info.json}",
+    "status": "C1 code + config done; smoke run and full suite running; then commit C1 and rerun the year"
   }
 }

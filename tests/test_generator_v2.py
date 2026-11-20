@@ -8,6 +8,7 @@ import pytest
 from src.data_source import config
 from src.data_source import dataset_v2 as V
 from src.data_source import generator_v2 as G
+from src.data_source import households as H
 
 
 def _lib(seed=0, gaps=True):
@@ -250,8 +251,13 @@ def test_frozen_config_is_z10_and_consistent():
     assert (o.temperature_matching, o.calibration, o.k) == (True, True, 10)
     assert f["selection"]["rule"] == "Z10" and f["selection"]["stream"] == G.STREAM_DAY
     c = f["counts"]
-    assert sum(c["per_bus"].values()) == c["total"] == 6928
+    assert c["rule_id"] == "diversity_aware"
+    assert sum(c["per_bus"].values()) == c["total"] == 5824
+    assert sum(c["per_bus_va"].values()) == c["total_va"] == 6928
     assert set(c["per_bus"]) == set(G.H.lv_phase_loads())
+    assert c["admd"]["stream"] == G.ADMD_STREAM and c["admd"]["draws"] == G.ADMD_DRAWS
+    assert tuple(c["admd"]["ns"]) == G.ADMD_NS
+    assert c["admd"]["a_inf_calibrated"] == pytest.approx(c["pool_avg_peak_kw"], abs=1e-6)
     assert len(f["sources"]["pool"]["households"]) == 56
     assert f["theft"]["streams"] == {"pick": "theft.pick/v2", "attack": "theft.attack/v2"}
     assert f["households"]["mostly_zero_flag"] is False
@@ -268,3 +274,132 @@ def test_frozen_config_matches_the_data():
     for m in range(1, 13):
         assert f["calibration"]["r_m"][m] == pytest.approx(sh.ratio_delhi_over_pool[m], abs=1e-5)
         assert f["calibration"]["pool_mean_daily_kwh"][m] == pytest.approx(sh.pool_mean_daily_kwh[m], abs=1e-5)
+
+
+def test_frozen_diversity_counts_reproduce_per_bus():
+    from src.data_source.feeder_model import build_network
+    f = G.load_frozen()
+    curve = G.frozen_admd_curve(f)
+    got = G.diversity_counts(curve, build_network("B")["dts"])
+    assert got["counts"] == {str(b): int(n) for b, n in f["counts"]["per_bus"].items()}
+    # the diagnosis item 2 values are the first six frozen medians
+    assert [round(x, 4) for x in f["counts"]["admd"]["calibrated"][:6]] == \
+        [0.8712, 0.7220, 0.6526, 0.6006, 0.5578, 0.5166]
+
+
+def test_v2_emarc_row_points_into_the_pool():
+    """emarc_row audit (step C): in v2 the field is an index into SourceLibrary.households."""
+    from src.data_source.feeder_model import build_network
+    lib = _lib()
+    dts = build_network("B")["dts"]
+    counts = {b: 0 for b in sorted(set(dts.bus))}
+    counts[sorted(counts)[0]] = len(SOURCES)
+    sel = G.select_days(lib, SOURCES, rng=np.random.default_rng(2))
+    hh = G.build_households_v2(lib, sel, SOURCES, counts, dts, np.zeros((11, 366), bool), np.arange(11),
+                               np.arange(11), np.random.default_rng(3))
+    assert (lib.households[hh.emarc_row] == SOURCES).all()
+    assert (lib.days.household.to_numpy()[hh.profile_id] == SOURCES[:, None]).all()
+
+
+# ---------------------------------------------------------------- diversity-aware counts
+
+def _dts_all_buses():
+    """One DT per bus, three equal DTs on 671 and 675 (the placement split by rating)."""
+    rows = []
+    for bus in H.lv_phase_loads():
+        k = 3 if bus in ("671", "675") else 1
+        rows += [{"name": f"dt_{bus}_{i + 1}", "bus": bus, "rating_kva": 500} for i in range(k)]
+    return pd.DataFrame(rows)
+
+
+def _curve():
+    ns = (5, 25, 85, 300, 1000, 4000)
+    admd = (1.40, 0.87, 0.65, 0.56, 0.52, 0.505)
+    return G.ADMDCurve(ns, admd, 0.5004)
+
+
+def test_admd_curve_interpolates_and_anchors():
+    c = _curve()
+    for n, a in zip(c.ns, c.admd):
+        assert c(n) == pytest.approx(a)
+    assert c(1e12) == pytest.approx(0.5004, abs=1e-9)          # anchor at 1/n = 0
+    x = 1 / np.array([85.0, 300.0])                             # linear in 1/n between points
+    mid = 1 / x.mean()
+    assert c(mid) == pytest.approx(np.mean([0.65, 0.56]))
+    with pytest.raises(ValueError):
+        c(4)                                                    # no extrapolation below 5
+
+
+def test_admd_curve_rejects_non_increasing_total():
+    with pytest.raises(ValueError):
+        G.ADMDCurve((10, 20), (1.0, 0.4), 0.3)                  # 10 x 1.0 > 20 x 0.4
+
+
+@pytest.mark.parametrize("p", [7.5, 21.0, 30.0, 55.0, 170.0, 520.0, 2100.0, 5e4])
+def test_solve_is_exact(p):
+    c = _curve()
+    n = c.solve(p)
+    assert n * c(n) == pytest.approx(p, rel=1e-10)
+
+
+def test_solve_is_monotone_and_below_smallest_raises():
+    c = _curve()
+    ps = np.linspace(7.0, 3000.0, 400)
+    ns = np.array([c.solve(p) for p in ps])
+    assert (np.diff(ns) > 0).all()
+    with pytest.raises(ValueError):
+        c.solve(6.9)                                            # below 5 x 1.40
+
+
+def test_current_rule_recovered_as_n_large():
+    c = _curve()
+    for p in (1e5, 1e6, 1e8):
+        assert c.solve(p) / (p / c.a_inf) == pytest.approx(1.0, abs=2e-4)
+    off = (c.admd[-1] - c.a_inf) * c.ns[-1] / c.a_inf           # constant offset beyond the grid
+    assert 1e8 / c.a_inf - c.solve(1e8) == pytest.approx(off, rel=1e-6)
+
+
+def test_flat_admd_gives_the_va_rule_exactly():
+    peak = 0.500443
+    flat = G.ADMDCurve((1, 10, 100, 1000), (peak,) * 4, peak)
+    dts = _dts_all_buses()
+    got = G.diversity_counts(flat, dts)
+    bus_p = {b: float(v[0].sum()) for b, v in H.lv_phase_loads().items()}
+    assert got["counts"] == H.household_counts(bus_p, peak, 1.0)
+    ph = got["per_phase"]
+    assert np.allclose(ph.n * peak, ph.design_kw)
+
+
+def test_design_loads_split_by_rating_and_sum_to_bus():
+    dts = _dts_all_buses()
+    dts.loc[dts.name == "dt_671_1", "rating_kva"] = 1000          # unequal ratings on 671
+    t = G.dt_phase_design_loads(dts)
+    assert len(t) == 3 * len(dts)
+    for bus, (p, _) in H.lv_phase_loads().items():
+        assert t[t.bus == bus].design_kw.sum() == pytest.approx(float(np.sum(p)))
+    a = t[(t.bus == "671") & (t.phase == "a")].set_index("dt").design_kw
+    assert a["dt_671_1"] == pytest.approx(2 * a["dt_671_2"])
+
+
+def test_diversity_counts_fewer_than_va_and_bus_sum():
+    c = _curve()
+    got = G.diversity_counts(c, _dts_all_buses())
+    ph = got["per_phase"]
+    assert (ph.n < ph.design_kw / c.a_inf).all()                # diversity lowers every phase
+    for b, n in got["counts"].items():
+        assert n == round(ph[ph.bus == b].n.sum())
+    assert got["total"] == sum(got["counts"].values())
+
+
+def test_admd_medians_constant_load_and_reproducible():
+    kw = np.full((4, 96), 0.5, np.float32)
+    kw[1] = 1.0
+    rows = np.zeros((30, 3), int)
+    rows[:10] = 1                                                # 10 households at 1 kW
+    f = np.array([1.0, 2.0, 0.5])
+    a = G.admd_medians(kw, rows, f, ns=(30,), draws=5, rng=np.random.default_rng(1))
+    assert a["uncalibrated"][0] == pytest.approx((10 * 1.0 + 20 * 0.5) / 30)
+    assert a["calibrated"][0] == pytest.approx(2 * (10 * 1.0 + 20 * 0.5) / 30)
+    b1 = G.admd_medians(kw, rows, f, ns=(3, 7), draws=50, rng=np.random.default_rng(2))
+    b2 = G.admd_medians(kw, rows, f, ns=(3, 7), draws=50, rng=np.random.default_rng(2))
+    assert b1 == b2

@@ -1,0 +1,881 @@
+{
+  "expected_peak_kw_per_hh": 0.5004434012510677,
+  "frozen_counts": {
+    "611": 340,
+    "634": 799,
+    "645": 340,
+    "646": 460,
+    "652": 256,
+    "670": 400,
+    "671": 2308,
+    "675": 1685,
+    "692": 340
+  },
+  "households": 6928,
+  "stream_admd": "diagnosis.admd/v2",
+  "draws": 1000,
+  "item1_diversity": [
+    {
+      "dt_phase": "dt_652_1_c",
+      "households": 85,
+      "realised_peak_kw_per_hh": 0.8431,
+      "ratio_to_expected": 1.685,
+      "at": "2024-08-13 09:00:00"
+    },
+    {
+      "dt_phase": "dt_675_1_b",
+      "households": 45,
+      "realised_peak_kw_per_hh": 0.7698,
+      "ratio_to_expected": 1.538,
+      "at": "2024-07-24 08:45:00"
+    },
+    {
+      "dt_phase": "dt_670_1_a",
+      "households": 34,
+      "realised_peak_kw_per_hh": 0.7677,
+      "ratio_to_expected": 1.534,
+      "at": "2024-08-17 11:15:00"
+    },
+    {
+      "dt_phase": "dt_652_1_a",
+      "households": 86,
+      "realised_peak_kw_per_hh": 0.7598,
+      "ratio_to_expected": 1.518,
+      "at": "2024-08-23 07:30:00"
+    },
+    {
+      "dt_phase": "dt_675_3_b",
+      "households": 45,
+      "realised_peak_kw_per_hh": 0.7261,
+      "ratio_to_expected": 1.451,
+      "at": "2024-08-13 08:00:00"
+    },
+    {
+      "dt_phase": "dt_675_2_b",
+      "households": 45,
+      "realised_peak_kw_per_hh": 0.7084,
+      "ratio_to_expected": 1.416,
+      "at": "2024-07-21 11:15:00"
+    },
+    {
+      "dt_phase": "dt_670_1_b",
+      "households": 132,
+      "realised_peak_kw_per_hh": 0.6974,
+      "ratio_to_expected": 1.394,
+      "at": "2024-08-23 07:30:00"
+    },
+    {
+      "dt_phase": "dt_646_1_b",
+      "households": 153,
+      "realised_peak_kw_per_hh": 0.6708,
+      "ratio_to_expected": 1.34,
+      "at": "2024-08-13 06:30:00"
+    },
+    {
+      "dt_phase": "dt_645_1_a",
+      "households": 114,
+      "realised_peak_kw_per_hh": 0.6685,
+      "ratio_to_expected": 1.336,
+      "at": "2024-09-05 07:45:00"
+    },
+    {
+      "dt_phase": "dt_611_1_c",
+      "households": 113,
+      "realised_peak_kw_per_hh": 0.6615,
+      "ratio_to_expected": 1.322,
+      "at": "2024-08-23 06:30:00"
+    },
+    {
+      "dt_phase": "dt_671_1_a",
+      "households": 257,
+      "realised_peak_kw_per_hh": 0.6549,
+      "ratio_to_expected": 1.309,
+      "at": "2024-08-23 07:30:00"
+    },
+    {
+      "dt_phase": "dt_611_1_b",
+      "households": 113,
+      "realised_peak_kw_per_hh": 0.6541,
+      "ratio_to_expected": 1.307,
+      "at": "2024-08-03 09:15:00"
+    },
+    {
+      "dt_phase": "dt_652_1_b",
+      "households": 85,
+      "realised_peak_kw_per_hh": 0.6393,
+      "ratio_to_expected": 1.277,
+      "at": "2024-08-04 09:30:00"
+    },
+    {
+      "dt_phase": "dt_611_1_a",
+      "households": 114,
+      "realised_peak_kw_per_hh": 0.6341,
+      "ratio_to_expected": 1.267,
+      "at": "2024-09-05 07:45:00"
+    },
+    {
+      "dt_phase": "dt_692_1_b",
+      "households": 113,
+      "realised_peak_kw_per_hh": 0.6334,
+      "ratio_to_expected": 1.266,
+      "at": "2024-08-20 07:45:00"
+    },
+    {
+      "dt_phase": "dt_646_1_a",
+      "households": 154,
+      "realised_peak_kw_per_hh": 0.612,
+      "ratio_to_expected": 1.223,
+      "at": "2024-08-27 06:30:00"
+    },
+    {
+      "dt_phase": "dt_645_1_b",
+      "households": 113,
+      "realised_peak_kw_per_hh": 0.6044,
+      "ratio_to_expected": 1.208,
+      "at": "2024-08-20 07:45:00"
+    },
+    {
+      "dt_phase": "dt_634_1_b",
+      "households": 240,
+      "realised_peak_kw_per_hh": 0.6019,
+      "ratio_to_expected": 1.203,
+      "at": "2024-08-23 07:30:00"
+    },
+    {
+      "dt_phase": "dt_671_1_c",
+      "households": 256,
+      "realised_peak_kw_per_hh": 0.6021,
+      "ratio_to_expected": 1.203,
+      "at": "2024-08-09 09:00:00"
+    },
+    {
+      "dt_phase": "dt_675_2_c",
+      "households": 194,
+      "realised_peak_kw_per_hh": 0.5989,
+      "ratio_to_expected": 1.197,
+      "at": "2024-08-19 08:45:00"
+    },
+    {
+      "dt_phase": "dt_692_1_c",
+      "households": 113,
+      "realised_peak_kw_per_hh": 0.5978,
+      "ratio_to_expected": 1.195,
+      "at": "2024-08-13 06:15:00"
+    },
+    {
+      "dt_phase": "dt_671_3_b",
+      "households": 256,
+      "realised_peak_kw_per_hh": 0.5874,
+      "ratio_to_expected": 1.174,
+      "at": "2024-08-16 07:45:00"
+    },
+    {
+      "dt_phase": "dt_692_1_a",
+      "households": 114,
+      "realised_peak_kw_per_hh": 0.5863,
+      "ratio_to_expected": 1.172,
+      "at": "2024-08-14 08:45:00"
+    },
+    {
+      "dt_phase": "dt_671_1_b",
+      "households": 257,
+      "realised_peak_kw_per_hh": 0.5788,
+      "ratio_to_expected": 1.156,
+      "at": "2024-08-07 06:30:00"
+    },
+    {
+      "dt_phase": "dt_671_2_b",
+      "households": 256,
+      "realised_peak_kw_per_hh": 0.5731,
+      "ratio_to_expected": 1.145,
+      "at": "2024-09-05 07:45:00"
+    },
+    {
+      "dt_phase": "dt_670_1_c",
+      "households": 234,
+      "realised_peak_kw_per_hh": 0.572,
+      "ratio_to_expected": 1.143,
+      "at": "2024-07-25 09:00:00"
+    },
+    {
+      "dt_phase": "dt_671_2_a",
+      "households": 257,
+      "realised_peak_kw_per_hh": 0.5719,
+      "ratio_to_expected": 1.143,
+      "at": "2024-08-13 06:30:00"
+    },
+    {
+      "dt_phase": "dt_675_3_c",
+      "households": 193,
+      "realised_peak_kw_per_hh": 0.5644,
+      "ratio_to_expected": 1.128,
+      "at": "2024-09-04 08:45:00"
+    },
+    {
+      "dt_phase": "dt_671_3_a",
+      "households": 257,
+      "realised_peak_kw_per_hh": 0.5634,
+      "ratio_to_expected": 1.126,
+      "at": "2024-08-06 08:45:00"
+    },
+    {
+      "dt_phase": "dt_634_1_a",
+      "households": 319,
+      "realised_peak_kw_per_hh": 0.5539,
+      "ratio_to_expected": 1.107,
+      "at": "2024-08-04 09:15:00"
+    },
+    {
+      "dt_phase": "dt_675_3_a",
+      "households": 323,
+      "realised_peak_kw_per_hh": 0.5503,
+      "ratio_to_expected": 1.1,
+      "at": "2024-09-01 08:45:00"
+    },
+    {
+      "dt_phase": "dt_646_1_c",
+      "households": 153,
+      "realised_peak_kw_per_hh": 0.5405,
+      "ratio_to_expected": 1.08,
+      "at": "2024-07-27 08:15:00"
+    },
+    {
+      "dt_phase": "dt_675_2_a",
+      "households": 323,
+      "realised_peak_kw_per_hh": 0.5406,
+      "ratio_to_expected": 1.08,
+      "at": "2024-09-05 08:45:00"
+    },
+    {
+      "dt_phase": "dt_634_1_c",
+      "households": 240,
+      "realised_peak_kw_per_hh": 0.5293,
+      "ratio_to_expected": 1.058,
+      "at": "2024-09-06 07:15:00"
+    },
+    {
+      "dt_phase": "dt_645_1_c",
+      "households": 113,
+      "realised_peak_kw_per_hh": 0.5269,
+      "ratio_to_expected": 1.053,
+      "at": "2024-07-30 08:45:00"
+    },
+    {
+      "dt_phase": "dt_671_2_c",
+      "households": 256,
+      "realised_peak_kw_per_hh": 0.5215,
+      "ratio_to_expected": 1.042,
+      "at": "2024-09-05 08:15:00"
+    },
+    {
+      "dt_phase": "dt_675_1_a",
+      "households": 323,
+      "realised_peak_kw_per_hh": 0.519,
+      "ratio_to_expected": 1.037,
+      "at": "2024-09-05 07:45:00"
+    },
+    {
+      "dt_phase": "dt_675_1_c",
+      "households": 194,
+      "realised_peak_kw_per_hh": 0.504,
+      "ratio_to_expected": 1.007,
+      "at": "2024-08-01 08:45:00"
+    },
+    {
+      "dt_phase": "dt_671_3_c",
+      "households": 256,
+      "realised_peak_kw_per_hh": 0.4929,
+      "ratio_to_expected": 0.985,
+      "at": "2024-07-16 08:45:00"
+    }
+  ],
+  "item2_admd": [
+    {
+      "n": 25,
+      "median_kw": 0.8712,
+      "p95_kw": 1.151,
+      "median_ratio_to_expected": 1.741,
+      "p95_ratio_to_expected": 2.3
+    },
+    {
+      "n": 50,
+      "median_kw": 0.722,
+      "p95_kw": 0.8788,
+      "median_ratio_to_expected": 1.443,
+      "p95_ratio_to_expected": 1.756
+    },
+    {
+      "n": 85,
+      "median_kw": 0.6526,
+      "p95_kw": 0.781,
+      "median_ratio_to_expected": 1.304,
+      "p95_ratio_to_expected": 1.561
+    },
+    {
+      "n": 150,
+      "median_kw": 0.6006,
+      "p95_kw": 0.6856,
+      "median_ratio_to_expected": 1.2,
+      "p95_ratio_to_expected": 1.37
+    },
+    {
+      "n": 300,
+      "median_kw": 0.5578,
+      "p95_kw": 0.6122,
+      "median_ratio_to_expected": 1.115,
+      "p95_ratio_to_expected": 1.223
+    },
+    {
+      "n": 1000,
+      "median_kw": 0.5166,
+      "p95_kw": 0.5492,
+      "median_ratio_to_expected": 1.032,
+      "p95_ratio_to_expected": 1.097
+    },
+    {
+      "n": 6928,
+      "full_feeder_kw": 0.5032,
+      "ratio_to_expected": 1.006,
+      "at": "2024-08-23 07:30:00"
+    }
+  ],
+  "item3_calibration_share": {
+    "a": {
+      "calibrated_peak_kw": 65.35,
+      "calibrated_at": "2024-08-23 07:30:00",
+      "f_at_calibrated_peak": 1.5322,
+      "uncalibrated_peak_kw": 43.28,
+      "uncalibrated_at": "2024-05-20 23:15:00",
+      "f_at_uncalibrated_peak_date": 0.7688,
+      "state_peak_pu": 1.604,
+      "state_peak_at": "2024-08-23 07:30:00",
+      "alignment_corr_kw_vs_state_pu": 0.99979,
+      "median_pu_per_kw": 0.02264,
+      "uncalibrated_peak_pu_scaled_estimate": 0.98
+    },
+    "c": {
+      "calibrated_peak_kw": 71.66,
+      "calibrated_at": "2024-08-13 09:00:00",
+      "f_at_calibrated_peak": 1.5395,
+      "uncalibrated_peak_kw": 50.28,
+      "uncalibrated_at": "2024-03-06 07:45:00",
+      "f_at_uncalibrated_peak_date": 0.7493,
+      "state_peak_pu": 1.702,
+      "state_peak_at": "2024-08-13 09:00:00",
+      "alignment_corr_kw_vs_state_pu": 0.99984,
+      "median_pu_per_kw": 0.02248,
+      "uncalibrated_peak_pu_scaled_estimate": 1.13
+    }
+  },
+  "item4_breakdown": {
+    "timestamp": "2024-08-13 09:00:00",
+    "factor": 1.5395,
+    "households": 85,
+    "distinct_sources": 41,
+    "distinct_source_days": 75,
+    "phase_total_kw": 71.66,
+    "kw_per_hh": 0.8431,
+    "state_pu": 1.702,
+    "top10": [
+      {
+        "household": "hh_05286",
+        "source": "H004",
+        "source_date": "2018-07-17",
+        "kw": 4.5946,
+        "source_daily_kwh": 13.7252,
+        "daily_kwh_percentile_in_own_source": 0.8512,
+        "block_kw_percentile_in_own_source": 0.9091,
+        "share": 0.0641
+      },
+      {
+        "household": "hh_05414",
+        "source": "H004",
+        "source_date": "2018-07-17",
+        "kw": 4.5946,
+        "source_daily_kwh": 13.7252,
+        "daily_kwh_percentile_in_own_source": 0.8512,
+        "block_kw_percentile_in_own_source": 0.9091,
+        "share": 0.0641
+      },
+      {
+        "household": "hh_04641",
+        "source": "H004",
+        "source_date": "2018-07-17",
+        "kw": 4.5946,
+        "source_daily_kwh": 13.7252,
+        "daily_kwh_percentile_in_own_source": 0.8512,
+        "block_kw_percentile_in_own_source": 0.9091,
+        "share": 0.0641
+      },
+      {
+        "household": "hh_06191",
+        "source": "H004",
+        "source_date": "2018-08-24",
+        "kw": 4.5069,
+        "source_daily_kwh": 12.8855,
+        "daily_kwh_percentile_in_own_source": 0.7335,
+        "block_kw_percentile_in_own_source": 0.874,
+        "share": 0.0629
+      },
+      {
+        "household": "hh_02956",
+        "source": "H022",
+        "source_date": "2018-09-04",
+        "kw": 3.5439,
+        "source_daily_kwh": 6.1274,
+        "daily_kwh_percentile_in_own_source": 0.1773,
+        "block_kw_percentile_in_own_source": 0.9984,
+        "share": 0.0495
+      },
+      {
+        "household": "hh_02106",
+        "source": "H042",
+        "source_date": "2018-07-26",
+        "kw": 3.1311,
+        "source_daily_kwh": 9.2966,
+        "daily_kwh_percentile_in_own_source": 0.4024,
+        "block_kw_percentile_in_own_source": 0.9622,
+        "share": 0.0437
+      },
+      {
+        "household": "hh_02589",
+        "source": "H004",
+        "source_date": "2018-08-23",
+        "kw": 3.1123,
+        "source_daily_kwh": 14.0854,
+        "daily_kwh_percentile_in_own_source": 0.9091,
+        "block_kw_percentile_in_own_source": 0.6756,
+        "share": 0.0434
+      },
+      {
+        "household": "hh_06022",
+        "source": "H004",
+        "source_date": "2018-08-23",
+        "kw": 3.1123,
+        "source_daily_kwh": 14.0854,
+        "daily_kwh_percentile_in_own_source": 0.9091,
+        "block_kw_percentile_in_own_source": 0.6756,
+        "share": 0.0434
+      },
+      {
+        "household": "hh_06509",
+        "source": "H022",
+        "source_date": "2018-09-05",
+        "kw": 2.6901,
+        "source_daily_kwh": 4.9798,
+        "daily_kwh_percentile_in_own_source": 0.0809,
+        "block_kw_percentile_in_own_source": 0.9705,
+        "share": 0.0375
+      },
+      {
+        "household": "hh_03064",
+        "source": "H042",
+        "source_date": "2019-08-01",
+        "kw": 2.5626,
+        "source_daily_kwh": 10.9447,
+        "daily_kwh_percentile_in_own_source": 0.6762,
+        "block_kw_percentile_in_own_source": 0.9319,
+        "share": 0.0358
+      }
+    ],
+    "top10_share": 0.5085,
+    "zero_kw_households": 5,
+    "daily_kwh_pct_ge_0_95": 3,
+    "daily_kwh_pct_ge_0_99": 3,
+    "daily_kwh_pct_median": 0.523,
+    "block_kw_pct_ge_0_95": 10,
+    "block_kw_pct_median": 0.676
+  },
+  "item5_peak_timing": [
+    {
+      "dataset": "v2",
+      "dt": "dt_611_1",
+      "top5": [
+        "2024-08-23 06:30:00",
+        "2024-09-05 07:45:00",
+        "2024-08-03 09:15:00",
+        "2024-08-07 08:00:00",
+        "2024-08-23 07:45:00"
+      ],
+      "morning_05_11": 5,
+      "afternoon_11_17": 0,
+      "evening_17_23": 0,
+      "night_23_05": 0
+    },
+    {
+      "dataset": "v2",
+      "dt": "dt_634_1",
+      "top5": [
+        "2024-08-04 09:15:00",
+        "2024-08-07 08:00:00",
+        "2024-08-13 08:15:00",
+        "2024-08-21 08:45:00",
+        "2024-08-13 08:45:00"
+      ],
+      "morning_05_11": 5,
+      "afternoon_11_17": 0,
+      "evening_17_23": 0,
+      "night_23_05": 0
+    },
+    {
+      "dataset": "v2",
+      "dt": "dt_645_1",
+      "top5": [
+        "2024-09-05 07:45:00",
+        "2024-08-02 07:30:00",
+        "2024-09-05 07:30:00",
+        "2024-09-17 06:30:00",
+        "2024-08-27 08:30:00"
+      ],
+      "morning_05_11": 5,
+      "afternoon_11_17": 0,
+      "evening_17_23": 0,
+      "night_23_05": 0
+    },
+    {
+      "dataset": "v2",
+      "dt": "dt_646_1",
+      "top5": [
+        "2024-08-09 06:30:00",
+        "2024-08-13 06:30:00",
+        "2024-08-07 06:30:00",
+        "2024-08-07 09:00:00",
+        "2024-08-12 09:45:00"
+      ],
+      "morning_05_11": 5,
+      "afternoon_11_17": 0,
+      "evening_17_23": 0,
+      "night_23_05": 0
+    },
+    {
+      "dataset": "v2",
+      "dt": "dt_652_1",
+      "top5": [
+        "2024-08-13 09:00:00",
+        "2024-08-23 07:30:00",
+        "2024-09-12 08:45:00",
+        "2024-08-13 08:15:00",
+        "2024-07-30 08:45:00"
+      ],
+      "morning_05_11": 5,
+      "afternoon_11_17": 0,
+      "evening_17_23": 0,
+      "night_23_05": 0
+    },
+    {
+      "dataset": "v2",
+      "dt": "dt_670_1",
+      "top5": [
+        "2024-07-25 09:00:00",
+        "2024-08-12 08:15:00",
+        "2024-08-23 08:45:00",
+        "2024-08-07 08:45:00",
+        "2024-08-14 09:00:00"
+      ],
+      "morning_05_11": 5,
+      "afternoon_11_17": 0,
+      "evening_17_23": 0,
+      "night_23_05": 0
+    },
+    {
+      "dataset": "v2",
+      "dt": "dt_671_1",
+      "top5": [
+        "2024-08-23 07:30:00",
+        "2024-08-27 07:45:00",
+        "2024-08-02 07:30:00",
+        "2024-09-05 07:45:00",
+        "2024-08-09 09:00:00"
+      ],
+      "morning_05_11": 5,
+      "afternoon_11_17": 0,
+      "evening_17_23": 0,
+      "night_23_05": 0
+    },
+    {
+      "dataset": "v2",
+      "dt": "dt_671_2",
+      "top5": [
+        "2024-08-13 06:30:00",
+        "2024-09-05 07:45:00",
+        "2024-09-10 06:30:00",
+        "2024-08-13 06:15:00",
+        "2024-08-20 07:45:00"
+      ],
+      "morning_05_11": 5,
+      "afternoon_11_17": 0,
+      "evening_17_23": 0,
+      "night_23_05": 0
+    },
+    {
+      "dataset": "v2",
+      "dt": "dt_671_3",
+      "top5": [
+        "2024-08-16 07:45:00",
+        "2024-08-06 08:45:00",
+        "2024-08-16 08:45:00",
+        "2024-08-14 08:45:00",
+        "2024-09-09 06:45:00"
+      ],
+      "morning_05_11": 5,
+      "afternoon_11_17": 0,
+      "evening_17_23": 0,
+      "night_23_05": 0
+    },
+    {
+      "dataset": "v2",
+      "dt": "dt_675_1",
+      "top5": [
+        "2024-09-05 07:45:00",
+        "2024-08-16 07:45:00",
+        "2024-08-23 07:45:00",
+        "2024-08-16 07:30:00",
+        "2024-08-23 07:30:00"
+      ],
+      "morning_05_11": 5,
+      "afternoon_11_17": 0,
+      "evening_17_23": 0,
+      "night_23_05": 0
+    },
+    {
+      "dataset": "v2",
+      "dt": "dt_675_2",
+      "top5": [
+        "2024-09-05 08:45:00",
+        "2024-08-08 08:45:00",
+        "2024-08-23 07:45:00",
+        "2024-08-27 07:45:00",
+        "2024-09-10 07:45:00"
+      ],
+      "morning_05_11": 5,
+      "afternoon_11_17": 0,
+      "evening_17_23": 0,
+      "night_23_05": 0
+    },
+    {
+      "dataset": "v2",
+      "dt": "dt_675_3",
+      "top5": [
+        "2024-09-01 08:45:00",
+        "2024-09-05 07:45:00",
+        "2024-08-13 07:00:00",
+        "2024-08-13 07:15:00",
+        "2024-09-05 07:30:00"
+      ],
+      "morning_05_11": 5,
+      "afternoon_11_17": 0,
+      "evening_17_23": 0,
+      "night_23_05": 0
+    },
+    {
+      "dataset": "v2",
+      "dt": "dt_692_1",
+      "top5": [
+        "2024-08-20 07:45:00",
+        "2024-08-14 06:30:00",
+        "2024-08-14 08:45:00",
+        "2024-08-13 06:15:00",
+        "2024-07-26 06:45:00"
+      ],
+      "morning_05_11": 5,
+      "afternoon_11_17": 0,
+      "evening_17_23": 0,
+      "night_23_05": 0
+    },
+    {
+      "dataset": "v1",
+      "dt": "dt_611_1",
+      "top5": [
+        "2024-07-08 20:15:00",
+        "2024-07-08 20:30:00",
+        "2024-07-08 20:00:00",
+        "2024-07-08 20:45:00",
+        "2024-07-08 21:00:00"
+      ],
+      "morning_05_11": 0,
+      "afternoon_11_17": 0,
+      "evening_17_23": 5,
+      "night_23_05": 0
+    },
+    {
+      "dataset": "v1",
+      "dt": "dt_634_1",
+      "top5": [
+        "2024-02-14 20:00:00",
+        "2024-02-14 19:45:00",
+        "2024-02-14 20:15:00",
+        "2024-02-14 20:30:00",
+        "2024-02-14 19:30:00"
+      ],
+      "morning_05_11": 0,
+      "afternoon_11_17": 0,
+      "evening_17_23": 5,
+      "night_23_05": 0
+    },
+    {
+      "dataset": "v1",
+      "dt": "dt_645_1",
+      "top5": [
+        "2024-06-26 21:45:00",
+        "2024-06-26 21:30:00",
+        "2024-06-26 21:15:00",
+        "2024-06-25 21:45:00",
+        "2024-06-26 22:00:00"
+      ],
+      "morning_05_11": 0,
+      "afternoon_11_17": 0,
+      "evening_17_23": 5,
+      "night_23_05": 0
+    },
+    {
+      "dataset": "v1",
+      "dt": "dt_646_1",
+      "top5": [
+        "2024-07-08 20:15:00",
+        "2024-07-08 20:30:00",
+        "2024-07-08 20:00:00",
+        "2024-07-08 20:45:00",
+        "2024-07-09 20:15:00"
+      ],
+      "morning_05_11": 0,
+      "afternoon_11_17": 0,
+      "evening_17_23": 5,
+      "night_23_05": 0
+    },
+    {
+      "dataset": "v1",
+      "dt": "dt_652_1",
+      "top5": [
+        "2024-08-01 08:45:00",
+        "2024-08-02 08:45:00",
+        "2024-07-30 08:45:00",
+        "2024-08-01 08:30:00",
+        "2024-07-30 21:00:00"
+      ],
+      "morning_05_11": 4,
+      "afternoon_11_17": 0,
+      "evening_17_23": 1,
+      "night_23_05": 0
+    },
+    {
+      "dataset": "v1",
+      "dt": "dt_670_1",
+      "top5": [
+        "2024-02-14 20:00:00",
+        "2024-02-14 20:15:00",
+        "2024-02-14 19:45:00",
+        "2024-02-14 20:30:00",
+        "2024-06-26 20:45:00"
+      ],
+      "morning_05_11": 0,
+      "afternoon_11_17": 0,
+      "evening_17_23": 5,
+      "night_23_05": 0
+    },
+    {
+      "dataset": "v1",
+      "dt": "dt_671_1",
+      "top5": [
+        "2024-02-14 20:00:00",
+        "2024-02-14 20:15:00",
+        "2024-07-08 20:15:00",
+        "2024-02-14 19:45:00",
+        "2024-07-09 20:15:00"
+      ],
+      "morning_05_11": 0,
+      "afternoon_11_17": 0,
+      "evening_17_23": 5,
+      "night_23_05": 0
+    },
+    {
+      "dataset": "v1",
+      "dt": "dt_671_2",
+      "top5": [
+        "2024-08-01 21:00:00",
+        "2024-07-30 21:00:00",
+        "2024-08-01 20:45:00",
+        "2024-07-31 21:00:00",
+        "2024-07-28 21:00:00"
+      ],
+      "morning_05_11": 0,
+      "afternoon_11_17": 0,
+      "evening_17_23": 5,
+      "night_23_05": 0
+    },
+    {
+      "dataset": "v1",
+      "dt": "dt_671_3",
+      "top5": [
+        "2024-07-08 21:15:00",
+        "2024-07-08 21:00:00",
+        "2024-07-08 21:30:00",
+        "2024-07-09 21:15:00",
+        "2024-07-09 21:00:00"
+      ],
+      "morning_05_11": 0,
+      "afternoon_11_17": 0,
+      "evening_17_23": 5,
+      "night_23_05": 0
+    },
+    {
+      "dataset": "v1",
+      "dt": "dt_675_1",
+      "top5": [
+        "2024-06-25 21:45:00",
+        "2024-02-14 19:45:00",
+        "2024-06-26 21:45:00",
+        "2024-02-14 20:00:00",
+        "2024-07-08 21:00:00"
+      ],
+      "morning_05_11": 0,
+      "afternoon_11_17": 0,
+      "evening_17_23": 5,
+      "night_23_05": 0
+    },
+    {
+      "dataset": "v1",
+      "dt": "dt_675_2",
+      "top5": [
+        "2024-02-14 19:45:00",
+        "2024-07-08 21:00:00",
+        "2024-02-14 20:00:00",
+        "2024-07-08 20:15:00",
+        "2024-07-08 20:45:00"
+      ],
+      "morning_05_11": 0,
+      "afternoon_11_17": 0,
+      "evening_17_23": 5,
+      "night_23_05": 0
+    },
+    {
+      "dataset": "v1",
+      "dt": "dt_675_3",
+      "top5": [
+        "2024-02-14 07:15:00",
+        "2024-02-14 08:00:00",
+        "2024-02-14 07:00:00",
+        "2024-02-14 08:15:00",
+        "2024-02-14 07:30:00"
+      ],
+      "morning_05_11": 5,
+      "afternoon_11_17": 0,
+      "evening_17_23": 0,
+      "night_23_05": 0
+    },
+    {
+      "dataset": "v1",
+      "dt": "dt_692_1",
+      "top5": [
+        "2024-02-14 07:15:00",
+        "2024-02-14 07:00:00",
+        "2024-02-14 06:45:00",
+        "2024-02-14 07:30:00",
+        "2024-08-18 07:00:00"
+      ],
+      "morning_05_11": 5,
+      "afternoon_11_17": 0,
+      "evening_17_23": 0,
+      "night_23_05": 0
+    }
+  ]
+}

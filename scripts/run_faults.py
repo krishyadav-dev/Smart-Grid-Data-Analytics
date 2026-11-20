@@ -61,7 +61,7 @@ def _json(o):
     return str(o)
 
 
-def network_checks(relay: F.RelaySettings) -> dict:
+def network_checks(relay: F.RelaySettings, cache=config.YEAR_CACHE_DIR) -> dict:
     net = build_network("B")
     pp.runpp_3ph(net)
     sn = F.build_sequence_network(net)
@@ -69,7 +69,7 @@ def network_checks(relay: F.RelaySettings) -> dict:
     c632 = F.check_3ph_632(net)
     cap = F.capacitor_check(net, c632)
     margins = F.relay_margins(net, sn, v_pre, relay)
-    res = F.head_residual_from_cache()
+    res = F.head_residual_from_cache(cache)
     slg50 = F.simulate_fault(net, sn, "652", "SLG", "a", 50.0, v_pre)
     t50, el50 = F.relay_operate(relay, float(slg50.i_head_fault_a.max()), slg50.i_head_residual_a)
     mag0 = {}
@@ -101,11 +101,16 @@ def network_checks(relay: F.RelaySettings) -> dict:
     }
 
 
-def run_events(relay: F.RelaySettings, events: pd.DataFrame, progress_every: int = 50):
-    pop = simulation.build_population()
+def run_events(relay: F.RelaySettings, events: pd.DataFrame, progress_every: int = 50,
+               cache=config.YEAR_CACHE_DIR, dataset: str = "v1"):
+    if dataset == "v2":
+        from src.data_source import simulation_v2
+        pop = simulation_v2.build_population_v2()
+    else:
+        pop = simulation.build_population()
     net = pop.net
     pp.runpp_3ph(net)
-    state = pd.read_parquet(config.YEAR_CACHE_DIR / "state.parquet", columns=["timestamp", "oltc_tap"])
+    state = pd.read_parquet(Path(cache) / "state.parquet", columns=["timestamp", "oltc_tap"])
     taps = dict(zip(pd.DatetimeIndex(state.timestamp), state.oltc_tap))
     f = pop.dt_loads(pd.Timestamp(f"{config.SIMULATION_YEAR}-01-01"))
     ev_rows, meter_rows, longest = [], [], None
@@ -200,19 +205,57 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--n-faults", type=int, default=200)
     ap.add_argument("--n-quiet", type=int, default=200)
+    ap.add_argument("--dataset", choices=["v1", "v2"], default="v1",
+                    help="v2: dataset v2 population (config/dataset_v2.yaml), Stage 5 step C")
+    ap.add_argument("--year-cache", default=str(config.YEAR_CACHE_DIR),
+                    help="year cache for the OLTC taps and the earth-fault residual check")
+    ap.add_argument("--relay-yaml", action="store_true",
+                    help="relay settings from config/relay.yaml (the v1 relay; dataset v2: relay unchanged, "
+                         "run sheet 1, user decision 2026-11-20) instead of 1.2 x the year cache's maximum")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     warnings.simplefilter("ignore", FutureWarning)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    relay = F.relay_settings(F.max_head_current_a())
-    checks = network_checks(relay)
+    i_max_year = F.max_head_current_a(args.year_cache)
+    if args.relay_yaml:
+        import yaml
+        r = yaml.safe_load(open(ROOT / "config" / "relay.yaml", encoding="utf-8"))
+        relay = F.RelaySettings(is_a=float(r["is_a"]), tms=float(r["tms"]), ef_is_a=float(r["ef_is_a"]),
+                                ef_tms=float(r["ef_tms"]), breaker_s=float(r["breaker_s"]))
+    else:
+        relay = F.relay_settings(i_max_year)
+    checks = network_checks(relay, args.year_cache)
+    # Pickup margin: the phase pickup must stay above the year's highest head load current
+    # (v1: 1.2 x by construction; asserted when the relay is fixed, dataset v2)
+    checks["pickup_margin"] = {"is_a": relay.is_a, "max_head_load_current_year_a": i_max_year,
+                               "is_over_max_load": relay.is_a / i_max_year,
+                               "ef_is_over_max_load": relay.ef_is_a / i_max_year,
+                               "passed": relay.is_a > i_max_year}
+    network_asserted = {
+        "hand_3ph_632_within_2pct": checks["hand_3ph_632"]["passed"],
+        "is_below_730a": checks["relay_margins"]["is_below_ampacity"],
+        "remote_margin_ge_1_5": checks["relay_margins"]["margin_ok"],
+        "ef_security_residual_lt_half_pickup": checks["head_residual_year"]["passed"],
+        "pickup_above_max_load_current": checks["pickup_margin"]["passed"],
+    }
+    if not all(network_asserted.values()):
+        summary = {"dataset": args.dataset, "relay": relay.__dict__, "checks": checks,
+                   "asserted": network_asserted, "passed": False,
+                   "stopped": "network checks failed before the event set was written"}
+        (out / "summary.json").write_text(json.dumps(summary, indent=2, default=_json), encoding="utf-8")
+        print(json.dumps(summary, indent=2, default=_json))
+        print("NETWORK CHECKS FAILED: stop (relay not re-set)", file=sys.stderr)
+        return 1
     net0 = build_network("B")
     events = F.make_event_set(net0, args.n_faults, args.n_quiet)
-    ev, mc, longest, t_run = run_events(relay, events)
+    ev, mc, longest, t_run = run_events(relay, events, cache=args.year_cache, dataset=args.dataset)
     ev.to_parquet(out / "fault_events.parquet", index=False)
     mc.to_parquet(out / "meter_classes.parquet", index=False)
-    summary = {"relay": relay.__dict__, "max_head_load_current_a": relay.is_a / F.IS_FACTOR,
+    summary = {"dataset": args.dataset, "year_cache": str(args.year_cache),
+               "relay_source": "config/relay.yaml" if args.relay_yaml else "1.2 x year cache maximum",
+               "max_head_load_current_year_cache_a": i_max_year,
+               "relay": relay.__dict__, "max_head_load_current_a": relay.is_a / F.IS_FACTOR,
                "breaker_s": F.BREAKER_S, "breaker_sensitivity_s": F.BREAKER_SENS_S,
                "checks": checks, "events": summarise(ev, mc, relay), "longest_burst": longest,
                "run_time_s": round(t_run, 1)}
@@ -221,6 +264,7 @@ def main(argv=None) -> int:
         "is_below_730a": checks["relay_margins"]["is_below_ampacity"],
         "remote_margin_ge_1_5": checks["relay_margins"]["margin_ok"],
         "ef_security_residual_lt_half_pickup": checks["head_residual_year"]["passed"],
+        "pickup_above_max_load_current": checks["pickup_margin"]["passed"],
         "classification_matches_simulated": summary["events"]["classification_matches"]["passed"],
         # CP4 follow-up: with arc resistance, 3PH/LL faults must all trip (X.0: stop if not)
         "no_3ph_ll_no_trip": summary["events"]["arc_faults_no_trip"] == 0,

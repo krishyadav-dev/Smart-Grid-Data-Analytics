@@ -1,0 +1,994 @@
+{
+  "steps": 35136,
+  "band": {
+    "asserted": [
+      0.9,
+      1.1
+    ],
+    "v_min_11kv_pu": 0.9729679819176668,
+    "v_max_11kv_pu": 1.0614116755162857,
+    "steps_out_of_band": 0,
+    "hours_out_of_band": 0.0,
+    "days_with_violation": 0,
+    "first_violation": null,
+    "passed": true
+  },
+  "dt_loading_limit": {
+    "limit_pu": 1.5,
+    "source": "IS 2026 (Part 7):2009 = IEC 60076-7:2005, Table 4, PDF p. 17 (printed p. 12), distribution transformers, normal cyclic loading",
+    "max_loading_pu": 1.702,
+    "phases_over_limit": [
+      "dt_652_1_a",
+      "dt_652_1_c"
+    ],
+    "passed": false
+  },
+  "dt_losses": {
+    "tolerance": 0.05,
+    "rows": [
+      {
+        "dt": "dt_634_1",
+        "rating_kva": 500,
+        "timestamp": "2024-08-23 07:30:00",
+        "K_phases": [
+          0.9851,
+          1.1192,
+          0.8732
+        ],
+        "K0": 0.062,
+        "K1": 0.9924,
+        "K2": 0.0802,
+        "v_hv2": 1.019,
+        "p0_w": 550.0,
+        "pk_w": 4200.0,
+        "is1180_p0_v2_w": 560.5,
+        "is1180_pk_k1_w": 4136.4,
+        "is1180_pk_k2_w": 27.0,
+        "is1180_pk_k0_w": 16.1,
+        "expected_kw": 4.74,
+        "model_kw": 4.7253,
+        "rel_error": -0.0031,
+        "passed": true
+      },
+      {
+        "dt": "dt_645_1",
+        "rating_kva": 250,
+        "timestamp": "2024-08-20 07:45:00",
+        "K_phases": [
+          0.9567,
+          1.0402,
+          0.8886
+        ],
+        "K0": 0.0467,
+        "K1": 0.9618,
+        "K2": 0.0413,
+        "v_hv2": 1.0298,
+        "p0_w": 350.0,
+        "pk_w": 2800.0,
+        "is1180_p0_v2_w": 360.4,
+        "is1180_pk_k1_w": 2590.1,
+        "is1180_pk_k2_w": 4.8,
+        "is1180_pk_k0_w": 6.1,
+        "expected_kw": 2.9614,
+        "model_kw": 2.9524,
+        "rel_error": -0.003,
+        "passed": true
+      },
+      {
+        "dt": "dt_646_1",
+        "rating_kva": 315,
+        "timestamp": "2024-08-07 06:30:00",
+        "K_phases": [
+          0.8531,
+          1.14,
+          0.8574
+        ],
+        "K0": 0.0948,
+        "K1": 0.9502,
+        "K2": 0.095,
+        "v_hv2": 1.0107,
+        "p0_w": 375.0,
+        "pk_w": 2900.0,
+        "is1180_p0_v2_w": 379.0,
+        "is1180_pk_k1_w": 2618.3,
+        "is1180_pk_k2_w": 26.2,
+        "is1180_pk_k0_w": 26.1,
+        "expected_kw": 3.0496,
+        "model_kw": 3.0414,
+        "rel_error": -0.0027,
+        "passed": true
+      },
+      {
+        "dt": "dt_652_1",
+        "rating_kva": 160,
+        "timestamp": "2024-08-23 07:30:00",
+        "K_phases": [
+          1.6042,
+          0.9269,
+          1.2821
+        ],
+        "K0": 0.196,
+        "K1": 1.2709,
+        "K2": 0.1964,
+        "v_hv2": 0.9743,
+        "p0_w": 293.33333333333326,
+        "pk_w": 1906.6666666666667,
+        "is1180_p0_v2_w": 285.8,
+        "is1180_pk_k1_w": 3079.5,
+        "is1180_pk_k2_w": 73.6,
+        "is1180_pk_k0_w": 73.3,
+        "expected_kw": 3.5122,
+        "model_kw": 3.5028,
+        "rel_error": -0.0027,
+        "passed": true
+      },
+      {
+        "dt": "dt_671_1",
+        "rating_kva": 500,
+        "timestamp": "2024-08-23 07:30:00",
+        "K_phases": [
+          1.2331,
+          0.9975,
+          0.9636
+        ],
+        "K0": 0.0911,
+        "K1": 1.0647,
+        "K2": 0.0793,
+        "v_hv2": 0.9821,
+        "p0_w": 550.0,
+        "pk_w": 4200.0,
+        "is1180_p0_v2_w": 540.1,
+        "is1180_pk_k1_w": 4760.7,
+        "is1180_pk_k2_w": 26.4,
+        "is1180_pk_k0_w": 34.9,
+        "expected_kw": 5.3621,
+        "model_kw": 5.3488,
+        "rel_error": -0.0025,
+        "passed": true
+      },
+      {
+        "dt": "dt_671_2",
+        "rating_kva": 500,
+        "timestamp": "2024-09-05 07:45:00",
+        "K_phases": [
+          0.9256,
+          1.0498,
+          0.935
+        ],
+        "K0": 0.0397,
+        "K1": 0.9701,
+        "K2": 0.041,
+        "v_hv2": 0.9926,
+        "p0_w": 550.0,
+        "pk_w": 4200.0,
+        "is1180_p0_v2_w": 545.9,
+        "is1180_pk_k1_w": 3952.6,
+        "is1180_pk_k2_w": 7.0,
+        "is1180_pk_k0_w": 6.6,
+        "expected_kw": 4.5123,
+        "model_kw": 4.5001,
+        "rel_error": -0.0027,
+        "passed": true
+      },
+      {
+        "dt": "dt_671_3",
+        "rating_kva": 500,
+        "timestamp": "2024-08-16 07:45:00",
+        "K_phases": [
+          0.8665,
+          1.074,
+          0.8779
+        ],
+        "K0": 0.0669,
+        "K1": 0.9395,
+        "K2": 0.0681,
+        "v_hv2": 0.997,
+        "p0_w": 550.0,
+        "pk_w": 4200.0,
+        "is1180_p0_v2_w": 548.4,
+        "is1180_pk_k1_w": 3706.9,
+        "is1180_pk_k2_w": 19.5,
+        "is1180_pk_k0_w": 18.8,
+        "expected_kw": 4.2936,
+        "model_kw": 4.2818,
+        "rel_error": -0.0027,
+        "passed": true
+      },
+      {
+        "dt": "dt_675_1",
+        "rating_kva": 630,
+        "timestamp": "2024-08-13 07:00:00",
+        "K_phases": [
+          0.8306,
+          0.2057,
+          0.5267
+        ],
+        "K0": 0.2161,
+        "K1": 0.5165,
+        "K2": 0.1519,
+        "v_hv2": 1.0085,
+        "p0_w": 715.0,
+        "pk_w": 5140.0,
+        "is1180_p0_v2_w": 721.1,
+        "is1180_pk_k1_w": 1371.3,
+        "is1180_pk_k2_w": 118.5,
+        "is1180_pk_k0_w": 240.1,
+        "expected_kw": 2.451,
+        "model_kw": 2.4424,
+        "rel_error": -0.0035,
+        "passed": true
+      },
+      {
+        "dt": "dt_675_2",
+        "rating_kva": 630,
+        "timestamp": "2024-08-08 08:45:00",
+        "K_phases": [
+          0.9189,
+          0.1254,
+          0.6659
+        ],
+        "K0": 0.2864,
+        "K1": 0.5649,
+        "K2": 0.1826,
+        "v_hv2": 1.0091,
+        "p0_w": 715.0,
+        "pk_w": 5140.0,
+        "is1180_p0_v2_w": 721.5,
+        "is1180_pk_k1_w": 1640.3,
+        "is1180_pk_k2_w": 171.4,
+        "is1180_pk_k0_w": 421.5,
+        "expected_kw": 2.9547,
+        "model_kw": 2.9452,
+        "rel_error": -0.0032,
+        "passed": true
+      },
+      {
+        "dt": "dt_675_3",
+        "rating_kva": 630,
+        "timestamp": "2024-09-01 08:45:00",
+        "K_phases": [
+          0.9423,
+          0.1582,
+          0.6179
+        ],
+        "K0": 0.2726,
+        "K1": 0.5681,
+        "K2": 0.1859,
+        "v_hv2": 1.0058,
+        "p0_w": 715.0,
+        "pk_w": 5140.0,
+        "is1180_p0_v2_w": 719.2,
+        "is1180_pk_k1_w": 1658.7,
+        "is1180_pk_k2_w": 177.6,
+        "is1180_pk_k0_w": 382.0,
+        "expected_kw": 2.9375,
+        "model_kw": 2.928,
+        "rel_error": -0.0032,
+        "passed": true
+      },
+      {
+        "dt": "dt_692_1",
+        "rating_kva": 250,
+        "timestamp": "2024-08-13 06:30:00",
+        "K_phases": [
+          0.9476,
+          1.0747,
+          0.9294
+        ],
+        "K0": 0.045,
+        "K1": 0.9839,
+        "K2": 0.0468,
+        "v_hv2": 0.9984,
+        "p0_w": 350.0,
+        "pk_w": 2800.0,
+        "is1180_p0_v2_w": 349.5,
+        "is1180_pk_k1_w": 2710.4,
+        "is1180_pk_k2_w": 6.1,
+        "is1180_pk_k0_w": 5.7,
+        "expected_kw": 3.0717,
+        "model_kw": 3.0616,
+        "rel_error": -0.0033,
+        "passed": true
+      },
+      {
+        "dt": "dt_611_1",
+        "rating_kva": 200,
+        "timestamp": "2024-09-05 07:45:00",
+        "K_phases": [
+          1.2711,
+          1.0374,
+          1.1918
+        ],
+        "K0": 0.0719,
+        "K1": 1.1666,
+        "K2": 0.0669,
+        "v_hv2": 0.988,
+        "p0_w": 286.6666666666665,
+        "pk_w": 2413.3333333333335,
+        "is1180_p0_v2_w": 283.2,
+        "is1180_pk_k1_w": 3284.7,
+        "is1180_pk_k2_w": 10.8,
+        "is1180_pk_k0_w": 12.5,
+        "expected_kw": 3.5912,
+        "model_kw": 3.5847,
+        "rel_error": -0.0018,
+        "passed": true
+      },
+      {
+        "dt": "dt_670_1",
+        "rating_kva": 500,
+        "timestamp": "2024-08-16 07:45:00",
+        "K_phases": [
+          0.1534,
+          0.5956,
+          0.787
+        ],
+        "K0": 0.1824,
+        "K1": 0.512,
+        "K2": 0.1929,
+        "v_hv2": 1.0218,
+        "p0_w": 550.0,
+        "pk_w": 4200.0,
+        "is1180_p0_v2_w": 562.0,
+        "is1180_pk_k1_w": 1100.8,
+        "is1180_pk_k2_w": 156.2,
+        "is1180_pk_k0_w": 139.7,
+        "expected_kw": 1.9587,
+        "model_kw": 1.952,
+        "rel_error": -0.0034,
+        "passed": true
+      }
+    ],
+    "max_abs_rel_error": 0.0035,
+    "passed": true
+  },
+  "target_095_105_steps_with_violation": 344,
+  "lv": {
+    "v_min_pu": 0.9201663847078787,
+    "v_max_pu": 1.0336159330368833
+  },
+  "losses_energy": {
+    "e_in_mwh": 12585.760042365913,
+    "fraction_total": 0.023591392742456373,
+    "fraction_sub": 0.0035650121831285932,
+    "fraction_lines": 0.011322221944141383,
+    "fraction_dt_noload": 0.004716494231951385,
+    "fraction_dt_load": 0.00398767868584953,
+    "sub_mwh": 44.86838788496752,
+    "lines_mwh": 142.49876853537313,
+    "dt_noload_mwh": 59.36066464454305,
+    "dt_load_mwh": 50.187967066159224,
+    "dt_noload_note": "P0 x mean(v_hv^2) per DT (estimate); dt_load = DT total - no-load"
+  },
+  "losses_at_peak": {
+    "timestamp": "2024-08-23 07:30:00",
+    "p_load_mw": 3.486308597527551,
+    "p_in_mw": 3.663008559864407,
+    "losses_mw": 0.1766999623368557,
+    "line_losses_mw": 0.09960546943500338,
+    "dt_losses_mw": 0.04105679566218593,
+    "dt_noload_mw": 0.006479449081541192,
+    "sub_losses_mw": 0.03603769676236879,
+    "fraction_total": 0.048239025229959216,
+    "fraction_mv": 0.0370305348678719
+  },
+  "vuf_max_11kv_pct_over_window": 1.8047801001419985,
+  "feeder_balance_max_abs_mw": 2.230746095396169e-08,
+  "oltc": {
+    "tap_min": 1.0,
+    "tap_max": 7.0,
+    "operations_per_day_mean": 9.688524590163935,
+    "operations_per_day_max": 23,
+    "hours_at_limit_per_day_mean": 0.0,
+    "hours_at_limit_per_day_max": 0.0,
+    "days_reaching_limit": 0,
+    "max_moves_per_step": 1
+  },
+  "dt_loading": [
+    {
+      "dt": "dt_634_1",
+      "bus": "634",
+      "rating_kva": 500,
+      "max_load_a_pu": 1.327,
+      "max_load_b_pu": 1.119,
+      "max_load_c_pu": 0.965,
+      "hours_over_1pu_a": 81.5,
+      "hours_over_1pu_b": 0.25,
+      "hours_over_1pu_c": 0.0,
+      "peak_step_load_a_pu": 0.985,
+      "peak_step_load_b_pu": 1.119,
+      "peak_step_load_c_pu": 0.873
+    },
+    {
+      "dt": "dt_645_1",
+      "bus": "645",
+      "rating_kva": 250,
+      "max_load_a_pu": 1.181,
+      "max_load_b_pu": 1.04,
+      "max_load_c_pu": 0.898,
+      "hours_over_1pu_a": 4.25,
+      "hours_over_1pu_b": 0.25,
+      "hours_over_1pu_c": 0.0,
+      "peak_step_load_a_pu": 0.963,
+      "peak_step_load_b_pu": 0.952,
+      "peak_step_load_c_pu": 0.65
+    },
+    {
+      "dt": "dt_646_1",
+      "bus": "646",
+      "rating_kva": 315,
+      "max_load_a_pu": 1.069,
+      "max_load_b_pu": 1.151,
+      "max_load_c_pu": 0.912,
+      "hours_over_1pu_a": 1.25,
+      "hours_over_1pu_b": 7.0,
+      "hours_over_1pu_c": 0.0,
+      "peak_step_load_a_pu": 0.986,
+      "peak_step_load_b_pu": 1.056,
+      "peak_step_load_c_pu": 0.634
+    },
+    {
+      "dt": "dt_652_1",
+      "bus": "652",
+      "rating_kva": 160,
+      "max_load_a_pu": 1.604,
+      "max_load_b_pu": 1.276,
+      "max_load_c_pu": 1.702,
+      "hours_over_1pu_a": 31.0,
+      "hours_over_1pu_b": 12.5,
+      "hours_over_1pu_c": 118.5,
+      "peak_step_load_a_pu": 1.604,
+      "peak_step_load_b_pu": 0.927,
+      "peak_step_load_c_pu": 1.282
+    },
+    {
+      "dt": "dt_671_1",
+      "bus": "671",
+      "rating_kva": 500,
+      "max_load_a_pu": 1.233,
+      "max_load_b_pu": 1.069,
+      "max_load_c_pu": 1.094,
+      "hours_over_1pu_a": 5.25,
+      "hours_over_1pu_b": 0.5,
+      "hours_over_1pu_c": 1.5,
+      "peak_step_load_a_pu": 1.233,
+      "peak_step_load_b_pu": 0.998,
+      "peak_step_load_c_pu": 0.964
+    },
+    {
+      "dt": "dt_671_2",
+      "bus": "671",
+      "rating_kva": 500,
+      "max_load_a_pu": 1.062,
+      "max_load_b_pu": 1.05,
+      "max_load_c_pu": 0.942,
+      "hours_over_1pu_a": 0.5,
+      "hours_over_1pu_b": 0.25,
+      "hours_over_1pu_c": 0.0,
+      "peak_step_load_a_pu": 0.962,
+      "peak_step_load_b_pu": 0.847,
+      "peak_step_load_c_pu": 0.814
+    },
+    {
+      "dt": "dt_671_3",
+      "bus": "671",
+      "rating_kva": 500,
+      "max_load_a_pu": 1.04,
+      "max_load_b_pu": 1.074,
+      "max_load_c_pu": 0.885,
+      "hours_over_1pu_a": 0.25,
+      "hours_over_1pu_b": 0.25,
+      "hours_over_1pu_c": 0.0,
+      "peak_step_load_a_pu": 0.892,
+      "peak_step_load_b_pu": 0.928,
+      "peak_step_load_c_pu": 0.746
+    },
+    {
+      "dt": "dt_675_1",
+      "bus": "675",
+      "rating_kva": 630,
+      "max_load_a_pu": 0.894,
+      "max_load_b_pu": 0.221,
+      "max_load_c_pu": 0.588,
+      "hours_over_1pu_a": 0.0,
+      "hours_over_1pu_b": 0.0,
+      "hours_over_1pu_c": 0.0,
+      "peak_step_load_a_pu": 0.881,
+      "peak_step_load_b_pu": 0.146,
+      "peak_step_load_c_pu": 0.412
+    },
+    {
+      "dt": "dt_675_2",
+      "bus": "675",
+      "rating_kva": 630,
+      "max_load_a_pu": 0.923,
+      "max_load_b_pu": 0.204,
+      "max_load_c_pu": 0.699,
+      "hours_over_1pu_a": 0.0,
+      "hours_over_1pu_b": 0.0,
+      "hours_over_1pu_c": 0.0,
+      "peak_step_load_a_pu": 0.863,
+      "peak_step_load_b_pu": 0.15,
+      "peak_step_load_c_pu": 0.488
+    },
+    {
+      "dt": "dt_675_3",
+      "bus": "675",
+      "rating_kva": 630,
+      "max_load_a_pu": 0.942,
+      "max_load_b_pu": 0.207,
+      "max_load_c_pu": 0.651,
+      "hours_over_1pu_a": 0.0,
+      "hours_over_1pu_b": 0.0,
+      "hours_over_1pu_c": 0.0,
+      "peak_step_load_a_pu": 0.853,
+      "peak_step_load_b_pu": 0.196,
+      "peak_step_load_c_pu": 0.569
+    },
+    {
+      "dt": "dt_692_1",
+      "bus": "692",
+      "rating_kva": 250,
+      "max_load_a_pu": 1.136,
+      "max_load_b_pu": 1.203,
+      "max_load_c_pu": 1.131,
+      "hours_over_1pu_a": 2.0,
+      "hours_over_1pu_b": 5.5,
+      "hours_over_1pu_c": 2.0,
+      "peak_step_load_a_pu": 0.896,
+      "peak_step_load_b_pu": 1.031,
+      "peak_step_load_c_pu": 0.852
+    },
+    {
+      "dt": "dt_611_1",
+      "bus": "611",
+      "rating_kva": 200,
+      "max_load_a_pu": 1.271,
+      "max_load_b_pu": 1.267,
+      "max_load_c_pu": 1.272,
+      "hours_over_1pu_a": 2.5,
+      "hours_over_1pu_b": 14.25,
+      "hours_over_1pu_c": 15.75,
+      "peak_step_load_a_pu": 0.942,
+      "peak_step_load_b_pu": 1.165,
+      "peak_step_load_c_pu": 0.989
+    },
+    {
+      "dt": "dt_670_1",
+      "bus": "670",
+      "rating_kva": 500,
+      "max_load_a_pu": 0.182,
+      "max_load_b_pu": 0.649,
+      "max_load_c_pu": 0.943,
+      "hours_over_1pu_a": 0.0,
+      "hours_over_1pu_b": 0.0,
+      "hours_over_1pu_c": 0.0,
+      "peak_step_load_a_pu": 0.099,
+      "peak_step_load_b_pu": 0.649,
+      "peak_step_load_c_pu": 0.739
+    }
+  ],
+  "passed": false,
+  "nominal_dt_table": [
+    {
+      "dt": "dt_634_1",
+      "bus": "634",
+      "S_bus_kva": 494.1,
+      "S_phase_max_kva": 194.2,
+      "k": 1,
+      "rating_kva": 500,
+      "vk_percent": 4.5,
+      "p0_w": 550.0,
+      "pk_w": 4200.0,
+      "nominal_S_share_pct": 98.8,
+      "nominal_load_a_pct": 119.5,
+      "nominal_load_b_pct": 90.3,
+      "nominal_load_c_pct": 90.0
+    },
+    {
+      "dt": "dt_645_1",
+      "bus": "645",
+      "S_bus_kva": 211.0,
+      "S_phase_max_kva": 70.3,
+      "k": 1,
+      "rating_kva": 250,
+      "vk_percent": 4.5,
+      "p0_w": 350.0,
+      "pk_w": 2800.0,
+      "nominal_S_share_pct": 84.4,
+      "nominal_load_a_pct": 85.9,
+      "nominal_load_b_pct": 84.7,
+      "nominal_load_c_pct": 84.5
+    },
+    {
+      "dt": "dt_646_1",
+      "bus": "646",
+      "S_bus_kva": 265.2,
+      "S_phase_max_kva": 88.4,
+      "k": 1,
+      "rating_kva": 315,
+      "vk_percent": 4.5,
+      "p0_w": 375.0,
+      "pk_w": 2900.0,
+      "nominal_S_share_pct": 84.2,
+      "nominal_load_a_pct": 85.4,
+      "nominal_load_b_pct": 84.2,
+      "nominal_load_c_pct": 84.0
+    },
+    {
+      "dt": "dt_652_1",
+      "bus": "652",
+      "S_bus_kva": 154.2,
+      "S_phase_max_kva": 51.4,
+      "k": 1,
+      "rating_kva": 160,
+      "vk_percent": 4.5,
+      "p0_w": 293.3,
+      "pk_w": 1906.7,
+      "nominal_S_share_pct": 96.4,
+      "nominal_load_a_pct": 101.0,
+      "nominal_load_b_pct": 99.0,
+      "nominal_load_c_pct": 98.6
+    },
+    {
+      "dt": "dt_671_1",
+      "bus": "671",
+      "S_bus_kva": 1330.3,
+      "S_phase_max_kva": 443.4,
+      "k": 3,
+      "rating_kva": 500,
+      "vk_percent": 4.5,
+      "p0_w": 550.0,
+      "pk_w": 4200.0,
+      "nominal_S_share_pct": 88.7,
+      "nominal_load_a_pct": 91.9,
+      "nominal_load_b_pct": 90.1,
+      "nominal_load_c_pct": 89.8
+    },
+    {
+      "dt": "dt_671_2",
+      "bus": "671",
+      "S_bus_kva": 1330.3,
+      "S_phase_max_kva": 443.4,
+      "k": 3,
+      "rating_kva": 500,
+      "vk_percent": 4.5,
+      "p0_w": 550.0,
+      "pk_w": 4200.0,
+      "nominal_S_share_pct": 88.7,
+      "nominal_load_a_pct": 91.9,
+      "nominal_load_b_pct": 90.1,
+      "nominal_load_c_pct": 89.8
+    },
+    {
+      "dt": "dt_671_3",
+      "bus": "671",
+      "S_bus_kva": 1330.3,
+      "S_phase_max_kva": 443.4,
+      "k": 3,
+      "rating_kva": 500,
+      "vk_percent": 4.5,
+      "p0_w": 550.0,
+      "pk_w": 4200.0,
+      "nominal_S_share_pct": 88.7,
+      "nominal_load_a_pct": 91.9,
+      "nominal_load_b_pct": 90.1,
+      "nominal_load_c_pct": 89.8
+    },
+    {
+      "dt": "dt_675_1",
+      "bus": "675",
+      "S_bus_kva": 961.3,
+      "S_phase_max_kva": 520.9,
+      "k": 3,
+      "rating_kva": 630,
+      "vk_percent": 4.5,
+      "p0_w": 715.0,
+      "pk_w": 5140.0,
+      "nominal_S_share_pct": 50.9,
+      "nominal_load_a_pct": 85.4,
+      "nominal_load_b_pct": 14.3,
+      "nominal_load_c_pct": 57.4
+    },
+    {
+      "dt": "dt_675_2",
+      "bus": "675",
+      "S_bus_kva": 961.3,
+      "S_phase_max_kva": 520.9,
+      "k": 3,
+      "rating_kva": 630,
+      "vk_percent": 4.5,
+      "p0_w": 715.0,
+      "pk_w": 5140.0,
+      "nominal_S_share_pct": 50.9,
+      "nominal_load_a_pct": 85.4,
+      "nominal_load_b_pct": 14.3,
+      "nominal_load_c_pct": 57.4
+    },
+    {
+      "dt": "dt_675_3",
+      "bus": "675",
+      "S_bus_kva": 961.3,
+      "S_phase_max_kva": 520.9,
+      "k": 3,
+      "rating_kva": 630,
+      "vk_percent": 4.5,
+      "p0_w": 715.0,
+      "pk_w": 5140.0,
+      "nominal_S_share_pct": 50.9,
+      "nominal_load_a_pct": 85.4,
+      "nominal_load_b_pct": 14.3,
+      "nominal_load_c_pct": 57.4
+    },
+    {
+      "dt": "dt_692_1",
+      "bus": "692",
+      "S_bus_kva": 227.4,
+      "S_phase_max_kva": 75.8,
+      "k": 1,
+      "rating_kva": 250,
+      "vk_percent": 4.5,
+      "p0_w": 350.0,
+      "pk_w": 2800.0,
+      "nominal_S_share_pct": 91.0,
+      "nominal_load_a_pct": 95.1,
+      "nominal_load_b_pct": 93.2,
+      "nominal_load_c_pct": 92.9
+    },
+    {
+      "dt": "dt_611_1",
+      "bus": "611",
+      "S_bus_kva": 187.9,
+      "S_phase_max_kva": 62.6,
+      "k": 1,
+      "rating_kva": 200,
+      "vk_percent": 4.5,
+      "p0_w": 286.7,
+      "pk_w": 2413.3,
+      "nominal_S_share_pct": 93.9,
+      "nominal_load_a_pct": 97.7,
+      "nominal_load_b_pct": 95.8,
+      "nominal_load_c_pct": 95.5
+    },
+    {
+      "dt": "dt_670_1",
+      "bus": "670",
+      "S_bus_kva": 231.2,
+      "S_phase_max_kva": 135.3,
+      "k": 1,
+      "rating_kva": 500,
+      "vk_percent": 4.5,
+      "p0_w": 550.0,
+      "pk_w": 4200.0,
+      "nominal_S_share_pct": 46.2,
+      "nominal_load_a_pct": 11.8,
+      "nominal_load_b_pct": 45.3,
+      "nominal_load_c_pct": 81.1
+    }
+  ],
+  "shape_validation": {
+    "i_daily_kwh": {
+      "emarc_median_by_region": {
+        "Pune": 3.2668,
+        "Pune city": 4.2832
+      },
+      "emarc_median_all": 4.138719617125,
+      "sgcc_eligible_median": 4.059999942779541
+    },
+    "ii_load_duration": {
+      "label": "Delhi system-level reference, not residential",
+      "feeder_peak_mw": 3.486308597527551,
+      "feeder_min_over_peak": 0.14817342883130905,
+      "sldc_min_over_peak": 0.16751386321626618,
+      "pct_time_above": [
+        {
+          "level_over_peak": 0.9935,
+          "sldc_pct": 0.0,
+          "feeder_pct": 0.0
+        },
+        {
+          "level_over_peak": 0.9242,
+          "sldc_pct": 0.2,
+          "feeder_pct": 0.02
+        },
+        {
+          "level_over_peak": 0.8549,
+          "sldc_pct": 1.78,
+          "feeder_pct": 0.26
+        },
+        {
+          "level_over_peak": 0.7856,
+          "sldc_pct": 5.06,
+          "feeder_pct": 1.11
+        },
+        {
+          "level_over_peak": 0.7163,
+          "sldc_pct": 11.26,
+          "feeder_pct": 3.02
+        },
+        {
+          "level_over_peak": 0.647,
+          "sldc_pct": 20.94,
+          "feeder_pct": 7.49
+        },
+        {
+          "level_over_peak": 0.5776,
+          "sldc_pct": 32.4,
+          "feeder_pct": 13.97
+        },
+        {
+          "level_over_peak": 0.5083,
+          "sldc_pct": 45.84,
+          "feeder_pct": 21.7
+        },
+        {
+          "level_over_peak": 0.439,
+          "sldc_pct": 61.7,
+          "feeder_pct": 33.45
+        },
+        {
+          "level_over_peak": 0.3697,
+          "sldc_pct": 80.82,
+          "feeder_pct": 53.46
+        },
+        {
+          "level_over_peak": 0.3004,
+          "sldc_pct": 88.88,
+          "feeder_pct": 73.43
+        },
+        {
+          "level_over_peak": 0.2311,
+          "sldc_pct": 94.86,
+          "feeder_pct": 88.35
+        },
+        {
+          "level_over_peak": 0.1617,
+          "sldc_pct": 100.0,
+          "feeder_pct": 99.72
+        }
+      ],
+      "max_abs_diff_pct_time": 28.963360655737702,
+      "mean_abs_diff_pct_time": 12.203752900666219
+    },
+    "iii_monthly_peak_time": {
+      "label": "Delhi system-level reference, not residential",
+      "months": [
+        {
+          "month": 4,
+          "feeder_peak_time": "06:45",
+          "feeder_peak_date": "2024-04-18",
+          "sldc_peak_time": "15:20"
+        },
+        {
+          "month": 5,
+          "feeder_peak_time": "23:15",
+          "feeder_peak_date": "2024-05-31",
+          "sldc_peak_time": "15:36"
+        },
+        {
+          "month": 6,
+          "feeder_peak_time": "23:45",
+          "feeder_peak_date": "2024-06-15",
+          "sldc_peak_time": "15:05"
+        },
+        {
+          "month": 7,
+          "feeder_peak_time": "08:30",
+          "feeder_peak_date": "2024-07-30",
+          "sldc_peak_time": "15:17"
+        },
+        {
+          "month": 8,
+          "feeder_peak_time": "07:30",
+          "feeder_peak_date": "2024-08-23",
+          "sldc_peak_time": "15:22"
+        },
+        {
+          "month": 9,
+          "feeder_peak_time": "07:45",
+          "feeder_peak_date": "2024-09-05",
+          "sldc_peak_time": "15:22"
+        },
+        {
+          "month": 10,
+          "feeder_peak_time": "06:45",
+          "feeder_peak_date": "2024-10-01",
+          "sldc_peak_time": "15:30"
+        },
+        {
+          "month": 11,
+          "feeder_peak_time": "06:45",
+          "feeder_peak_date": "2024-11-01",
+          "sldc_peak_time": "18:03"
+        },
+        {
+          "month": 12,
+          "feeder_peak_time": "08:00",
+          "feeder_peak_date": "2024-12-24",
+          "sldc_peak_time": "10:50"
+        },
+        {
+          "month": 1,
+          "feeder_peak_time": "09:00",
+          "feeder_peak_date": "2024-01-18",
+          "sldc_peak_time": "11:44"
+        },
+        {
+          "month": 2,
+          "feeder_peak_time": "08:45",
+          "feeder_peak_date": "2024-02-03",
+          "sldc_peak_time": "10:00"
+        },
+        {
+          "month": 3,
+          "feeder_peak_time": "07:45",
+          "feeder_peak_date": "2024-03-06",
+          "sldc_peak_time": "19:05"
+        }
+      ]
+    }
+  },
+  "vuf_design_peak": {
+    "before_x3_ieee_phasing": {
+      "phasing": "ieee",
+      "vuf_pct": {
+        "650": 0.2839,
+        "RG60": 0.2839,
+        "632": 0.4607,
+        "633": 0.4577,
+        "645": 0.1809,
+        "646": 0.1888,
+        "670": 0.6518,
+        "671": 1.0332,
+        "680": 1.0332,
+        "684": 1.1282,
+        "611": 1.1783,
+        "652": 1.3116,
+        "692": 1.0332,
+        "675": 1.1201
+      },
+      "max_pct": 1.311593967744699,
+      "limit_pct": 2.0,
+      "within_limit": true
+    },
+    "after_x3_phasing": {
+      "phasing": "x3",
+      "vuf_pct": {
+        "650": 0.6002,
+        "RG60": 0.6002,
+        "632": 0.9726,
+        "633": 0.9964,
+        "645": 0.9761,
+        "646": 0.9772,
+        "670": 1.0839,
+        "671": 1.3478,
+        "680": 1.3478,
+        "684": 1.35,
+        "611": 1.3512,
+        "652": 1.3526,
+        "692": 1.3478,
+        "675": 1.4423
+      },
+      "max_pct": 1.4423437471709866,
+      "limit_pct": 2.0,
+      "within_limit": true
+    }
+  },
+  "energy_identity": {
+    "head_true": 12540891.654480945,
+    "head_metered": 12497399.792584084,
+    "losses": 252047.4002460754,
+    "true": 12288844.434244145,
+    "reported": 12016464.998057704,
+    "billed": 12016550.816393998,
+    "theft": 190039.00763050857,
+    "offline": 82340.4285459514,
+    "tol": 1.6608931514259164,
+    "meter_error": -43577.680233154446,
+    "residual_kwh": -0.17999929445795715,
+    "split_residual_kwh": 9.980052709579468e-06,
+    "head_residual_kwh": -0.18000927480170503,
+    "passed": true
+  },
+  "passed_with_energy_identity": false
+}

@@ -151,7 +151,7 @@ class HouseholdSet:
     days: pd.DatetimeIndex         # simulated days
     profiles: np.ndarray           # (n_profiles, steps_per_day), each mean 1 (eMARC library)
     profile_id: np.ndarray         # int (n_hh, n_days): profile of each household on each day
-    emarc_row: np.ndarray          # (n_hh,) assigned eMARC household (library row)
+    emarc_row: np.ndarray          # (n_hh,) eMARC source: v1 = row of emarc.ShapeLibrary; dataset v2 = index into generator_v2.SourceLibrary.households (the 56-source pool)
     n_dt: int
     mostly_zero: np.ndarray = None  # bool (n_hh,): SGCC "mostly zero" consumer (sgcc.mostly_zero)
     info: dict = field(default_factory=dict)
