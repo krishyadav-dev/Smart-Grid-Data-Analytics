@@ -17,6 +17,14 @@ PowerShell::
 
     python scripts/reinject_theft.py --tag '""' --out results/year_2024_repro/
     python scripts/reinject_theft.py --tag inj2 --out results/year_2024_inj2/
+    python scripts/reinject_theft.py --dataset v2     # Stage 5.2 reproduction check
+
+``--dataset v2`` (Stage 5.2): rebuilds the v2 population from ``config/dataset_v2.yaml``
+(:func:`simulation_v2.build_population_v2`), checks it against the generated year by hash
+(household, source, DT, LV phase, thief, attack, onset), redraws the theft on the v2 streams
+(``theft.pick/v2``, ``theft.attack/v2``) into ``results/layer3_v2/ntl/reproduction/`` and requires
+the theft-dependent files to equal ``results/year_2024_v2/`` exactly
+(``results/layer3_v2/ntl/reproduction_check.json``).  Any mismatch is a stop (exit 1).
 """
 
 from __future__ import annotations
@@ -38,14 +46,56 @@ from src.data_source import simulation as S  # noqa: E402
 from src.data_source import theft_reinjection as T  # noqa: E402
 
 NTL_INJ2 = ROOT / "results" / "layer3" / "ntl_inj2"
+V2_CACHE = ROOT / "results" / "year_2024_v2"
+V2_NTL = ROOT / "results" / "layer3_v2" / "ntl"
+
+
+def main_v2(keep: bool) -> int:
+    from src.data_source import simulation_v2 as S2
+    t0 = time.perf_counter()
+    V2_NTL.mkdir(parents=True, exist_ok=True)
+    out = V2_NTL / "reproduction"
+    pop = S2.build_population_v2()
+    rec = {"dataset": "v2"}
+    try:
+        rec["population_reproduction"] = S2.check_reproduction(pop, V2_CACHE)
+    except ValueError as e:
+        rec["population_reproduction"] = {"equal": False, "error": str(e)[:2000]}
+    theft = T.redraw(pop, "v2")
+    T.write(pop, theft, out, None, "v2", v1_cache=V2_CACHE, write_ami=True, sweep=False)
+    files = [T._same_parquet(out / f, V2_CACHE / f) for f in T.THEFT_FILES]
+    for f in sorted((V2_CACHE / "ami").glob("ami_*.parquet")):
+        files.append(T._same_parquet(out / "ami" / f.name, f))
+    rec.update({"streams": list(T.stream_names("v2")), "files": files,
+                "all_equal": bool(all(r["frame_equal"] for r in files)),
+                "all_sha256_equal": bool(all(r["sha256_equal"] for r in files)),
+                "lambda_sweep": "not compared: the v2 year cache has no lambda_sweep/ (run_year_v2 does not write it)",
+                "out": str(out.relative_to(ROOT)), "elapsed_s": round(time.perf_counter() - t0, 1)})
+    rec["passed"] = bool(rec["all_equal"] and rec["population_reproduction"]["equal"])
+    (V2_NTL / "reproduction_check.json").write_text(json.dumps(rec, indent=2), encoding="utf-8")
+    print(json.dumps({k: v for k, v in rec.items() if k != "files"}, indent=2))
+    if not rec["passed"]:
+        print(json.dumps(rec["files"], indent=2), file=sys.stderr)
+        print("STOP: the rebuilt v2 population or theft files do not reproduce the generated year", file=sys.stderr)
+        return 1
+    if not keep:
+        shutil.rmtree(out)
+    return 0
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--tag", required=True, help='stream tag; "" (or \'""\') = the v1 streams')
+    ap.add_argument("--dataset", choices=["v1", "v2"], default="v1")
+    ap.add_argument("--tag", default=None, help='stream tag; "" (or \'""\') = the v1 streams (dataset v1 only)')
     ap.add_argument("--out", default=None)
     ap.add_argument("--keep", action="store_true", help="keep the reproduction files after the check")
     args = ap.parse_args(argv)
+    if args.dataset == "v2":
+        logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+        warnings.simplefilter("ignore", FutureWarning)
+        return main_v2(args.keep)
+    if args.tag is None:
+        ap.error("--tag is required for dataset v1")
     tag = "" if args.tag in ("", '""', "''") else args.tag
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     warnings.simplefilter("ignore", FutureWarning)

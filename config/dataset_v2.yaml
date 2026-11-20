@@ -126,6 +126,17 @@ offline:                             # V-b
   feeder_pool_stream: sgcc.feeder_pool
   detector_split_stream: sgcc.detector_split
   sweep: "balances only, 0.7, 2 and 5 % of household-days; episode parameters fixed here before the sweep runs (step E)"
+  sweep_parameters:                  # fixed 2026-11-20 before the sweep runs (Stage 5.2; run sheet §5.2) [our choice]
+    module: src/data_source/offline_sweep.py
+    episode_model: "per household and day, while online, an episode starts with probability p; length geometric on {1, 2, ...} with mean 3 days; an episode running past 2024-12-31 is cut there"
+    mean_episode_days: 3
+    start_probability_rule: "p = r / (3 (1 - r)): stationary offline share r"
+    replaces_sgcc_mask: true          # the synthetic mask replaces the primary SGCC mask [our choice]
+    stream: meters.offline_sweep      # re-created per rate (same draws at every rate) [our choice]
+    rates:
+      - {rate: 0.007, start_probability: 0.0023497818059751594}
+      - {rate: 0.02, start_probability: 0.006802721088435375}
+      - {rate: 0.05, start_probability: 0.01754385964912281}
 
 households:
   placement: "households.place_households (v1 rule), stream households.placement"

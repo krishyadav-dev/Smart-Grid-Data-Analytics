@@ -45,7 +45,8 @@ LABEL_COLUMNS = (
 # Layer 1 modules that read the true frame or rebuild the labelled population
 # (Stage 2 run sheet §0: scenario generators live in Layer 1 and write
 # metered-format inputs).  Engines read their outputs, never import them.
-LABEL_MODULES = ("simulation", "metering", "ntl_inputs", "households", "theft_reinjection")
+LABEL_MODULES = ("simulation", "metering", "ntl_inputs", "households", "theft_reinjection",
+                 "simulation_v2", "offline_sweep")        # Stage 5: the v2 population and the V-b sweep inputs
 
 # Stage 4 run sheet §0: the input directories added for injection 2.  Every
 # Parquet file an engine reads there must carry no label column; the label

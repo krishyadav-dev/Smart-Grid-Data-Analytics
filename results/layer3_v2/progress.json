@@ -187,13 +187,27 @@
       "test_half": "run once (results/layer3_v2/fault/summary.json, test_half_opened.json): recall 100/100, precision 100/100, 0/100 quiet windows alarm (v1 same); type 90/100 (v1 91), merged 100/100; LLG 15/25 (v1 17/25); zone 91/100 [0.838, 0.952] (v1 85/100), baseline 67/100 (v1 70); errors 9 upstream (v1 9 up, 5 down, 1 wrong branch); bus 58/74 (v1 56/74); 2024 stream 0 dip alarms, 0 unbalance alarms (v1 12 at the 675 DTs); IDMT phase element within 10 ms as v1",
       "addendum_g": "engine 100/100 before the breaker clears, flat 92/100; no-dip 11/11 vs flat 3/11 (as v1); rho margin: min head rho of the 11 no-dip test faults 2.327 (event 152) vs rho* 2.00, margin 0.327 (v1 1.768 vs 1.70, 0.068); quiet max 1.000"
     },
-    "pending_stop_5_3": "anticipated stop at 5.3: the aggregate persistence anchor (\u00a79 (a)) asks for the sum of the 56 cleaned eMARC sources per day, but no day has all 56 complete (maximum 54); definition to be asked when 5.3 is reached",
     "5_2_theft": {
       "switch": "ntl_inputs.build(dataset='v2') and reinject_theft.py --dataset v2 build from config/dataset_v2.yaml (simulation_v2.build_population_v2)",
       "reproduction": "population hash (household, source, DT, LV phase, thief, attack, onset) 4c56ead7...daefcd equal to the generated year; theft files (households, household_daily, labels, 12 AMI months) byte-identical; ntl_inputs: real gains reproduce the metered frame and household daily exactly",
       "injection_report": "results/layer3_v2/ntl/summary.json key injection: 497 thieves (h1 85, h2 79, h3 97, h4 82, h5 73, h6 81)",
       "offline_sweep_inputs": "rates 0.7/2/5 %: realised 0.710/1.998/5.041 %, mean episode 3.01/2.98/3.02 days; SGCC mask (0.653 %) reproduces household_daily exactly",
-      "ltech": "running (real, ideal)"
+      "ltech": "v2 real 196.58 MWh (lines 102.73, DTs 93.85; true 196.51); ideal 196.51 MWh (v1 346.02)",
+      "balance": "scored once (results/layer3_v2/ntl/summary.json key balance): A - L^_tech -38.46 MWh (0.37 % of head; v1 -58.09); annual bottom-up 171.90 MWh vs true h1-h4 169.78 (v1 inj2 283.04 vs 275.74); Jul-Dec feeder-day bias/MAE +5.21/9.20 kWh (v1 +21.38/23.96); DT-day +0.40/7.89 (v1 +1.64/11.86); E^_offline 67.55 vs 67.85 MWh (v1 95.45 vs 99.29); g^ 1.00368",
+      "offline_sweep": "balances done (results/layer3_v2/ntl/offline_sweep/summary.json): E^_offline year 2 % 201.96 vs 201.70 MWh, 5 % 509.91 vs 510.17 MWh",
+      "jokar_grid": "running: 24 samples (static, update) on 342 tuning households (whole source groups), then 96 static",
+      "status": "E1 committed (this commit): switches, reproduction, inputs, L^_tech, balances, offline sweep; full suite 597 passed"
+    },
+    "decisions_2026_11_21": {
+      "label": "user decisions 2026-11-21, approved before the persistence anchor or any thermal step runs",
+      "1_anchor_A_prime": "definition A' replaces A/B/C: per consecutive-day pair, the households complete on both days; each household's daily energy and 96-block profile divided by its own mean over its complete days; averaged over those households per day of the pair; (i) Pearson r of the paired daily means across pairs, (ii) mean correlation of the paired average profiles; households per pair (min, median) and number of pairs; identical computation on the 56 simulated households (lowest household id per source); descriptive, no pass rule; computed and committed before the LSTM selection; resolves the anticipated 5.3 stop",
+      "2_accepted": "P2 regenerated on the v2 year (same generator and stream; its representative week differs from v1's by its own median rule); sweep episodes replace the SGCC mask in the sweep only; the primary 5.2 run uses the SGCC masks (results/year_2024_v2/household_daily.parquet, offline share 0.653 %)",
+      "3_source_group_draw": "the >= 30 online January-April day eligibility is v1's tuning-sample rule (scripts/run_layer3_ntl.py:259-261, Stage 2; N.MIN_TRAIN_DAYS = 30 at src/analytics/ntl_engine.py:410, itself [our choice] in v1); skipping a whole source when any of its households falls below it, and taking whole groups until at least 300 households (342 drawn), are [our choice] (listed as deviations)",
+      "4_temperature_input": "standardised by the mean and SD of each training round's own training samples (training data only), replacing (T - 25) / 10; test updated"
+    },
+    "5_3_thermal": {
+      "persistence_anchor": "A' computed (results/layer3_v2/thermal/persistence_anchor.json): real eMARC 56 sources lag-1 r of paired daily means 0.968, mean consecutive-day profile corr 0.673, 787 pairs, households per pair min 2 median 42; simulated (lowest id per source) 0.965 and 0.689, 365 pairs, 56 households each; DT level (checkpoint_v) median 0.981, feeder 0.984; household V3 0.633 (eMARC 0.805). To be committed in F1 before the LSTM selection",
+      "temperature_input": "standardised per training round on its own training samples (forecast.temperature_stats), user decision 2026-11-21"
     }
   }
 }

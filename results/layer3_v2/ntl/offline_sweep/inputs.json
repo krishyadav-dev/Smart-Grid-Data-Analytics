@@ -1,0 +1,56 @@
+{
+  "population_reproduction": {
+    "columns": [
+      "household",
+      "source",
+      "dt",
+      "lv_phase",
+      "thief",
+      "attack",
+      "onset"
+    ],
+    "rebuilt": {
+      "sha256": "4c56ead7b9a7a6a7f86b8ae2be194149d6680f0b4a8d50aca3651ec0eddaefcd",
+      "households": 5824,
+      "thieves": 497
+    },
+    "generated_year": {
+      "sha256": "4c56ead7b9a7a6a7f86b8ae2be194149d6680f0b4a8d50aca3651ec0eddaefcd",
+      "households": 5824,
+      "thieves": 497
+    },
+    "equal": true
+  },
+  "sgcc_mask_reproduces_household_daily_exactly": true,
+  "sgcc_mask_offline_share": 0.006532231429772413,
+  "rates": {
+    "rate_0p7pct": {
+      "rate": 0.007,
+      "start_probability": 0.0023497818059751594,
+      "offline_share": 0.007099415270521828,
+      "episodes": 5033,
+      "mean_episode_days": 3.0067554142658452,
+      "households_with_offline_days": 3368,
+      "dir": "results/layer3_v2/ntl/offline_sweep/rate_0p7pct"
+    },
+    "rate_2pct": {
+      "rate": 0.02,
+      "start_probability": 0.006802721088435375,
+      "offline_share": 0.019975755119197743,
+      "episodes": 14270,
+      "mean_episode_days": 2.9838822704975474,
+      "households_with_offline_days": 5340,
+      "dir": "results/layer3_v2/ntl/offline_sweep/rate_2pct"
+    },
+    "rate_5pct": {
+      "rate": 0.05,
+      "start_probability": 0.01754385964912281,
+      "offline_share": 0.05041227556596409,
+      "episodes": 35574,
+      "mean_episode_days": 3.0206892674425143,
+      "households_with_offline_days": 5812,
+      "dir": "results/layer3_v2/ntl/offline_sweep/rate_5pct"
+    }
+  },
+  "elapsed_s": 94.7
+}

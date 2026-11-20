@@ -136,6 +136,49 @@ def build_population_v2(start="2024-01-01", end="2024-12-31 23:45", net=None, ma
     return pop
 
 
+FINGERPRINT_COLUMNS = ("household", "source", "dt", "lv_phase", "thief", "attack", "onset")
+
+
+def _fingerprint(t: pd.DataFrame) -> str:
+    import hashlib
+    t = t[list(FINGERPRINT_COLUMNS)].astype(str).reset_index(drop=True)
+    return hashlib.sha256(t.to_csv(index=False, lineterminator="\n").encode("utf-8")).hexdigest()
+
+
+def population_fingerprint(pop: S.Population) -> dict:
+    """Stage 5.2 reproduction check: sha256 over (household, source, DT, LV phase, thief,
+    attack, onset) of a rebuilt v2 population."""
+    hh, th = pop.hh, pop.theft
+    onset = np.where(th.onset_day >= 0, hh.days[np.maximum(th.onset_day, 0)].strftime("%Y-%m-%d"), "")
+    t = pd.DataFrame({"household": hh.hh_id, "source": pop.sources, "dt": hh.dt,
+                      "lv_phase": np.array(list("abc"))[hh.phase], "thief": th.thief, "attack": th.attack,
+                      "onset": onset})
+    return {"sha256": _fingerprint(t), "households": int(len(t)), "thieves": int(th.thief.sum())}
+
+
+def cached_fingerprint(cache=YEAR_DIR) -> dict:
+    """The same fingerprint from the generated year's files (households.parquet and the
+    source of each household in selection_v2.parquet)."""
+    from pathlib import Path
+    cache = Path(cache)
+    h = pd.read_parquet(cache / "households.parquet", columns=["household", "dt", "lv_phase", "thief", "attack",
+                                                              "onset"])
+    sel = pd.read_parquet(cache / SELECTION_FILE, columns=["household", "source"]).drop_duplicates("household")
+    t = h.merge(sel, on="household", how="left", validate="one_to_one", sort=False)
+    if t.source.isna().any():
+        raise ValueError("a household has no source in selection_v2.parquet")
+    return {"sha256": _fingerprint(t), "households": int(len(t)), "thieves": int(t.thief.sum())}
+
+
+def check_reproduction(pop: S.Population, cache=YEAR_DIR) -> dict:
+    """Rebuilt population vs the generated year (hash); raises on a mismatch (a stop)."""
+    a, b = population_fingerprint(pop), cached_fingerprint(cache)
+    rec = {"columns": list(FINGERPRINT_COLUMNS), "rebuilt": a, "generated_year": b, "equal": a == b}
+    if not rec["equal"]:
+        raise ValueError(f"STOP: rebuilt v2 population differs from the generated year: {rec}")
+    return rec
+
+
 def selection_table(pop: S.Population) -> pd.DataFrame:
     """One row per household and 2024 day: household, source, date, selected source date,
     by_continuation, calibration factor (the load's provenance; evaluation and validation)."""

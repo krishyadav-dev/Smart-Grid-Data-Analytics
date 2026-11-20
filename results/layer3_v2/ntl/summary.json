@@ -1,0 +1,1602 @@
+{
+  "injection": {
+    "label": "the v2 theft draw (theft.pick/v2, theft.attack/v2) on the v2 population (5,824 households)",
+    "summary": {
+      "streams": [
+        "theft.pick/v2",
+        "theft.attack/v2"
+      ],
+      "households": 5824,
+      "thieves": 497,
+      "thieves_per_attack": {
+        "h1": 85,
+        "h2": 79,
+        "h3": 97,
+        "h4": 82,
+        "h5": 73,
+        "h6": 81
+      },
+      "energy_theft_h1_h4": 343,
+      "tariff_shift_h5_h6": 154,
+      "onsets_by_month": {
+        "1": 38,
+        "2": 40,
+        "3": 39,
+        "4": 39,
+        "5": 55,
+        "6": 46,
+        "7": 32,
+        "8": 44,
+        "9": 32,
+        "10": 50,
+        "11": 34,
+        "12": 48
+      },
+      "onsets_by_month_and_attack": {
+        "h1": {
+          "1": 5,
+          "2": 7,
+          "3": 4,
+          "4": 4,
+          "5": 12,
+          "6": 10,
+          "7": 4,
+          "8": 11,
+          "9": 6,
+          "10": 7,
+          "11": 3,
+          "12": 12
+        },
+        "h2": {
+          "1": 4,
+          "2": 7,
+          "3": 8,
+          "4": 7,
+          "5": 9,
+          "6": 6,
+          "7": 4,
+          "8": 6,
+          "9": 2,
+          "10": 10,
+          "11": 7,
+          "12": 9
+        },
+        "h3": {
+          "1": 9,
+          "2": 9,
+          "3": 8,
+          "4": 12,
+          "5": 10,
+          "6": 6,
+          "7": 7,
+          "8": 8,
+          "9": 3,
+          "10": 8,
+          "11": 9,
+          "12": 8
+        },
+        "h4": {
+          "1": 9,
+          "2": 6,
+          "3": 7,
+          "4": 5,
+          "5": 8,
+          "6": 8,
+          "7": 3,
+          "8": 9,
+          "9": 8,
+          "10": 10,
+          "11": 3,
+          "12": 6
+        },
+        "h5": {
+          "1": 4,
+          "2": 6,
+          "3": 7,
+          "4": 5,
+          "5": 8,
+          "6": 7,
+          "7": 4,
+          "8": 4,
+          "9": 7,
+          "10": 10,
+          "11": 5,
+          "12": 6
+        },
+        "h6": {
+          "1": 7,
+          "2": 5,
+          "3": 5,
+          "4": 6,
+          "5": 8,
+          "6": 9,
+          "7": 10,
+          "8": 6,
+          "9": 6,
+          "10": 5,
+          "11": 7,
+          "12": 7
+        }
+      },
+      "dt_days_with_energy_theft_active": {
+        "jan_jun": {
+          "k": 2133,
+          "n": 2366,
+          "p": 0.9015215553677092,
+          "lo": 0.888856516288922,
+          "hi": 0.9128848321623838
+        },
+        "jul_dec": {
+          "k": 2392,
+          "n": 2392,
+          "p": 1.0,
+          "lo": 0.9983965550977993,
+          "hi": 1.0
+        },
+        "year": {
+          "k": 4525,
+          "n": 4758,
+          "p": 0.9510298444724674,
+          "lo": 0.9445255973136528,
+          "hi": 0.9568063579534019
+        }
+      }
+    },
+    "reproduction_check": {
+      "passed": true,
+      "all_equal": true,
+      "all_sha256_equal": true,
+      "streams": [
+        "theft.pick/v2",
+        "theft.attack/v2"
+      ],
+      "population_hash": "4c56ead7b9a7a6a7f86b8ae2be194149d6680f0b4a8d50aca3651ec0eddaefcd",
+      "files_compared": [
+        "households.parquet",
+        "household_daily.parquet",
+        "household_daily_labels.parquet",
+        "ami_2024-01.parquet",
+        "ami_2024-02.parquet",
+        "ami_2024-03.parquet",
+        "ami_2024-04.parquet",
+        "ami_2024-05.parquet",
+        "ami_2024-06.parquet",
+        "ami_2024-07.parquet",
+        "ami_2024-08.parquet",
+        "ami_2024-09.parquet",
+        "ami_2024-10.parquet",
+        "ami_2024-11.parquet",
+        "ami_2024-12.parquet"
+      ]
+    },
+    "ntl_inputs_checks": {
+      "population_reproduction_equal": true,
+      "real_gains_reproduce_meter_frame_metered_exactly": true,
+      "real_gains_reproduce_household_daily_exactly": true,
+      "lambda_true_zero_matches_metered_frame_max_abs_kwh": 1.4210854715202004e-14
+    },
+    "energy_identity": {
+      "jul_dec_test": {
+        "window": [
+          "2024-07-01",
+          "2024-12-31"
+        ],
+        "steps": 17664,
+        "household_days": 1071616,
+        "head_metered_kwh": 5566193.7318747835,
+        "billed_kwh": 5312970.831996201,
+        "losses_kwh": 106978.63239375899,
+        "theft_kwh": 125552.8862285943,
+        "offline_kwh": 40126.19553714605,
+        "meter_error_kwh": -19434.715908617713,
+        "residual_kwh": -0.09837229870026931,
+        "tolerance_kwh": 0.7643288521679055,
+        "closes": true
+      },
+      "year": {
+        "window": [
+          "2024-01-01",
+          "2024-12-31"
+        ],
+        "steps": 35136,
+        "household_days": 2131584,
+        "head_metered_kwh": 10453369.812069342,
+        "billed_kwh": 10055800.16881559,
+        "losses_kwh": 196513.18723894993,
+        "theft_kwh": 169777.55877752078,
+        "offline_kwh": 67850.74135684384,
+        "meter_error_kwh": -36571.6491859965,
+        "residual_kwh": -0.1949335669633001,
+        "tolerance_kwh": 1.4483012658185768,
+        "closes": true
+      }
+    },
+    "elapsed_s": {
+      "reproduction_run": 127.9,
+      "inputs_run": 78.5,
+      "report": 2.1
+    }
+  },
+  "balance": {
+    "dataset": "v2",
+    "label": "balance engine on the v2 theft draw (dataset v2) (h1-h4 truth); test window Jul-Dec, Jan-Jun alongside; primary feeder estimate = bottom-up sum_DT (B_DT - E^_offline,DT) at lambda_assumed = 0 (A2), primary E^_offline = neighbour ratio (A3); fixed before any injection-2 result",
+    "energy_identity_test_window": {
+      "window": [
+        "2024-07-01",
+        "2024-12-31"
+      ],
+      "steps": 17664,
+      "household_days": 1071616,
+      "head_metered_kwh": 5566193.7318747835,
+      "billed_kwh": 5312970.831996201,
+      "losses_kwh": 106978.63239375899,
+      "theft_kwh": 125552.8862285943,
+      "offline_kwh": 40126.19553714605,
+      "meter_error_kwh": -19434.715908617713,
+      "residual_kwh": -0.09837229870026931,
+      "tolerance_kwh": 0.7643288521679055,
+      "closes": true
+    },
+    "a_minus_ltech_check_vs_v1": {
+      "a_minus_ltech_2024_mwh": -38.45917370813938,
+      "v1_mwh_for_reference": -58.089,
+      "share_of_head": -0.003679117298972323,
+      "equal": true,
+      "note": "v2: own frames and L^_tech; the v1 equality check does not apply (only the 1 % stop)"
+    },
+    "a1_head_gain": {
+      "window": [
+        "2024-01-01",
+        "2024-06-30"
+      ],
+      "window_note": "[our choice of window]",
+      "g_hat": 1.0036778342082298,
+      "true_head_gain": 0.9965319960418189,
+      "one_over_true_head_gain": 1.0034800728646505,
+      "g_hat_times_true_gain_minus_1": 0.00019707550645686744,
+      "note": "remainder = DT meters' class-0.5S errors (not correctable without a reference)",
+      "a_minus_ltech_daily": {
+        "year": {
+          "days": 366,
+          "head_mwh": 10453.369812069343,
+          "before": {
+            "mean": -105.07970958508028,
+            "mae": 105.07970958508028,
+            "min": -179.72495149791735,
+            "max": -67.08704431686539,
+            "sum_mwh": -38.45917370813938
+          },
+          "after_correction": {
+            "mean": -0.036646508290899826,
+            "mae": 0.47872024982760264,
+            "min": -2.4003140578404327,
+            "max": 1.3557486957431024,
+            "sum_mwh": -0.013412622034469336
+          },
+          "before_share_of_head": -0.003679117298972323
+        },
+        "jul_dec_test": {
+          "days": 184,
+          "head_mwh": 5566.193731874784,
+          "before": {
+            "mean": -111.33125184107172,
+            "mae": 111.33125184107172,
+            "min": -147.35063380770282,
+            "max": -72.80350799655173,
+            "sum_mwh": -20.484950338757198
+          },
+          "after_correction": {
+            "mean": -0.07289468496772361,
+            "mae": 0.5348006044937302,
+            "min": -1.8322708972178816,
+            "max": 1.3557486957431024,
+            "sum_mwh": -0.013412622034061144
+          },
+          "before_share_of_head": -0.0036802438660103074
+        },
+        "jan_jun_reference": {
+          "days": 182,
+          "head_mwh": 4887.176080194559,
+          "before": {
+            "mean": -98.7594690625395,
+            "mae": 98.7594690625395,
+            "min": -179.72495149791735,
+            "max": -67.08704431686539,
+            "sum_mwh": -17.974223369382187
+          },
+          "after_correction": {
+            "mean": -2.242816433183859e-12,
+            "mae": 0.4220236275277813,
+            "min": -2.4003140578404327,
+            "max": 1.2339352113913264,
+            "sum_mwh": -4.0819259083946236e-13
+          },
+          "before_share_of_head": -0.0036778342082298436
+        }
+      }
+    },
+    "ltech_vs_true_losses": {
+      "year": {
+        "ltech_mwh": 196.58474497234857,
+        "ltech_lines_mwh": 102.73370025322991,
+        "ltech_dts_mwh": 93.85104471911863,
+        "true_mwh": 196.51318723894994,
+        "true_lines_mwh": 102.65786576831128,
+        "true_dts_mwh": 93.85532147063867
+      },
+      "jul_dec_test": {
+        "ltech_mwh": 107.02086125087966,
+        "ltech_lines_mwh": 57.60164877055292,
+        "ltech_dts_mwh": 49.419212480326735,
+        "true_mwh": 106.97863239375899,
+        "true_lines_mwh": 57.557026472408836,
+        "true_dts_mwh": 49.42160592135016
+      },
+      "jan_jun_reference": {
+        "ltech_mwh": 89.56388372146888,
+        "ltech_lines_mwh": 45.13205148267698,
+        "ltech_dts_mwh": 44.4318322387919,
+        "true_mwh": 89.53455484519095,
+        "true_lines_mwh": 45.10083929590243,
+        "true_dts_mwh": 44.433715549288515
+      }
+    },
+    "feeder": {
+      "jul_dec_test": {
+        "bottom_up_primary": {
+          "n": 184,
+          "bias_kwh": 5.209008443965377,
+          "mae_kwh": 9.20089676193117,
+          "corr": 0.9898392491685116,
+          "mean_truth_kwh": 682.3526425337676,
+          "mean_estimate_kwh": 687.561650977733
+        },
+        "head_netted_raw": {
+          "n": 184,
+          "bias_kwh": -106.12224339710676,
+          "mae_kwh": 106.12224339710676,
+          "corr": 0.9430127894289257,
+          "mean_truth_kwh": 682.3526425337676,
+          "mean_estimate_kwh": 576.2303991366609
+        },
+        "head_netted_corrected": {
+          "n": 184,
+          "bias_kwh": 5.136113758997235,
+          "mae_kwh": 9.16653189911015,
+          "corr": 0.9897843166665042,
+          "mean_truth_kwh": 682.3526425337676,
+          "mean_estimate_kwh": 687.4887562927648
+        },
+        "un_netted_C": {
+          "n": 184,
+          "bias_kwh": 693.8587698498413,
+          "mae_kwh": 693.8587698498413,
+          "corr": 0.342859883630373,
+          "mean_truth_kwh": 682.3526425337676,
+          "mean_estimate_kwh": 1376.211412383609
+        },
+        "ideal_bottom_up": {
+          "n": 184,
+          "bias_kwh": -0.2494222946482459,
+          "mae_kwh": 7.669735315582841,
+          "corr": 0.9892573438118816,
+          "mean_truth_kwh": 682.3526425337676,
+          "mean_estimate_kwh": 682.1032202391194
+        },
+        "ideal_head_netted": {
+          "n": 184,
+          "bias_kwh": -0.24965861861129213,
+          "mae_kwh": 7.669762147071639,
+          "corr": 0.9892573528359679,
+          "mean_truth_kwh": 682.3526425337676,
+          "mean_estimate_kwh": 682.1029839151563
+        }
+      },
+      "jan_jun_reference": {
+        "bottom_up_primary": {
+          "n": 182,
+          "bias_kwh": 6.377156234455908,
+          "mae_kwh": 8.832230709887678,
+          "corr": 0.9981341520107185,
+          "mean_truth_kwh": 242.99270630037358,
+          "mean_estimate_kwh": 249.36986253482954
+        },
+        "head_netted_raw": {
+          "n": 182,
+          "bias_kwh": -92.3823128280838,
+          "mae_kwh": 92.3823128280838,
+          "corr": 0.9967167374559234,
+          "mean_truth_kwh": 242.99270630037358,
+          "mean_estimate_kwh": 150.6103934722898
+        },
+        "head_netted_corrected": {
+          "n": 182,
+          "bias_kwh": 6.377156234453444,
+          "mae_kwh": 8.768785256135075,
+          "corr": 0.9981690487607934,
+          "mean_truth_kwh": 242.99270630037358,
+          "mean_estimate_kwh": 249.369862534827
+        },
+        "un_netted_C": {
+          "n": 182,
+          "bias_kwh": 550.1212682884517,
+          "mae_kwh": 550.1212682884517,
+          "corr": 0.8638860707299675,
+          "mean_truth_kwh": 242.99270630037358,
+          "mean_estimate_kwh": 793.1139745888253
+        },
+        "ideal_bottom_up": {
+          "n": 182,
+          "bias_kwh": 1.9287689036295617,
+          "mae_kwh": 7.759403485177343,
+          "corr": 0.9981542236005021,
+          "mean_truth_kwh": 242.99270630037358,
+          "mean_estimate_kwh": 244.92147520400314
+        },
+        "ideal_head_netted": {
+          "n": 182,
+          "bias_kwh": 1.928518993957002,
+          "mae_kwh": 7.75941472467742,
+          "corr": 0.9981542256933377,
+          "mean_truth_kwh": 242.99270630037358,
+          "mean_estimate_kwh": 244.92122529433055
+        }
+      }
+    },
+    "annual_mwh": {
+      "year": {
+        "bottom_up_primary": 171.8966587612418,
+        "head_netted_raw": 133.43748505310234,
+        "head_netted_corrected": 171.88324613920727,
+        "un_netted_C": 397.5696432537502,
+        "ideal_bottom_up": 170.08270101112655,
+        "ideal_head_netted": 170.08261204395694,
+        "true_energy_theft_h1_h4": 169.77755877288124
+      },
+      "jul_dec_test": {
+        "bottom_up_primary": 126.51134377990287,
+        "head_netted_raw": 106.02639344114561,
+        "head_netted_corrected": 126.49793115786873,
+        "un_netted_C": 253.22289987858406,
+        "ideal_bottom_up": 125.50699252399797,
+        "ideal_head_netted": 125.50694904038876,
+        "true_energy_theft_h1_h4": 125.55288622621325
+      },
+      "jan_jun_reference": {
+        "bottom_up_primary": 45.38531498133897,
+        "head_netted_raw": 27.411091611956742,
+        "head_netted_corrected": 45.38531498133852,
+        "un_netted_C": 144.3467433751662,
+        "ideal_bottom_up": 44.57570848712857,
+        "ideal_head_netted": 44.57566300356816,
+        "true_energy_theft_h1_h4": 44.224672546667996
+      }
+    },
+    "dt": {
+      "jul_dec_test": {
+        "netted_lambda_0": {
+          "all_dt_days": {
+            "n": 2392,
+            "bias_kwh": 0.4006929572281059,
+            "mae_kwh": 7.885425947652038,
+            "corr": 0.9449555645594829,
+            "mean_truth_kwh": 52.48866481028982,
+            "mean_estimate_kwh": 52.88935776751792
+          },
+          "fully_online_dt_days": {
+            "n": 604,
+            "bias_kwh": -0.31166157523959487,
+            "mae_kwh": 6.628871497397941,
+            "corr": 0.9578394569265102,
+            "mean_truth_kwh": 48.48963589481126,
+            "mean_estimate_kwh": 48.17797431957165
+          }
+        },
+        "un_netted_B": {
+          "all_dt_days": {
+            "n": 2392,
+            "bias_kwh": 17.19653124592325,
+            "mae_kwh": 20.09960046128689,
+            "corr": 0.5795047009967758,
+            "mean_truth_kwh": 52.48866481028982,
+            "mean_estimate_kwh": 69.68519605621306
+          },
+          "fully_online_dt_days": {
+            "n": 604,
+            "bias_kwh": -0.31166157523959487,
+            "mae_kwh": 6.628871497397941,
+            "corr": 0.9578394569265102,
+            "mean_truth_kwh": 48.48963589481126,
+            "mean_estimate_kwh": 48.17797431957165
+          }
+        },
+        "netted_lambda_0_median_offline_rule": {
+          "all_dt_days": {
+            "n": 2392,
+            "bias_kwh": 0.45784160132634555,
+            "mae_kwh": 7.909762773152301,
+            "corr": 0.9455173129698301,
+            "mean_truth_kwh": 52.48866481028982,
+            "mean_estimate_kwh": 52.94650641161616
+          },
+          "fully_online_dt_days": {
+            "n": 604,
+            "bias_kwh": -0.31166157523959487,
+            "mae_kwh": 6.628871497397941,
+            "corr": 0.9578394569265102,
+            "mean_truth_kwh": 48.48963589481126,
+            "mean_estimate_kwh": 48.17797431957165
+          }
+        }
+      },
+      "jan_jun_reference": {
+        "netted_lambda_0": {
+          "all_dt_days": {
+            "n": 2366,
+            "bias_kwh": 0.4905504795735315,
+            "mae_kwh": 6.954535215313278,
+            "corr": 0.9272437996743326,
+            "mean_truth_kwh": 18.691746638490276,
+            "mean_estimate_kwh": 19.182297118063808
+          },
+          "fully_online_dt_days": {
+            "n": 625,
+            "bias_kwh": 0.7675423400213768,
+            "mae_kwh": 6.405147923370004,
+            "corr": 0.9443803725591422,
+            "mean_truth_kwh": 20.99538062129656,
+            "mean_estimate_kwh": 21.76292296131794
+          }
+        },
+        "un_netted_B": {
+          "all_dt_days": {
+            "n": 2366,
+            "bias_kwh": 12.059345087240729,
+            "mae_kwh": 14.551804034861902,
+            "corr": 0.7873126748173691,
+            "mean_truth_kwh": 18.691746638490276,
+            "mean_estimate_kwh": 30.751091725731005
+          },
+          "fully_online_dt_days": {
+            "n": 625,
+            "bias_kwh": 0.7675423400213768,
+            "mae_kwh": 6.405147923370004,
+            "corr": 0.9443803725591422,
+            "mean_truth_kwh": 20.99538062129656,
+            "mean_estimate_kwh": 21.76292296131794
+          }
+        },
+        "netted_lambda_0_median_offline_rule": {
+          "all_dt_days": {
+            "n": 2366,
+            "bias_kwh": 0.7993162343381645,
+            "mae_kwh": 7.1943598377631846,
+            "corr": 0.922928122029874,
+            "mean_truth_kwh": 18.691746638490276,
+            "mean_estimate_kwh": 19.49106287282844
+          },
+          "fully_online_dt_days": {
+            "n": 625,
+            "bias_kwh": 0.7675423400213768,
+            "mae_kwh": 6.405147923370004,
+            "corr": 0.9443803725591422,
+            "mean_truth_kwh": 20.99538062129656,
+            "mean_estimate_kwh": 21.76292296131794
+          }
+        }
+      }
+    },
+    "dt_lambda_band": {
+      "0.00": {
+        "jul_dec_test": {
+          "netted": {
+            "all_dt_days": {
+              "n": 2392,
+              "bias_kwh": 0.4006929572281059,
+              "mae_kwh": 7.885425947652038,
+              "corr": 0.9449555645594829,
+              "mean_truth_kwh": 52.48866481028982,
+              "mean_estimate_kwh": 52.88935776751792
+            },
+            "fully_online_dt_days": {
+              "n": 604,
+              "bias_kwh": -0.31166157523959487,
+              "mae_kwh": 6.628871497397941,
+              "corr": 0.9578394569265102,
+              "mean_truth_kwh": 48.48963589481126,
+              "mean_estimate_kwh": 48.17797431957165
+            }
+          }
+        },
+        "jan_jun_reference": {
+          "netted": {
+            "all_dt_days": {
+              "n": 2366,
+              "bias_kwh": 0.4905504795735315,
+              "mae_kwh": 6.954535215313278,
+              "corr": 0.9272437996743326,
+              "mean_truth_kwh": 18.691746638490276,
+              "mean_estimate_kwh": 19.182297118063808
+            },
+            "fully_online_dt_days": {
+              "n": 625,
+              "bias_kwh": 0.7675423400213768,
+              "mae_kwh": 6.405147923370004,
+              "corr": 0.9443803725591422,
+              "mean_truth_kwh": 20.99538062129656,
+              "mean_estimate_kwh": 21.76292296131794
+            }
+          }
+        }
+      },
+      "0.02": {
+        "jul_dec_test": {
+          "netted": {
+            "all_dt_days": {
+              "n": 2392,
+              "bias_kwh": -44.022140086218386,
+              "mae_kwh": 44.037586234017674,
+              "corr": 0.606138214428217,
+              "mean_truth_kwh": 52.48866481028982,
+              "mean_estimate_kwh": 8.466524724071439
+            },
+            "fully_online_dt_days": {
+              "n": 604,
+              "bias_kwh": -38.92479773138423,
+              "mae_kwh": 38.92479773138423,
+              "corr": 0.615458785700026,
+              "mean_truth_kwh": 48.48963589481126,
+              "mean_estimate_kwh": 9.564838163427023
+            }
+          }
+        },
+        "jan_jun_reference": {
+          "netted": {
+            "all_dt_days": {
+              "n": 2366,
+              "bias_kwh": -39.600990829128,
+              "mae_kwh": 39.600990829128,
+              "corr": 0.4993636286055486,
+              "mean_truth_kwh": 18.691746638490276,
+              "mean_estimate_kwh": -20.909244190637725
+            },
+            "fully_online_dt_days": {
+              "n": 625,
+              "bias_kwh": -36.31586225732597,
+              "mae_kwh": 36.31586225732597,
+              "corr": 0.5391608689337161,
+              "mean_truth_kwh": 20.99538062129656,
+              "mean_estimate_kwh": -15.3204816360294
+            }
+          }
+        }
+      },
+      "0.04": {
+        "jul_dec_test": {
+          "netted": {
+            "all_dt_days": {
+              "n": 2392,
+              "bias_kwh": -88.44497312966487,
+              "mae_kwh": 88.44497312966487,
+              "corr": -0.1237015320257015,
+              "mean_truth_kwh": 52.48866481028982,
+              "mean_estimate_kwh": -35.95630831937505
+            },
+            "fully_online_dt_days": {
+              "n": 604,
+              "bias_kwh": -77.53793388752887,
+              "mae_kwh": 77.53793388752887,
+              "corr": -0.1436728489599986,
+              "mean_truth_kwh": 48.48963589481126,
+              "mean_estimate_kwh": -29.048297992717615
+            }
+          }
+        },
+        "jan_jun_reference": {
+          "netted": {
+            "all_dt_days": {
+              "n": 2366,
+              "bias_kwh": -79.69253213782953,
+              "mae_kwh": 79.69253213782953,
+              "corr": -0.19777005775719692,
+              "mean_truth_kwh": 18.691746638490276,
+              "mean_estimate_kwh": -61.000785499339266
+            },
+            "fully_online_dt_days": {
+              "n": 625,
+              "bias_kwh": -73.39926685467331,
+              "mae_kwh": 73.39926685467331,
+              "corr": -0.25593792586998926,
+              "mean_truth_kwh": 20.99538062129656,
+              "mean_estimate_kwh": -52.40388623337674
+            }
+          }
+        }
+      }
+    },
+    "offline_estimate": {
+      "primary": "neighbour ratio (A3)",
+      "baseline": "Stage 2 own-history median",
+      "rule_counts": {
+        "median": {
+          "offline_household_days": 13924,
+          "rule_counts": {
+            "same_month_day_type": 13916,
+            "nearest_month_day_type": 8,
+            "all_online_days": 0,
+            "no_online_days": 0
+          }
+        },
+        "neighbour": {
+          "offline_household_days": 13924,
+          "rule_counts": {
+            "ratio_same_month_day_type": 13916,
+            "ratio_nearest_month_day_type": 8,
+            "ratio_all_online_days": 0,
+            "median_rule_no_ratio_days": 0,
+            "median_rule_no_online_neighbour": 0
+          },
+          "median_rule_counts_on_fallback_days": {
+            "same_month_day_type": 0,
+            "nearest_month_day_type": 0,
+            "all_online_days": 0,
+            "no_online_days": 0
+          }
+        }
+      },
+      "vs_would_have_reported": {
+        "median": {
+          "year": {
+            "household_days": 13924,
+            "estimate_mwh": 66.68017389584327,
+            "true_mwh": 67.85074135684386,
+            "per_household_day": {
+              "n": 13924,
+              "bias_kwh": -0.0840683324476136,
+              "mae_kwh": 1.1138289704885145,
+              "corr": 0.8246066104555849,
+              "mean_truth_kwh": 4.872934599026419,
+              "mean_estimate_kwh": 4.788866266578804
+            },
+            "per_feeder_day": {
+              "n": 366,
+              "bias_kwh": -3.1982717513676873,
+              "mae_kwh": 13.346194547932656,
+              "corr": 0.9980447879462139,
+              "mean_truth_kwh": 185.38453922634932,
+              "mean_estimate_kwh": 182.1862674749816
+            }
+          },
+          "jul_dec_test": {
+            "household_days": 7537,
+            "estimate_mwh": 40.038945629875805,
+            "true_mwh": 40.12619553714605,
+            "per_household_day": {
+              "n": 7537,
+              "bias_kwh": -0.011576211658518206,
+              "mae_kwh": 1.1338092621655143,
+              "corr": 0.8473937059192709,
+              "mean_truth_kwh": 5.3238948569916476,
+              "mean_estimate_kwh": 5.31231864533313
+            },
+            "per_feeder_day": {
+              "n": 184,
+              "bias_kwh": -0.4741842786426817,
+              "mae_kwh": 10.425743364693348,
+              "corr": 0.9996090289731471,
+              "mean_truth_kwh": 218.07714965840245,
+              "mean_estimate_kwh": 217.60296537975978
+            }
+          },
+          "jan_jun_reference": {
+            "household_days": 6387,
+            "estimate_mwh": 26.641228265967467,
+            "true_mwh": 27.72454581969779,
+            "per_household_day": {
+              "n": 6387,
+              "bias_kwh": -0.16961289396122123,
+              "mae_kwh": 1.0902511626961944,
+              "corr": 0.7841568878014143,
+              "mean_truth_kwh": 4.340777488601502,
+              "mean_estimate_kwh": 4.17116459464028
+            },
+            "per_feeder_day": {
+              "n": 182,
+              "bias_kwh": -5.952294251265495,
+              "mae_kwh": 16.29873860131745,
+              "corr": 0.9791773077137614,
+              "mean_truth_kwh": 152.33266933899887,
+              "mean_estimate_kwh": 146.38037508773337
+            }
+          }
+        },
+        "neighbour": {
+          "year": {
+            "household_days": 13924,
+            "estimate_mwh": 67.54741322829938,
+            "true_mwh": 67.85074135684386,
+            "per_household_day": {
+              "n": 13924,
+              "bias_kwh": -0.021784553902934583,
+              "mae_kwh": 1.0717564674502496,
+              "corr": 0.8436239208342028,
+              "mean_truth_kwh": 4.872934599026419,
+              "mean_estimate_kwh": 4.851150045123483
+            },
+            "per_feeder_day": {
+              "n": 366,
+              "bias_kwh": -0.8287653785367795,
+              "mae_kwh": 7.713731903768875,
+              "corr": 0.9995055307882086,
+              "mean_truth_kwh": 185.38453922634932,
+              "mean_estimate_kwh": 184.55577384781253
+            }
+          },
+          "jul_dec_test": {
+            "household_days": 7537,
+            "estimate_mwh": 40.17564518655879,
+            "true_mwh": 40.12619553714605,
+            "per_household_day": {
+              "n": 7537,
+              "bias_kwh": 0.006560919386060422,
+              "mae_kwh": 1.112625393820501,
+              "corr": 0.8508965536295808,
+              "mean_truth_kwh": 5.3238948569916476,
+              "mean_estimate_kwh": 5.3304557763777085
+            },
+            "per_feeder_day": {
+              "n": 184,
+              "bias_kwh": 0.26874809463444155,
+              "mae_kwh": 7.672371498234242,
+              "corr": 0.9997885377216205,
+              "mean_truth_kwh": 218.07714965840245,
+              "mean_estimate_kwh": 218.3458977530369
+            }
+          },
+          "jan_jun_reference": {
+            "household_days": 6387,
+            "estimate_mwh": 27.371768041740594,
+            "true_mwh": 27.72454581969779,
+            "per_household_day": {
+              "n": 6387,
+              "bias_kwh": -0.05523372130220738,
+              "mae_kwh": 1.0235289587524905,
+              "corr": 0.8265525058886186,
+              "mean_truth_kwh": 4.340777488601502,
+              "mean_estimate_kwh": 4.285543767299295
+            },
+            "per_feeder_day": {
+              "n": 182,
+              "bias_kwh": -1.9383394393252669,
+              "mae_kwh": 7.75554681925444,
+              "corr": 0.9965710451642066,
+              "mean_truth_kwh": 152.33266933899887,
+              "mean_estimate_kwh": 150.39432989967358
+            }
+          }
+        }
+      },
+      "feeder_day": {
+        "median": {
+          "year": {
+            "estimate_mwh": 66.68017389584327,
+            "true_mwh": 67.85074135684386,
+            "per_day": {
+              "n": 366,
+              "bias_kwh": -3.1982717513676873,
+              "mae_kwh": 13.346194547932656,
+              "corr": 0.9980447879462139,
+              "mean_truth_kwh": 185.38453922634932,
+              "mean_estimate_kwh": 182.1862674749816
+            }
+          },
+          "jul_dec_test": {
+            "estimate_mwh": 40.038945629875805,
+            "true_mwh": 40.12619553714605,
+            "per_day": {
+              "n": 184,
+              "bias_kwh": -0.4741842786426817,
+              "mae_kwh": 10.425743364693348,
+              "corr": 0.9996090289731471,
+              "mean_truth_kwh": 218.07714965840245,
+              "mean_estimate_kwh": 217.60296537975978
+            }
+          },
+          "jan_jun_reference": {
+            "estimate_mwh": 26.64122826596747,
+            "true_mwh": 27.72454581969779,
+            "per_day": {
+              "n": 182,
+              "bias_kwh": -5.952294251265495,
+              "mae_kwh": 16.29873860131745,
+              "corr": 0.9791773077137614,
+              "mean_truth_kwh": 152.33266933899887,
+              "mean_estimate_kwh": 146.38037508773337
+            }
+          }
+        },
+        "neighbour": {
+          "year": {
+            "estimate_mwh": 67.54741322829938,
+            "true_mwh": 67.85074135684386,
+            "per_day": {
+              "n": 366,
+              "bias_kwh": -0.8287653785367843,
+              "mae_kwh": 7.7137319037688705,
+              "corr": 0.9995055307882086,
+              "mean_truth_kwh": 185.38453922634932,
+              "mean_estimate_kwh": 184.55577384781253
+            }
+          },
+          "jul_dec_test": {
+            "estimate_mwh": 40.17564518655878,
+            "true_mwh": 40.12619553714605,
+            "per_day": {
+              "n": 184,
+              "bias_kwh": 0.26874809463443083,
+              "mae_kwh": 7.672371498234235,
+              "corr": 0.9997885377216205,
+              "mean_truth_kwh": 218.07714965840245,
+              "mean_estimate_kwh": 218.34589775303684
+            }
+          },
+          "jan_jun_reference": {
+            "estimate_mwh": 27.37176804174059,
+            "true_mwh": 27.72454581969779,
+            "per_day": {
+              "n": 182,
+              "bias_kwh": -1.9383394393252655,
+              "mae_kwh": 7.755546819254435,
+              "corr": 0.9965710451642066,
+              "mean_truth_kwh": 152.33266933899887,
+              "mean_estimate_kwh": 150.39432989967358
+            }
+          }
+        }
+      }
+    },
+    "worked_example": {
+      "units": "MWh (except share_of_head and the ratio)",
+      "engine_estimated": {
+        "head_energy": 10453.369812069343,
+        "household_metered": 10055.800168815591,
+        "C_un_netted": 397.569643253753,
+        "technical_losses_lines": 102.73370025322991,
+        "technical_losses_dts": 93.85104471911863,
+        "offline": 67.54741322829938,
+        "netted_estimate": 133.437485053105,
+        "true_energy_theft_h1_h4": 169.77755877288124,
+        "netted_minus_true_theft": -36.34007371977621,
+        "share_of_head": {
+          "C_un_netted": 0.0380326775385602,
+          "technical_losses_lines": 0.009827806927352243,
+          "technical_losses_dts": 0.008978066059689123,
+          "offline": 0.006461783562876528,
+          "netted_estimate": 0.012765020988642304,
+          "true_energy_theft_h1_h4": 0.01624141897064217
+        },
+        "un_netted_over_true_theft": 2.341709034617461
+      },
+      "true_losses_and_offline": {
+        "head_energy": 10489.748300696481,
+        "household_metered": 10055.800168815591,
+        "C_un_netted": 433.94813188089057,
+        "technical_losses_lines": 102.65786576831128,
+        "technical_losses_dts": 93.85532147063867,
+        "offline": 67.85074135684386,
+        "netted_estimate": 169.58420328509675,
+        "true_energy_theft_h1_h4": 169.77755877288124,
+        "netted_minus_true_theft": -0.1933554877844872,
+        "share_of_head": {
+          "C_un_netted": 0.041368784020497235,
+          "technical_losses_lines": 0.009786494663698955,
+          "technical_losses_dts": 0.008947337798792275,
+          "offline": 0.00646829069791301,
+          "netted_estimate": 0.01616666086009299,
+          "true_energy_theft_h1_h4": 0.01618509366536551
+        },
+        "un_netted_over_true_theft": 2.555980513663774
+      },
+      "true_theft_all_attacks_mwh": 169.7775587775208,
+      "note": "engine_estimated: metered head energy, L^_tech and E^_offline; true_losses_and_offline: the plan's table (true head, true losses, would-have-reported offline energy)"
+    },
+    "lambda_grid_true_x_assumed": {
+      "0.00": {
+        "0.00": {
+          "jul_dec_test": {
+            "netted": {
+              "all_dt_days": {
+                "n": 2392,
+                "bias_kwh": 0.4006929572281073,
+                "mae_kwh": 7.885425947652038,
+                "corr": 0.9449555645594829,
+                "mean_truth_kwh": 52.48866481028982,
+                "mean_estimate_kwh": 52.88935776751792
+              },
+              "fully_online_dt_days": {
+                "n": 604,
+                "bias_kwh": -0.311661575239596,
+                "mae_kwh": 6.628871497397939,
+                "corr": 0.9578394569265102,
+                "mean_truth_kwh": 48.48963589481126,
+                "mean_estimate_kwh": 48.17797431957166
+              }
+            }
+          },
+          "jan_jun_reference": {
+            "netted": {
+              "all_dt_days": {
+                "n": 2366,
+                "bias_kwh": 0.490550479573531,
+                "mae_kwh": 6.9545352153132765,
+                "corr": 0.9272437996743329,
+                "mean_truth_kwh": 18.691746638490276,
+                "mean_estimate_kwh": 19.182297118063804
+              },
+              "fully_online_dt_days": {
+                "n": 625,
+                "bias_kwh": 0.7675423400213732,
+                "mae_kwh": 6.405147923370002,
+                "corr": 0.9443803725591421,
+                "mean_truth_kwh": 20.99538062129656,
+                "mean_estimate_kwh": 21.762922961317937
+              }
+            }
+          }
+        },
+        "0.02": {
+          "jul_dec_test": {
+            "netted": {
+              "all_dt_days": {
+                "n": 2392,
+                "bias_kwh": -44.02214008621838,
+                "mae_kwh": 44.037586234017674,
+                "corr": 0.6061382144282174,
+                "mean_truth_kwh": 52.48866481028982,
+                "mean_estimate_kwh": 8.46652472407144
+              },
+              "fully_online_dt_days": {
+                "n": 604,
+                "bias_kwh": -38.92479773138423,
+                "mae_kwh": 38.92479773138423,
+                "corr": 0.6154587857000263,
+                "mean_truth_kwh": 48.48963589481126,
+                "mean_estimate_kwh": 9.564838163427021
+              }
+            }
+          },
+          "jan_jun_reference": {
+            "netted": {
+              "all_dt_days": {
+                "n": 2366,
+                "bias_kwh": -39.600990829128,
+                "mae_kwh": 39.600990829128,
+                "corr": 0.4993636286055486,
+                "mean_truth_kwh": 18.691746638490276,
+                "mean_estimate_kwh": -20.90924419063773
+              },
+              "fully_online_dt_days": {
+                "n": 625,
+                "bias_kwh": -36.31586225732597,
+                "mae_kwh": 36.31586225732597,
+                "corr": 0.5391608689337158,
+                "mean_truth_kwh": 20.99538062129656,
+                "mean_estimate_kwh": -15.320481636029406
+              }
+            }
+          }
+        },
+        "0.04": {
+          "jul_dec_test": {
+            "netted": {
+              "all_dt_days": {
+                "n": 2392,
+                "bias_kwh": -88.44497312966487,
+                "mae_kwh": 88.44497312966487,
+                "corr": -0.12370153202570154,
+                "mean_truth_kwh": 52.48866481028982,
+                "mean_estimate_kwh": -35.95630831937505
+              },
+              "fully_online_dt_days": {
+                "n": 604,
+                "bias_kwh": -77.53793388752887,
+                "mae_kwh": 77.53793388752887,
+                "corr": -0.14367284895999866,
+                "mean_truth_kwh": 48.48963589481126,
+                "mean_estimate_kwh": -29.048297992717615
+              }
+            }
+          },
+          "jan_jun_reference": {
+            "netted": {
+              "all_dt_days": {
+                "n": 2366,
+                "bias_kwh": -79.69253213782953,
+                "mae_kwh": 79.69253213782953,
+                "corr": -0.19777005775719686,
+                "mean_truth_kwh": 18.691746638490276,
+                "mean_estimate_kwh": -61.000785499339266
+              },
+              "fully_online_dt_days": {
+                "n": 625,
+                "bias_kwh": -73.3992668546733,
+                "mae_kwh": 73.3992668546733,
+                "corr": -0.2559379258699895,
+                "mean_truth_kwh": 20.99538062129656,
+                "mean_estimate_kwh": -52.403886233376745
+              }
+            }
+          }
+        }
+      },
+      "0.02": {
+        "0.00": {
+          "jul_dec_test": {
+            "netted": {
+              "all_dt_days": {
+                "n": 2392,
+                "bias_kwh": 49.21016011005816,
+                "mae_kwh": 49.21016011005816,
+                "corr": 0.8762388463865162,
+                "mean_truth_kwh": 52.48866481028982,
+                "mean_estimate_kwh": 101.69882492034799
+              },
+              "fully_online_dt_days": {
+                "n": 604,
+                "bias_kwh": 40.19429964859087,
+                "mae_kwh": 40.19429964859087,
+                "corr": 0.9071509707335059,
+                "mean_truth_kwh": 48.48963589481126,
+                "mean_estimate_kwh": 88.68393554340213
+              }
+            }
+          },
+          "jan_jun_reference": {
+            "netted": {
+              "all_dt_days": {
+                "n": 2366,
+                "bias_kwh": 38.17129409180226,
+                "mae_kwh": 38.17129409180226,
+                "corr": 0.8928806642741755,
+                "mean_truth_kwh": 18.691746638490276,
+                "mean_estimate_kwh": 56.86304073029254
+              },
+              "fully_online_dt_days": {
+                "n": 625,
+                "bias_kwh": 35.49933834483892,
+                "mae_kwh": 35.49933834483892,
+                "corr": 0.9101899601854176,
+                "mean_truth_kwh": 20.99538062129656,
+                "mean_estimate_kwh": 56.49471896613549
+              }
+            }
+          }
+        },
+        "0.02": {
+          "jul_dec_test": {
+            "netted": {
+              "all_dt_days": {
+                "n": 2392,
+                "bias_kwh": 4.787327066611674,
+                "mae_kwh": 11.836845859538608,
+                "corr": 0.9020982431809691,
+                "mean_truth_kwh": 52.48866481028982,
+                "mean_estimate_kwh": 57.275991876901486
+              },
+              "fully_online_dt_days": {
+                "n": 604,
+                "bias_kwh": 1.5811634924462385,
+                "mae_kwh": 8.752758296429462,
+                "corr": 0.9270016860061495,
+                "mean_truth_kwh": 48.48963589481126,
+                "mean_estimate_kwh": 50.070799387257495
+              }
+            }
+          },
+          "jan_jun_reference": {
+            "netted": {
+              "all_dt_days": {
+                "n": 2366,
+                "bias_kwh": -1.9202472168992744,
+                "mae_kwh": 10.19269018301712,
+                "corr": 0.9095927899505049,
+                "mean_truth_kwh": 18.691746638490276,
+                "mean_estimate_kwh": 16.771499421591002
+              },
+              "fully_online_dt_days": {
+                "n": 625,
+                "bias_kwh": -1.5840662525084215,
+                "mae_kwh": 9.128307035038777,
+                "corr": 0.9181114112080162,
+                "mean_truth_kwh": 20.99538062129656,
+                "mean_estimate_kwh": 19.41131436878814
+              }
+            }
+          }
+        },
+        "0.04": {
+          "jul_dec_test": {
+            "netted": {
+              "all_dt_days": {
+                "n": 2392,
+                "bias_kwh": -39.635505976834814,
+                "mae_kwh": 39.681191480208774,
+                "corr": 0.7676026315094104,
+                "mean_truth_kwh": 52.48866481028982,
+                "mean_estimate_kwh": 12.853158833455005
+              },
+              "fully_online_dt_days": {
+                "n": 604,
+                "bias_kwh": -37.031972663698404,
+                "mae_kwh": 37.031972663698404,
+                "corr": 0.7550348600386458,
+                "mean_truth_kwh": 48.48963589481126,
+                "mean_estimate_kwh": 11.457663231112857
+              }
+            }
+          },
+          "jan_jun_reference": {
+            "netted": {
+              "all_dt_days": {
+                "n": 2366,
+                "bias_kwh": -42.01178852560081,
+                "mae_kwh": 42.02294381415233,
+                "corr": 0.6737976135406635,
+                "mean_truth_kwh": 18.691746638490276,
+                "mean_estimate_kwh": -23.32004188711053
+              },
+              "fully_online_dt_days": {
+                "n": 625,
+                "bias_kwh": -38.66747084985576,
+                "mae_kwh": 38.66747084985576,
+                "corr": 0.6319933498059853,
+                "mean_truth_kwh": 20.99538062129656,
+                "mean_estimate_kwh": -17.6720902285592
+              }
+            }
+          }
+        }
+      },
+      "0.04": {
+        "0.00": {
+          "jul_dec_test": {
+            "netted": {
+              "all_dt_days": {
+                "n": 2392,
+                "bias_kwh": 98.0196272628882,
+                "mae_kwh": 98.0196272628882,
+                "corr": 0.8091311523649255,
+                "mean_truth_kwh": 52.48866481028982,
+                "mean_estimate_kwh": 150.50829207317804
+              },
+              "fully_online_dt_days": {
+                "n": 604,
+                "bias_kwh": 80.70026087242135,
+                "mae_kwh": 80.70026087242135,
+                "corr": 0.844917488654559,
+                "mean_truth_kwh": 48.48963589481126,
+                "mean_estimate_kwh": 129.1898967672326
+              }
+            }
+          },
+          "jan_jun_reference": {
+            "netted": {
+              "all_dt_days": {
+                "n": 2366,
+                "bias_kwh": 75.85203770403098,
+                "mae_kwh": 75.85203770403098,
+                "corr": 0.8571055644760144,
+                "mean_truth_kwh": 18.691746638490276,
+                "mean_estimate_kwh": 94.54378434252125
+              },
+              "fully_online_dt_days": {
+                "n": 625,
+                "bias_kwh": 70.23113434965646,
+                "mae_kwh": 70.23113434965646,
+                "corr": 0.877325391073232,
+                "mean_truth_kwh": 20.99538062129656,
+                "mean_estimate_kwh": 91.22651497095302
+              }
+            }
+          }
+        },
+        "0.02": {
+          "jul_dec_test": {
+            "netted": {
+              "all_dt_days": {
+                "n": 2392,
+                "bias_kwh": 53.59679421944172,
+                "mae_kwh": 53.59825942643393,
+                "corr": 0.8178192919583552,
+                "mean_truth_kwh": 52.48866481028982,
+                "mean_estimate_kwh": 106.08545902973154
+              },
+              "fully_online_dt_days": {
+                "n": 604,
+                "bias_kwh": 42.08712471627672,
+                "mae_kwh": 42.08712471627672,
+                "corr": 0.8526499024964125,
+                "mean_truth_kwh": 48.48963589481126,
+                "mean_estimate_kwh": 90.57676061108796
+              }
+            }
+          },
+          "jan_jun_reference": {
+            "netted": {
+              "all_dt_days": {
+                "n": 2366,
+                "bias_kwh": 35.76049639532944,
+                "mae_kwh": 35.78761255562544,
+                "corr": 0.8759873808650527,
+                "mean_truth_kwh": 18.691746638490276,
+                "mean_estimate_kwh": 54.45224303381971
+              },
+              "fully_online_dt_days": {
+                "n": 625,
+                "bias_kwh": 33.14772975230911,
+                "mae_kwh": 33.15121485180342,
+                "corr": 0.8899524955904471,
+                "mean_truth_kwh": 20.99538062129656,
+                "mean_estimate_kwh": 54.14311037360567
+              }
+            }
+          }
+        },
+        "0.04": {
+          "jul_dec_test": {
+            "netted": {
+              "all_dt_days": {
+                "n": 2392,
+                "bias_kwh": 9.17396117599523,
+                "mae_kwh": 21.479039223279464,
+                "corr": 0.8165145770523413,
+                "mean_truth_kwh": 52.48866481028982,
+                "mean_estimate_kwh": 61.66262598628504
+              },
+              "fully_online_dt_days": {
+                "n": 604,
+                "bias_kwh": 3.4739885601320775,
+                "mae_kwh": 16.43961713621252,
+                "corr": 0.8457825303406383,
+                "mean_truth_kwh": 48.48963589481126,
+                "mean_estimate_kwh": 51.96362445494333
+              }
+            }
+          },
+          "jan_jun_reference": {
+            "netted": {
+              "all_dt_days": {
+                "n": 2366,
+                "bias_kwh": -4.3310449133720885,
+                "mae_kwh": 17.796977830573177,
+                "corr": 0.8641891362685731,
+                "mean_truth_kwh": 18.691746638490276,
+                "mean_estimate_kwh": 14.360701725118187
+              },
+              "fully_online_dt_days": {
+                "n": 625,
+                "bias_kwh": -3.9356748450382235,
+                "mae_kwh": 15.34562904104666,
+                "corr": 0.8631538816606357,
+                "mean_truth_kwh": 20.99538062129656,
+                "mean_estimate_kwh": 17.059705776258344
+              }
+            }
+          }
+        }
+      }
+    },
+    "ideal_meter": {
+      "a_minus_ltech": {
+        "year": {
+          "days": 366,
+          "head_mwh": 10489.748300696481,
+          "before": {
+            "mean": -0.00024307969843127337,
+            "mae": 0.00024307969843127337,
+            "min": -0.00036515272637416274,
+            "max": -0.0001573676208863617,
+            "sum_mwh": -8.896716962584606e-05
+          },
+          "after_correction": {
+            "mean": 2.273053258245653e-05,
+            "mae": 0.00010215781350486315,
+            "min": -0.00019405742256140002,
+            "max": 0.0002565605034305918,
+            "sum_mwh": 8.31937492517909e-06
+          },
+          "before_share_of_head": -8.481344554276765e-09
+        },
+        "jul_dec_test": {
+          "days": 184,
+          "head_mwh": 5585.564491640469,
+          "before": {
+            "mean": -0.0002363239631704247,
+            "mae": 0.0002363239631704247,
+            "min": -0.00032866966660094477,
+            "max": -0.0001573676208863617,
+            "sum_mwh": -4.3483609223358146e-05
+          },
+          "after_correction": {
+            "mean": 4.521399601309855e-05,
+            "mae": 0.00011568931088907388,
+            "min": -0.00014234209822916455,
+            "max": 0.00020527344804577297,
+            "sum_mwh": 8.319375266410134e-06
+          },
+          "before_share_of_head": -7.784998148072065e-09
+        },
+        "jan_jun_reference": {
+          "days": 182,
+          "head_mwh": 4904.183809056012,
+          "before": {
+            "mean": -0.0002499096725411424,
+            "mae": 0.0002499096725411424,
+            "min": -0.00036515272637416274,
+            "max": -0.0001787995611266524,
+            "sum_mwh": -4.548356040248791e-05
+          },
+          "after_correction": {
+            "mean": -1.874895842974893e-12,
+            "mae": 8.847761834719956e-05,
+            "min": -0.00019405742256140002,
+            "max": 0.0002565605034305918,
+            "sum_mwh": -3.412310434214305e-13
+          },
+          "before_share_of_head": -9.274440390773785e-09
+        }
+      },
+      "g_hat": 1.0000000092744403,
+      "feeder": {
+        "jul_dec_test": {
+          "bottom_up": {
+            "n": 184,
+            "bias_kwh": -0.2494222946482459,
+            "mae_kwh": 7.669735315582841,
+            "corr": 0.9892573438118816,
+            "mean_truth_kwh": 682.3526425337676,
+            "mean_estimate_kwh": 682.1032202391194
+          },
+          "head_netted": {
+            "n": 184,
+            "bias_kwh": -0.24965861861129213,
+            "mae_kwh": 7.669762147071639,
+            "corr": 0.9892573528359679,
+            "mean_truth_kwh": 682.3526425337676,
+            "mean_estimate_kwh": 682.1029839151563
+          },
+          "un_netted_C": {
+            "n": 184,
+            "bias_kwh": 799.482225874928,
+            "mae_kwh": 799.482225874928,
+            "corr": 0.36178603418869953,
+            "mean_truth_kwh": 682.3526425337676,
+            "mean_estimate_kwh": 1481.8348684086957
+          }
+        },
+        "jan_jun_reference": {
+          "bottom_up": {
+            "n": 182,
+            "bias_kwh": 1.9287689036295617,
+            "mae_kwh": 7.759403485177343,
+            "corr": 0.9981542236005021,
+            "mean_truth_kwh": 242.99270630037358,
+            "mean_estimate_kwh": 244.92147520400314
+          },
+          "head_netted": {
+            "n": 182,
+            "bias_kwh": 1.928518993957002,
+            "mae_kwh": 7.75941472467742,
+            "corr": 0.9981542256933377,
+            "mean_truth_kwh": 242.99270630037358,
+            "mean_estimate_kwh": 244.92122529433055
+          },
+          "un_netted_C": {
+            "n": 182,
+            "bias_kwh": 644.2802423399974,
+            "mae_kwh": 644.2802423399974,
+            "corr": 0.8699713737402957,
+            "mean_truth_kwh": 242.99270630037358,
+            "mean_estimate_kwh": 887.272948640371
+          }
+        }
+      },
+      "dt": {
+        "jul_dec_test": {
+          "netted_lambda_0": {
+            "all_dt_days": {
+              "n": 2392,
+              "bias_kwh": -0.019186330357557027,
+              "mae_kwh": 1.6715322890919777,
+              "corr": 0.9908091057984748,
+              "mean_truth_kwh": 52.48866481028982,
+              "mean_estimate_kwh": 52.46947847993227
+            },
+            "fully_online_dt_days": {
+              "n": 604,
+              "bias_kwh": -1.8375314950407384e-05,
+              "mae_kwh": 1.8454954382280687e-05,
+              "corr": 0.9999999999998116,
+              "mean_truth_kwh": 48.48963589481126,
+              "mean_estimate_kwh": 48.489617519496306
+            }
+          },
+          "un_netted_B": {
+            "all_dt_days": {
+              "n": 2392,
+              "bias_kwh": 16.775143077877924,
+              "mae_kwh": 16.775152915228492,
+              "corr": 0.5739781352420107,
+              "mean_truth_kwh": 52.48866481028982,
+              "mean_estimate_kwh": 69.26380788816775
+            },
+            "fully_online_dt_days": {
+              "n": 604,
+              "bias_kwh": -1.8375314950407384e-05,
+              "mae_kwh": 1.8454954382280687e-05,
+              "corr": 0.9999999999998116,
+              "mean_truth_kwh": 48.48963589481126,
+              "mean_estimate_kwh": 48.489617519496306
+            }
+          }
+        },
+        "jan_jun_reference": {
+          "netted_lambda_0": {
+            "all_dt_days": {
+              "n": 2366,
+              "bias_kwh": 0.14836683874073558,
+              "mae_kwh": 1.5308957748092535,
+              "corr": 0.9909621368547502,
+              "mean_truth_kwh": 18.691746638490276,
+              "mean_estimate_kwh": 18.84011347723101
+            },
+            "fully_online_dt_days": {
+              "n": 625,
+              "bias_kwh": -2.0626681768328582e-05,
+              "mae_kwh": 2.0838783273131867e-05,
+              "corr": 0.9999999999993296,
+              "mean_truth_kwh": 20.99538062129656,
+              "mean_estimate_kwh": 20.995359994614798
+            }
+          },
+          "un_netted_B": {
+            "all_dt_days": {
+              "n": 2366,
+              "bias_kwh": 11.71787660050107,
+              "mae_kwh": 11.717887809020803,
+              "corr": 0.8339338399787717,
+              "mean_truth_kwh": 18.691746638490276,
+              "mean_estimate_kwh": 30.409623238991344
+            },
+            "fully_online_dt_days": {
+              "n": 625,
+              "bias_kwh": -2.0626681768328582e-05,
+              "mae_kwh": 2.0838783273131867e-05,
+              "corr": 0.9999999999993296,
+              "mean_truth_kwh": 20.99538062129656,
+              "mean_estimate_kwh": 20.995359994614798
+            }
+          }
+        }
+      },
+      "feeder_head_gain_effect": {
+        "year": {
+          "head_mwh_metered": 10453.369812069343,
+          "head_mwh_ideal": 10489.748300696481,
+          "difference_mwh": -36.3784886271393
+        },
+        "jul_dec_test": {
+          "head_mwh_metered": 5566.193731874784,
+          "head_mwh_ideal": 5585.564491640469,
+          "difference_mwh": -19.37075976568519
+        },
+        "jan_jun_reference": {
+          "head_mwh_metered": 4887.176080194559,
+          "head_mwh_ideal": 4904.183809056012,
+          "difference_mwh": -17.00772886145411
+        }
+      }
+    },
+    "elapsed_s": 124.3
+  }
+}

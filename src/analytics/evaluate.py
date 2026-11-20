@@ -665,9 +665,14 @@ def injection_summary(cache: Path = INJ2_CACHE) -> dict:
     d["energy_theft_active"] = d.attack_active & d.household.map(h.attack).isin(ENERGY_THEFT).to_numpy()
     g = d.groupby(["dt", "date"]).energy_theft_active.any()
     dates = pd.DatetimeIndex(g.index.get_level_values("date"))
-    info = json.loads((cache / "reinject_info.json").read_text(encoding="utf-8"))
+    if (cache / "reinject_info.json").exists():
+        streams = json.loads((cache / "reinject_info.json").read_text(encoding="utf-8"))["streams"]
+    else:                       # dataset v2: the theft draw is the generated year's own (run_info.json)
+        streams = json.loads((cache / "run_info.json").read_text(encoding="utf-8"))["streams"]
+        streams = [s for s in (streams.values() if isinstance(streams, dict) else streams)
+                   if str(s).startswith("theft")] or streams
     return {
-        "streams": info["streams"], "households": int(len(h)), "thieves": int(len(th)),
+        "streams": streams, "households": int(len(h)), "thieves": int(len(th)),
         "thieves_per_attack": {k: int(v) for k, v in th.attack.value_counts().sort_index().items()},
         "energy_theft_h1_h4": int(th.attack.isin(ENERGY_THEFT).sum()),
         "tariff_shift_h5_h6": int(th.attack.isin(TARIFF_SHIFT).sum()),
@@ -1114,11 +1119,15 @@ def event_metrics(fc_first: np.ndarray, ref_first: np.ndarray) -> dict:
 
 
 def paired_bootstrap(th: dict, ref_th: np.ndarray, lol: dict, lol_ref: np.ndarray,
-                     n: int = THERMAL_BOOT_N, seed: int = THERMAL_BOOT_SEED) -> dict:
+                     n: int = THERMAL_BOOT_N, seed: int = THERMAL_BOOT_SEED, extra: tuple = ()) -> dict:
     """Plan §4 / run sheet §5: resample test days with replacement (a day carries all 13 DTs);
     RMSE(persistence) - RMSE(LSTM), RMSE(seasonal naive) - RMSE(LSTM) over all 96 steps, and the
     mean daily loss-of-life error difference (persistence - LSTM).  2.5th-97.5th percentiles; the
-    LSTM is better only if the whole interval is above zero."""
+    LSTM is better only if the whole interval is above zero.
+
+    ``extra`` (Stage 5.3): further models m in ``th`` / ``lol`` compared on the same resamples,
+    RMSE(m) - RMSE(LSTM) and the loss-of-life error difference (m - LSTM), e.g. the LSTM
+    without temperature against the LSTM with temperature."""
     sse = {m: ((v - ref_th) ** 2).sum(axis=(1, 2)) for m, v in th.items()}        # per day
     cnt = ref_th.shape[1] * ref_th.shape[2]
     lae = {m: np.abs(v - lol_ref).sum(axis=1) for m, v in lol.items()}             # per day
@@ -1138,10 +1147,14 @@ def paired_bootstrap(th: dict, ref_th: np.ndarray, lol: dict, lol_ref: np.ndarra
         lo, hi = np.percentile(boot, [2.5, 97.5])
         return {"point": float(point), "ci95": [float(lo), float(hi)], "lstm_better": bool(lo > 0)}
 
-    return {"resamples": n, "seed": seed, "days": days,
-            "rmse_persistence_minus_lstm_k": stat(rmse("persistence") - rmse("lstm"),
-                                                  rmse("persistence", idx) - rmse("lstm", idx)),
-            "rmse_seasonal_naive_minus_lstm_k": stat(rmse("seasonal_naive") - rmse("lstm"),
-                                                     rmse("seasonal_naive", idx) - rmse("lstm", idx)),
-            "lol_error_persistence_minus_lstm_h": stat(lol_mean("persistence") - lol_mean("lstm"),
-                                                       lol_mean("persistence", idx) - lol_mean("lstm", idx))}
+    out = {"resamples": n, "seed": seed, "days": days,
+           "rmse_persistence_minus_lstm_k": stat(rmse("persistence") - rmse("lstm"),
+                                                 rmse("persistence", idx) - rmse("lstm", idx)),
+           "rmse_seasonal_naive_minus_lstm_k": stat(rmse("seasonal_naive") - rmse("lstm"),
+                                                    rmse("seasonal_naive", idx) - rmse("lstm", idx)),
+           "lol_error_persistence_minus_lstm_h": stat(lol_mean("persistence") - lol_mean("lstm"),
+                                                      lol_mean("persistence", idx) - lol_mean("lstm", idx))}
+    for m in extra:
+        out[f"rmse_{m}_minus_lstm_k"] = stat(rmse(m) - rmse("lstm"), rmse(m, idx) - rmse("lstm", idx))
+        out[f"lol_error_{m}_minus_lstm_h"] = stat(lol_mean(m) - lol_mean("lstm"), lol_mean(m, idx) - lol_mean("lstm", idx))
+    return out
