@@ -66,11 +66,30 @@ SLDC_MONTHLY_CSV = config.PROJECT_ROOT / "data" / "delhi_sldc_monthly_2023_25.cs
 MONTH_ABBR = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 
+DATASET_V2_YAML = config.PROJECT_ROOT / "config" / "dataset_v2.yaml"
+
+
 @dataclass(frozen=True)
 class GenOptions:
     temperature_matching: bool = True    # False: temperature-blind (all same-type window candidates)
     calibration: bool = True             # seasonal factor f(d)
     k: int = V.K
+
+
+def load_frozen(path=DATASET_V2_YAML) -> dict:
+    """The frozen data model (config/dataset_v2.yaml, user decision 2026-11-20)."""
+    import yaml
+    return yaml.safe_load(open(path, encoding="utf-8"))
+
+
+def frozen_options(path=DATASET_V2_YAML) -> GenOptions:
+    """GenOptions of the frozen rule (Z10: anomaly matching, k = 10, calibration on)."""
+    f = load_frozen(path)
+    s = f["selection"]
+    if s["window_days"] != V.WINDOW_DAYS or s["stop_below_candidates"] != V.K or not s["continuation_first"]:
+        raise ValueError("config/dataset_v2.yaml disagrees with the code's window / stop / continuation")
+    return GenOptions(temperature_matching=s["matching"] == "standardised_anomaly",
+                      calibration=bool(f["calibration"]["enabled"]), k=int(s["k"]))
 
 
 # --------------------------------------------------------------------------
@@ -200,9 +219,10 @@ def build_library(pool: Optional[dict] = None, hol: Optional[dict] = None,
 
 
 def candidate_options(lib: SourceLibrary, household: str, opts: GenOptions) -> np.ndarray:
-    """(366, width) source-day rows kept for each 2024 day (padded with -1): the K
-    nearest by |z_D - z_P| (temperature matching) or every same-type candidate within
-    the window (temperature-blind).  Raises on fewer than K candidates (run-sheet stop)."""
+    """(366, width) source-day rows kept for each 2024 day (padded with -1): the k
+    nearest by |z_D - z_P| (temperature matching; every candidate if there are fewer
+    than k) or every same-type candidate within the window (temperature-blind).  Raises
+    on fewer than K = 5 candidates (run-sheet stop), whatever k."""
     rows_h = np.flatnonzero(lib.days.household.to_numpy() == household)
     typ_h = lib.days.day_type.to_numpy()[rows_h]
     doy_h = lib.days.doy.to_numpy()[rows_h]
@@ -214,15 +234,15 @@ def candidate_options(lib: SourceLibrary, household: str, opts: GenOptions) -> n
         cols = np.flatnonzero(typ_h == typ)
         within = V.calendar_distance(sel, doy_h[cols]) <= V.WINDOW_DAYS
         n_c = within.sum(axis=1)
-        if (n_c < opts.k).any():
-            bad = V.YEAR_2024[sel[n_c < opts.k]]
-            raise ValueError(f"run-sheet stop: {household} has fewer than K={opts.k} {typ} candidates on "
+        if (n_c < V.K).any():                                    # the run-sheet stop is at K = 5
+            bad = V.YEAR_2024[sel[n_c < V.K]]
+            raise ValueError(f"run-sheet stop: {household} has fewer than K={V.K} {typ} candidates on "
                              f"{len(bad)} days (first {bad[0].date()}, minimum {n_c.min()})")
         if opts.temperature_matching:
             dist = np.where(within, np.abs(lib.z_delhi[sel][:, None] - z_h[cols][None, :]), np.inf)
-            order = np.argsort(dist, axis=1, kind="stable")[:, :opts.k]        # ties: earlier row (date)
-            for j, s in enumerate(sel):
-                per_day[s] = rows_h[cols[order[j]]]
+            order = np.argsort(dist, axis=1, kind="stable")      # ties: earlier row (date)
+            for j, s in enumerate(sel):                          # k > candidates (dry-run k = 10, 20): all kept
+                per_day[s] = rows_h[cols[order[j, :min(opts.k, n_c[j])]]]
         else:
             for j, s in enumerate(sel):
                 per_day[s] = rows_h[cols[np.flatnonzero(within[j])]]

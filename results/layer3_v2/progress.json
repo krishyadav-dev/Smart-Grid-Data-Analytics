@@ -1,9 +1,10 @@
 {
   "stage": "Stage 5 (dataset v2), branch feat/dataset-v2 from main at a04b6d6",
-  "updated": "2026-11-20 (step B done; commit B next)",
+  "updated": "2026-11-20 (rule Z10 frozen; commit C0)",
   "commits": {
     "A": "1d3f821 feat(dataset-v2-A): sources, holidays, ERA5 Pune, audit and validation bands",
-    "B": "feat(dataset-v2-B): generator (this commit; full suite 568 passed)"
+    "B": "fe56de6 feat(dataset-v2-B): day-selection generator with seasonal calibration",
+    "C0": "freeze config/dataset_v2.yaml + dry run (this commit)"
   },
   "decisions": {
     "2026-11-19 shortfall": "checks 1a-1c run on all 114 eligible sources before any choice",
@@ -26,7 +27,9 @@
     "2026-11-19 V2 as the mean (approved deviation)": "V2 = mean over households of each household's share of zero-energy complete days (not the median); same household bootstrap (2,000, rng 20261118, 2.5-97.5 %); simulated side: mean within each source's copies, then mean over sources. Reason: as a median V2 is 0 on the eMARC side and tests nothing",
     "2026-11-20 V5 amended again (before the bands were committed)": "days whose +/-30-day window is cut off by a series edge excluded, both sides [our choice]; eMARC year-swap null (Pune temperature of the same calendar date in another year: 2018->2019, 2019->2018, Jan-Feb 2020->2019; 2020-02-29->2019-02-28 [our choice]); rule fixed: V5 keeps its pass rule only if the real and null eMARC bands do not overlap, otherwise reported without a pass rule",
     "2026-11-20 seasonal calibration ADOPTED (approved deviation)": "replaces the recorded V6 fallback (no longer applies): r_m = Delhi 2023-24 share / pool share (seasonal_shares_56); f(d) piecewise-linear between mid-month points, circular Dec-Jan [our choice]; normalised so the calibrated pool's annual mean daily energy equals the uncalibrated value; applied to all 96 blocks of each simulated household's selected source day after selection; V-a counts recomputed from the calibrated expected series (provisional until the dry run); V6 unchanged (FY 2024-25 LDC), reported as partly calibrated; assumptions: SLDC energy is system-wide, intraday shapes remain Pune's",
-    "2026-11-20 V6 fallback": "superseded by the adopted seasonal calibration"
+    "2026-11-20 V6 fallback": "superseded by the adopted seasonal calibration",
+    "2026-11-20 commits A, B and choices 1-4 accepted": "blind variant, calibration normalisation basis, expected-series definition, 2020-02-29 null mapping",
+    "2026-11-20 rule Z10 (approved deviation)": "standardised-anomaly matching with k = 10, continuation first, chosen on dry-run items a-g only, before any V1-V6 or SLDC 2024-25 comparison; candidate_options change accepted (keep up to k within +/-30 days; stop below K = 5)"
   },
   "items_source_pool_decision": {
     "1_pool": "done: 56 sources (results/layer3_v2/source_checks.json pool_56). Re-assignment at the eligible-SGCC level: 10,717 of 20,872 eligible consumers have a v1 source outside the pool (Aurangabad 4,884, Gonda 2,123, Pune short 1,918, Kanpur rural 1,792); feeder-level count at step C (depends on V-a)",
@@ -49,7 +52,7 @@
     "results/layer3_v2/*"
   ],
   "tests": "tests/test_dataset_v2.py 12, tests/test_validation_v2.py 17, tests/test_generator_v2.py 15 passed; full suite 568 passed before commit B",
-  "next": "full suite, commit B, STOP; await the dry-run specification (identical twins, selection only; temperature-blind variant; uncalibrated vs calibrated approximate LDCs) before step C",
+  "next": "step C: generation into results/year_2024_v2/ and results/faults_2024_v2/, Layer 1 acceptance (stop on failure), emarc_row audit, V1-V6 against the committed bands, Checkpoint V report, stop",
   "items_2026_11_20_followup": {
     "1_zmatch": "done (source_checks.json zmatch_56): k-th (5th) nearest |z_D - z_P| over 20,496 source-days median 0.125, p90 0.395, p99 0.979, max 1.687; worst months March (p90 0.76) and September (p90 0.69); z_D outside the candidates z range on 2.1 % of source-days (absolute matching: 73.7 %)",
     "2_v5": "done: validation_v2.v5_anomaly_corr + tests; eMARC preview (source_checks.json v5_emarc_preview, NOT the bands file): anomaly r median 0.147, band [0.100, 0.203]; raw r 0.469, band [0.369, 0.607]",
@@ -76,5 +79,32 @@
     "v_a_provisional": "primary (temperature matching + calibration): 6,762 households (h_bar 0.202 kW, peak 0.513 kW at 2024-09-05 07:45, s_design 2.54); uncalibrated 8,352; blind calibrated 7,602; blind uncalibrated 9,932; pinned v1 8,020",
     "tests": "tests/test_generator_v2.py 15 passed",
     "data": "data/delhi_sldc_monthly_2023_25.csv now versioned (.gitignore exception), header updated: used by the calibration"
+  },
+  "dry_run": {
+    "spec": "2026-11-20: selection only, all 2024 days, calibration ON, own provisional counts, normal placement; variants Z5, Z10, Z20 (anomaly matching, k = 5/10/20) and BL (blind); no V1-V6, no SLDC 2024-25 comparison",
+    "outputs": "results/layer3_v2/dry_run/{Z5,Z10,Z20,BL}.json, summary.json (uncommitted)",
+    "code_uncommitted": "scripts/dataset_v2_dry_run.py; generator_v2.candidate_options: stop stays at K = 5 candidates, k > candidates keeps every candidate (needed for Z10/Z20; was a stop at k); test added",
+    "households": {
+      "Z5": 6762,
+      "Z10": 6928,
+      "Z20": 7080,
+      "BL": 7602
+    },
+    "summary": "within-DT twin share Z5 85 %, Z10 67 %, Z20 49 %, BL 44 %; household-days in lockstep runs >= 7 days Z5 8.8 %, Z10 4.9 %, Z20 10.0 %, BL 58.9 %; |dz| median Z5 0.06, Z10 0.12, Z20 0.24, BL 0.73; feeder realised/expected peak per household Z5 1.015, Z10 1.006, Z20 1.050, BL 1.079"
+  },
+  "frozen": {
+    "file": "config/dataset_v2.yaml",
+    "counts": {
+      "611": 340,
+      "634": 799,
+      "645": 340,
+      "646": 460,
+      "652": 256,
+      "670": 400,
+      "671": 2308,
+      "675": 1685,
+      "692": 340
+    },
+    "total": 6928
   }
 }

@@ -85,6 +85,19 @@ def test_temperature_match_keeps_the_k_nearest():
             assert set(kept) <= set(cand) and dz[kept].max() <= dz[others].min()
 
 
+def test_large_k_keeps_at_most_the_window_candidates():
+    lib = _lib()
+    blind = G.candidate_options(lib, "B", G.GenOptions(temperature_matching=False))
+    n_c = (blind >= 0).sum(axis=1)
+    for k in (10, 20, 200):
+        opt = G.candidate_options(lib, "B", G.GenOptions(k=k))
+        n = (opt >= 0).sum(axis=1)
+        assert (n == np.minimum(k, n_c)).all()
+        for t in (0, 150, 365):
+            assert set(opt[t][opt[t] >= 0]) <= set(blind[t][blind[t] >= 0])
+    assert (n == n_c).all()                                        # k = 200: every candidate
+
+
 def test_blind_variant_keeps_every_window_candidate():
     lib = _lib()
     opt = G.candidate_options(lib, "A", G.GenOptions(temperature_matching=False))
@@ -229,3 +242,29 @@ def test_real_library_selection_rules():
     assert (d.household.to_numpy()[sel.rows] == src[:, None]).all()
     assert (d.day_type.to_numpy()[sel.rows] == lib.delhi_type[None, :]).all()
     assert not np.array_equal(sel.rows[0], sel.rows[1])
+
+
+def test_frozen_config_is_z10_and_consistent():
+    f = G.load_frozen()
+    o = G.frozen_options()
+    assert (o.temperature_matching, o.calibration, o.k) == (True, True, 10)
+    assert f["selection"]["rule"] == "Z10" and f["selection"]["stream"] == G.STREAM_DAY
+    c = f["counts"]
+    assert sum(c["per_bus"].values()) == c["total"] == 6928
+    assert set(c["per_bus"]) == set(G.H.lv_phase_loads())
+    assert len(f["sources"]["pool"]["households"]) == 56
+    assert f["theft"]["streams"] == {"pick": "theft.pick/v2", "attack": "theft.attack/v2"}
+    assert f["households"]["mostly_zero_flag"] is False
+
+
+@pytest.mark.skipif(not ((config.EMARC_DIR / "eMARC load blocks.csv").exists() and G.SLDC_MONTHLY_CSV.exists()),
+                    reason="eMARC / SLDC monthly absent")
+def test_frozen_config_matches_the_data():
+    f = G.load_frozen()
+    p = V.source_pool()
+    assert f["sources"]["pool"]["households"] == p["households"]
+    assert f["sources"]["cleaning"]["complete_days_after_cleaning"] == len(p["days"].days)
+    sh = G.seasonal_shares(p["days"].days)
+    for m in range(1, 13):
+        assert f["calibration"]["r_m"][m] == pytest.approx(sh.ratio_delhi_over_pool[m], abs=1e-5)
+        assert f["calibration"]["pool_mean_daily_kwh"][m] == pytest.approx(sh.pool_mean_daily_kwh[m], abs=1e-5)

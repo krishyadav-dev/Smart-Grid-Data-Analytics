@@ -1,0 +1,23 @@
+{
+  "specification": "user 2026-11-20: selection only, calibration ON, own provisional counts, normal placement; no V1-V6, no SLDC 2024-25 comparison",
+  "distinct_curves_in_library": 33070,
+  "source_days": 33980,
+  "variants": {
+    "Z5": {
+      "households": 6762,
+      "file": "Z5.json"
+    },
+    "Z10": {
+      "households": 6928,
+      "file": "Z10.json"
+    },
+    "Z20": {
+      "households": 7080,
+      "file": "Z20.json"
+    },
+    "BL": {
+      "households": 7602,
+      "file": "BL.json"
+    }
+  }
+}

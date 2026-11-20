@@ -1,0 +1,260 @@
+{
+  "variant": "BL",
+  "options": {
+    "temperature_matching": false,
+    "calibration": true,
+    "k": 5
+  },
+  "counts_provisional": {
+    "h_bar_kw": 0.20070316733655091,
+    "pool_avg_peak_kw": 0.4559512971780399,
+    "s_design": 2.2717693159942707,
+    "peak_at": "2024-08-16 08:45:00",
+    "counts": {
+      "634": 877,
+      "645": 373,
+      "646": 504,
+      "652": 281,
+      "671": 2533,
+      "675": 1849,
+      "692": 373,
+      "611": 373,
+      "670": 439
+    },
+    "total": 7602
+  },
+  "k_kept_per_source_day": {
+    "n": 20496,
+    "min": 6.0,
+    "p10": 22.0,
+    "p50": 48.0,
+    "p90": 85.0,
+    "max": 126.0,
+    "mean": 56.97648321623731
+  },
+  "source_days_with_fewer_than_k_kept": null,
+  "a_households_per_source": {
+    "households": 7602,
+    "sources_on_feeder": 56,
+    "per_source": {
+      "n": 56,
+      "min": 112.0,
+      "p10": 121.0,
+      "p50": 138.0,
+      "p90": 150.0,
+      "max": 160.0,
+      "mean": 135.75
+    },
+    "per_source_per_dt_present": {
+      "n": 727,
+      "min": 1.0,
+      "p10": 4.0,
+      "p50": 10.0,
+      "p90": 17.0,
+      "max": 25.0,
+      "mean": 10.456671251719396
+    },
+    "per_source_per_dt_all_pairs": {
+      "n": 728,
+      "min": 0.0,
+      "p10": 4.0,
+      "p50": 10.0,
+      "p90": 17.0,
+      "max": 25.0,
+      "mean": 10.442307692307692
+    },
+    "dts": 13
+  },
+  "b_distinct_source_days_per_source_day": {
+    "n": 20496,
+    "min": 6.0,
+    "p10": 17.0,
+    "p50": 33.0,
+    "p90": 50.0,
+    "max": 83.0,
+    "mean": 33.37919594067135
+  },
+  "c_twins": {
+    "share_household_days_with_twin_feeder": 0.9123929135703431,
+    "share_household_days_with_twin_same_dt": 0.44056927785756694,
+    "share_nonzero_household_days_with_twin_feeder": 0.9098411256469655,
+    "share_nonzero_household_days_with_twin_same_dt": 0.42427511935087625,
+    "zero_energy_household_days": 0.0283032362780574,
+    "largest_group_feeder": 474,
+    "largest_group_feeder_nonzero": 94,
+    "largest_group_feeder_daily_median": 187.0,
+    "largest_group_per_dt": {
+      "dt_634_1": 50,
+      "dt_645_1": 28,
+      "dt_646_1": 45,
+      "dt_652_1": 22,
+      "dt_671_1": 57,
+      "dt_671_2": 57,
+      "dt_671_3": 46,
+      "dt_675_1": 43,
+      "dt_675_2": 55,
+      "dt_675_3": 55,
+      "dt_692_1": 23,
+      "dt_611_1": 30,
+      "dt_670_1": 38
+    },
+    "largest_group_same_dt_nonzero": 14
+  },
+  "d_lockstep": {
+    "pair_runs": 6141898,
+    "run_length_median": 2,
+    "run_length_p90": 8,
+    "run_length_max": 74,
+    "pair_runs_ge_7": 746394,
+    "share_household_days_in_runs_ge_7": 0.5890511987785786,
+    "twin_pair_days": 20985733
+  },
+  "e_continuation": {
+    "continuation_share": 0.732031619519166,
+    "redraw_share": 0.26796838048083405,
+    "continuation_share_days_2_366": 0.7340371856000404,
+    "redraw_share_days_2_366": 0.2659628143999596
+  },
+  "f_weather_fidelity_abs_dz": {
+    "all": {
+      "median": 0.7257664181644097,
+      "p90": 1.7748569833182288
+    },
+    "by_month": {
+      "1": {
+        "median": 0.7661,
+        "p90": 1.7189
+      },
+      "2": {
+        "median": 0.6374,
+        "p90": 1.4642
+      },
+      "3": {
+        "median": 0.6517,
+        "p90": 1.5092
+      },
+      "4": {
+        "median": 0.5607,
+        "p90": 1.5595
+      },
+      "5": {
+        "median": 0.7023,
+        "p90": 1.6815
+      },
+      "6": {
+        "median": 0.8108,
+        "p90": 1.8326
+      },
+      "7": {
+        "median": 0.901,
+        "p90": 2.0781
+      },
+      "8": {
+        "median": 0.9162,
+        "p90": 2.0073
+      },
+      "9": {
+        "median": 1.0135,
+        "p90": 2.5611
+      },
+      "10": {
+        "median": 0.6304,
+        "p90": 1.6598
+      },
+      "11": {
+        "median": 0.5991,
+        "p90": 1.2469
+      },
+      "12": {
+        "median": 0.7739,
+        "p90": 1.713
+      }
+    }
+  },
+  "g_household_count_check": {
+    "expected_series_peak_kw_per_household": 0.4559512971780399,
+    "expected_peak_at": "2024-08-16 08:45:00",
+    "by_bus": {
+      "611": {
+        "households": 373,
+        "realised_peak_kw_per_household": 0.5019,
+        "ratio_realised_over_expected": 1.1008,
+        "realised_bus_peak_kw": 187.2,
+        "design_p_bus_kw": 170.0,
+        "peak_at": "2024-09-18 06:45:00"
+      },
+      "634": {
+        "households": 877,
+        "realised_peak_kw_per_household": 0.5074,
+        "ratio_realised_over_expected": 1.1129,
+        "realised_bus_peak_kw": 445.0,
+        "design_p_bus_kw": 400.0,
+        "peak_at": "2024-08-12 07:30:00"
+      },
+      "645": {
+        "households": 373,
+        "realised_peak_kw_per_household": 0.4971,
+        "ratio_realised_over_expected": 1.0902,
+        "realised_bus_peak_kw": 185.4,
+        "design_p_bus_kw": 170.0,
+        "peak_at": "2024-08-09 08:30:00"
+      },
+      "646": {
+        "households": 504,
+        "realised_peak_kw_per_household": 0.5351,
+        "ratio_realised_over_expected": 1.1736,
+        "realised_bus_peak_kw": 269.7,
+        "design_p_bus_kw": 230.0,
+        "peak_at": "2024-08-12 06:30:00"
+      },
+      "652": {
+        "households": 281,
+        "realised_peak_kw_per_household": 0.56,
+        "ratio_realised_over_expected": 1.2281,
+        "realised_bus_peak_kw": 157.3,
+        "design_p_bus_kw": 128.0,
+        "peak_at": "2024-08-09 08:45:00"
+      },
+      "670": {
+        "households": 439,
+        "realised_peak_kw_per_household": 0.5116,
+        "ratio_realised_over_expected": 1.1221,
+        "realised_bus_peak_kw": 224.6,
+        "design_p_bus_kw": 200.0,
+        "peak_at": "2024-08-11 11:15:00"
+      },
+      "671": {
+        "households": 2533,
+        "realised_peak_kw_per_household": 0.4827,
+        "ratio_realised_over_expected": 1.0586,
+        "realised_bus_peak_kw": 1222.7,
+        "design_p_bus_kw": 1155.0,
+        "peak_at": "2024-08-13 08:45:00"
+      },
+      "675": {
+        "households": 1849,
+        "realised_peak_kw_per_household": 0.5081,
+        "ratio_realised_over_expected": 1.1143,
+        "realised_bus_peak_kw": 939.4,
+        "design_p_bus_kw": 843.0,
+        "peak_at": "2024-08-13 08:45:00"
+      },
+      "692": {
+        "households": 373,
+        "realised_peak_kw_per_household": 0.5123,
+        "ratio_realised_over_expected": 1.1235,
+        "realised_bus_peak_kw": 191.1,
+        "design_p_bus_kw": 170.0,
+        "peak_at": "2024-08-04 11:15:00"
+      }
+    },
+    "feeder": {
+      "realised_peak_kw": 3741.2,
+      "realised_peak_kw_per_household": 0.4921,
+      "ratio_realised_over_expected": 1.0793,
+      "design_p_total_kw": 3466.0,
+      "peak_at": "2024-08-13 08:45:00"
+    }
+  },
+  "seconds": 68.1
+}
