@@ -4,7 +4,9 @@
   "commits": {
     "A": "1d3f821 feat(dataset-v2-A): sources, holidays, ERA5 Pune, audit and validation bands",
     "B": "fe56de6 feat(dataset-v2-B): day-selection generator with seasonal calibration",
-    "C0": "freeze config/dataset_v2.yaml + dry run (this commit)"
+    "C0": "aa2d7a0 feat(dataset-v2-C0): freeze the data model (rule Z10) before generation",
+    "C1": "00e75cb feat(dataset-v2-C1): diversity-aware household counts after the DT 652 stop",
+    "C": "feat(dataset-v2-C): Checkpoint V; data model frozen; V3 and V6 failed (this commit)"
   },
   "decisions": {
     "2026-11-19 shortfall": "checks 1a-1c run on all 114 eligible sources before any choice",
@@ -55,7 +57,7 @@
     "results/layer3_v2/*"
   ],
   "tests": "tests/test_dataset_v2.py 12, tests/test_validation_v2.py 17, tests/test_generator_v2.py 15 passed; full suite 568 passed before commit B",
-  "next": "Commit C1 after the suite passes; rerun the v2 year (step C).",
+  "next": "Stopped after commit C (Checkpoint V). Awaiting the user's Stage 5.1-5.3 instructions; no engine started.",
   "items_2026_11_20_followup": {
     "1_zmatch": "done (source_checks.json zmatch_56): k-th (5th) nearest |z_D - z_P| over 20,496 source-days median 0.125, p90 0.395, p99 0.979, max 1.687; worst months March (p90 0.76) and September (p90 0.69); z_D outside the candidates z range on 2.1 % of source-days (absolute matching: 73.7 %)",
     "2_v5": "done: validation_v2.v5_anomaly_corr + tests; eMARC preview (source_checks.json v5_emarc_preview, NOT the bands file): anomaly r median 0.147, band [0.100, 0.203]; raw r 0.469, band [0.369, 0.607]",
@@ -139,6 +141,38 @@
     },
     "config": "config/dataset_v2.yaml counts.rule_id diversity_aware, per_bus 5,824, ADMD curve frozen; V-a counts kept as per_bus_va; calibration decision_rule recorded",
     "stopped_run_record": "results/layer3_v2/stopped_run_va_counts/{acceptance.json, run_info.json}",
-    "status": "C1 code + config done; smoke run and full suite running; then commit C1 and rerun the year"
+    "status": "committed 00e75cb (suite 589 passed; smoke 2024-08-22..23 passed, max DT 1.078 pu); full v2 year rerun started 2026-11-20 ~10:20 IST"
+  },
+  "step_c_rerun": {
+    "year": "results/year_2024_v2 (5,824 households, diversity-aware counts, calibration ON), finished 2026-11-20",
+    "layer1": "PASSED: band 0.984-1.053 pu (0 steps out); DT max 1.081 pu (none > 1.5); DT losses max |rel| 0.0039; energy identity residual -0.195 kWh (tol 1.448)",
+    "v6_preview_from_acceptance": "mean |diff % time| 11.87 (v1 3.35), max 28.06 (v1 11.30), min/peak 0.147 (SLDC 0.168, v1 0.282) -- formal V6 evaluation at Checkpoint V",
+    "faults": "PASSED: all asserted network checks with the v1 relay (config/relay.yaml, Is 261.95 A, EF 65.49 A): 632 hand check rel err ~0; Is < 730 A; remote 3PH at 652 0.943 kA, I/Is 3.60; EF residual ~0 (model-symmetry caveat as v1); pickup / v2 max head load current 261.95 / 177.28 A = 1.48 (v1 max head 218.29 A). 200 faults + 200 quiet windows in results/faults_2024_v2/; 200/200 cleared, classification matches simulated",
+    "checkpoint_v": {
+      "file": "results/layer3_v2/checkpoint_v.json",
+      "V1": "0.4895 in [0.4852, 0.5371] PASS",
+      "V2 (mean)": "0.0264 in [0.0131, 0.0452] PASS",
+      "V3": "0.6326 vs [0.7698, 0.8466] (eMARC 0.8053) FAIL",
+      "V4": "1.0266 in [1.0081, 1.0380] PASS",
+      "V5 (anomaly)": "0.1481 in [0.0980, 0.2133] PASS (null 0.0244 [0.0059, 0.0502])",
+      "V5 raw r (no rule)": "0.4634 (eMARC 0.4695 [0.3688, 0.6069])",
+      "V6": "mean |diff % time| 11.87 > v1 3.3515 FAIL (partly calibrated); max 28.06 (v1 11.30); min/peak 0.147 (SLDC 0.168, v1 0.282)"
+    }
+  },
+  "stop": {
+    "status": "STOPPED at Checkpoint V: V3 and V6 fail (rule 6: no commit, report)",
+    "committed": "A, B, C0, C1 (00e75cb); commit C NOT made",
+    "uncommitted": "results/layer3_v2/checkpoint_v.json, progress.json; caches results/year_2024_v2/, results/faults_2024_v2/ (git-ignored)",
+    "nothing_adjusted": true
+  },
+  "checkpoint_v_decisions_after_results": {
+    "label": "user decisions 2026-11-20, recorded AFTER the Checkpoint V results were seen",
+    "V6": "recorded FAILED under the pre-set rule (11.87 vs v1 3.3515); reclassified as descriptive from here on (SLDC reference is system-level, not residential; the v1 bar reflects v1's averaged monthly shapes); data model and rule not changed",
+    "V3": "recorded FAILED (0.633 vs [0.770, 0.847]); data model not changed; reported as the measured cost of the dry-run choice Z10 (continuation 0.20 vs lockstep 4.9 %, items d-e)",
+    "posthoc_dt_lag1": "descriptive, no pass rule: lag-1 autocorrelation of each DT's daily kWh (sum of households' true daily kWh); median over DTs v1 0.946, v2 0.981; feeder v1 0.950, v2 0.984; v2 above v1 at every DT",
+    "flat_honest_days_v2": "0 (v1 1,363; eMARC 0), run sheet section 3 item, added to checkpoint_v.json",
+    "commit_c": "frozen data model (config/dataset_v2.yaml header records the Checkpoint V status), checkpoint_v.json, results/layer3_v2/checkpoint_v_report.md, scripts/dataset_v2_checkpoint.py, progress.json",
+    "step_e_switches": "src/data_source/ntl_inputs.py:73 and scripts/reinject_theft.py:57 rebuild the v1 population; listed in the report for Stage 5.2; not touched",
+    "feeder_reassigned": "3,016 of 5,824 feeder households re-assigned from an excluded source (Aurangabad 1,363, Gonda 616, short Pune 541, Kanpur rural 496)"
   }
 }

@@ -9,6 +9,11 @@ offline mask is a metering artefact, not a load property]); the median (V2: mean
 each source household, then over source households.  Day types: Delhi 2024 calendar,
 holidays folded into weekend.  Temperature: Delhi ERA5 daily mean.
 
+Also (run sheet section 3 list) the flat honest days check repeated on v2, and, post-hoc
+after the Checkpoint V results were seen (user decision 2026-11-20, descriptive, no pass
+rule): the lag-1 autocorrelation of each DT's daily kWh (sum of its households' true daily
+kWh, results/year_2024*/household_daily.parquet), v1 and v2 side by side.
+
     python scripts/dataset_v2_checkpoint.py
 
 Writes results/layer3_v2/checkpoint_v.json.
@@ -42,6 +47,28 @@ BANDS = ROOT / "results" / "layer3_v2" / "validation_bands.json"
 V1_CACHE = config.YEAR_CACHE_DIR
 FLAG_BUSES = ("652", "611", "645")
 BATCH = 400
+V1_FAULTS = ROOT / "results" / "faults_2024" / "summary.json"
+V1_J1 = ROOT / "results" / "layer3" / "ntl_inj2" / "summary.json"      # addendum J1 (v1 flat honest days)
+POSTHOC = "post-hoc, after the Checkpoint V results were seen (user decision 2026-11-20), descriptive, no pass rule"
+
+
+def dt_daily_lag1(cache: Path) -> dict:
+    """Lag-1 autocorrelation (validation_v2.v3_lag1, consecutive days) of each DT's daily kWh
+    = sum of its households' true daily kWh (honest and thieves: the energy the DT supplies,
+    before DT losses); the feeder total alongside."""
+    hd = pd.read_parquet(cache / "household_daily.parquet", columns=["household", "date", "true_kwh"])
+    dtm = pd.read_parquet(cache / "households.parquet", columns=["household", "dt"]).set_index("household").dt
+    hd["dt"] = hd.household.map(dtm)
+    if hd.dt.isna().any() or hd.true_kwh.isna().any():
+        raise ValueError(f"{cache}: household without a DT or a missing true_kwh")
+    daily = hd.groupby(["dt", "date"], sort=True).true_kwh.sum().reset_index()
+    if daily.groupby("dt").size().nunique() != 1:
+        raise ValueError(f"{cache}: DTs with different day counts")
+    r = S.v3_lag1(daily.dt.to_numpy(), daily.date.to_numpy(), daily.true_kwh.to_numpy())
+    feeder = daily.groupby("date").true_kwh.sum()
+    rf = S.v3_lag1(np.zeros(len(feeder)), feeder.index.to_numpy(), feeder.to_numpy())
+    return {"per_dt": {k: _r(v) for k, v in r.items()}, "median_over_dts": _r(r.median()),
+            "feeder": _r(rf.iloc[0]), "days": int(daily.groupby("dt").size().iloc[0])}
 
 
 def _r(x, n=4):
@@ -182,6 +209,63 @@ def main() -> int:
              "all": _r(out_z.mean()),
              "by_month": {int(m): _r(out_z[:, month == m].mean()) for m in range(1, 13)}}
     run_info = json.loads((cache / "run_info.json").read_text(encoding="utf-8"))
+
+    # ---- flat honest days check repeated on v2 (run sheet section 3; v1: addendum J1) -----
+    e_lib = lib.days.kwh.to_numpy()
+    flat_row = (np.ptp(lib.kw, axis=1) == 0) & (e_lib > 0)          # constant profile, positive energy
+    pos = e_lib[rows[hi]] > 0                                        # (honest, 366); x f keeps both properties
+    fl = flat_row[rows[hi]]
+    qual = np.zeros_like(pos)
+    for m in range(1, 13):
+        cols = month == m
+        qual[:, cols] = (pos[:, cols].sum(axis=1) >= S.MIN_MONTH_DAYS)[:, None]
+    j1 = json.loads(V1_J1.read_text(encoding="utf-8"))["addendum_j"]["j1_shape_similarity"]
+    flat = {"definition": "honest household-days with positive energy and a constant 96-block profile "
+                          "(max == min), in household-months with >= 15 such days (addendum J1 rule)",
+            "v2_flat_days": int((fl & qual).sum()), "v2_positive_days_in_qualifying_months": int((pos & qual).sum()),
+            "v2_flat_days_all_months": int(fl.sum()),
+            "pool_flat_complete_days": int(flat_row.sum()), "pool_complete_days": int(len(e_lib)),
+            "v1_flat_days": j1["simulated_honest_2024"]["days_corr_undefined_flat_profile"],
+            "v1_source": "results/layer3/ntl_inj2/summary.json addendum_j.j1_shape_similarity (injection 2, online days)",
+            "emarc_raw_reference": j1["emarc_raw_reference"]["days_corr_undefined_flat_profile"]}
+
+    # ---- post-hoc: DT-level lag-1 autocorrelation of daily energy, v1 and v2 --------------
+    lag = {"v1": dt_daily_lag1(V1_CACHE), "v2": dt_daily_lag1(cache)}
+    dt_lag = {"label": POSTHOC,
+              "definition": "per DT: lag-1 Pearson of its daily kWh over consecutive 2024 days (validation_v2.v3_lag1); "
+                            "daily kWh = sum of its households' true daily kWh (household_daily.parquet)",
+              "per_dt": [{"dt": d, "v1": lag["v1"]["per_dt"].get(d), "v2": lag["v2"]["per_dt"].get(d)}
+                         for d in sorted(set(lag["v1"]["per_dt"]) | set(lag["v2"]["per_dt"]))],
+              "median_over_dts": {"v1": lag["v1"]["median_over_dts"], "v2": lag["v2"]["median_over_dts"]},
+              "feeder": {"v1": lag["v1"]["feeder"], "v2": lag["v2"]["feeder"]},
+              "household_level_v3_v2_simulated": vres["V3"]["simulated"],
+              "household_level_v3_emarc": vres["V3"]["emarc_statistic"]}
+
+    # ---- population and feeder-head current against v1 ------------------------------------
+    v1_info = json.loads((V1_CACHE / "run_info.json").read_text(encoding="utf-8"))
+    fs2 = json.loads((SV.FAULTS_DIR / "summary.json").read_text(encoding="utf-8"))
+    fs1 = json.loads(V1_FAULTS.read_text(encoding="utf-8"))
+    head = {}
+    for name, d in (("v1", V1_CACHE), ("v2", cache)):
+        st = pd.read_parquet(d / "state.parquet", columns=["timestamp", "p_head_mw"])
+        i = int(st.p_head_mw.to_numpy().argmax())
+        head[name] = {"max_p_head_kw": _r(st.p_head_mw.iloc[i] * 1000, 1), "at": str(st.timestamp.iloc[i])}
+    pm = fs2["checks"]["pickup_margin"]
+    population = {
+        "rule": "diversity-aware counts (config/dataset_v2.yaml counts.rule_id diversity_aware)",
+        "households": run_info["households"], "honest": int(honest.sum()), "thieves": run_info["thieves"],
+        "thieves_per_attack": run_info["thieves_per_attack"],
+        "per_bus": run_info["counts"], "per_bus_va_rule": run_info["counts_va_rule"],
+        "va_total": int(sum(run_info["counts_va_rule"].values())),
+        "v1": {"households": v1_info["households"], "thieves": v1_info["thieves"], "per_bus": v1_info["counts"]}}
+    feeder_head = {
+        "max_head_load_current_a": {"v2": _r(pm["max_head_load_current_year_a"], 2),
+                                    "v1": _r(fs1["max_head_load_current_a"], 2)},
+        "relay_is_a": _r(pm["is_a"], 2), "is_over_v2_max_load": _r(pm["is_over_max_load"], 3),
+        "is_over_v1_max_load": _r(pm["is_a"] / fs1["max_head_load_current_a"], 3),
+        "relay_source": fs2["relay_source"], "max_p_head": head,
+        "fault_checks_asserted": fs2["asserted"], "fault_checks_passed": fs2["passed"]}
+
     res = {
         "created": time.strftime("%Y-%m-%d %H:%M"), "bands_file": "results/layer3_v2/validation_bands.json (commit A)",
         "simulated_side": "honest households (not thieves), true load (x f if calibrated), all 366 days; median (V2 mean) "
@@ -193,6 +277,8 @@ def main() -> int:
         "continuation_share": _r(cont.mean()), "continuation_share_days_2_366": _r(cont[:, 1:].mean()),
         "truncation_z_by_month": trunc,
         "counts_per_bus": run_info["counts"], "households_total": run_info["households"],
+        "population": population, "feeder_head": feeder_head,
+        "flat_honest_days": flat, "posthoc_dt_lag1_daily_energy": dt_lag,
         "seconds": round(time.perf_counter() - t0, 1)}
     OUT.write_text(json.dumps(res, indent=2, default=str), encoding="utf-8")
     res["all_V_passed"] = bool(all(v["passed"] for k, v in vres.items() if v.get("pass_rule")) and v6["passed"])

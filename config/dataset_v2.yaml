@@ -5,6 +5,10 @@
 # Change only with the user's approval and only in response to the Checkpoint V data targets.
 # Amended 2026-11-20 (commit C1, approved deviations after the step C stop on DT 652 > 1.5 pu): household
 # counts made diversity-aware (counts.rule_id), calibration kept ON by the pre-set peak-month rule.
+# Checkpoint V (commit C, 2026-11-20): V3 and V6 FAILED under their pre-set rules (results/layer3_v2/
+# checkpoint_v.json, checkpoint_v_report.md).  User decision after the results were seen: the data
+# model is NOT changed; V6 is reclassified as descriptive from here on; V3 is reported as the
+# measured cost of the Z10 choice.  This file is the data model frozen for Stage 5.1-5.3.
 # Code: src/data_source/dataset_v2.py, generator_v2.py, validation_v2.py.  [our choice] marks
 # values not in a cited source.
 
