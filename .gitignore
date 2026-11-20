@@ -71,3 +71,16 @@ results/layer3/ntl_inj2/**/*.npz
 results/layer3/ntl_inj2/*_parts*/
 results/layer3/sgcc_full/**/*.npz
 results/layer3/sgcc_full/**/*.pt
+
+# Stage 5 engines on dataset v2 (results/layer3_v2/): regenerable data as for v1; JSON summaries are versioned
+results/layer3_v2/fault/batch/
+results/layer3_v2/unbalance_scenarios/*
+!results/layer3_v2/unbalance_scenarios/summary.json
+!results/layer3_v2/unbalance_scenarios/scenarios.json
+results/layer3_v2/ntl/**/*.parquet
+results/layer3_v2/ntl/**/*.npz
+results/layer3_v2/ntl/*_parts*/
+results/layer3_v2/ntl/reproduction/
+results/layer3_v2/thermal/**/*.parquet
+results/layer3_v2/thermal/**/*.npz
+results/layer3_v2/thermal/**/*.pt

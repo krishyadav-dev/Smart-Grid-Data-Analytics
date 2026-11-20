@@ -57,7 +57,7 @@
     "results/layer3_v2/*"
   ],
   "tests": "tests/test_dataset_v2.py 12, tests/test_validation_v2.py 17, tests/test_generator_v2.py 15 passed; full suite 568 passed before commit B",
-  "next": "Stopped after commit C (Checkpoint V). Awaiting the user's Stage 5.1-5.3 instructions; no engine started.",
+  "next": "Stage 5.1-5.3 in progress (engines on dataset v2)",
   "items_2026_11_20_followup": {
     "1_zmatch": "done (source_checks.json zmatch_56): k-th (5th) nearest |z_D - z_P| over 20,496 source-days median 0.125, p90 0.395, p99 0.979, max 1.687; worst months March (p90 0.76) and September (p90 0.69); z_D outside the candidates z range on 2.1 % of source-days (absolute matching: 73.7 %)",
     "2_v5": "done: validation_v2.v5_anomaly_corr + tests; eMARC preview (source_checks.json v5_emarc_preview, NOT the bands file): anomaly r median 0.147, band [0.100, 0.203]; raw r 0.469, band [0.369, 0.607]",
@@ -174,5 +174,17 @@
     "commit_c": "frozen data model (config/dataset_v2.yaml header records the Checkpoint V status), checkpoint_v.json, results/layer3_v2/checkpoint_v_report.md, scripts/dataset_v2_checkpoint.py, progress.json",
     "step_e_switches": "src/data_source/ntl_inputs.py:73 and scripts/reinject_theft.py:57 rebuild the v1 population; listed in the report for Stage 5.2; not touched",
     "feeder_reassigned": "3,016 of 5,824 feeder households re-assigned from an excluded source (Aurangabad 1,363, Gonda 616, short Pune 541, Kanpur rural 496)"
+  },
+  "stage5_engines": {
+    "spec": "user 2026-11-20 (Checkpoint V approved): run sheet \u00a75 as amended by \u00a79; order 5.1 fault (D1, D2), 5.2 theft (E1-E3), 5.3 thermal (F1-F3); full suite before each commit; Checkpoint 5 report then stop",
+    "5_1_fault": {
+      "event_records": "scripts/build_event_records.py --dataset v2: 400 events, 9,200 bursts from results/year_2024_v2 pre-fault states with the v1 relay (config/relay.yaml); consistency with results/faults_2024_v2: 0 sample-count mismatches, 0 element mismatches, max clearing-time difference 1.9e-9 s; trigger moved for event 385 (as v1)",
+      "docs": "run_layer3_fault.py --dataset v2 docs --bursts-only: 5,600 validated burst documents (14 physical meters x 400)",
+      "tuning": "tuning half only (faults_tune + quiet_tune, 2,800 documents), same grids, objectives and tie-breaks: rho* 2.00 (v1 1.70), coincidence 1 sample (v1 1), balance tolerance 0.10 (v1 0.10), delta 1.75 pp (v1 1.75); rho target faults 11, found 11; 0 faults split",
+      "params_file": "config/layer3_params_v2.yaml (v1 config/layer3_params.yaml untouched)",
+      "p2_scenarios": "run_unbalance_scenarios.py --dataset v2 -> results/layer3_v2/unbalance_scenarios/ [our choice: P2 regenerated on the v2 year with the same generator, rules and seed stream] (running)",
+      "status": "D1 committed (this commit): frozen v2 parameters before any test-half run; full suite 596 passed"
+    },
+    "pending_stop_5_3": "anticipated stop at 5.3: the aggregate persistence anchor (\u00a79 (a)) asks for the sum of the 56 cleaned eMARC sources per day, but no day has all 56 complete (maximum 54); definition to be asked when 5.3 is reached"
   }
 }

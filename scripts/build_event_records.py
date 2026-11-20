@@ -24,6 +24,11 @@ rows instead of the household population).  Writes
 PowerShell::
 
     python scripts/build_event_records.py        # ~2 min
+    python scripts/build_event_records.py --dataset v2
+
+``--dataset v2`` (Stage 5.1): pre-fault states from ``results/year_2024_v2``, the v1
+relay from ``config/relay.yaml`` (relay unchanged, run sheet §1 and §8), output and the
+consistency check against ``results/faults_2024_v2``.
 """
 
 from __future__ import annotations
@@ -51,9 +56,10 @@ OUT = ROOT / "results" / "faults_2024"
 STEP = pd.Timedelta(minutes=15)
 
 
-def build(net, relay):
+def build(net, relay, year_cache=None):
     events = F.make_event_set(net)
-    cache = F.steps_from_cache(net, events.step)
+    cache = F.steps_from_cache(net, events.step) if year_cache is None else F.steps_from_cache(net, events.step,
+                                                                                               cache=year_cache)
     bursts, rows, used = [], [], set()
     for ev in events.sort_values(["step", "offset_s"]).itertuples():
         F.set_prefault(net, *cache[pd.Timestamp(ev.step)])
@@ -74,13 +80,30 @@ def build(net, relay):
     return bursts, pd.DataFrame(rows)
 
 
-def main() -> int:
+def relay_from_yaml() -> F.RelaySettings:
+    import yaml
+    r = yaml.safe_load((ROOT / "config" / "relay.yaml").read_text(encoding="utf-8"))
+    return F.RelaySettings(is_a=float(r["is_a"]), tms=float(r["tms"]), ef_is_a=float(r["ef_is_a"]),
+                           ef_tms=float(r["ef_tms"]), breaker_s=float(r["breaker_s"]))
+
+
+def main(argv=None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--dataset", choices=["v1", "v2"], default="v1")
+    args = ap.parse_args(argv)
     logging.basicConfig(level=logging.WARNING)
     warnings.simplefilter("ignore", FutureWarning)
     t0 = time.perf_counter()
     net = build_network("B")
-    relay = F.relay_settings(F.max_head_current_a())
-    bursts, rec = build(net, relay)
+    global OUT
+    if args.dataset == "v2":
+        OUT = ROOT / "results" / "faults_2024_v2"
+        relay = relay_from_yaml()
+        bursts, rec = build(net, relay, year_cache=ROOT / "results" / "year_2024_v2")
+    else:
+        relay = F.relay_settings(F.max_head_current_a())
+        bursts, rec = build(net, relay)
     # -- consistency with CP4 --------------------------------------------------
     ev = pd.read_parquet(OUT / "fault_events.parquet").set_index("event_id")
     mc = pd.read_parquet(OUT / "meter_classes.parquet")
