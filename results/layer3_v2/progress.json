@@ -195,8 +195,9 @@
       "ltech": "v2 real 196.58 MWh (lines 102.73, DTs 93.85; true 196.51); ideal 196.51 MWh (v1 346.02)",
       "balance": "scored once (results/layer3_v2/ntl/summary.json key balance): A - L^_tech -38.46 MWh (0.37 % of head; v1 -58.09); annual bottom-up 171.90 MWh vs true h1-h4 169.78 (v1 inj2 283.04 vs 275.74); Jul-Dec feeder-day bias/MAE +5.21/9.20 kWh (v1 +21.38/23.96); DT-day +0.40/7.89 (v1 +1.64/11.86); E^_offline 67.55 vs 67.85 MWh (v1 95.45 vs 99.29); g^ 1.00368",
       "offline_sweep": "balances done (results/layer3_v2/ntl/offline_sweep/summary.json): E^_offline year 2 % 201.96 vs 201.70 MWh, 5 % 509.91 vs 510.17 MWh",
-      "jokar_grid": "running: 24 samples (static, update) on 342 tuning households (whole source groups), then 96 static",
-      "status": "E1 committed (this commit): switches, reproduction, inputs, L^_tech, balances, offline sweep; full suite 597 passed"
+      "jokar_grid": "tuning sample 341 households, sources H091, H043, H016 (none skipped); January-June only; grids 24 (static, update) 12,195 s, 96 static 5,641 s, 96 update 9,467 s (v1 inj2 ran 96 static and update in one call; here in two, same content). Correction: an earlier note said v1 chose 24 samples/day; v1 inj2 also froze 96. A first jokar-tune call exited before writing anything because the 96 update grid was missing",
+      "status": "E1 a0022bf; E2 committed (this commit, frozen detector, full suite passed); E3 next (July-December once)",
+      "jokar_tune": "frozen config/layer3_ntl_params_v2.yaml: 96 samples/day (B9b averages 24: 0.844, 96: 0.855); q update h1 0.918, h2 0.559, h3 0.902, h4 0.904, h5 0.492, h6 0.639 (v1 inj2 0.311, 0.656, 0.611, 0.393, 0.557, 0.574); gate open on 97.98 % of May-June DT-days (primary therefore ungated, > 95 %); validation run 1,269 s"
     },
     "decisions_2026_11_21": {
       "label": "user decisions 2026-11-21, approved before the persistence anchor or any thermal step runs",
