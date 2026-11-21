@@ -210,7 +210,9 @@
     },
     "5_3_thermal": {
       "persistence_anchor": "A' computed (results/layer3_v2/thermal/persistence_anchor.json): real eMARC 56 sources lag-1 r of paired daily means 0.968, mean consecutive-day profile corr 0.673, 787 pairs, households per pair min 2 median 42; simulated (lowest id per source) 0.965 and 0.689, 365 pairs, 56 households each; DT level (checkpoint_v) median 0.981, feeder 0.984; household V3 0.633 (eMARC 0.805). To be committed in F1 before the LSTM selection",
-      "temperature_input": "standardised per training round on its own training samples (forecast.temperature_stats), user decision 2026-11-21"
+      "temperature_input": "standardised per training round on its own training samples (forecast.temperature_stats), user decision 2026-11-21",
+      "reference": "results/layer3_v2/thermal/summary.json: Annex E acceptance passes; reference events at 98/120/140 degC: main 0/0/0, table_e1 0/0/0 (v1 0 and 47 at 98); peak theta_h main 78.35 degC, table_e1 86.06 degC (dt_634_1, 2024-06-17 21:45); peak rise main 45.29 K (dt_634_1, 2024-08-16 07:45); true-current check max |diff| 0.297 K; load-temperature correlation 0.561 (v1 0.098)",
+      "status": "F1 committed (this commit): reference, Annex E, persistence anchor; before any LSTM selection"
     }
   }
 }
