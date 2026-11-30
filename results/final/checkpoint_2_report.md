@@ -212,4 +212,4 @@ the 200 existing faults untouched. Any LV network that feeds back into the power
   full run. I did not change those tests or the code they run. They are load-sensitive (the day fixture took 92-114 s against a 138 s limit); I mention it so a failure
   there is not read as a Phase 2 regression.
 - The throughput record (§4) was taken before the clock fix of §3 item 6; it had exactly 312 profile batches, so the fix does not change it.
-- Commit: see `git log` (message "Phase 2: consumer meters through Layer 2 ...").
+- Commit `424a8c4` "Phase 2: consumer meters through Layer 2 (schema 2.1, additive)" (this report was committed with it; the hash is added afterwards).

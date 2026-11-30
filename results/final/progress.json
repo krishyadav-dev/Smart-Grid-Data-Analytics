@@ -53,7 +53,7 @@
     "report": "results/final/checkpoint_2_report.md",
     "regression_baseline": "results/final/phase2_regression_baseline.json, written BEFORE any Phase 2 code change; scripts/phase2_regression.py recomputes it: IDENTICAL after the change",
     "throughput": "results/final/phase2_throughput_900x_1day.json (2024-01-01, one outage, 5,824 meters, 900x)",
-    "tests": "659 passed, 0 failed, 1187 s (second full run; the first runs under heavy host load had timing-sensitive old live tests fail (test_live_day, test_c4_meter_server_restart) which pass in isolation and in the final run)",
+    "commit": "424a8c4", "tests": "659 passed, 0 failed, 1187 s (second full run; the first runs under heavy host load had timing-sensitive old live tests fail (test_live_day, test_c4_meter_server_restart) which pass in isolation and in the final run)",
     "owner_decisions_needed": [
       "Phase 3: fallback or GO via LV overlay (and D8 order)",
       "offline meters record nothing on an offline day",
