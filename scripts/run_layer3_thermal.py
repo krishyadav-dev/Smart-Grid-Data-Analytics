@@ -5,6 +5,7 @@ Commands (PowerShell)::
     python scripts/run_layer3_thermal.py annex-e        # step A: acceptance test + step-size table
     python scripts/run_layer3_thermal.py reference      # step B: reference trajectories, counts, correlation
     python scripts/run_layer3_thermal.py select         # step C: LSTM size on April origins -> freeze
+    python scripts/run_layer3_thermal.py --dataset v2 decide   # v2 F2: owner's rule on the stored selection -> freeze
     python scripts/run_layer3_thermal.py test           # step D: walk-forward test run, once
     python scripts/run_layer3_thermal.py evaluate       # step E: metrics and paired bootstrap
 
@@ -407,6 +408,65 @@ def cmd_select(args) -> int:
     return 0
 
 
+DECISION_F2_V2 = {
+    "decided": "2026-11-30, by the project owner at Checkpoint P0, before any May-December forecast existed",
+    "rule": "a candidate any of whose seeds failed the Stage 3 divergence check (best validation loss NaN or April "
+            "explained variance of K_p <= 0) is not selectable; among the rest the frozen criterion applies "
+            "unchanged: lowest mean hot-spot RMSE over the 13 DTs (seed-mean forecast, main parameter set), "
+            "tie-break fewer parameters",
+    "applied_to": "the stored selection (lstm_selection.candidates of this file, written by the stopped run of "
+                  "2026-11-21), without retraining: GPU training is not bit-reproducible and the stored run is the "
+                  "one the decision was taken on",
+}
+
+
+def decide_lstm(cands: dict) -> dict:
+    """The F2 decision rule (:data:`DECISION_F2_V2`) applied to a stored candidate table.
+
+    Pure function of the table (no data, no labels).  Returns the pick, the candidates excluded
+    for a diverged seed with the seeds that failed, and the lowest-RMSE candidate over all twelve
+    (to show whether the exclusion changed the choice).
+    """
+    key = lambda t: (round(cands[t]["mean_hot_spot_rmse_k"], 12), cands[t]["n_parameters"])    # noqa: E731
+    failed = {t: sorted(s for s, v in c["seeds"].items() if v["diverged"]) for t, c in cands.items()}
+    excluded = {t: s for t, s in failed.items() if s}
+    selectable = [t for t in cands if not failed[t]]
+    if not selectable:
+        raise SystemExit("STOP: every candidate has a diverged seed; nothing is selectable")
+    chosen = min(selectable, key=key)
+    unconstrained = min(cands, key=key)
+    return {"chosen": chosen, "excluded_for_diverged_seed": excluded, "selectable": selectable,
+            "lowest_rmse_over_all_candidates": unconstrained,
+            "exclusion_changed_the_choice": chosen != unconstrained}
+
+
+def cmd_decide(args) -> int:
+    """F2 (v2): apply the owner's decision to the stored selection and freeze the size, no retraining."""
+    if DATASET != "v2":
+        print("STOP: decide is the v2 F2 step")
+        return 1
+    if PARAMS.exists():
+        print(f"STOP: {PARAMS.name} exists; the LSTM size is frozen (tune once)")
+        return 1
+    if FORECASTS_TEST.exists():
+        print(f"STOP: {FORECASTS_TEST.name} exists; a test forecast must not precede the freeze")
+        return 1
+    s = json.loads(SUMMARY.read_text(encoding="utf-8"))
+    sel = s["lstm_selection"]
+    if "chosen" in sel:
+        print("STOP: the stored selection already carries a decision")
+        return 1
+    res = decide_lstm(sel["candidates"])
+    sel["decision"] = {**DECISION_F2_V2, **res}
+    sel["chosen"] = res["chosen"]
+    s["lstm_selection"] = sel
+    SUMMARY.write_text(json.dumps(s, indent=2, default=str), encoding="utf-8")
+    freeze(sel["candidates"][res["chosen"]], sel)
+    print(json.dumps(sel["decision"], indent=1))
+    print(f"chosen {res['chosen']}; frozen in {PARAMS.relative_to(ROOT)}")
+    return 0
+
+
 def freeze(size: dict, sel: dict) -> None:
     d = {"lstm": {"variant": size["variant"], "layers": size["layers"], "units": size["units"],
                   "dropout": F.DROPOUT,
@@ -426,6 +486,11 @@ def freeze(size: dict, sel: dict) -> None:
          "walk_forward": {"retrain": "monthly, at the first origin of each month",
                           "test_origins": f"{F.TEST_ORIGINS[0].date()}..{F.TEST_ORIGINS[1].date()}"},
          "thermal": {"dt_min": T.DT_MIN, "substeps": T.SUBSTEPS, "param_sets": list(T.PARAM_SETS)}}
+    if "decision" in sel:
+        dec = sel["decision"]
+        d["tuned_on"]["decision"] = {"decided": dec["decided"], "rule": dec["rule"],
+                                     "excluded_for_diverged_seed": sorted(dec["excluded_for_diverged_seed"]),
+                                     "exclusion_changed_the_choice": dec["exclusion_changed_the_choice"]}
     head = "# Stage 3 step C: frozen before any May-December forecast (run sheet §4)\n"
     if DATASET == "v2":
         d["dataset"] = "v2 (results/year_2024_v2)"
@@ -622,6 +687,7 @@ def main() -> int:
     sub.add_parser("annex-e").set_defaults(fn=cmd_annex_e)
     sub.add_parser("reference").set_defaults(fn=cmd_reference)
     sub.add_parser("select").set_defaults(fn=cmd_select)
+    sub.add_parser("decide").set_defaults(fn=cmd_decide)
     sub.add_parser("test").set_defaults(fn=cmd_test)
     sub.add_parser("evaluate").set_defaults(fn=cmd_evaluate)
     args = ap.parse_args()

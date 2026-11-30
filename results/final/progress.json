@@ -1,0 +1,30 @@
+{
+  "programme": "completion of the platform (owner brief 2026-11-30): Phases 0-6 with checkpoints",
+  "branch": "feat/dataset-v2",
+  "head_at_start": "e779ace",
+  "updated": "2026-11-30",
+  "phase_0": {
+    "status": "Checkpoint P0 APPROVED by the owner 2026-11-30; decisions recorded below and in results/final/p0_plan.md section 9",
+    "report": "results/final/p0_plan.md",
+    "verification": "git state and every headline number in the brief match the result files (report section 2)",
+    "tests": "597 passed, 0 skipped (live tests ran), 771.6 s, 2026-11-30",
+    "feasibility": "Phase 3 gate not met on paper: no fuse time-current curves in docs/References (NPAG gives grading rules and a typical HRC rating table only); meter thresholds/persistence are utility settings by IS 15959-2 Cl. 15/21.1; 692-675 lateral fails NPAG's 3x relay-fuse rule with the existing relay; DT meters' own Last Gasp gives the same location resolution as consumer meters on this network",
+    "uncommitted_at_start": ["README.md (one line, not ours, left unstaged)", "results/layer3_v2/progress.json", "results/layer3_v2/thermal/summary.json"],
+    "committed": "nothing"
+  },
+  "owner_decisions_2026_11_30": {
+    "label": "owner decisions at Checkpoint P0, 2026-11-30, recorded before Phase 1 starts",
+    "phase_3": "decision deferred to Checkpoint 2: fallback, or GO via an LV network; Phases 1 and 2 do not depend on it",
+    "D1": "approved: the F2 rule (candidates with any seed failing the Stage 3 divergence check are not selectable; lowest mean hot-spot RMSE among the rest, tie-break fewer parameters) is applied to the stored selection in results/layer3_v2/thermal/summary.json lstm_selection, without retraining; recorded as decided 2026-11-30, before any test",
+    "D2": "approved: Phase 4 development on the v2 theft draw (theft.pick/v2, theft.attack/v2), both halves; the July-December window is not a test set",
+    "D3": "approved: a construction-metadata file (household -> eMARC source group) that engines may read only to exclude same-source households; the leakage guard enforces this by test; the report must state that the exclusion only removes a simulation artefact (identical twins), not information a utility would have",
+    "D4": "approved: no unsourced values; consumer-meter thresholds, persistence times, power-fail detection, comms delay and restoration time are sweeps only; document 3 (smart-meter functional specification) may follow; do not wait for it",
+    "D5": "approved with one change: block-load profiles move as scheduled bulk reads by the HES in a batch envelope (the realistic HES pattern); events (Last Gasp, First Breath, ESW) are pushed individually; throughput measured for both; transport Layer 1 AMI field process -> TCP frames -> Layer 2 HES -> MQTT; schema 2.1, additive",
+    "D6": "approved: Phase 4a equality shown by input-array hashes plus a balance re-run compared key by key; no detector re-run",
+    "D7": "approved: read-only SSE stream endpoint on the listener and an analytics alert topic plus JSONL file, both tested",
+    "D8": "decided at Checkpoint 2 together with Phase 3",
+    "obis_event_push": "use 0.4.25.9.0.255 (IS 15959 Part 2, Amendment No. 1, April 2017, PDF p. 24, replacing 0.0.25.9.5.255 of Cl. 6.1.5); cite the amendment",
+    "readme": "README.md stays unstaged and is never committed"
+  },
+  "next": "Phase 1 (thermal F2-F3, Checkpoint 5 report) in a new session; not started"
+}
