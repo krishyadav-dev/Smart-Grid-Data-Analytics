@@ -212,7 +212,7 @@
       "persistence_anchor": "A' computed (results/layer3_v2/thermal/persistence_anchor.json): real eMARC 56 sources lag-1 r of paired daily means 0.968, mean consecutive-day profile corr 0.673, 787 pairs, households per pair min 2 median 42; simulated (lowest id per source) 0.965 and 0.689, 365 pairs, 56 households each; DT level (checkpoint_v) median 0.981, feeder 0.984; household V3 0.633 (eMARC 0.805). To be committed in F1 before the LSTM selection",
       "temperature_input": "standardised per training round on its own training samples (forecast.temperature_stats), user decision 2026-11-21",
       "reference": "results/layer3_v2/thermal/summary.json: Annex E acceptance passes; reference events at 98/120/140 degC: main 0/0/0, table_e1 0/0/0 (v1 0 and 47 at 98); peak theta_h main 78.35 degC, table_e1 86.06 degC (dt_634_1, 2024-06-17 21:45); peak rise main 45.29 K (dt_634_1, 2024-08-16 07:45); true-current check max |diff| 0.297 K; load-temperature correlation 0.561 (v1 0.098)",
-      "status": "F1 e779ace committed; F2 (LSTM selection) frozen 2026-11-30 under the owner's decision D1: residual 2x64 (config/layer3_thermal_params_v2.yaml); F3 (test, once) next",
+      "status": "F2 f1b9b4e (frozen, decision D1); F3 committed (this commit): test run once, evaluate, addendum I, Checkpoint 5 report; full suite passed",
       "lstm_selection_stop": {
         "rule": "Stage 3 run sheet stop (docs/Layer3_prompt.md, Stage 3 \u00a76, amended 28 Oct): a seed has diverged if its best validation loss is NaN or its April explained variance (EV) of K_p is <= 0; implemented in run_layer3_thermal.py select (STOP: diverged seeds)",
         "fired_on": "16 of 18 direct-variant seeds (direct 1x128 seed 20261030 EV 0.026 and direct 2x128 seed 20261030 EV 0.121 are the only direct seeds above 0); no NaN validation loss; every residual seed EV 0.44-0.47",
@@ -250,7 +250,10 @@
         "rule": "a candidate any of whose seeds failed the Stage 3 divergence check is not selectable; among the rest the frozen criterion applies unchanged: lowest mean hot-spot RMSE over the 13 DTs (seed-mean forecast, main parameter set), tie-break fewer parameters",
         "applied_to": "the stored selection in results/layer3_v2/thermal/summary.json lstm_selection, without retraining",
         "implementation": "scripts/run_layer3_thermal.py --dataset v2 decide (decide_lstm), unit-tested in tests/analytics/test_stage5_thermal.py"
-      }
+      },
+      "f2_frozen": "residual 2x64 (63,584 parameters, April mean hot-spot RMSE 0.7785 K), config/layer3_thermal_params_v2.yaml; all six direct candidates excluded (16 of 18 seeds diverged), exclusion did not change the pick",
+      "f3_test": "May-December 2024 origins run once (244 origins, 8 monthly retrains, 3 seeds, 1,045 s, no NaN; forecasts_test.npz sha256 04c5561e4b92...; results/layer3_v2/thermal/summary.json keys test_run, metrics, addendum_i): all-96-step hot-spot RMSE main persistence 1.531, seasonal naive 2.205, LSTM(temp) 1.430, LSTM(no temp) 1.425 K (v1 persistence 1.538, LSTM 1.561); paired bootstrap persistence - LSTM +0.101 [0.073, 0.133] K (v1 -0.023 [-0.112, 0.065]); seasonal naive - LSTM +0.774 [0.511, 1.037]; LSTM(no temp) - LSTM(temp) -0.005 [-0.015, 0.004] (temperature adds nothing); table_e1 +0.119 [0.086, 0.158], +0.961, -0.007; LoL error differences contain zero; reference events 0/0/0 on both parameter sets for every model, so counts only; addendum I empty"
     }
-  }
+  },
+  "checkpoint_5_report": "results/layer3_v2/checkpoint_5_report.md"
 }

@@ -9,7 +9,11 @@
     "verification": "git state and every headline number in the brief match the result files (report section 2)",
     "tests": "597 passed, 0 skipped (live tests ran), 771.6 s, 2026-11-30",
     "feasibility": "Phase 3 gate not met on paper: no fuse time-current curves in docs/References (NPAG gives grading rules and a typical HRC rating table only); meter thresholds/persistence are utility settings by IS 15959-2 Cl. 15/21.1; 692-675 lateral fails NPAG's 3x relay-fuse rule with the existing relay; DT meters' own Last Gasp gives the same location resolution as consumer meters on this network",
-    "uncommitted_at_start": ["README.md (one line, not ours, left unstaged)", "results/layer3_v2/progress.json", "results/layer3_v2/thermal/summary.json"],
+    "uncommitted_at_start": [
+      "README.md (one line, not ours, left unstaged)",
+      "results/layer3_v2/progress.json",
+      "results/layer3_v2/thermal/summary.json"
+    ],
     "committed": "nothing"
   },
   "owner_decisions_2026_11_30": {
@@ -26,5 +30,16 @@
     "obis_event_push": "use 0.4.25.9.0.255 (IS 15959 Part 2, Amendment No. 1, April 2017, PDF p. 24, replacing 0.0.25.9.5.255 of Cl. 6.1.5); cite the amendment",
     "readme": "README.md stays unstaged and is never committed"
   },
-  "next": "Phase 1 (thermal F2-F3, Checkpoint 5 report) in a new session; not started"
+  "next": "Phase 2 (consumer meters through Layer 2) after Checkpoint 1 approval",
+  "phase_1": {
+    "status": "complete; stopped at Checkpoint 1 awaiting owner approval",
+    "commits": {
+      "F2": "f1b9b4e",
+      "F3": "see git log (this commit)"
+    },
+    "f2": "decision D1 applied to the stored selection: residual 2x64 (config/layer3_thermal_params_v2.yaml); tests 600 passed",
+    "f3": "test run once; LSTM beats persistence by 0.101 K [0.073, 0.133]; temperature ablation negative (-0.005 K, interval contains 0); 0 hot-spot events on v2",
+    "report": "results/layer3_v2/checkpoint_5_report.md",
+    "owner_needs": "approve Checkpoint 1; decide whether to add the descriptive interval addenda listed in report section 8 item 5"
+  }
 }
