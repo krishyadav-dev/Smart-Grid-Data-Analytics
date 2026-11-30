@@ -253,6 +253,15 @@
       },
       "f2_frozen": "residual 2x64 (63,584 parameters, April mean hot-spot RMSE 0.7785 K), config/layer3_thermal_params_v2.yaml; all six direct candidates excluded (16 of 18 seeds diverged), exclusion did not change the pick",
       "f3_test": "May-December 2024 origins run once (244 origins, 8 monthly retrains, 3 seeds, 1,045 s, no NaN; forecasts_test.npz sha256 04c5561e4b92...; results/layer3_v2/thermal/summary.json keys test_run, metrics, addendum_i): all-96-step hot-spot RMSE main persistence 1.531, seasonal naive 2.205, LSTM(temp) 1.430, LSTM(no temp) 1.425 K (v1 persistence 1.538, LSTM 1.561); paired bootstrap persistence - LSTM +0.101 [0.073, 0.133] K (v1 -0.023 [-0.112, 0.065]); seasonal naive - LSTM +0.774 [0.511, 1.037]; LSTM(no temp) - LSTM(temp) -0.005 [-0.015, 0.004] (temperature adds nothing); table_e1 +0.119 [0.086, 0.158], +0.961, -0.007; LoL error differences contain zero; reference events 0/0/0 on both parameter sets for every model, so counts only; addendum I empty"
+    },
+    "f4_interval_addenda": {
+      "label": "added after results, descriptive (owner decision 2026-12-01); stored outputs only, no re-run, no point estimate changed (each reproduced from the stored arrays before bootstrapping)",
+      "file": "results/layer3_v2/interval_addenda.json; script scripts/layer3_interval_addenda.py; helpers in src/analytics/evaluate.py; tests tests/analytics/test_stage5_intervals.py",
+      "method": "2,000 resamples, named streams addenda.f4.detector / .balance / .fault_zone (master seed 42); detector: cluster bootstrap over 56 eMARC source groups; balances: moving-block bootstrap over days, 7-day blocks [our choice]; fault zone: paired bootstrap over 100 faults + exact McNemar",
+      "detector_update_ungated_h1_h4": "macro P 0.471 [0.350, 0.802], R 0.156 [0.118, 0.197], F1 0.248 [0.178, 0.335], AP 0.254 [0.202, 0.343]; pooled P 0.333 [0.190, 0.746], R 0.152 [0.112, 0.198], F1 0.208, AP 0.196 [0.137, 0.290] (pooled F1/AP new); precision at 1 % 0.299 [0.265, 0.363]",
+      "balances": "Jul-Dec feeder-day bottom-up bias +5.21 [3.37, 7.32] kWh, MAE 9.20 [7.40, 11.40]; DT-day netted lambda 0 all DT-days bias +0.40 [0.25, 0.56], MAE 7.89 [7.16, 8.72]",
+      "fault_zone": "engine - deepest-DT baseline +0.24 [0.14, 0.34] (91 vs 67); McNemar b 29, c 5, p 3.9e-5",
+      "leakage": "selection_v2.parquet added to src/analytics/leakage.py LABEL_FILES (evaluator only)"
     }
   },
   "checkpoint_5_report": "results/layer3_v2/checkpoint_5_report.md"

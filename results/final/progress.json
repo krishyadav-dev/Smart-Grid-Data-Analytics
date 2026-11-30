@@ -2,7 +2,7 @@
   "programme": "completion of the platform (owner brief 2026-11-30): Phases 0-6 with checkpoints",
   "branch": "feat/dataset-v2",
   "head_at_start": "e779ace",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "phase_0": {
     "status": "Checkpoint P0 APPROVED by the owner 2026-11-30; decisions recorded below and in results/final/p0_plan.md section 9",
     "report": "results/final/p0_plan.md",
@@ -30,16 +30,22 @@
     "obis_event_push": "use 0.4.25.9.0.255 (IS 15959 Part 2, Amendment No. 1, April 2017, PDF p. 24, replacing 0.0.25.9.5.255 of Cl. 6.1.5); cite the amendment",
     "readme": "README.md stays unstaged and is never committed"
   },
-  "next": "Phase 2 (consumer meters through Layer 2) after Checkpoint 1 approval",
+  "next": "Phase 2 (consumer meters through Layer 2) in a new session",
   "phase_1": {
-    "status": "complete; stopped at Checkpoint 1 awaiting owner approval",
+    "status": "complete; Checkpoint 1 APPROVED by the owner 2026-11-30; F4 interval addenda done 2026-12-01",
     "commits": {
       "F2": "f1b9b4e",
-      "F3": "see git log (this commit)"
+      "F3": "9510c52",
+      "F4": "see git log (commit 'F4: interval addenda (descriptive, after results)')"
     },
     "f2": "decision D1 applied to the stored selection: residual 2x64 (config/layer3_thermal_params_v2.yaml); tests 600 passed",
     "f3": "test run once; LSTM beats persistence by 0.101 K [0.073, 0.133]; temperature ablation negative (-0.005 K, interval contains 0); 0 hot-spot events on v2",
     "report": "results/layer3_v2/checkpoint_5_report.md",
-    "owner_needs": "approve Checkpoint 1; decide whether to add the descriptive interval addenda listed in report section 8 item 5"
+    "f4": "interval addenda on stored outputs, descriptive, after results: results/layer3_v2/interval_addenda.json; zone engine-baseline +0.24 [0.14, 0.34], McNemar p 3.9e-5; detector macro and pooled P/R with source-group cluster intervals; balance bias/MAE with 7-day moving-block intervals"
+  },
+  "standing_instructions_from_owner_2026_12_01": {
+    "theft_headline": "do not replace the pre-registered metric; in the Checkpoint 5 report and the final report show macro P/R (pre-registered) and pooled P/R side by side with one sentence on the fold imbalance (h1-h4 flagged 1/125/15/15); neither is dropped",
+    "thermal_claim": "state that the LSTM gain over persistence (0.101 K on about 1.5 K) is small and changes no operational decision (0 events), and that the temperature ablation shows the gain does not come from the temperature input; limit 'can claim' accordingly",
+    "interval_addenda": "every F4 addendum is labelled 'added after results, descriptive'"
   }
 }

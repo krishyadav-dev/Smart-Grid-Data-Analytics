@@ -1158,3 +1158,76 @@ def paired_bootstrap(th: dict, ref_th: np.ndarray, lol: dict, lol_ref: np.ndarra
         out[f"rmse_{m}_minus_lstm_k"] = stat(rmse(m) - rmse("lstm"), rmse(m, idx) - rmse("lstm", idx))
         out[f"lol_error_{m}_minus_lstm_h"] = stat(lol_mean(m) - lol_mean("lstm"), lol_mean(m, idx) - lol_mean("lstm", idx))
     return out
+
+
+# --------------------------------------------------------------------------
+# F4: interval addenda (added after results, descriptive; owner decision 2026-12-01)
+# --------------------------------------------------------------------------
+# Resampling helpers for intervals on stored outputs.  Nothing here changes a point estimate.
+
+F4_RESAMPLES = 2000
+F4_BLOCK_DAYS = 7                  # [our choice: weekly autocorrelation of daily energy]
+
+
+def load_source_groups(cache: Path) -> pd.Series:
+    """household -> eMARC source group (construction metadata, ``selection_v2.parquet``).
+
+    Used only as the resampling unit of a cluster bootstrap (twins: households that copy one
+    source are not independent; decision D3).  Evaluator only."""
+    sel = pd.read_parquet(Path(cache) / "selection_v2.parquet", columns=["household", "source"])
+    sel = sel.drop_duplicates("household").set_index("household").source
+    if sel.isna().any():
+        raise ValueError("a household has no source")
+    return sel
+
+
+def cluster_counts(group_of: np.ndarray, n_groups: int, rng) -> np.ndarray:
+    """One cluster-bootstrap draw: ``n_groups`` groups drawn with replacement; returns how often
+    each unit is taken (the multiplicity of its group).  ``group_of`` holds integer group codes
+    0..n_groups-1 per unit."""
+    draw = rng.integers(0, n_groups, n_groups)
+    per_group = np.bincount(draw, minlength=n_groups)
+    return per_group[group_of]
+
+
+def block_counts(n: int, block: int, rng) -> np.ndarray:
+    """One moving-block bootstrap draw over ``n`` consecutive days: ceil(n / block) overlapping
+    blocks of ``block`` days with uniform random starts in 0..n-block, concatenated and cut to
+    ``n`` days; returns how often each day is taken."""
+    block = min(block, n)
+    k = -(-n // block)
+    starts = rng.integers(0, n - block + 1, k)
+    idx = (starts[:, None] + np.arange(block)[None, :]).ravel()[:n]
+    return np.bincount(idx, minlength=n)
+
+
+def percentile_ci(x, lo: float = 2.5, hi: float = 97.5) -> Optional[list]:
+    """2.5th-97.5th percentiles of the finite bootstrap values (None if there are none)."""
+    x = np.asarray([v for v in x if v is not None and np.isfinite(v)], float)
+    if x.size == 0:
+        return None
+    a, b = np.percentile(x, [lo, hi])
+    return [float(a), float(b)]
+
+
+def mcnemar_exact(b: int, c: int) -> dict:
+    """Exact two-sided McNemar test: b and c are the two kinds of discordant pair; under the null
+    each discordant pair is either kind with probability 1/2 (binomial)."""
+    n = b + c
+    if n == 0:
+        return {"b": b, "c": c, "discordant": 0, "p_two_sided": 1.0}
+    k = min(b, c)
+    tail = sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n
+    return {"b": int(b), "c": int(c), "discordant": int(n), "p_two_sided": float(min(1.0, 2 * tail))}
+
+
+def paired_accuracy_bootstrap(a_ok: np.ndarray, b_ok: np.ndarray, rng, n: int = F4_RESAMPLES) -> dict:
+    """Paired bootstrap of accuracy(a) - accuracy(b) over the items (resample items with
+    replacement; both methods are scored on the same resample), plus the exact McNemar test."""
+    a_ok, b_ok = np.asarray(a_ok, bool), np.asarray(b_ok, bool)
+    m = len(a_ok)
+    idx = rng.integers(0, m, (n, m))
+    boot = a_ok[idx].mean(axis=1) - b_ok[idx].mean(axis=1)
+    return {"n_items": int(m), "resamples": n, "point": float(a_ok.mean() - b_ok.mean()),
+            "ci95": percentile_ci(boot), "a_correct": int(a_ok.sum()), "b_correct": int(b_ok.sum()),
+            "mcnemar": mcnemar_exact(int((a_ok & ~b_ok).sum()), int((~a_ok & b_ok).sum()))}

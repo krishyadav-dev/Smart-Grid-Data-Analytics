@@ -22,6 +22,7 @@ LABEL_FILES = (
     "states.parquet",                   # results/unbalance_scenarios: power-flow states (P2)
     "reinject_info.json",               # results/year_2024_inj2: thieves per attack (Stage 4, D1)
     "run_info.json",                    # results/year_2024*: thieves per attack, meter gains
+    "selection_v2.parquet",             # results/year_2024_v2: each household's eMARC source (F4: evaluator only, as the cluster-bootstrap unit)
 )
 
 # Label columns (by column name)

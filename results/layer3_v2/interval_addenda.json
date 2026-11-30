@@ -1,0 +1,1031 @@
+{
+  "label": "added after results, descriptive (F4, owner decision 2026-12-01); no re-run, no change to any point estimate",
+  "inputs_sha256": {
+    "results\\layer3_v2\\ntl\\jokar_test.npz": "de709cb72c6cd57351ad69f4eb5673f071e879f1146327c650c479a00b1275a1",
+    "results\\layer3_v2\\ntl\\summary.json": "dfb31dbf8e49b7a2dd6b250d49c3abc5ef31a8868a2c7e634001a87eb5842553",
+    "results\\layer3_v2\\ntl\\feeder_day.parquet": "fe8b89ba3c54e6cd96cf46c7e646be3840b858ce81c8a4bee0e88d9869bd0122",
+    "results\\layer3_v2\\ntl\\dt_day.parquet": "9258f5f94c05a481294c4355ccf6d28483287c33d131271811a8975179e24037",
+    "results\\layer3_v2\\ntl\\dt_ntl_lambda0.parquet": "1a9d5e35e47abb87047a14b3f2abb6c74de005faa512659f3b4b1737478fc3d1",
+    "results\\layer3_v2\\fault\\summary_events.parquet": "c4ea1969d058a0f81710229a4c7bb36679d5d6260689cf7efeccdcc665d757ff",
+    "results\\layer3_v2\\fault\\summary.json": "c4a1310f75a754d873bae74d6f056a0bb0eeaee7f6babe0f923ce581d49cf9b9",
+    "config\\layer3_ntl_params_v2.yaml": "78b1b7371d73185da16f98cb584d0dd885346104e33f66101a76c51e4be80d35"
+  },
+  "resamples": 2000,
+  "detector": {
+    "unit": "eMARC source group (cluster bootstrap)",
+    "groups": 56,
+    "resamples": 2000,
+    "stream": "addenda.f4.detector",
+    "master_seed": 42,
+    "interval": "percentile 2.5-97.5",
+    "undefined_values": "an undefined precision / F1 / AP in a resample is skipped in the macro mean, as evaluate.macro does, and left out of that metric's interval; counts below",
+    "variants": {
+      "static": {
+        "energy_theft_h1_h4": {
+          "point": {
+            "macro_pre_registered": {
+              "precision": 0.578125,
+              "recall": 0.09247397217545189,
+              "f1": 0.21101560341077522,
+              "average_precision": 0.2154826252704424
+            },
+            "pooled": {
+              "precision": 0.7111111111111111,
+              "recall": 0.09329446064139942,
+              "f1": 0.1649484536082474,
+              "average_precision": 0.21478569197624198,
+              "tp": 32.0,
+              "fp": 13.0,
+              "fn": 311.0
+            },
+            "budget_1pct": {
+              "macro": 0.2723765432098766,
+              "pooled": 0.27237654320987653
+            }
+          },
+          "ci95": {
+            "macro_pre_registered": {
+              "precision": [
+                0.4473684210526316,
+                1.0
+              ],
+              "recall": [
+                0.05806083084775293,
+                0.129906440680964
+              ],
+              "f1": [
+                0.13993012600002866,
+                0.28145304974079743
+              ],
+              "average_precision": [
+                0.15037220896953937,
+                0.337276518966954
+              ]
+            },
+            "pooled": {
+              "precision": [
+                0.417910447761194,
+                1.0
+              ],
+              "recall": [
+                0.05817093989563873,
+                0.13372093023255813
+              ],
+              "f1": [
+                0.1066525198938992,
+                0.2276090354614276
+              ],
+              "average_precision": [
+                0.1454297730688905,
+                0.3321640563649594
+              ]
+            },
+            "budget_1pct": {
+              "macro": [
+                0.2453695812996101,
+                0.3658610477055954
+              ],
+              "pooled": [
+                0.24537037037037038,
+                0.36595848764529587
+              ]
+            }
+          },
+          "per_fold": {
+            "h1": {
+              "point": {
+                "tp": 0.0,
+                "fp": 1.0,
+                "fn": 85.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": null,
+                "average_precision": 0.10190705114037897
+              },
+              "ci95": {
+                "precision": [
+                  0.0,
+                  0.0
+                ],
+                "recall": [
+                  0.0,
+                  0.0
+                ],
+                "f1": null,
+                "average_precision": [
+                  0.04374870301149402,
+                  0.2304963365764189
+                ]
+              }
+            },
+            "h2": {
+              "point": {
+                "tp": 9.0,
+                "fp": 9.0,
+                "fn": 70.0,
+                "precision": 0.5,
+                "recall": 0.11392405063291139,
+                "f1": 0.18556701030927836,
+                "average_precision": 0.19097138819345247
+              },
+              "ci95": {
+                "precision": [
+                  0.21739130434782608,
+                  1.0
+                ],
+                "recall": [
+                  0.0483678955453149,
+                  0.17722925457102665
+                ],
+                "f1": [
+                  0.08546099290780142,
+                  0.276595744680851
+                ],
+                "average_precision": [
+                  0.10445592043133899,
+                  0.3532514521333437
+                ]
+              }
+            },
+            "h3": {
+              "point": {
+                "tp": 13.0,
+                "fp": 3.0,
+                "fn": 84.0,
+                "precision": 0.8125,
+                "recall": 0.13402061855670103,
+                "f1": 0.23008849557522126,
+                "average_precision": 0.2940172159366974
+              },
+              "ci95": {
+                "precision": [
+                  0.5382812499999999,
+                  1.0
+                ],
+                "recall": [
+                  0.05736307749627422,
+                  0.22330097087378642
+                ],
+                "f1": [
+                  0.10523574561403506,
+                  0.35658914728682173
+                ],
+                "average_precision": [
+                  0.1825739461710468,
+                  0.47351842810597716
+                ]
+              }
+            },
+            "h4": {
+              "point": {
+                "tp": 10.0,
+                "fp": 0.0,
+                "fn": 72.0,
+                "precision": 1.0,
+                "recall": 0.12195121951219512,
+                "f1": 0.21739130434782605,
+                "average_precision": 0.2750348458112407
+              },
+              "ci95": {
+                "precision": [
+                  1.0,
+                  1.0
+                ],
+                "recall": [
+                  0.04938271604938271,
+                  0.21112745098039207
+                ],
+                "f1": [
+                  0.09411764705882353,
+                  0.34864612095840375
+                ],
+                "average_precision": [
+                  0.16526258750642922,
+                  0.4570581482376726
+                ]
+              }
+            }
+          },
+          "resamples_with_undefined_value": {
+            "per_fold.h1.precision": 719,
+            "per_fold.h1.f1": 2000
+          },
+          "point_source": "the stored summary reproduced from the stored arrays (checked); pooled AP and the pooled F1 are new descriptive values, not in the stored summary",
+          "wilson_pooled_for_comparison": {
+            "precision": {
+              "k": 32,
+              "n": 45,
+              "p": 0.7111111111111111,
+              "lo": 0.5663118252773978,
+              "hi": 0.8227008196809984
+            },
+            "recall": {
+              "k": 32,
+              "n": 343,
+              "p": 0.09329446064139942,
+              "lo": 0.06686024958719648,
+              "hi": 0.12873797161810296
+            },
+            "note": "treats flagged households as independent; the cluster interval above is the one to use"
+          }
+        },
+        "tariff_shift_h5_h6": {
+          "point": {
+            "macro_pre_registered": {
+              "precision": 0.47183164604424443,
+              "recall": 0.30018603077963807,
+              "f1": 0.23447183447183445,
+              "average_precision": 0.20145728735347349
+            },
+            "pooled": {
+              "precision": 0.050383351588170866,
+              "recall": 0.2987012987012987,
+              "f1": 0.08622305529522024,
+              "average_precision": 0.03715512184262913,
+              "tp": 46.0,
+              "fp": 867.0,
+              "fn": 108.0
+            }
+          },
+          "ci95": {
+            "macro_pre_registered": {
+              "precision": [
+                0.38686991812672916,
+                0.5189660628546486
+              ],
+              "recall": [
+                0.19161207642562317,
+                0.4111355835240273
+              ],
+              "f1": [
+                0.16790542955576193,
+                0.2934942169738974
+              ],
+              "average_precision": [
+                0.13959861464423567,
+                0.27603409171845456
+              ]
+            },
+            "pooled": {
+              "precision": [
+                0.03503575961016817,
+                0.07631221252685104
+              ],
+              "recall": [
+                0.1917808219178082,
+                0.4107142857142857
+              ],
+              "f1": [
+                0.061537216828478965,
+                0.12132841586001486
+              ],
+              "average_precision": [
+                0.02928823818866719,
+                0.057559279484737075
+              ]
+            }
+          },
+          "per_fold": {
+            "h5": {
+              "point": {
+                "tp": 24.0,
+                "fp": 865.0,
+                "fn": 49.0,
+                "precision": 0.02699662542182227,
+                "recall": 0.3287671232876712,
+                "f1": 0.04989604989604989,
+                "average_precision": 0.023279785177411895
+              },
+              "ci95": {
+                "precision": [
+                  0.01680584183358878,
+                  0.04071506465181491
+                ],
+                "recall": [
+                  0.18054986338797813,
+                  0.49154498044328543
+                ],
+                "f1": [
+                  0.03115247471229715,
+                  0.07249577427444567
+                ],
+                "average_precision": [
+                  0.016669315703641226,
+                  0.04286407401498141
+                ]
+              }
+            },
+            "h6": {
+              "point": {
+                "tp": 22.0,
+                "fp": 2.0,
+                "fn": 59.0,
+                "precision": 0.9166666666666666,
+                "recall": 0.2716049382716049,
+                "f1": 0.419047619047619,
+                "average_precision": 0.37963478952953505
+              },
+              "ci95": {
+                "precision": [
+                  0.75,
+                  1.0
+                ],
+                "recall": [
+                  0.17141917293233083,
+                  0.3768175338560228
+                ],
+                "f1": [
+                  0.28571428571428575,
+                  0.5360950465174754
+                ],
+                "average_precision": [
+                  0.25249787957534536,
+                  0.5231048855086285
+                ]
+              }
+            }
+          },
+          "resamples_with_undefined_value": {},
+          "point_source": "the stored summary reproduced from the stored arrays (checked); pooled AP and the pooled F1 are new descriptive values, not in the stored summary"
+        }
+      },
+      "update": {
+        "energy_theft_h1_h4": {
+          "point": {
+            "macro_pre_registered": {
+              "precision": 0.4706666666666667,
+              "recall": 0.15553355846751735,
+              "f1": 0.24809047330272316,
+              "average_precision": 0.25403803972837596
+            },
+            "pooled": {
+              "precision": 0.3333333333333333,
+              "recall": 0.15160349854227406,
+              "f1": 0.20841683366733466,
+              "average_precision": 0.1958143187882538,
+              "tp": 52.0,
+              "fp": 104.0,
+              "fn": 291.0
+            },
+            "budget_1pct": {
+              "macro": 0.2993827160493827,
+              "pooled": 0.2993827160493827
+            }
+          },
+          "ci95": {
+            "macro_pre_registered": {
+              "precision": [
+                0.34992415232818513,
+                0.8021428571428573
+              ],
+              "recall": [
+                0.11796891878143624,
+                0.19695034179975973
+              ],
+              "f1": [
+                0.1774587282870154,
+                0.33508669430090576
+              ],
+              "average_precision": [
+                0.20171368949708748,
+                0.3425520396757683
+              ]
+            },
+            "pooled": {
+              "precision": [
+                0.18980878093733544,
+                0.7457627118644068
+              ],
+              "recall": [
+                0.11212054170018772,
+                0.19764097550936408
+              ],
+              "f1": [
+                0.15204308238951808,
+                0.2772820855614973
+              ],
+              "average_precision": [
+                0.1374470015460336,
+                0.28983610253175274
+              ]
+            },
+            "budget_1pct": {
+              "macro": [
+                0.26465538557782636,
+                0.3632384819198387
+              ],
+              "pooled": [
+                0.2646565104838017,
+                0.3633610954263128
+              ]
+            }
+          },
+          "per_fold": {
+            "h1": {
+              "point": {
+                "tp": 0.0,
+                "fp": 1.0,
+                "fn": 85.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": null,
+                "average_precision": 0.11364835882196057
+              },
+              "ci95": {
+                "precision": [
+                  0.0,
+                  0.0
+                ],
+                "recall": [
+                  0.0,
+                  0.0
+                ],
+                "f1": null,
+                "average_precision": [
+                  0.049853008646757076,
+                  0.2313487864191969
+                ]
+              }
+            },
+            "h2": {
+              "point": {
+                "tp": 27.0,
+                "fp": 98.0,
+                "fn": 52.0,
+                "precision": 0.216,
+                "recall": 0.34177215189873417,
+                "f1": 0.2647058823529412,
+                "average_precision": 0.29124550054779713
+              },
+              "ci95": {
+                "precision": [
+                  0.11507123341139734,
+                  0.7000675675675672
+                ],
+                "recall": [
+                  0.23076923076923078,
+                  0.46153846153846156
+                ],
+                "f1": [
+                  0.16392859226416195,
+                  0.4361814504045549
+                ],
+                "average_precision": [
+                  0.2050963437020738,
+                  0.4271081383634075
+                ]
+              }
+            },
+            "h3": {
+              "point": {
+                "tp": 13.0,
+                "fp": 2.0,
+                "fn": 84.0,
+                "precision": 0.8666666666666667,
+                "recall": 0.13402061855670103,
+                "f1": 0.23214285714285715,
+                "average_precision": 0.3218220741037341
+              },
+              "ci95": {
+                "precision": [
+                  0.6363636363636364,
+                  1.0
+                ],
+                "recall": [
+                  0.0594059405940594,
+                  0.21978571428571425
+                ],
+                "f1": [
+                  0.11108562691131497,
+                  0.3541910046728971
+                ],
+                "average_precision": [
+                  0.20795192154015393,
+                  0.4849585469971596
+                ]
+              }
+            },
+            "h4": {
+              "point": {
+                "tp": 12.0,
+                "fp": 3.0,
+                "fn": 70.0,
+                "precision": 0.8,
+                "recall": 0.14634146341463414,
+                "f1": 0.24742268041237112,
+                "average_precision": 0.28943622544001196
+              },
+              "ci95": {
+                "precision": [
+                  0.5,
+                  1.0
+                ],
+                "recall": [
+                  0.06739700374531835,
+                  0.23685855263157884
+                ],
+                "f1": [
+                  0.12193274205469327,
+                  0.37499999999999994
+                ],
+                "average_precision": [
+                  0.18009345304360397,
+                  0.45369975268881185
+                ]
+              }
+            }
+          },
+          "resamples_with_undefined_value": {
+            "per_fold.h1.precision": 719,
+            "per_fold.h1.f1": 2000
+          },
+          "point_source": "the stored summary reproduced from the stored arrays (checked); pooled AP and the pooled F1 are new descriptive values, not in the stored summary",
+          "wilson_pooled_for_comparison": {
+            "precision": {
+              "k": 52,
+              "n": 156,
+              "p": 0.3333333333333333,
+              "lo": 0.2641482005862124,
+              "hi": 0.41052973056562775
+            },
+            "recall": {
+              "k": 52,
+              "n": 343,
+              "p": 0.15160349854227406,
+              "lo": 0.11752187035566536,
+              "hi": 0.19340277074851592
+            },
+            "note": "treats flagged households as independent; the cluster interval above is the one to use"
+          }
+        },
+        "tariff_shift_h5_h6": {
+          "point": {
+            "macro_pre_registered": {
+              "precision": 0.568952802359882,
+              "recall": 0.3070353458481312,
+              "f1": 0.3439324116743472,
+              "average_precision": 0.33527521858417053
+            },
+            "pooled": {
+              "precision": 0.34306569343065696,
+              "recall": 0.3051948051948052,
+              "f1": 0.32302405498281794,
+              "average_precision": 0.33008681534811873,
+              "tp": 47.0,
+              "fp": 90.0,
+              "fn": 107.0
+            }
+          },
+          "ci95": {
+            "macro_pre_registered": {
+              "precision": [
+                0.43597887269643,
+                1.0
+              ],
+              "recall": [
+                0.2098491204110168,
+                0.410754614003323
+              ],
+              "f1": [
+                0.23391938552929803,
+                0.5175904998006746
+              ],
+              "average_precision": [
+                0.2343397468390453,
+                0.5312174619804511
+              ]
+            },
+            "pooled": {
+              "precision": [
+                0.14282106782106782,
+                1.0
+              ],
+              "recall": [
+                0.20885396443270948,
+                0.40385638297872334
+              ],
+              "f1": [
+                0.18285660980810234,
+                0.5185272536687631
+              ],
+              "average_precision": [
+                0.22673872751761537,
+                0.48367112209079777
+              ]
+            }
+          },
+          "per_fold": {
+            "h5": {
+              "point": {
+                "tp": 25.0,
+                "fp": 88.0,
+                "fn": 48.0,
+                "precision": 0.22123893805309736,
+                "recall": 0.3424657534246575,
+                "f1": 0.2688172043010753,
+                "average_precision": 0.28829657565662586
+              },
+              "ci95": {
+                "precision": [
+                  0.08184707201905368,
+                  1.0
+                ],
+                "recall": [
+                  0.21208133971291868,
+                  0.4853239268680444
+                ],
+                "f1": [
+                  0.1268211871877755,
+                  0.5591612903225806
+                ],
+                "average_precision": [
+                  0.17473492236558888,
+                  0.5710150831718653
+                ]
+              }
+            },
+            "h6": {
+              "point": {
+                "tp": 22.0,
+                "fp": 2.0,
+                "fn": 59.0,
+                "precision": 0.9166666666666666,
+                "recall": 0.2716049382716049,
+                "f1": 0.419047619047619,
+                "average_precision": 0.38225386151171525
+              },
+              "ci95": {
+                "precision": [
+                  0.7692307692307693,
+                  1.0
+                ],
+                "recall": [
+                  0.17104460847240052,
+                  0.3762472675839012
+                ],
+                "f1": [
+                  0.2826023017902813,
+                  0.5357234904270987
+                ],
+                "average_precision": [
+                  0.25176124479508566,
+                  0.535873544999283
+                ]
+              }
+            }
+          },
+          "resamples_with_undefined_value": {},
+          "point_source": "the stored summary reproduced from the stored arrays (checked); pooled AP and the pooled F1 are new descriptive values, not in the stored summary"
+        }
+      }
+    }
+  },
+  "balance": {
+    "unit": "day",
+    "method": "moving-block bootstrap, 7-day blocks (overlapping, uniform starts, cut to the window length) [our choice: weekly autocorrelation of daily energy]; a drawn day carries all its DTs",
+    "resamples": 2000,
+    "stream": "addenda.f4.balance",
+    "master_seed": 42,
+    "interval": "percentile 2.5-97.5",
+    "feeder": {
+      "jul_dec_test": {
+        "bottom_up_primary": {
+          "n_days": 184,
+          "bias_kwh": {
+            "point": 5.209008443965377,
+            "ci95": [
+              3.3677835720553655,
+              7.322586214241842
+            ]
+          },
+          "mae_kwh": {
+            "point": 9.20089676193117,
+            "ci95": [
+              7.397515833582838,
+              11.40075031616565
+            ]
+          }
+        },
+        "head_netted_raw": {
+          "n_days": 184,
+          "bias_kwh": {
+            "point": -106.12224339710676,
+            "ci95": [
+              -115.65809628860484,
+              -96.31943782216567
+            ]
+          },
+          "mae_kwh": {
+            "point": 106.12224339710676,
+            "ci95": [
+              96.31943782216567,
+              115.65809628860484
+            ]
+          }
+        },
+        "head_netted_corrected": {
+          "n_days": 184,
+          "bias_kwh": {
+            "point": 5.136113758997235,
+            "ci95": [
+              3.2783792965672176,
+              7.298871040982423
+            ]
+          },
+          "mae_kwh": {
+            "point": 9.16653189911015,
+            "ci95": [
+              7.548433117643022,
+              11.22464788595748
+            ]
+          }
+        },
+        "un_netted_C": {
+          "n_days": 184,
+          "bias_kwh": {
+            "point": 693.8587698498413,
+            "ci95": [
+              563.9782675299966,
+              896.1220089385836
+            ]
+          },
+          "mae_kwh": {
+            "point": 693.8587698498413,
+            "ci95": [
+              563.9782675299966,
+              896.1220089385836
+            ]
+          }
+        }
+      },
+      "jan_jun_reference": {
+        "bottom_up_primary": {
+          "n_days": 182,
+          "bias_kwh": {
+            "point": 6.377156234455908,
+            "ci95": [
+              3.6536469757858843,
+              10.43249316784235
+            ]
+          },
+          "mae_kwh": {
+            "point": 8.832230709887678,
+            "ci95": [
+              6.103647522939996,
+              12.388856140757833
+            ]
+          }
+        },
+        "head_netted_raw": {
+          "n_days": 182,
+          "bias_kwh": {
+            "point": -92.3823128280838,
+            "ci95": [
+              -99.81275000400284,
+              -84.51106086027467
+            ]
+          },
+          "mae_kwh": {
+            "point": 92.3823128280838,
+            "ci95": [
+              84.51106086027467,
+              99.81275000400284
+            ]
+          }
+        },
+        "head_netted_corrected": {
+          "n_days": 182,
+          "bias_kwh": {
+            "point": 6.377156234453444,
+            "ci95": [
+              3.894981696022283,
+              10.401236768879611
+            ]
+          },
+          "mae_kwh": {
+            "point": 8.768785256135075,
+            "ci95": [
+              6.115380763178072,
+              12.26763252869773
+            ]
+          }
+        },
+        "un_netted_C": {
+          "n_days": 182,
+          "bias_kwh": {
+            "point": 550.1212682884517,
+            "ci95": [
+              481.46364255424265,
+              630.3357974302426
+            ]
+          },
+          "mae_kwh": {
+            "point": 550.1212682884517,
+            "ci95": [
+              481.46364255424265,
+              630.3357974302426
+            ]
+          }
+        }
+      }
+    },
+    "dt": {
+      "jul_dec_test": {
+        "netted_lambda_0": {
+          "all_dt_days": {
+            "n_dt_days": 2392,
+            "n_days_with_data": 184,
+            "bias_kwh": {
+              "point": 0.4006929572281059,
+              "ci95": [
+                0.25081326284618344,
+                0.5597775686325712
+              ]
+            },
+            "mae_kwh": {
+              "point": 7.885425947652038,
+              "ci95": [
+                7.155374897570839,
+                8.71641649912629
+              ]
+            }
+          },
+          "fully_online_dt_days": {
+            "n_dt_days": 604,
+            "n_days_with_data": 134,
+            "bias_kwh": {
+              "point": -0.31166157523959487,
+              "ci95": [
+                -1.1980130567382319,
+                0.40688362345270607
+              ]
+            },
+            "mae_kwh": {
+              "point": 6.628871497397941,
+              "ci95": [
+                6.01273499647195,
+                7.404171080906243
+              ]
+            }
+          }
+        },
+        "un_netted_B": {
+          "all_dt_days": {
+            "n_dt_days": 2392,
+            "n_days_with_data": 184,
+            "bias_kwh": {
+              "point": 17.19653124592325,
+              "ci95": [
+                9.942536905028827,
+                30.81948748177331
+              ]
+            },
+            "mae_kwh": {
+              "point": 20.09960046128689,
+              "ci95": [
+                13.088996799742118,
+                33.27579538924806
+              ]
+            }
+          },
+          "fully_online_dt_days": {
+            "n_dt_days": 604,
+            "n_days_with_data": 134,
+            "bias_kwh": {
+              "point": -0.31166157523959487,
+              "ci95": [
+                -1.130401536285766,
+                0.3694952099036529
+              ]
+            },
+            "mae_kwh": {
+              "point": 6.628871497397941,
+              "ci95": [
+                5.97238481710009,
+                7.451616619752733
+              ]
+            }
+          }
+        }
+      },
+      "jan_jun_reference": {
+        "netted_lambda_0": {
+          "all_dt_days": {
+            "n_dt_days": 2366,
+            "n_days_with_data": 182,
+            "bias_kwh": {
+              "point": 0.4905504795735315,
+              "ci95": [
+                0.28409541967584734,
+                0.8008250497371409
+              ]
+            },
+            "mae_kwh": {
+              "point": 6.954535215313278,
+              "ci95": [
+                6.227210773744267,
+                7.7894474236713815
+              ]
+            }
+          },
+          "fully_online_dt_days": {
+            "n_dt_days": 625,
+            "n_days_with_data": 130,
+            "bias_kwh": {
+              "point": 0.7675423400213768,
+              "ci95": [
+                -0.17355911646428307,
+                1.4791101477671182
+              ]
+            },
+            "mae_kwh": {
+              "point": 6.405147923370004,
+              "ci95": [
+                5.558754065695163,
+                7.1489726672283105
+              ]
+            }
+          }
+        },
+        "un_netted_B": {
+          "all_dt_days": {
+            "n_dt_days": 2366,
+            "n_days_with_data": 182,
+            "bias_kwh": {
+              "point": 12.059345087240729,
+              "ci95": [
+                9.198262653082704,
+                15.199149585117773
+              ]
+            },
+            "mae_kwh": {
+              "point": 14.551804034861902,
+              "ci95": [
+                12.004694168269221,
+                17.369799538968888
+              ]
+            }
+          },
+          "fully_online_dt_days": {
+            "n_dt_days": 625,
+            "n_days_with_data": 130,
+            "bias_kwh": {
+              "point": 0.7675423400213768,
+              "ci95": [
+                -0.15791994551195326,
+                1.5024465188398204
+              ]
+            },
+            "mae_kwh": {
+              "point": 6.405147923370004,
+              "ci95": [
+                5.559384524543149,
+                7.144254263571981
+              ]
+            }
+          }
+        }
+      }
+    },
+    "not_covered": "the median-offline-rule DT series and the ideal-meter series are not stored as daily tables, so they have no interval here (no re-run)"
+  },
+  "fault_zone": {
+    "unit": "fault (paired bootstrap over the 100 test faults)",
+    "stream": "addenda.f4.fault_zone",
+    "master_seed": 42,
+    "interval": "percentile 2.5-97.5",
+    "engine": {
+      "k": 91,
+      "n": 100,
+      "p": 0.91,
+      "lo": 0.8377362530335634,
+      "hi": 0.9519280048361151
+    },
+    "deepest_dt_baseline": {
+      "k": 67,
+      "n": 100,
+      "p": 0.67,
+      "lo": 0.5730516033971139,
+      "hi": 0.7543701620610456
+    },
+    "difference_engine_minus_baseline": {
+      "n_items": 100,
+      "resamples": 2000,
+      "point": 0.24,
+      "ci95": [
+        0.14,
+        0.3400000000000001
+      ],
+      "a_correct": 91,
+      "b_correct": 67,
+      "mcnemar": {
+        "b": 29,
+        "c": 5,
+        "discordant": 34,
+        "p_two_sided": 3.8558151572942734e-05
+      }
+    },
+    "note": "McNemar: b = faults the engine gets right and the baseline wrong, c = the reverse"
+  },
+  "elapsed_s": 140.4
+}

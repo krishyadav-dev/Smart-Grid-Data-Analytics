@@ -1,26 +1,31 @@
 # Checkpoint 5 report: the three engines on dataset v2
 
-Date: 2026-11-30. Branch `feat/dataset-v2`. Written for the project owner. Every number carries its source
+Date: 2026-11-30, updated 2026-12-01 (Checkpoint 1 approved; F4 interval addenda and the owner's wording instructions added). Branch `feat/dataset-v2`. Written for the project owner. Every number carries its source
 (file and JSON key, `fault` = `results/layer3_v2/fault/summary.json`, `ntl` = `results/layer3_v2/ntl/summary.json`,
 `thermal` = `results/layer3_v2/thermal/summary.json`; v1 files are `results/layer3/fault/summary.json`,
 `results/layer3/ntl_inj2/summary.json` and `results/layer3/thermal/summary.json`). **[our choice]** marks a
-choice without a cited source. Proportions carry Wilson 95 % intervals, differences a paired bootstrap, unless a
-line says that none is stored.
+choice without a cited source. Proportions carry Wilson 95 % intervals, differences a paired bootstrap. The F4
+intervals (cluster, moving-block and paired bootstrap, 2,000 resamples, `results/layer3_v2/interval_addenda.json`)
+are all **added after results, descriptive**: they use the stored outputs only, re-run nothing and change no point estimate.
 
 ## 1. Outcome
 
-**Done.** Stage 5 (D1 to F3) is closed. Fault and theft results were committed earlier and are compiled here
-without re-running anything. The thermal LSTM was frozen (F2) under your decision D1 and tested once (F3).
+**Done.** Stage 5 (D1 to F4) is closed. Fault and theft results were committed earlier and are compiled here
+without re-running anything; F4 adds the missing intervals. The thermal LSTM was frozen (F2) under your decision D1 and tested once (F3).
 
 Headlines on v2, in one line each:
 
 - **Fault:** detection 100/100, type 90/100, zone 91/100 against the deepest-DT baseline's 67/100.
 - **Theft balances:** 171.90 MWh estimated against 169.78 MWh true for the year (v1: 283.04 against 275.74), 1.2 % high.
-- **Theft detector (per customer):** macro h1–h4 AP 0.254, but the pooled precision is 0.333 and the pooled
-  recall 0.152 (§4.3 says why the 0.471 precision headline needs care). The honest-day flag rate is 0.382.
-- **Thermal:** the LSTM beats persistence by 0.101 K [0.073, 0.133] over all 96 steps. **The temperature input
-  adds nothing:** without it the LSTM is 0.005 K better, interval [−0.015, +0.004]. v2 has no hot-spot events, so
-  no event metric exists.
+- **Theft detector (per customer), h1–h4, update, ungated:** pre-registered macro P 0.471 / R 0.156 / AP 0.254
+  [0.202, 0.343] next to pooled P 0.333 / R 0.152 (§4.3). The macro averages folds that flagged 1, 125, 15 and 15
+  households. The honest-day flag rate is 0.382.
+- **Thermal:** the LSTM beats persistence by 0.101 K [0.073, 0.133] over all 96 steps, a small gain (about 6.6 % of a
+  1.53 K error) that changes no operational decision, because v2 has 0 hot-spot events. **The temperature input
+  adds nothing:** without it the LSTM is 0.005 K better, interval [−0.015, +0.004], so the gain does not come from
+  temperature.
+- **F4 intervals (descriptive, after results):** zone engine − baseline +0.24 [0.14, 0.34], exact McNemar p 3.9e-5;
+  feeder-day bottom-up bias +5.2 kWh [3.4, 7.3]; detector intervals in §4.3.
 
 ## 2. Commits and tests
 
@@ -33,7 +38,8 @@ Headlines on v2, in one line each:
 | `5ba8fae` E3 | detector July–December test, once | |
 | `e779ace` F1 | thermal reference and persistence anchor | |
 | `f1b9b4e` F2 | LSTM size frozen under decision D1; `decide` step and tests | **600 passed** (597 + 3 new), 859.8 s, live tests ran |
-| F3 (this commit) | thermal test once, evaluate, addendum I, this report | see the commit message |
+| `9510c52` F3 | thermal test once, evaluate, addendum I, this report | 600 passed |
+| F4 (this commit, 2026-12-01) | interval addenda on stored outputs (descriptive, after results); report revised | full suite, count in the commit message |
 
 F2 detail (`thermal` key `lstm_selection`, `config/layer3_thermal_params_v2.yaml`):
 
@@ -71,10 +77,10 @@ Parameters (`config/layer3_params_v2.yaml`): ρ* 2.00 (v1 1.70), coincidence 1, 
 | 2024 stream, DT-meter unbalance alarms | 0 | 12 (675 DTs) | `stream_2024.engine_unbalance_alarms_dt_meters` |
 | Zone errors | 9 upstream | 9 up, 5 down, 1 wrong branch | `zone.error_direction` |
 
-**Not stored:** a paired-bootstrap interval for the zone difference between the engine and the deepest-DT
-baseline (91 against 67), and none for v2 against v1 (different data). The two Wilson intervals do not overlap
-(0.838 against 0.754), but that is not the interval rule 4 asks for. I can compute it from the stored event
-table (`results/layer3_v2/fault/summary_events.parquet`) as a descriptive addendum; this opens no new data. Say if you want it.
+**F4 addendum (added after results, descriptive; `interval_addenda.json` key `fault_zone`).** Paired bootstrap over
+the 100 test faults, 2,000 resamples, stream `addenda.f4.fault_zone`: zone accuracy engine − deepest-DT baseline =
+**+0.24 [0.14, 0.34]** (91 against 67). Exact McNemar on the discordant faults: 29 the engine gets right and the baseline
+wrong, 5 the reverse, two-sided p = 3.9e-5. (None for v2 against v1: different data.)
 
 **Can claim on v2**
 
@@ -124,9 +130,26 @@ Offline sweep (V-b), `ntl/offline_sweep/summary.json`, annual bottom-up estimate
 | 5 % (5.041 %) | 171.84 MWh | 509.91 / 510.17 MWh | 30.1 kWh |
 
 The annual estimate stays within 1.2 % of the truth at every rate; the day-level error grows with the rate.
-**Not stored:** bias and MAE come without bootstrap intervals (the summaries carry n, bias, MAE and correlation
-only), so the balance comparisons with v1 are point values. A day-resampled interval could be added from the stored
-parquet files; flagged for your decision.
+**F4 addendum (added after results, descriptive; `interval_addenda.json` key `balance`).** Moving-block bootstrap over
+days, 7-day blocks **[our choice: weekly autocorrelation]**, 2,000 resamples, stream `addenda.f4.balance`; a drawn day
+carries all its DTs. Bias and MAE (kWh), stored point and 95 % interval:
+
+| Estimate | Window | Bias | MAE |
+|---|---|---|---|
+| Feeder-day bottom-up (A2 primary) | Jul–Dec | +5.21 [3.37, 7.32] | 9.20 [7.40, 11.40] |
+| Feeder-day head-netted, corrected | Jul–Dec | +5.14 [3.28, 7.30] | 9.17 [7.55, 11.22] |
+| Feeder-day head-netted, raw | Jul–Dec | −106.12 [−115.66, −96.32] | 106.12 [96.32, 115.66] |
+| Feeder-day un-netted C | Jul–Dec | +693.86 [563.98, 896.12] | 693.86 [563.98, 896.12] |
+| Feeder-day bottom-up | Jan–Jun | +6.38 [3.65, 10.43] | 8.83 [6.10, 12.39] |
+| DT-day netted, λ = 0, all DT-days (2,392) | Jul–Dec | +0.40 [0.25, 0.56] | 7.89 [7.16, 8.72] |
+| DT-day netted, λ = 0, fully online (604) | Jul–Dec | −0.31 [−1.20, 0.41] | 6.63 [6.01, 7.40] |
+| DT-day un-netted B, all DT-days | Jul–Dec | +17.20 [9.94, 30.82] | 20.10 [13.09, 33.28] |
+| DT-day netted, λ = 0, all DT-days (2,366) | Jan–Jun | +0.49 [0.28, 0.80] | 6.95 [6.23, 7.79] |
+
+The feeder-day bottom-up bias is positive with an interval that excludes zero, but small: +5.2 kWh on a mean daily
+theft of 682 kWh (0.8 %). The DT-day bias is +0.40 kWh on 52.5 kWh and excludes zero too; on fully online DT-days it
+does not. Not covered (not stored as daily tables, no re-run): the median-offline-rule DT series, the ideal-meter
+series and the offline sweep's day series. The other windows and series are in the JSON.
 
 ### 4.2 Per-customer detector (Jokar SVM, leave-one-attack-out; tuned on January–June, tested July–December once)
 
@@ -142,26 +165,51 @@ parquet files; flagged for your decision.
 | Absorption of thieves by monthly update | 0.315 | 0.251 | `jokar.absorption_update` |
 | Gate (DT balance) open on test DT-days | 2,388/2,392 (99.8 %) [0.996, 0.999] | 2,392/2,392 | `jokar.gate_open_dt_days` |
 
-### 4.3 What the macro numbers hide (I computed these from the stored per-fold counts; nothing was re-run)
+### 4.3 Macro (pre-registered) and pooled metrics, side by side
 
-The 0.471 macro precision is the **mean of four fold precisions** (`jokar.update.ungated.per_fold`):
+Both are reported and neither replaces the other (owner decision, 2026-12-01). Per-fold counts are stored
+(`jokar.update.ungated.per_fold`); the intervals are the F4 cluster bootstrap (**added after results, descriptive**,
+`interval_addenda.json` key `detector`): the resampling unit is the eMARC source group (56 groups, decision D3, because
+households that copy one source are not independent), 2,000 resamples, stream `addenda.f4.detector`, percentile
+interval; every point estimate below is the stored one, reproduced from the stored scores before bootstrapping.
 
-| Fold | Flagged (tp + fp) | TP | FP | Precision | Recall [Wilson] | AP | Prevalence |
+Update mode, ungated, folds h1–h4 (energy theft):
+
+| Metric | Macro (pre-registered): mean of the four folds | Pooled: counts summed over the four folds |
+|---|---|---|
+| Precision | **0.471** [0.350, 0.802] | **0.333** [0.190, 0.746] (52/156) |
+| Recall | **0.156** [0.118, 0.197] | **0.152** [0.112, 0.198] (52/343) |
+| F1 | **0.248** [0.178, 0.335] | 0.208 [0.152, 0.277] (new) |
+| Average precision | **0.254** [0.202, 0.343] | 0.196 [0.137, 0.290] (new: AP over the four folds' households stacked) |
+| Precision at a 1 % inspection budget (prevalence 0.0125) | **0.299** [0.265, 0.363] | 0.299 [0.265, 0.363] (388/1,296; equal because every fold-month has the same budget) |
+
+Static ablation, same folds: macro P 0.578 [0.447, 1.000], R 0.093 [0.058, 0.130], F1 0.211 [0.140, 0.282], AP 0.216
+[0.150, 0.337]; pooled P 0.711 [0.418, 1.000] (32/45), R 0.093 [0.058, 0.134], F1 0.165, AP 0.215 [0.145, 0.332];
+precision at 1 % 0.272 [0.245, 0.366].
+
+**Fold imbalance.** The macro averages four folds that flagged 1, 125, 15 and 15 households, so it is carried by the
+three small folds, while the pooled value (52 of 156) is carried by h2, which flagged 125.
+
+| Fold | Flagged (tp + fp) | TP | FP | Precision [cluster CI] | Recall [cluster CI] | AP [cluster CI] | Prevalence |
 |---|---|---|---|---|---|---|---|
-| h1 | 1 | 0 | 1 | 0.000 | 0/85 [0.000, 0.043] | 0.114 | 0.0157 |
-| h2 | 125 | 27 | 98 | 0.216 | 27/79 [0.247, 0.452] | 0.291 | 0.0146 |
-| h3 | 15 | 13 | 2 | 0.867 | 13/97 [0.080, 0.216] | 0.322 | 0.0179 |
-| h4 | 15 | 12 | 3 | 0.800 | 12/82 [0.086, 0.239] | 0.289 | 0.0152 |
+| h1 | 1 | 0 | 1 | 0.000 (undefined in 719 of 2,000 resamples) | 0/85 [0.000, 0.000] | 0.114 [0.050, 0.231] | 0.0157 |
+| h2 | 125 | 27 | 98 | 0.216 [0.115, 0.700] | 27/79 = 0.342 [0.231, 0.462] | 0.291 [0.205, 0.427] | 0.0146 |
+| h3 | 15 | 13 | 2 | 0.867 [0.636, 1.000] | 13/97 = 0.134 [0.059, 0.220] | 0.322 [0.208, 0.485] | 0.0179 |
+| h4 | 15 | 12 | 3 | 0.800 [0.500, 1.000] | 12/82 = 0.146 [0.067, 0.237] | 0.289 [0.180, 0.454] | 0.0152 |
 
-- **Pooled over the four folds:** precision 52/156 = **0.333 [0.264, 0.411]**, recall 52/343 = **0.152
-  [0.118, 0.193]** (Wilson, treating the flagged households as independent; the 56-source twin structure makes
-  them dependent, so these are too narrow).
-- Pooled precision at a 1 % budget: 388/1,296 = **0.299 [0.275, 0.325]** (the same Wilson caveat).
-- Macro AP has no interval in the summary (a mean over four folds of 82–97 positives each). AP is above the
-  prevalence in every fold (0.114–0.322 against 0.015–0.018), so the ranking carries information, but the
-  operating point at the frozen threshold flags almost nothing in h1, h3 and h4 and flags 125 households for h2.
-- The detector's headline is therefore: **it ranks thieves well above chance (AP 0.25 against prevalence 0.0125),
-  its fixed threshold is poorly calibrated, and 38 % of honest days are flagged.**
+Reading the intervals:
+
+- The precision intervals are wide and skewed (macro [0.350, 0.802], pooled [0.190, 0.746]): a few flagged households
+  carry the ratio, and which source groups enter a resample changes who is flagged. Recall is tighter (about ±0.04).
+  The 0.471 and 0.333 are therefore not different from each other with any confidence.
+- A resample in which a fold flags nobody has no precision for that fold, and the macro skips it, as
+  `evaluate.macro` does. This happens for h1 in 719 of 2,000 resamples (and h1's F1 is undefined throughout: no
+  thief is flagged).
+- The earlier Wilson interval for pooled precision, [0.264, 0.411], treated the 156 flagged households as independent
+  and was far too narrow against the cluster interval [0.190, 0.746]. Pooled recall's Wilson interval, [0.118, 0.193], was close to the cluster one.
+- AP is above the prevalence in every fold, with intervals that stay above it (lowest lower bound 0.050 against 0.016), so the ranking carries information. The frozen threshold's operating point is a different matter: it flags almost nobody in h1, h3 and h4 and 125 households in h2.
+- The detector's result is therefore: **it ranks thieves well above chance (AP 0.254 [0.202, 0.343] against a
+  prevalence of 0.0125), its fixed threshold is poorly calibrated across folds, and 38 % of honest days are flagged.**
 
 **Zheng CNN on real SGCC labels** (v1 result, not re-run on v2: SGCC is unchanged, run sheet §5.2):
 AUC 0.769, 0.759, 0.773 over three seeds, mean 0.767 against Zheng et al. Table III's 0.782
@@ -172,12 +220,12 @@ AUC 0.769, 0.759, 0.773 over three seeds, mean 0.767 against Zheng et al. Table 
 - The balances recover the year's theft energy within 1.2 % (171.9 against 169.8 MWh); the Jul–Dec feeder-day MAE
   is 1.3 % of the mean daily theft energy (9.2 of 682 kWh); the annual estimate stays within 1.2 % when 0.7 to 5 % of household-days are offline.
 - At DT level the balance tracks theft with correlation 0.945, for a DT-day MAE of 7.9 kWh on a mean of 52.5 kWh.
-- The per-customer ranking beats chance on v2 (AP 0.254, 20 times the 0.0125 prevalence); on v1 it was near chance
-  (AP 0.021 against prevalence 0.012, 1.7 times). The detector can narrow a 1 % inspection list to about 30 % precision.
+- The per-customer ranking beats chance on v2 (AP 0.254 [0.202, 0.343], 20 times the 0.0125 prevalence); on v1 it was near chance
+  (AP 0.021 against prevalence 0.012, 1.7 times). The detector can narrow a 1 % inspection list to about 30 % precision [0.265, 0.363].
 
 **Cannot claim**
 
-- The detector does **not** meet a useful operating point: pooled precision 0.33 and recall 0.15, with 38 % of
+- The detector does **not** meet a useful operating point: macro precision 0.471 and recall 0.156, pooled precision 0.333 [0.190, 0.746] and recall 0.152, with 38 % of
   honest days flagged. The honest-day rate rises from 0.04–0.07 in January–April to 0.34–0.51 in May–December
   (a seasonal drift the monthly update does not remove; v1 drifted the same way, 0.24–0.28 to 0.39–0.57).
 - Nothing about **real** Indian theft: the attacks are Jokar h1–h6 on Pune-derived loads, and the only
@@ -257,13 +305,15 @@ the LSTM with temperature is better; `thermal.metrics.main.bootstrap`):
 
 Reading it (every statement is on the stored numbers):
 
-- **The LSTM beats persistence on v2 and did not on v1.** The v2 interval is entirely above zero: 0.101 K,
-  6.6 % of persistence's 1.531 K. The gain comes mostly from the 6 h horizon (1.631 against 1.551 K, point
+- **The LSTM beats persistence on v2 and did not on v1, by a small margin.** The v2 interval is entirely above zero:
+  0.101 K, 6.6 % of persistence's 1.531 K. The gain is small and **changes no operational decision**: v2 has 0
+  hot-spot events, so no alarm, lead time or loading decision differs between the two forecasts. The gain comes mostly from the 6 h horizon (1.631 against 1.551 K, point
   values; 1 h and 24 h differ by 0.009 and 0.010 K). The horizon-wise differences have no interval (the
   pre-registered bootstrap is on the pooled 96 steps).
 - **Temperature does not help.** The ablation is nominally better by 0.005 K and the interval contains zero. The
   gain over persistence is therefore **not** attributable to the day-D temperature input; the ablation does not
-  say what it is attributable to (the architecture, the training on the v2 load shape, or both).
+  say what it is attributable to (the architecture, the training on the v2 load shape, or both). This is why the
+  "can claim" below is limited to the small error reduction.
 - The loss-of-life error is indistinguishable from persistence (intervals contain zero). Reference loss of life is
   small on v2 (0.081 h per DT-day).
 - **Seed spread** (`seed_spread_hot_spot_rmse_k`, `main`, all 96 steps): LSTM(temp) 1.434 to 1.442 K, range
@@ -286,10 +336,10 @@ Every forecast, including the LSTM's, also has **0 forecast-only crossings** of 
 
 | Engine | Can claim | Cannot claim |
 |---|---|---|
-| Fault | 100/100 detection, 0/100 false windows, one alert per fault; type 90 %, zone 91 % against 67 % for the baseline; detection before clearing in 100/100 | Detection skill beyond a saturated task; zone behaviour with sectionalising devices; any consumer-meter contribution; deeper than bus-level location |
-| Theft balances | Year's theft energy within 1.2 %; feeder and DT balances track truth; robust to 0.7–5 % offline | A tuned LV loss (λ is swept only); theft on real feeders |
-| Theft detector | Ranks h1–h4 thieves at AP 0.254 (20 × prevalence), 30 % precision at a 1 % budget | A usable fixed operating point (pooled P 0.33, R 0.15, 38 % honest days flagged); drift immunity; real-world performance |
-| Thermal | The LSTM beats persistence by 0.10 K over a day-ahead trajectory, with 0 false crossings | Any hot-spot event detection or lead time (none exist on v2); a benefit from temperature; a difference in loss-of-life error |
+| Fault | 100/100 detection, 0/100 false windows, one alert per fault; type 90 %, zone 91 % against 67 % for the baseline (+0.24 [0.14, 0.34], McNemar p 3.9e-5); detection before clearing in 100/100 | Detection skill beyond a saturated task; zone behaviour with sectionalising devices; any consumer-meter contribution; deeper than bus-level location |
+| Theft balances | Year's theft energy within 1.2 %; Jul–Dec feeder-day bias +5.2 kWh [3.4, 7.3] and MAE 9.2 kWh [7.4, 11.4] on a mean of 682 kWh; DT-day MAE 7.9 kWh [7.2, 8.7]; robust to 0.7–5 % offline (point values) | A tuned LV loss (λ is swept only); theft on real feeders; a zero bias (the feeder-day interval excludes zero) |
+| Theft detector | Ranks h1–h4 thieves at AP 0.254 [0.202, 0.343] (20 × prevalence), 30 % precision at a 1 % budget [0.265, 0.363] | A usable fixed operating point (macro P/R 0.471/0.156, pooled P/R 0.333/0.152, the precisions with intervals reaching down to 0.19; 38 % of honest days flagged); drift immunity; real-world performance |
+| Thermal | A small, statistically clear reduction of day-ahead hot-spot error against persistence (0.10 K of 1.53 K, [0.07, 0.13]) | Any operational benefit (0 hot-spot events on v2, so no decision changes); any hot-spot event detection or lead time; a benefit from temperature (the ablation is not better); a difference in loss-of-life error |
 
 ## 7. How v1 and v2 differ
 
@@ -320,15 +370,15 @@ Every forecast, including the LSTM's, also has **0 forecast-only crossings** of 
 | 2 | `decide` step and `decide_lstm` added to `run_layer3_thermal.py`; `freeze()` writes the decision into the config | Before | Three tests; `select` unchanged and still refuses once a config exists |
 | 3 | The brief called the Stage 5 theft data "injection 2"; v2 has one theft draw (`theft.pick/v2`) that the Stage 4 engine scored | n/a | Wording only |
 | 4 | `README.md` has an uncommitted change that is not mine; left unstaged | n/a | Per your decision |
-| 5 | Interval gaps: balances (§4.1), the macro detector metrics (§4.3), the zone engine-baseline difference (§3) have no bootstrap interval in the committed summaries | n/a | Rule 4. I filled what could be computed from stored per-fold counts (pooled Wilson) and flagged the rest; day-resampled and source-group-resampled intervals would need a descriptive addendum on stored files |
-| 6 | **Something that looks wrong in the earlier work, said plainly:** the detector's headline "precision 0.471" is a mean of four folds that flagged 1, 125, 15 and 15 households. The pooled value is 0.333 [0.264, 0.411] | After results (E3) | The numbers are right; the headline overstates. §4.3 reports both. Recommend the final report quotes the pooled value |
+| 5 | Interval gaps (balances, macro and pooled detector metrics, zone engine against baseline) | Filled **after results** in F4 (2026-12-01, owner-approved) | Descriptive addenda on stored outputs only, no re-run, no point estimate changed (each reproduced from the stored arrays first). 7-day blocks **[our choice]**; `selection_v2.parquet` added to the leakage list (evaluator only); new helpers in `evaluate.py`; `scripts/layer3_interval_addenda.py`; tests in `test_stage5_intervals.py` |
+| 6 | The detector's macro precision 0.471 averages four folds that flagged 1, 125, 15 and 15 households; the pooled value is 0.333 | After results (E3) | Not a deviation from the protocol: the pre-registered metric stays the primary one. Owner instruction 2026-12-01: this report and the final report show macro and pooled P/R side by side with the fold-imbalance sentence, neither dropped (§4.3) |
 | 7 | The temperature ablation (premise of the V-c temperature input) is negative | After results | Reported as a finding. Nothing was re-tuned |
 | 8 | Persistence at 6 h (1.631 K) is worse than at 24 h (1.334 K) for the same forecast | After results | Not analysed. The pooled all-96 result is what was pre-registered |
 
 ## 9. What I need from you
 
-- Approve Checkpoint 1 (F2 and F3 committed; Stage 5 closed), or ask for the interval addenda in §8, item 5.
-- Nothing else is blocked. Phase 2 (consumer meters through Layer 2) is next, as approved at P0.
+- Nothing is blocked. Checkpoint 1 was approved and the interval addenda (F4) are done. Phase 2
+  (consumer meters through Layer 2) runs in a new session, as approved at P0.
 
 ## 10. Proposed doc changes (exact text, for you to apply or approve)
 
