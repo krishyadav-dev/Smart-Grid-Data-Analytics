@@ -68,6 +68,8 @@ class StatsResponse(BaseModel):
     status_parse_errors: int
     events: dict[str, int] = Field(default_factory=dict,
                                    description="Fault bursts accepted and their samples")
+    ami: dict[str, Any] = Field(default_factory=dict,
+                                description="Consumer-meter (schema 2.1) counters; empty unless SG_AMI_ROSTER_FILE is set")
 
 
 def _svc(request: Request) -> ListenerService:

@@ -1,0 +1,501 @@
+{
+  "$defs": {
+    "AmiDailyBatch": {
+      "additionalProperties": false,
+      "description": "Daily energy of one DT group for one day (read after midnight).",
+      "properties": {
+        "day": {
+          "format": "date",
+          "title": "Day",
+          "type": "string"
+        },
+        "feeder_id": {
+          "minLength": 1,
+          "title": "Feeder Id",
+          "type": "string"
+        },
+        "group_id": {
+          "minLength": 1,
+          "title": "Group Id",
+          "type": "string"
+        },
+        "meters": {
+          "items": {
+            "$ref": "#/$defs/AmiMeterDaily"
+          },
+          "minItems": 1,
+          "title": "Meters",
+          "type": "array"
+        },
+        "quality": {
+          "$ref": "#/$defs/AmiQuality"
+        },
+        "read_seq": {
+          "minimum": 0,
+          "title": "Read Seq",
+          "type": "integer"
+        },
+        "run_id": {
+          "format": "uuid",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "pattern": "^2\\.[1-9]\\d*$",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "t_pub_utc": {
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$",
+          "title": "T Pub Utc",
+          "type": "string"
+        },
+        "t_read_utc": {
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$",
+          "title": "T Read Utc",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "feeder_id",
+        "group_id",
+        "run_id",
+        "read_seq",
+        "day",
+        "meters",
+        "t_read_utc",
+        "t_pub_utc"
+      ],
+      "title": "AmiDailyBatch",
+      "type": "object"
+    },
+    "AmiEventLog": {
+      "additionalProperties": false,
+      "description": "Event-log entries read from one consumer meter (profile generic 0.0.99.98.e.255).",
+      "properties": {
+        "entries": {
+          "items": {
+            "$ref": "#/$defs/AmiLogEntry"
+          },
+          "minItems": 1,
+          "title": "Entries",
+          "type": "array"
+        },
+        "feeder_id": {
+          "minLength": 1,
+          "title": "Feeder Id",
+          "type": "string"
+        },
+        "group_id": {
+          "minLength": 1,
+          "title": "Group Id",
+          "type": "string"
+        },
+        "meter_id": {
+          "pattern": "^c\\d{5,}$",
+          "title": "Meter Id",
+          "type": "string"
+        },
+        "run_id": {
+          "format": "uuid",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "pattern": "^2\\.[1-9]\\d*$",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "t_pub_utc": {
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$",
+          "title": "T Pub Utc",
+          "type": "string"
+        },
+        "t_read_utc": {
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$",
+          "title": "T Read Utc",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "feeder_id",
+        "meter_id",
+        "group_id",
+        "run_id",
+        "entries",
+        "t_read_utc",
+        "t_pub_utc"
+      ],
+      "title": "AmiEventLog",
+      "type": "object"
+    },
+    "AmiEventPush": {
+      "additionalProperties": false,
+      "description": "One event push from a consumer meter (IS 15959-2 Table 8: device id, push setup id, meter clock, ESW).\n\n``esw`` is the 128-bit Event Status Word (Table 10) as 32 hex digits, exactly as pushed; ``bits`` and\n``event_ids`` are the head-end's decoding of it.  ``t_rtc`` is the meter's clock at the push (seconds).",
+      "properties": {
+        "bits": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Bits",
+          "type": "array"
+        },
+        "esw": {
+          "pattern": "^[0-9a-f]{32}$",
+          "title": "Esw",
+          "type": "string"
+        },
+        "event_ids": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Event Ids",
+          "type": "array"
+        },
+        "feeder_id": {
+          "minLength": 1,
+          "title": "Feeder Id",
+          "type": "string"
+        },
+        "group_id": {
+          "minLength": 1,
+          "title": "Group Id",
+          "type": "string"
+        },
+        "meter_id": {
+          "pattern": "^c\\d{5,}$",
+          "title": "Meter Id",
+          "type": "string"
+        },
+        "push_setup_obis": {
+          "title": "Push Setup Obis",
+          "type": "string"
+        },
+        "run_id": {
+          "format": "uuid",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "pattern": "^2\\.[1-9]\\d*$",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "t_field_utc": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Wall-clock UTC at which the field network sent the push (live runs only; null in batch)",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$",
+          "title": "T Field Utc"
+        },
+        "t_pub_utc": {
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$",
+          "title": "T Pub Utc",
+          "type": "string"
+        },
+        "t_recv_hes_utc": {
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$",
+          "title": "T Recv Hes Utc",
+          "type": "string"
+        },
+        "t_rtc": {
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?\\+05:30$",
+          "title": "T Rtc",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "feeder_id",
+        "meter_id",
+        "group_id",
+        "run_id",
+        "push_setup_obis",
+        "t_rtc",
+        "esw",
+        "bits",
+        "event_ids",
+        "t_recv_hes_utc",
+        "t_pub_utc"
+      ],
+      "title": "AmiEventPush",
+      "type": "object"
+    },
+    "AmiFlag": {
+      "enum": [
+        "SUSPECT_RANGE",
+        "PARTIAL_READ"
+      ],
+      "title": "AmiFlag",
+      "type": "string"
+    },
+    "AmiLogEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "integer"
+        },
+        "seq": {
+          "description": "Per-meter log counter, monotonic",
+          "minimum": 1,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "t_event": {
+          "description": "Event time at minute resolution (Table A25 note 4)",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?\\+05:30$",
+          "title": "T Event",
+          "type": "string"
+        },
+        "voltage_v": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Phase voltage captured with the event, V",
+          "title": "Voltage V"
+        }
+      },
+      "required": [
+        "seq",
+        "event_id",
+        "t_event"
+      ],
+      "title": "AmiLogEntry",
+      "type": "object"
+    },
+    "AmiMeterBlocks": {
+      "additionalProperties": false,
+      "description": "One meter's block-load profile rows of a bulk read (IS 15959-2 Table A2).",
+      "properties": {
+        "energy_wh": {
+          "description": "Block energy, kWh import x 1000 (OBIS 1.0.1.29.0.255), integer Wh; null = no data",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Energy Wh",
+          "type": "array"
+        },
+        "meter_id": {
+          "pattern": "^c\\d{5,}$",
+          "title": "Meter Id",
+          "type": "string"
+        },
+        "voltage_v": {
+          "description": "Average voltage over the block (OBIS 1.0.12.27.0.255), V; null = no data",
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Voltage V",
+          "type": "array"
+        }
+      },
+      "required": [
+        "meter_id",
+        "energy_wh",
+        "voltage_v"
+      ],
+      "title": "AmiMeterBlocks",
+      "type": "object"
+    },
+    "AmiMeterDaily": {
+      "additionalProperties": false,
+      "properties": {
+        "energy_kwh": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The day's metered energy, kWh (daily load profile, OBIS 1.0.99.2.0.255, differenced from the midnight cumulative register); null = no data",
+          "title": "Energy Kwh"
+        },
+        "meter_id": {
+          "pattern": "^c\\d{5,}$",
+          "title": "Meter Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "meter_id",
+        "energy_kwh"
+      ],
+      "title": "AmiMeterDaily",
+      "type": "object"
+    },
+    "AmiProfileBatch": {
+      "additionalProperties": false,
+      "description": "Block-load profiles of one DT group from one scheduled bulk read by the head-end.\n\nA block is stamped with the END of its capture period (Table A2 note 7): block ``k`` of the batch is\nstamped ``t_first_end + k * interval_min``, and covers the ``interval_min`` before that stamp.",
+      "properties": {
+        "feeder_id": {
+          "minLength": 1,
+          "title": "Feeder Id",
+          "type": "string"
+        },
+        "group_id": {
+          "description": "DT name; the head-end's read group",
+          "minLength": 1,
+          "title": "Group Id",
+          "type": "string"
+        },
+        "interval_min": {
+          "exclusiveMinimum": 0,
+          "title": "Interval Min",
+          "type": "integer"
+        },
+        "meters": {
+          "items": {
+            "$ref": "#/$defs/AmiMeterBlocks"
+          },
+          "minItems": 1,
+          "title": "Meters",
+          "type": "array"
+        },
+        "n_blocks": {
+          "minimum": 1,
+          "title": "N Blocks",
+          "type": "integer"
+        },
+        "quality": {
+          "$ref": "#/$defs/AmiQuality"
+        },
+        "read_seq": {
+          "description": "Per run and group, starts at 0",
+          "minimum": 0,
+          "title": "Read Seq",
+          "type": "integer"
+        },
+        "run_id": {
+          "format": "uuid",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "pattern": "^2\\.[1-9]\\d*$",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "t_first_end": {
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?\\+05:30$",
+          "title": "T First End",
+          "type": "string"
+        },
+        "t_pub_utc": {
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$",
+          "title": "T Pub Utc",
+          "type": "string"
+        },
+        "t_read_utc": {
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$",
+          "title": "T Read Utc",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "feeder_id",
+        "group_id",
+        "run_id",
+        "read_seq",
+        "t_first_end",
+        "interval_min",
+        "n_blocks",
+        "meters",
+        "t_read_utc",
+        "t_pub_utc"
+      ],
+      "title": "AmiProfileBatch",
+      "type": "object"
+    },
+    "AmiQuality": {
+      "additionalProperties": false,
+      "properties": {
+        "flags": {
+          "items": {
+            "$ref": "#/$defs/AmiFlag"
+          },
+          "title": "Flags",
+          "type": "array"
+        },
+        "suspect_meters": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Suspect Meters",
+          "type": "array"
+        },
+        "unreachable_meters": {
+          "description": "Meters with no data in the whole read (offline)",
+          "items": {
+            "type": "string"
+          },
+          "title": "Unreachable Meters",
+          "type": "array"
+        }
+      },
+      "title": "AmiQuality",
+      "type": "object"
+    }
+  },
+  "$id": "https://smart-grid-data-analytics/schemas/ami_v2_1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/AmiProfileBatch"
+    },
+    {
+      "$ref": "#/$defs/AmiDailyBatch"
+    },
+    {
+      "$ref": "#/$defs/AmiEventPush"
+    },
+    {
+      "$ref": "#/$defs/AmiEventLog"
+    }
+  ],
+  "title": "AMI messages v2.1"
+}

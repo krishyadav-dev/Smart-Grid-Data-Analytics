@@ -21,12 +21,19 @@ Changes from 1.0: signed active/reactive power, energy as u64 in input
 registers (stamped at the end of the interval), line-to-line voltage,
 apparent power, power factor, load current, role ``bus_virtual``, IST
 ``t_sim``, and :class:`EventBurst` messages for fault bursts.
+
+Schema 2.1 (Phase 2, 2026-12-01) is **additive**: it adds the consumer-meter (AMI) message
+models :class:`AmiProfileBatch`, :class:`AmiDailyBatch`, :class:`AmiEventPush` and
+:class:`AmiEventLog`.  Every 2.0 model above is unchanged (``schemas/telemetry_v2.json`` is
+byte-identical) and the gateway still stamps 2.0.  The listener accepts ``{2.0, 2.1}``; the AMI
+models are exported to ``schemas/ami_v2_1.json``.  Data model per ``config/ami_map.yaml``
+(IS 15959-2 objects); the head-end system (``hes.py``) produces them.
 """
 
 from __future__ import annotations
 
 import json
-from datetime import datetime
+from datetime import date, datetime
 from enum import StrEnum
 from pathlib import Path
 from typing import Literal, Optional
@@ -41,9 +48,11 @@ from pydantic import (
 )
 
 SCHEMA_VERSION = "2.0"
-SUPPORTED_SCHEMA_VERSIONS = frozenset({SCHEMA_VERSION})
+AMI_SCHEMA_VERSION = "2.1"
+SUPPORTED_SCHEMA_VERSIONS = frozenset({SCHEMA_VERSION, AMI_SCHEMA_VERSION})
 
 SCHEMA_PATH = Path(__file__).resolve().parents[2] / "schemas" / "telemetry_v2.json"
+AMI_SCHEMA_PATH = Path(__file__).resolve().parents[2] / "schemas" / "ami_v2_1.json"
 
 
 class MeterRole(StrEnum):
@@ -272,6 +281,161 @@ class DlqMessage(BaseModel):
     payload_head: str
 
 
+# ======================================================================
+# Schema 2.1: consumer-meter (AMI) messages -- additive
+# ======================================================================
+
+class AmiFlag(StrEnum):
+    SUSPECT_RANGE = "SUSPECT_RANGE"      # an impossible value (kept, never clipped)
+    PARTIAL_READ = "PARTIAL_READ"        # some meters of the group returned no data in this read
+
+
+_AMI_VERSION = r"^2\.[1-9]\d*$"
+_AMI_METER = r"^c\d{5,}$"
+
+
+class AmiQuality(BaseModel):
+    model_config = _STRICT
+
+    flags: list[AmiFlag] = Field(default_factory=list)
+    suspect_meters: list[str] = Field(default_factory=list)
+    unreachable_meters: list[str] = Field(
+        default_factory=list, description="Meters with no data in the whole read (offline)")
+
+
+class _AmiWire(BaseModel):
+    def to_wire(self) -> bytes:
+        return dumps_compact(self.model_dump(mode="json"))
+
+
+class AmiMeterBlocks(BaseModel):
+    """One meter's block-load profile rows of a bulk read (IS 15959-2 Table A2)."""
+
+    model_config = _STRICT
+
+    meter_id: str = Field(pattern=_AMI_METER)
+    energy_wh: list[Optional[int]] = Field(
+        description="Block energy, kWh import x 1000 (OBIS 1.0.1.29.0.255), integer Wh; null = no data")
+    voltage_v: list[Optional[float]] = Field(
+        description="Average voltage over the block (OBIS 1.0.12.27.0.255), V; null = no data")
+
+
+class AmiProfileBatch(_AmiWire):
+    """Block-load profiles of one DT group from one scheduled bulk read by the head-end.
+
+    A block is stamped with the END of its capture period (Table A2 note 7): block ``k`` of the batch is
+    stamped ``t_first_end + k * interval_min``, and covers the ``interval_min`` before that stamp."""
+
+    model_config = _STRICT
+
+    schema_version: str = Field(pattern=_AMI_VERSION)
+    feeder_id: str = Field(min_length=1)
+    group_id: str = Field(min_length=1, description="DT name; the head-end's read group")
+    run_id: UUID
+    read_seq: int = Field(ge=0, description="Per run and group, starts at 0")
+    t_first_end: AwareDatetime = Field(json_schema_extra={"pattern": IST_ISO})
+    interval_min: int = Field(gt=0)
+    n_blocks: int = Field(ge=1)
+    meters: list[AmiMeterBlocks] = Field(min_length=1)
+    t_read_utc: AwareDatetime = Field(json_schema_extra={"pattern": AWARE_ISO})
+    t_pub_utc: AwareDatetime = Field(json_schema_extra={"pattern": AWARE_ISO})
+    quality: AmiQuality = Field(default_factory=AmiQuality)
+
+    @field_validator("t_first_end")
+    @classmethod
+    def _ist(cls, v: datetime) -> datetime:
+        return _require_ist(v)
+
+
+class AmiMeterDaily(BaseModel):
+    model_config = _STRICT
+
+    meter_id: str = Field(pattern=_AMI_METER)
+    energy_kwh: Optional[float] = Field(
+        description="The day's metered energy, kWh (daily load profile, OBIS 1.0.99.2.0.255, "
+                    "differenced from the midnight cumulative register); null = no data")
+
+
+class AmiDailyBatch(_AmiWire):
+    """Daily energy of one DT group for one day (read after midnight)."""
+
+    model_config = _STRICT
+
+    schema_version: str = Field(pattern=_AMI_VERSION)
+    feeder_id: str = Field(min_length=1)
+    group_id: str = Field(min_length=1)
+    run_id: UUID
+    read_seq: int = Field(ge=0)
+    day: date
+    meters: list[AmiMeterDaily] = Field(min_length=1)
+    t_read_utc: AwareDatetime = Field(json_schema_extra={"pattern": AWARE_ISO})
+    t_pub_utc: AwareDatetime = Field(json_schema_extra={"pattern": AWARE_ISO})
+    quality: AmiQuality = Field(default_factory=AmiQuality)
+
+
+class AmiEventPush(_AmiWire):
+    """One event push from a consumer meter (IS 15959-2 Table 8: device id, push setup id, meter clock, ESW).
+
+    ``esw`` is the 128-bit Event Status Word (Table 10) as 32 hex digits, exactly as pushed; ``bits`` and
+    ``event_ids`` are the head-end's decoding of it.  ``t_rtc`` is the meter's clock at the push (seconds)."""
+
+    model_config = _STRICT
+
+    schema_version: str = Field(pattern=_AMI_VERSION)
+    feeder_id: str = Field(min_length=1)
+    meter_id: str = Field(pattern=_AMI_METER)
+    group_id: str = Field(min_length=1)
+    run_id: UUID
+    push_setup_obis: str
+    t_rtc: AwareDatetime = Field(json_schema_extra={"pattern": IST_ISO})
+    esw: str = Field(pattern=r"^[0-9a-f]{32}$")
+    bits: list[int]
+    event_ids: list[int]
+    t_field_utc: Optional[AwareDatetime] = Field(
+        None, json_schema_extra={"pattern": AWARE_ISO},
+        description="Wall-clock UTC at which the field network sent the push (live runs only; null in batch)")
+    t_recv_hes_utc: AwareDatetime = Field(json_schema_extra={"pattern": AWARE_ISO})
+    t_pub_utc: AwareDatetime = Field(json_schema_extra={"pattern": AWARE_ISO})
+
+    @field_validator("t_rtc")
+    @classmethod
+    def _ist(cls, v: datetime) -> datetime:
+        return _require_ist(v)
+
+
+class AmiLogEntry(BaseModel):
+    model_config = _STRICT
+
+    seq: int = Field(ge=1, description="Per-meter log counter, monotonic")
+    event_id: int
+    t_event: AwareDatetime = Field(json_schema_extra={"pattern": IST_ISO},
+                                   description="Event time at minute resolution (Table A25 note 4)")
+    voltage_v: Optional[float] = Field(None, description="Phase voltage captured with the event, V")
+
+    @field_validator("t_event")
+    @classmethod
+    def _ist(cls, v: datetime) -> datetime:
+        return _require_ist(v)
+
+
+class AmiEventLog(_AmiWire):
+    """Event-log entries read from one consumer meter (profile generic 0.0.99.98.e.255)."""
+
+    model_config = _STRICT
+
+    schema_version: str = Field(pattern=_AMI_VERSION)
+    feeder_id: str = Field(min_length=1)
+    meter_id: str = Field(pattern=_AMI_METER)
+    group_id: str = Field(min_length=1)
+    run_id: UUID
+    entries: list[AmiLogEntry] = Field(min_length=1)
+    t_read_utc: AwareDatetime = Field(json_schema_extra={"pattern": AWARE_ISO})
+    t_pub_utc: AwareDatetime = Field(json_schema_extra={"pattern": AWARE_ISO})
+
+
+AMI_MODELS = (AmiProfileBatch, AmiDailyBatch, AmiEventPush, AmiEventLog)
+
+
 def dumps_compact(doc: dict) -> bytes:
     return json.dumps(doc, separators=(",", ":"), ensure_ascii=False,
                       allow_nan=False).encode("utf-8")
@@ -290,6 +454,25 @@ def build_json_schema() -> dict:
     return schema
 
 
+def build_ami_json_schema() -> dict:
+    from typing import Union
+
+    from pydantic import TypeAdapter
+
+    schema = TypeAdapter(Union[AmiProfileBatch, AmiDailyBatch, AmiEventPush, AmiEventLog]).json_schema(
+        mode="validation")
+    schema["$schema"] = "https://json-schema.org/draft/2020-12/schema"
+    schema["$id"] = "https://smart-grid-data-analytics/schemas/ami_v2_1.json"
+    schema["title"] = f"AMI messages v{AMI_SCHEMA_VERSION}"
+    return schema
+
+
+def export_ami_json_schema(path: Path = AMI_SCHEMA_PATH) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(build_ami_json_schema(), indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return path
+
+
 def export_json_schema(path: Path = SCHEMA_PATH) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(build_json_schema(), indent=2, sort_keys=True) + "\n",
@@ -299,3 +482,4 @@ def export_json_schema(path: Path = SCHEMA_PATH) -> Path:
 
 if __name__ == "__main__":
     print(export_json_schema())
+    print(export_ami_json_schema())

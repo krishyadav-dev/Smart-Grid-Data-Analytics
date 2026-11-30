@@ -47,7 +47,10 @@ LABEL_COLUMNS = (
 # (Stage 2 run sheet §0: scenario generators live in Layer 1 and write
 # metered-format inputs).  Engines read their outputs, never import them.
 LABEL_MODULES = ("simulation", "metering", "ntl_inputs", "households", "theft_reinjection",
-                 "simulation_v2", "offline_sweep")        # Stage 5: the v2 population and the V-b sweep inputs
+                 "simulation_v2", "offline_sweep",        # Stage 5: the v2 population and the V-b sweep inputs
+                 "consumer_meters", "ami_field")          # Phase 2: the consumer-meter fleet reads households.parquet
+                                                          # (placement) and the fault table (outages); engines read only
+                                                          # what the head-end publishes (schema 2.1)
 
 # Stage 4 run sheet §0: the input directories added for injection 2.  Every
 # Parquet file an engine reads there must carry no label column; the label
