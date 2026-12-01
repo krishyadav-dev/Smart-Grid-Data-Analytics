@@ -156,11 +156,13 @@ def test_consumer_index_columns():
     assert tuple(pq.read_schema(path).names) == L.CONSUMER_INDEX_COLUMNS
 
 
-def test_phase4a_archive_carries_engine_columns_only():
-    """Phase 4a: the head-end archive the theft engine reads holds exactly the engine columns (household daily)
-    and timestamps x household ids (block-load profiles); no label column, no label file."""
+@pytest.mark.parametrize("archive", [L.PHASE4A_INPUT_DIR, L.INJ3_ARCHIVE_DIR])
+def test_phase4a_archive_carries_engine_columns_only(archive):
+    """Phase 4a (and Phase 4b's injection 3 archive): the head-end archive the theft engine reads holds exactly the
+    engine columns (household daily) and timestamps x household ids (block-load profiles); no label column, no
+    label file."""
     import pyarrow.parquet as pq
-    base = ROOT / L.PHASE4A_INPUT_DIR
+    base = ROOT / archive
     for rel, cols in L.PHASE4A_ENGINE_FILES.items():
         assert rel.startswith(L.PHASE4A_INPUT_DIR + "/") and not set(cols) & set(L.LABEL_COLUMNS)
     files = sorted(base.rglob("*.parquet")) if base.exists() else []

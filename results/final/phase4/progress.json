@@ -26,7 +26,7 @@
       "daily": 4758
     }
   },
-  "next": "Phase 4b step 2: development and nested out-of-sample selection on the v2 draw",
+  "next": "Phase 4b: freeze commit, then injection 3 head-end archive, baseline, method, open labels once, Checkpoint 4",
   "injection_3": {
     "status": "drawn and sealed 2026-12-02T00:44:30, before any 4b development; labels not read",
     "record": "results/layer3_v2/ntl_inj3/sealed.json",
@@ -38,14 +38,35 @@
     "commit": "see git log 'Phase 4b: injection 3 drawn and sealed'; full suite 701 passed, 1119.7 s"
   },
   "phase_4b": {
-    "status": "approved 2026-12-02 with changes; step 1 (source-group file and guard) committed; full suite 707 passed, 1146.2 s",
+    "status": "method frozen (C1__t__whole) and committed with the pre-registration; full suite 718 passed, 1 skipped (injection 3 archive not built yet), 687.1 s",
     "design": "results/final/phase4/phase4b_design.md",
     "source_groups": {
       "file": "results/layer3_v2/ntl/source_groups_v2.parquet (git-ignored, regenerable)",
       "record": "results/layer3_v2/ntl/source_groups_v2.json",
       "script": "scripts/build_source_groups_v2.py",
       "guard": "tests/analytics/test_leakage.py::test_source_groups_reader_is_exclusion_mask_only"
-    }
+    },
+    "dev_scores": {
+      "done": "2026-12-02T03:19:52",
+      "file": "results\\layer3_v2\\ntl_4b\\dev_scores.npz",
+      "sha256": "b16348d83c0423a062d8fdec0140ab2db75a2e8bd397b4949582b1fe1b0a0a87",
+      "elapsed_s": 70.0
+    },
+    "selection": {
+      "done": "2026-12-02T03:43:19",
+      "file": "results\\final\\phase4\\phase4b_development.json",
+      "selected": "C1__t__whole",
+      "nested_macro_ap": 0.4384436299425809
+    },
+    "frozen": {
+      "file": "config/layer3_ntl_4b_frozen.yaml",
+      "configuration": "C1__t__whole",
+      "preregistration": "results/final/phase4/phase4b_preregistration.md",
+      "nested_macro_ap": "0.438 [0.349, 0.681] (16/16 picks C1__t__whole)",
+      "dev_c0_macro_ap": 0.254
+    },
+    "source_groups_commit": "e15f1f2 (full suite 707 passed)",
+    "rehearsal": "test report code run once on development data (results/layer3_v2/ntl_4b/rehearsal.json); not a result"
   },
   "owner_decisions_4b_2026_12_02": {
     "date": "2026-12-02",

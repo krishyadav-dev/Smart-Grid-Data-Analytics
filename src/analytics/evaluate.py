@@ -1407,3 +1407,91 @@ def lv_paired_time(a: pd.DataFrame, b: pd.DataFrame, lv_events: Iterable[int], r
             "p95_a_s": float(np.percentile(ta, 95)), "p95_b_s": float(np.percentile(tb, 95)),
             "median_diff_s": float(np.median(ta) - np.median(tb)), "median_diff_ci95": percentile_ci(boot),
             "resamples": n_boot}
+
+
+# ==========================================================================
+# Phase 4b (results/final/phase4/phase4b_design.md; owner approval 2026-12-02)
+# ==========================================================================
+# Ranking metrics with resampling weights, monthly inspection lists with their false alarms, and the injection 3
+# labels (read only after the method is frozen and committed, once: scripts/run_phase4b.py inj3-open).
+P4B_BUDGET = 0.01
+P4B_PRECISION_FOR_RECALL = 0.5
+
+
+def load_inj3_household_labels() -> pd.DataFrame:
+    """Injection 3's household labels (household -> dt, thief, attack, onset) from the sealed directory."""
+    from . import leakage as L
+    return load_household_labels(PROJECT_ROOT / L.INJ3_SEALED_DIR)
+
+
+def weighted_pr(y, s, w, p_min: float = P4B_PRECISION_FOR_RECALL) -> tuple[np.ndarray, np.ndarray]:
+    """Average precision and the recall at precision >= ``p_min`` of scores ``s`` against targets ``y`` (0/1), for
+    every row of the weights ``w`` (resampling multiplicities; one row or many).  AP = sum over the distinct
+    thresholds (descending) of (R_n - R_n-1) P_n, as scikit-learn's ``average_precision_score``; the recall at
+    precision is the largest recall at a threshold whose precision is at least ``p_min`` (0 if none).  NaN where a
+    row has no positive weight on a positive."""
+    y, s = np.asarray(y, float), np.asarray(s, float)
+    w = np.atleast_2d(np.asarray(w, float))
+    order = np.argsort(-s, kind="stable")
+    ys, ss, ws = y[order], s[order], w[:, order]
+    last = np.r_[np.flatnonzero(np.diff(ss) != 0), len(ss) - 1]
+    tp = np.cumsum(ws * ys, axis=1)[:, last]
+    n = np.cumsum(ws, axis=1)[:, last]
+    pos = tp[:, -1:]
+    with np.errstate(invalid="ignore", divide="ignore"):
+        prec = np.where(n > 0, tp / np.where(n > 0, n, 1.0), 0.0)
+        rec = np.where(pos > 0, tp / np.where(pos > 0, pos, 1.0), 0.0)
+    drec = np.diff(np.hstack([np.zeros((len(w), 1)), rec]), axis=1)
+    ap = (drec * prec).sum(axis=1)
+    r_at = np.where(prec >= p_min, rec, 0.0).max(axis=1)
+    bad = pos[:, 0] <= 0
+    ap[bad], r_at[bad] = np.nan, np.nan
+    return ap, r_at
+
+
+def inspection_lists(months: list[dict]) -> list[tuple]:
+    """Each month's ranked inspection candidates as in :func:`precision_at_budgets`: households eligible that month
+    with a defined target, ranked by ``primary`` (descending), ties by ``tie`` (descending), then household order.
+    ``months``: per month {"primary", "tie", "eligible", "online_days", "y"} arrays over households (y: 1 = active
+    thief of the fold, 0 = honest, NaN = excluded).  Returns [(order, y, online_days)]."""
+    out = []
+    for m in months:
+        y = np.asarray(m["y"], float)
+        ok = np.asarray(m["eligible"], bool) & ~np.isnan(y)
+        idx = np.flatnonzero(ok)
+        order = idx[np.lexsort((np.arange(len(idx)), -np.asarray(m["tie"], float)[idx],
+                                -np.asarray(m["primary"], float)[idx]))]
+        out.append((order, y, np.asarray(m["online_days"], float)))
+    return out
+
+
+def budget_metrics(lists: list[tuple], c: Optional[np.ndarray] = None, budget: float = P4B_BUDGET) -> dict:
+    """Monthly inspection at ``budget`` (top round(budget x eligible) each month, :func:`budget_k`), pooled over the
+    months, on a resample with household multiplicities ``c`` (None: each household once; a resampled copy is a
+    separate household).  False alarms beside the precision (design section 5):
+
+    - ``honest_day_rate``: honest household-days spent on a list (the inspected honest households' online days of
+      that month) over all honest households' online household-days, definition (a);
+    - ``inspections_per_thief``: households inspected over the distinct thieves found at least once; also
+      ``inspections_per_true_positive`` (= 1 / precision)."""
+    n = len(lists[0][1])
+    c = np.ones(n, int) if c is None else np.asarray(c, int)
+    tp = ins = 0
+    hd_num = hd_den = 0.0
+    caught = np.zeros(n, int)
+    for order, y, od in lists:
+        exp = np.repeat(order, c[order])
+        k = budget_k(budget, int(exp.size))
+        top = exp[:k]
+        tp += int((y[top] == 1).sum())
+        ins += k
+        hd_num += float(od[top][y[top] == 0].sum())
+        hd_den += float((c * np.where(y == 0, od, 0.0)).sum())
+        cnt = np.bincount(top, minlength=n)
+        caught = np.maximum(caught, np.where(y == 1, cnt, 0))
+    found = int(caught.sum())
+    return {"tp": tp, "inspected": ins, "precision": tp / ins if ins else None,
+            "honest_days_inspected": hd_num, "honest_online_days": hd_den,
+            "honest_day_rate": hd_num / hd_den if hd_den else None, "thieves_found": found,
+            "inspections_per_thief": ins / found if found else None,
+            "inspections_per_true_positive": ins / tp if tp else None}

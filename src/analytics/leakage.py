@@ -87,6 +87,9 @@ INJ3_RECORD = "results/layer3_v2/ntl_inj3/sealed.json"
 INJ3_ENGINE_FILES = {
     "results/year_2024_v2_inj3/household_daily.parquet": ("household", "date", "metered_kwh"),
 }
+# Phase 4b: injection 3 through the Phase 2 head-end path (scripts/build_hes_archive.py --injection inj3), the
+# blind test's consumer data; engine columns only, as the Phase 4a archive.
+INJ3_ARCHIVE_DIR = "results/layer3_v2/ntl_inj3/hes_archive"
 
 # Phase 4b, owner decision D3 (twin rule): household -> integer source group, construction metadata.  Engines may
 # read it only in SOURCE_GROUPS_READER, which returns a boolean same-source exclusion mask and nothing else.

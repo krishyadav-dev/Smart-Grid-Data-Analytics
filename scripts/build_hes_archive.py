@@ -18,9 +18,15 @@ default schedule).
 
 Resumable: a month whose file and record exist is skipped (progress in ``results/final/phase4/progress.json``).
 
+Phase 4b (``--injection inj3``): the same path for injection 3, the blind test's consumer data.  The fleet takes the
+AMI export and ``household_daily.parquet`` (engine columns only) from ``results/year_2024_v2_inj3`` and the
+placement and DT frame from dataset v2 (a re-draw changes only the reported energy); the archive goes to
+``results/layer3_v2/ntl_inj3/hes_archive`` (never into the sealed draw's directory).
+
 PowerShell::
 
     venv\\Scripts\\python scripts\\build_hes_archive.py
+    venv\\Scripts\\python scripts\\build_hes_archive.py --injection inj3
 """
 
 from __future__ import annotations
@@ -43,9 +49,24 @@ from src.ingestion.ami_map import AmiRoster  # noqa: E402
 from src.offline_pipeline import AmiArchive, OfflineAmi  # noqa: E402
 
 CACHE = ROOT / "results" / "year_2024_v2"
+V2 = CACHE                                    # placement and DT frame (theft-independent)
 OUT = ROOT / "results" / "layer3_v2" / "ntl" / "hes_archive"
 RECORD = OUT / "archive.json"
 PROGRESS = ROOT / "results" / "final" / "phase4" / "progress.json"
+PROGRESS_KEY = ("phase_4a", "hes_archive")
+RUN_PREFIX = "phase4a"
+TARGETS = {
+    "v2": (ROOT / "results" / "year_2024_v2", ROOT / "results" / "layer3_v2" / "ntl" / "hes_archive",
+           ("phase_4a", "hes_archive"), "phase4a"),
+    "inj3": (ROOT / "results" / "year_2024_v2_inj3", ROOT / "results" / "layer3_v2" / "ntl_inj3" / "hes_archive",
+             ("phase_4b", "inj3_hes_archive"), "phase4b-inj3"),
+}
+
+
+def set_target(name: str) -> None:
+    global CACHE, OUT, RECORD, PROGRESS_KEY, RUN_PREFIX
+    CACHE, OUT, PROGRESS_KEY, RUN_PREFIX = TARGETS[name]
+    RECORD = OUT / "archive.json"
 
 
 def sha256(path: Path) -> str:
@@ -58,7 +79,7 @@ def _load(path: Path) -> dict:
 
 def _progress(step: str, state: dict) -> None:
     p = _load(PROGRESS)
-    p.setdefault("phase_4a", {})["hes_archive"] = {"step": step, **state}
+    p.setdefault(PROGRESS_KEY[0], {})[PROGRESS_KEY[1]] = {"step": step, **state}
     PROGRESS.parent.mkdir(parents=True, exist_ok=True)
     PROGRESS.write_text(json.dumps(p, indent=2), encoding="utf-8")
 
@@ -69,9 +90,11 @@ def build(months: list[pd.Period]) -> dict:
     parts.mkdir(exist_ok=True)
     rec = _load(RECORD)
     rec.setdefault("months", {})
-    rec.update({"source": "Phase 2 in-process path (offline_pipeline.OfflineAmi) on dataset v2",
+    rec.update({"source": "Phase 2 in-process path (offline_pipeline.OfflineAmi) on dataset v2"
+                          + ("" if CACHE == V2 else ", injection 3 (theft re-draw)"),
                 "events": "none (no outages, no voltage events, event-log reads off) [our choice]",
-                "profile_read_blocks": 4, "roster": "config/consumer_roster_v2.csv", "cache": "results/year_2024_v2"})
+                "profile_read_blocks": 4, "roster": "config/consumer_roster_v2.csv",
+                "cache": CACHE.relative_to(ROOT).as_posix(), "placement_and_dt_frame": V2.relative_to(ROOT).as_posix()})
     roster = AmiRoster.load()
     for per in months:
         key = str(per)
@@ -80,9 +103,9 @@ def build(months: list[pd.Period]) -> dict:
             continue
         t0 = time.perf_counter()
         start, end = per.start_time.normalize(), per.end_time.normalize()
-        fleet = C.ConsumerFleet.from_cache(start, end, CACHE)
+        fleet = C.ConsumerFleet.from_cache(start, end, CACHE, placement_cache=V2, frame_cache=V2)
         arch = AmiArchive(roster, start, fleet.n_days)
-        OfflineAmi(fleet, C.EventSet(log={}, pushes=[]), run_name=f"phase4a-{key}", log_reads=False).run(arch)
+        OfflineAmi(fleet, C.EventSet(log={}, pushes=[]), run_name=f"{RUN_PREFIX}-{key}", log_reads=False).run(arch)
         chk = arch.check_complete()
         if not chk["complete"]:
             rec["months"][key] = chk
@@ -115,7 +138,10 @@ def finish(rec: dict) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--months", default="2024-01:2024-12", help="first:last month (inclusive)")
+    ap.add_argument("--injection", choices=sorted(TARGETS), default="v2",
+                    help="v2: the development draw (Phase 4a); inj3: injection 3, the Phase 4b blind test")
     args = ap.parse_args(argv)
+    set_target(args.injection)
     a, b = args.months.split(":")
     months = list(pd.period_range(a, b, freq="M"))
     rec = build(months)

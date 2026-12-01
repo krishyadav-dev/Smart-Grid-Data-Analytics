@@ -178,18 +178,27 @@ class ConsumerFleet:
 
     # -- construction -----------------------------------------------------------------------------------------------
     @classmethod
-    def from_cache(cls, start, end, cache: Path | str = V2_CACHE, roster=None) -> "ConsumerFleet":
+    def from_cache(cls, start, end, cache: Path | str = V2_CACHE, roster=None,
+                   placement_cache: Path | str | None = None, frame_cache: Path | str | None = None) -> "ConsumerFleet":
         """The fleet for the whole days ``start``..``end`` of a simulation cache (``results/year_2024_v2``).
 
         Reads only placement columns of ``households.parquet`` (household, dt, LV phase: the physical
         connection; no theft column), the monthly AMI export, ``household_daily.parquet`` (``metered_kwh``)
-        and the DT rows of ``meter_frame_metered.parquet`` (voltage)."""
+        and the DT rows of ``meter_frame_metered.parquet`` (voltage).
+
+        Phase 4b (additive): ``placement_cache`` and ``frame_cache`` name where ``households.parquet`` and
+        ``meter_frame_metered.parquet`` are read (default: ``cache``).  A theft re-draw (injection 3) changes only
+        the consumer meters' reported energy, so its fleet takes the AMI export and daily energy from the re-draw's
+        directory and the placement and DT frame from dataset v2."""
         import pyarrow.parquet as pq
         cache = Path(cache)
+        placement_cache = cache if placement_cache is None else Path(placement_cache)
+        frame_cache = cache if frame_cache is None else Path(frame_cache)
         d0, d1 = pd.Timestamp(start).normalize(), pd.Timestamp(end).normalize()
         days = pd.date_range(d0, d1, freq="D")
         t_last = d1 + pd.Timedelta(hours=23, minutes=45)
-        place = pq.read_table(cache / "households.parquet", columns=["household", "dt", "lv_phase"]).to_pandas()
+        place = pq.read_table(placement_cache / "households.parquet",
+                              columns=["household", "dt", "lv_phase"]).to_pandas()
         if roster is None:
             from src.ingestion.ami_map import AmiRoster
             roster = AmiRoster.load()
@@ -234,7 +243,7 @@ class ConsumerFleet:
         daily[r, c] = hd.metered_kwh.to_numpy(np.float32)
 
         # voltage: the DT meters' LV phase voltage (V x 100)
-        fr = pd.read_parquet(cache / "meter_frame_metered.parquet", columns=["timestamp", "load_id", "phase", "voltage_v"],
+        fr = pd.read_parquet(frame_cache / "meter_frame_metered.parquet", columns=["timestamp", "load_id", "phase", "voltage_v"],
                              filters=[("timestamp", ">=", d0), ("timestamp", "<=", t_last)])
         fr = fr[fr.load_id.str.startswith("dt_")]
         v100 = np.full((len(dt_names), 3, len(days) * 96), U16_MISSING, np.uint16)

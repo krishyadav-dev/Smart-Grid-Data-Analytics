@@ -84,3 +84,10 @@ results/layer3_v2/ntl/reproduction/
 results/layer3_v2/thermal/**/*.parquet
 results/layer3_v2/thermal/**/*.npz
 results/layer3_v2/thermal/**/*.pt
+
+# Phase 4b (scripts/run_phase4b.py, build_hes_archive.py --injection inj3): regenerable data; JSON records are versioned
+results/layer3_v2/ntl_4b/**/*.npz
+results/layer3_v2/ntl_4b/**/*.parquet
+results/layer3_v2/ntl_inj3/**/*.parquet
+results/layer3_v2/ntl_inj3/**/*.npz
+results/layer3_v2/ntl_inj3/*_parts*/

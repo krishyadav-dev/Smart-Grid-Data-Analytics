@@ -1,0 +1,788 @@
+{
+  "label": "Phase 4b blind test on injection 3 (opened once, after the method and the pre-registration were committed)",
+  "opened": {
+    "rehearsal": true
+  },
+  "configuration": "C1__t__whole",
+  "headline_condition": "dataset v2's DT balance has no technical LV loss at lambda_true = 0; the claim holds only as far as the lambda_true = 2 % and 4 % results hold",
+  "main_table_by_lambda_true_pct": {
+    "0": {
+      "method": {
+        "average_precision": 0.4384436299425809,
+        "recall_at_precision_0.5": 0.3613833620009021,
+        "precision_at_1pct": 0.36651234567901236,
+        "pooled": {
+          "average_precision": 0.461616849388848,
+          "recall_at_precision_0.5": 0.37900874635568516,
+          "precision_at_1pct": {
+            "k": 475,
+            "n": 1296,
+            "p": 0.36651234567901236,
+            "lo": 0.3407085375053507,
+            "hi": 0.39310518256638727
+          },
+          "honest_day_rate_at_1pct": {
+            "k": 25069,
+            "n": 3893336,
+            "p": 0.006438951069211597,
+            "lo": 0.006359985507710489,
+            "hi": 0.006518890634628477
+          },
+          "inspections_per_thief_at_1pct": 10.204724409448819,
+          "inspections": 1296,
+          "thieves_found": 127,
+          "tp": 475
+        },
+        "ci95": {
+          "macro_average_precision": [
+            0.34665971503896437,
+            0.6965012199118082
+          ],
+          "macro_recall_at_precision_0.5": [
+            0.2722712075516453,
+            0.6894445164210404
+          ],
+          "macro_precision_at_1pct": [
+            0.2829222668376388,
+            0.6538068181818181
+          ],
+          "pooled_honest_day_rate_at_1pct": [
+            0.0035195447803000692,
+            0.007271879802091532
+          ],
+          "pooled_inspections_per_thief_at_1pct": [
+            6.375655212580082,
+            12.78104455445544
+          ]
+        }
+      },
+      "minus_baseline": {
+        "macro_average_precision": {
+          "point": 0.184405590214205,
+          "ci95": [
+            0.08797730194953973,
+            0.4079276982995794
+          ]
+        },
+        "macro_precision_at_1pct": {
+          "point": 0.06712962962962965,
+          "ci95": [
+            -0.017555164069410843,
+            0.3387607409192125
+          ]
+        },
+        "macro_recall_at_precision_0.5": {
+          "point": 0.14987375285778565,
+          "ci95": [
+            0.04603487237909767,
+            0.46074892058109246
+          ]
+        }
+      },
+      "same_as_lambda_0": false
+    },
+    "2": {
+      "method": {
+        "average_precision": 0.4384436299425809,
+        "recall_at_precision_0.5": 0.3613833620009021,
+        "precision_at_1pct": 0.36651234567901236,
+        "pooled": {
+          "average_precision": 0.461616849388848,
+          "recall_at_precision_0.5": 0.37900874635568516,
+          "precision_at_1pct": {
+            "k": 475,
+            "n": 1296,
+            "p": 0.36651234567901236,
+            "lo": 0.3407085375053507,
+            "hi": 0.39310518256638727
+          },
+          "honest_day_rate_at_1pct": {
+            "k": 25069,
+            "n": 3893336,
+            "p": 0.006438951069211597,
+            "lo": 0.006359985507710489,
+            "hi": 0.006518890634628477
+          },
+          "inspections_per_thief_at_1pct": 10.204724409448819,
+          "inspections": 1296,
+          "thieves_found": 127,
+          "tp": 475
+        },
+        "ci95": {
+          "macro_average_precision": [
+            0.34665971503896437,
+            0.6965012199118082
+          ],
+          "macro_recall_at_precision_0.5": [
+            0.2722712075516453,
+            0.6894445164210404
+          ],
+          "macro_precision_at_1pct": [
+            0.2829222668376388,
+            0.6538068181818181
+          ],
+          "pooled_honest_day_rate_at_1pct": [
+            0.0035195447803000692,
+            0.007271879802091532
+          ],
+          "pooled_inspections_per_thief_at_1pct": [
+            6.375655212580082,
+            12.78104455445544
+          ]
+        }
+      },
+      "minus_baseline": {
+        "macro_average_precision": {
+          "point": 0.184405590214205,
+          "ci95": [
+            0.08797730194953973,
+            0.4079276982995794
+          ]
+        },
+        "macro_precision_at_1pct": {
+          "point": 0.06712962962962965,
+          "ci95": [
+            -0.017555164069410843,
+            0.3387607409192125
+          ]
+        },
+        "macro_recall_at_precision_0.5": {
+          "point": 0.14987375285778565,
+          "ci95": [
+            0.04603487237909767,
+            0.46074892058109246
+          ]
+        }
+      },
+      "same_as_lambda_0": true
+    },
+    "4": {
+      "method": {
+        "average_precision": 0.4384436299425809,
+        "recall_at_precision_0.5": 0.3613833620009021,
+        "precision_at_1pct": 0.36651234567901236,
+        "pooled": {
+          "average_precision": 0.461616849388848,
+          "recall_at_precision_0.5": 0.37900874635568516,
+          "precision_at_1pct": {
+            "k": 475,
+            "n": 1296,
+            "p": 0.36651234567901236,
+            "lo": 0.3407085375053507,
+            "hi": 0.39310518256638727
+          },
+          "honest_day_rate_at_1pct": {
+            "k": 25069,
+            "n": 3893336,
+            "p": 0.006438951069211597,
+            "lo": 0.006359985507710489,
+            "hi": 0.006518890634628477
+          },
+          "inspections_per_thief_at_1pct": 10.204724409448819,
+          "inspections": 1296,
+          "thieves_found": 127,
+          "tp": 475
+        },
+        "ci95": {
+          "macro_average_precision": [
+            0.34665971503896437,
+            0.6965012199118082
+          ],
+          "macro_recall_at_precision_0.5": [
+            0.2722712075516453,
+            0.6894445164210404
+          ],
+          "macro_precision_at_1pct": [
+            0.2829222668376388,
+            0.6538068181818181
+          ],
+          "pooled_honest_day_rate_at_1pct": [
+            0.0035195447803000692,
+            0.007271879802091532
+          ],
+          "pooled_inspections_per_thief_at_1pct": [
+            6.375655212580082,
+            12.78104455445544
+          ]
+        }
+      },
+      "minus_baseline": {
+        "macro_average_precision": {
+          "point": 0.184405590214205,
+          "ci95": [
+            0.08797730194953973,
+            0.4079276982995794
+          ]
+        },
+        "macro_precision_at_1pct": {
+          "point": 0.06712962962962965,
+          "ci95": [
+            -0.017555164069410843,
+            0.3387607409192125
+          ]
+        },
+        "macro_recall_at_precision_0.5": {
+          "point": 0.14987375285778565,
+          "ci95": [
+            0.04603487237909767,
+            0.46074892058109246
+          ]
+        }
+      },
+      "same_as_lambda_0": true
+    }
+  },
+  "baseline": {
+    "average_precision": 0.2540380397283759,
+    "recall_at_precision_0.5": 0.21150960914311645,
+    "precision_at_1pct": 0.2993827160493827,
+    "pooled": {
+      "average_precision": 0.1958143187882538,
+      "recall_at_precision_0.5": 0.13994169096209913,
+      "precision_at_1pct": {
+        "k": 388,
+        "n": 1296,
+        "p": 0.2993827160493827,
+        "lo": 0.27507055889129145,
+        "hi": 0.3248806967078523
+      },
+      "honest_day_rate_at_1pct": {
+        "k": 27685,
+        "n": 3893336,
+        "p": 0.0071108684172134125,
+        "lo": 0.007027887913366706,
+        "hi": 0.007194821598999846
+      },
+      "inspections_per_thief_at_1pct": 6.321951219512195,
+      "inspections": 1296,
+      "thieves_found": 205,
+      "tp": 388
+    },
+    "ci95": {
+      "macro_average_precision": [
+        0.2027698596194383,
+        0.3443074396792796
+      ],
+      "macro_recall_at_precision_0.5": [
+        0.1451162963964976,
+        0.3005882313099327
+      ],
+      "macro_precision_at_1pct": [
+        0.26233799026030746,
+        0.36343702516619175
+      ],
+      "pooled_honest_day_rate_at_1pct": [
+        0.0064527444116680484,
+        0.007463876354564353
+      ],
+      "pooled_inspections_per_thief_at_1pct": [
+        5.714159848961611,
+        7.032702702702701
+      ]
+    },
+    "per_fold": {
+      "h1": {
+        "average_precision": 0.11364835882196057,
+        "recall_at_precision_0.5": 0.08235294117647059,
+        "positives": 85,
+        "scored": 5412,
+        "precision_at_1pct_wilson": {
+          "k": 74,
+          "n": 324,
+          "p": 0.22839506172839505,
+          "lo": 0.1860235956245887,
+          "hi": 0.277131781850387
+        },
+        "budget_1pct": {
+          "tp": 74,
+          "inspected": 324,
+          "precision": 0.22839506172839505,
+          "honest_day_rate": 0.007834926140461548,
+          "thieves_found": 51,
+          "inspections_per_thief": 6.352941176470588,
+          "inspections_per_true_positive": 4.378378378378378
+        }
+      },
+      "h2": {
+        "average_precision": 0.2912455005477971,
+        "recall_at_precision_0.5": 0.26582278481012656,
+        "positives": 79,
+        "scored": 5406,
+        "precision_at_1pct_wilson": {
+          "k": 83,
+          "n": 324,
+          "p": 0.25617283950617287,
+          "lo": 0.2116909745932572,
+          "hi": 0.3063689665490506
+        },
+        "budget_1pct": {
+          "tp": 83,
+          "inspected": 324,
+          "precision": 0.25617283950617287,
+          "honest_day_rate": 0.00756163865641188,
+          "thieves_found": 43,
+          "inspections_per_thief": 7.534883720930233,
+          "inspections_per_true_positive": 3.9036144578313254
+        }
+      },
+      "h3": {
+        "average_precision": 0.3218220741037341,
+        "recall_at_precision_0.5": 0.27835051546391754,
+        "positives": 97,
+        "scored": 5424,
+        "precision_at_1pct_wilson": {
+          "k": 117,
+          "n": 324,
+          "p": 0.3611111111111111,
+          "lo": 0.31071865871744003,
+          "hi": 0.4147585229458998
+        },
+        "budget_1pct": {
+          "tp": 117,
+          "inspected": 324,
+          "precision": 0.3611111111111111,
+          "honest_day_rate": 0.006477735289222405,
+          "thieves_found": 60,
+          "inspections_per_thief": 5.4,
+          "inspections_per_true_positive": 2.769230769230769
+        }
+      },
+      "h4": {
+        "average_precision": 0.28943622544001196,
+        "recall_at_precision_0.5": 0.21951219512195122,
+        "positives": 82,
+        "scored": 5409,
+        "precision_at_1pct_wilson": {
+          "k": 114,
+          "n": 324,
+          "p": 0.35185185185185186,
+          "lo": 0.30186457493455787,
+          "hi": 0.405311085506338
+        },
+        "budget_1pct": {
+          "tp": 114,
+          "inspected": 324,
+          "precision": 0.35185185185185186,
+          "honest_day_rate": 0.00656917358275782,
+          "thieves_found": 51,
+          "inspections_per_thief": 6.352941176470588,
+          "inspections_per_true_positive": 2.8421052631578947
+        }
+      }
+    }
+  },
+  "method_per_fold_lambda_0": {
+    "h1": {
+      "average_precision": 0.3736855296328846,
+      "recall_at_precision_0.5": 0.3058823529411765,
+      "positives": 85,
+      "scored": 5412,
+      "precision_at_1pct_wilson": {
+        "k": 70,
+        "n": 324,
+        "p": 0.21604938271604937,
+        "lo": 0.1747028815226492,
+        "hi": 0.2640504676557345
+      },
+      "budget_1pct": {
+        "tp": 70,
+        "inspected": 324,
+        "precision": 0.21604938271604937,
+        "honest_day_rate": 0.007966432899703493,
+        "thieves_found": 26,
+        "inspections_per_thief": 12.461538461538462,
+        "inspections_per_true_positive": 4.628571428571429
+      }
+    },
+    "h2": {
+      "average_precision": 0.17389127390964226,
+      "recall_at_precision_0.5": 0.08860759493670886,
+      "positives": 79,
+      "scored": 5406,
+      "precision_at_1pct_wilson": {
+        "k": 31,
+        "n": 324,
+        "p": 0.09567901234567901,
+        "lo": 0.06822473142774976,
+        "hi": 0.1326088418588618
+      },
+      "budget_1pct": {
+        "tp": 31,
+        "inspected": 324,
+        "precision": 0.09567901234567901,
+        "honest_day_rate": 0.009191089595144112,
+        "thieves_found": 10,
+        "inspections_per_thief": 32.4,
+        "inspections_per_true_positive": 10.451612903225806
+      }
+    },
+    "h3": {
+      "average_precision": 0.649166737379011,
+      "recall_at_precision_0.5": 0.5876288659793815,
+      "positives": 97,
+      "scored": 5424,
+      "precision_at_1pct_wilson": {
+        "k": 222,
+        "n": 324,
+        "p": 0.6851851851851852,
+        "lo": 0.6326929961059721,
+        "hi": 0.7333374283429083
+      },
+      "budget_1pct": {
+        "tp": 222,
+        "inspected": 324,
+        "precision": 0.6851851851851852,
+        "honest_day_rate": 0.003199312877182961,
+        "thieves_found": 53,
+        "inspections_per_thief": 6.113207547169812,
+        "inspections_per_true_positive": 1.4594594594594594
+      }
+    },
+    "h4": {
+      "average_precision": 0.5570309788487858,
+      "recall_at_precision_0.5": 0.4634146341463415,
+      "positives": 82,
+      "scored": 5409,
+      "precision_at_1pct_wilson": {
+        "k": 152,
+        "n": 324,
+        "p": 0.4691358024691358,
+        "lo": 0.4154749518760158,
+        "hi": 0.5235199773825041
+      },
+      "budget_1pct": {
+        "tp": 152,
+        "inspected": 324,
+        "precision": 0.4691358024691358,
+        "honest_day_rate": 0.005398968904815818,
+        "thieves_found": 38,
+        "inspections_per_thief": 8.526315789473685,
+        "inspections_per_true_positive": 2.1315789473684212
+      }
+    }
+  },
+  "nested_estimate_development": {
+    "macro_ap": 0.4384436299425809,
+    "macro_ap_ci95": [
+      0.34890775331113194,
+      0.6810384780512407
+    ],
+    "picks": {
+      "C1__t__whole": 16
+    }
+  },
+  "interval": "cluster bootstrap over the 56 source groups, 2000 resamples, stream phase4.inj3.boot, percentile 2.5-97.5, paired (method and baseline on the same resample); Wilson for pooled proportions",
+  "descriptive": {
+    "by_onset_month": {
+      "method": {
+        "1": {
+          "thieves": 27,
+          "median_rank_share": 0.09027007029226786,
+          "top_1pct": {
+            "k": 7,
+            "n": 27,
+            "p": 0.25925925925925924,
+            "lo": 0.13170208422866778,
+            "hi": 0.4467893040261568
+          }
+        },
+        "2": {
+          "thieves": 29,
+          "median_rank_share": 0.026179941002949854,
+          "top_1pct": {
+            "k": 8,
+            "n": 29,
+            "p": 0.27586206896551724,
+            "lo": 0.1469858133850274,
+            "hi": 0.4571747634443597
+          }
+        },
+        "3": {
+          "thieves": 27,
+          "median_rank_share": 0.016278209396966333,
+          "top_1pct": {
+            "k": 12,
+            "n": 27,
+            "p": 0.4444444444444444,
+            "lo": 0.2758559767007283,
+            "hi": 0.6268728052042312
+          }
+        },
+        "4": {
+          "thieves": 28,
+          "median_rank_share": 0.012459815617866557,
+          "top_1pct": {
+            "k": 13,
+            "n": 28,
+            "p": 0.4642857142857143,
+            "lo": 0.29531303739659587,
+            "hi": 0.6418760485789833
+          }
+        },
+        "5": {
+          "thieves": 39,
+          "median_rank_share": 0.010877581120943954,
+          "top_1pct": {
+            "k": 19,
+            "n": 39,
+            "p": 0.48717948717948717,
+            "lo": 0.3386492878313309,
+            "hi": 0.6380089135430342
+          }
+        },
+        "6": {
+          "thieves": 30,
+          "median_rank_share": 0.004240412979351032,
+          "top_1pct": {
+            "k": 19,
+            "n": 30,
+            "p": 0.6333333333333333,
+            "lo": 0.45513246433604937,
+            "hi": 0.7812629779598231
+          }
+        },
+        "7": {
+          "thieves": 18,
+          "median_rank_share": 0.008028700560537384,
+          "top_1pct": {
+            "k": 11,
+            "n": 18,
+            "p": 0.6111111111111112,
+            "lo": 0.3861866858065617,
+            "hi": 0.7969500807306884
+          }
+        },
+        "8": {
+          "thieves": 34,
+          "median_rank_share": 0.018200295639320033,
+          "top_1pct": {
+            "k": 12,
+            "n": 34,
+            "p": 0.35294117647058826,
+            "lo": 0.21487714895296073,
+            "hi": 0.5208634116998658
+          }
+        },
+        "9": {
+          "thieves": 19,
+          "median_rank_share": 0.023479386208171565,
+          "top_1pct": {
+            "k": 7,
+            "n": 19,
+            "p": 0.3684210526315789,
+            "lo": 0.19149272376273843,
+            "hi": 0.5896084250184328
+          }
+        },
+        "10": {
+          "thieves": 35,
+          "median_rank_share": 0.05308916019237884,
+          "top_1pct": {
+            "k": 7,
+            "n": 35,
+            "p": 0.2,
+            "lo": 0.10042319445900802,
+            "hi": 0.35891936609462516
+          }
+        },
+        "11": {
+          "thieves": 22,
+          "median_rank_share": 0.06369837758112094,
+          "top_1pct": {
+            "k": 7,
+            "n": 22,
+            "p": 0.3181818181818182,
+            "lo": 0.1636038735469248,
+            "hi": 0.5268177721716065
+          }
+        },
+        "12": {
+          "thieves": 35,
+          "median_rank_share": 0.19108398076211616,
+          "top_1pct": {
+            "k": 1,
+            "n": 35,
+            "p": 0.02857142857142857,
+            "lo": 0.005061361365853362,
+            "hi": 0.1453340909327131
+          }
+        }
+      },
+      "baseline": {
+        "1": {
+          "thieves": 27,
+          "median_rank_share": 0.47741519174041297,
+          "top_1pct": {
+            "k": 1,
+            "n": 27,
+            "p": 0.037037037037037035,
+            "lo": 0.006567976533097597,
+            "hi": 0.1828385393415652
+          }
+        },
+        "2": {
+          "thieves": 29,
+          "median_rank_share": 0.19985250737463126,
+          "top_1pct": {
+            "k": 0,
+            "n": 29,
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.11697359446555587
+          }
+        },
+        "3": {
+          "thieves": 27,
+          "median_rank_share": 0.16999445368829727,
+          "top_1pct": {
+            "k": 4,
+            "n": 27,
+            "p": 0.14814814814814814,
+            "lo": 0.059158318596448906,
+            "hi": 0.32479063346829484
+          }
+        },
+        "4": {
+          "thieves": 28,
+          "median_rank_share": 0.053788767970036566,
+          "top_1pct": {
+            "k": 5,
+            "n": 28,
+            "p": 0.17857142857142858,
+            "lo": 0.0787838582943011,
+            "hi": 0.355917915485911
+          }
+        },
+        "5": {
+          "thieves": 39,
+          "median_rank_share": 0.028178122690317813,
+          "top_1pct": {
+            "k": 14,
+            "n": 39,
+            "p": 0.358974358974359,
+            "lo": 0.22741884696491105,
+            "hi": 0.515821368153105
+          }
+        },
+        "6": {
+          "thieves": 30,
+          "median_rank_share": 0.018805309734513276,
+          "top_1pct": {
+            "k": 13,
+            "n": 30,
+            "p": 0.43333333333333335,
+            "lo": 0.2737723743061511,
+            "hi": 0.6080299045459127
+          }
+        },
+        "7": {
+          "thieves": 18,
+          "median_rank_share": 0.002903761061946903,
+          "top_1pct": {
+            "k": 14,
+            "n": 18,
+            "p": 0.7777777777777778,
+            "lo": 0.5478497354769452,
+            "hi": 0.90999218086618
+          }
+        },
+        "8": {
+          "thieves": 34,
+          "median_rank_share": 0.0230270204200433,
+          "top_1pct": {
+            "k": 14,
+            "n": 34,
+            "p": 0.4117647058823529,
+            "lo": 0.26365737785688864,
+            "hi": 0.5777869585348072
+          }
+        },
+        "9": {
+          "thieves": 19,
+          "median_rank_share": 0.04933481152993348,
+          "top_1pct": {
+            "k": 7,
+            "n": 19,
+            "p": 0.3684210526315789,
+            "lo": 0.19149272376273843,
+            "hi": 0.5896084250184328
+          }
+        },
+        "10": {
+          "thieves": 35,
+          "median_rank_share": 0.08753928637456092,
+          "top_1pct": {
+            "k": 5,
+            "n": 35,
+            "p": 0.14285714285714285,
+            "lo": 0.06260138804853496,
+            "hi": 0.2937588030867426
+          }
+        },
+        "11": {
+          "thieves": 22,
+          "median_rank_share": 0.21776729559748428,
+          "top_1pct": {
+            "k": 2,
+            "n": 22,
+            "p": 0.09090909090909091,
+            "lo": 0.025294896282837792,
+            "hi": 0.2781538065838578
+          }
+        },
+        "12": {
+          "thieves": 35,
+          "median_rank_share": 0.31171470805617146,
+          "top_1pct": {
+            "k": 1,
+            "n": 35,
+            "p": 0.02857142857142857,
+            "lo": 0.005061361365853362,
+            "hi": 0.1453340909327131
+          }
+        }
+      }
+    },
+    "tariff_shift_h5_h6_ap": {
+      "method": {
+        "h5": 0.016938648716977985,
+        "h6": 0.016350305627440512
+      },
+      "baseline": {
+        "h5": 0.28829657565662586,
+        "h6": 0.38225386151171525
+      }
+    },
+    "twin_included_variant": {
+      "label": "the frozen method with its C1 peers including same-source households (twin artefact; never selectable)",
+      "macro": {
+        "average_precision": 0.45198719998444226,
+        "recall_at_precision_0.5": 0.3754691346051411,
+        "precision_at_1pct": 0.3780864197530864
+      },
+      "ci95": {
+        "macro_average_precision": [
+          0.3593832630635346,
+          0.6999300148360902
+        ],
+        "macro_recall_at_precision_0.5": [
+          0.2902273314458025,
+          0.69418049007027
+        ],
+        "macro_precision_at_1pct": [
+          0.2935999217883349,
+          0.659744318181818
+        ],
+        "pooled_honest_day_rate_at_1pct": [
+          0.003460744769255871,
+          0.007150647071855646
+        ],
+        "pooled_inspections_per_thief_at_1pct": [
+          6.328198034219148,
+          12.240912698412696
+        ]
+      }
+    }
+  },
+  "elapsed_s": 26.6
+}
