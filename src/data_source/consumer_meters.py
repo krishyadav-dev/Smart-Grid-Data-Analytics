@@ -70,7 +70,7 @@ class EventParams:
     voltage_persistence_s: float = 300.0
     over_voltage_pct: float = 10.0
     low_voltage_pct: float = 10.0
-    nominal_voltage_ln_v: float = 250.0
+    nominal_voltage_ln_v: float = 230.0      # DERC 2017 Reg. 4(2)(i)(a), PDF p. 9: single phase 230 V phase-neutral
 
 
 @dataclass(frozen=True)
@@ -321,6 +321,74 @@ def _runs(mask: np.ndarray) -> list[tuple[int, int]]:
     return list(zip(np.flatnonzero(d == 1), np.flatnonzero(d == -1)))
 
 
+@dataclass(frozen=True)
+class VoltageRun:
+    """One over- or low-voltage episode of a DT phase that lasts at least the persistence time; every meter on
+    that DT phase logs it (before the offline-day rule)."""
+    k: int                           # DT index
+    phase: int
+    kind: str                        # "over" | "low"
+    rows: np.ndarray                 # fleet rows of the meters on that DT phase
+    first_block: int
+    stop_block: int                  # exclusive
+    t_on: pd.Timestamp               # occurrence logged (run start + persistence)
+    t_off: pd.Timestamp              # restoration logged (end of the last violating block)
+    ev_on: int
+    ev_off: int
+    v_on: int                        # V x 100 at occurrence
+    v_off: Optional[int]
+
+
+def voltage_runs(fleet: ConsumerFleet, params: EventParams) -> list[VoltageRun]:
+    """The persistent voltage episodes of every DT phase: a run of consecutive blocks whose average voltage is
+    above ``nominal x (1 + over %)`` or below ``nominal x (1 - low %)``, at least ``voltage_persistence_s`` long.
+    The consumer sees its DT's terminal voltage (no LV network, so no LV drop): every meter on a DT phase has
+    the same episodes.  An artefact of the model, not a finding."""
+    v_nom = params.nominal_voltage_ln_v
+    hi = v_nom * (1 + params.over_voltage_pct / 100.0)
+    lo = v_nom * (1 - params.low_voltage_pct / 100.0)
+    persist = pd.Timedelta(seconds=params.voltage_persistence_s)
+    out: list[VoltageRun] = []
+    for k, dt in enumerate(fleet.dt_names):
+        for ph in range(3):
+            rows = fleet.groups[dt][fleet.phase[fleet.groups[dt]] == ph]
+            if not len(rows):
+                continue
+            v = fleet.v100[k, ph].astype(float) / 100.0
+            for kind, mask, ev_on, ev_off in (("over", v > hi, EV_OVER_V, EV_OVER_V_END),
+                                              ("low", v < lo, EV_LOW_V, EV_LOW_V_END)):
+                for a, b in _runs(mask):
+                    if (b - a) * STEP < persist:
+                        continue
+                    out.append(VoltageRun(
+                        k, ph, kind, rows, int(a), int(b), fleet.block_start(a) + persist, fleet.block_end(b - 1),
+                        ev_on, ev_off, int(fleet.v100[k, ph, a]),
+                        int(fleet.v100[k, ph, b]) if b < fleet.n_blocks else None))
+    return out
+
+
+def count_voltage_events(fleet: ConsumerFleet, params: EventParams) -> dict:
+    """Counts of the log entries :func:`build_events` makes for voltage events, without building them: per DT-phase
+    episodes (``runs``) and per-meter entries by kind (an entry on an offline day is not made), with the meters and
+    DT phases affected.  Equal to the entries of ``build_events(fleet, [], params)`` (tested)."""
+    off = fleet.offline_day
+    runs = voltage_runs(fleet, params)
+    entries = {"over": 0, "low": 0}
+    occ = {"over": 0, "low": 0}
+    meters: set[int] = set()
+    for r in runs:
+        d_on, d_off = fleet.day_of(r.t_on), fleet.day_of(r.t_off)
+        ok_on = ~off[r.rows, d_on] if 0 <= d_on < fleet.n_days else np.zeros(len(r.rows), bool)
+        ok_off = ~off[r.rows, d_off] if 0 <= d_off < fleet.n_days else np.zeros(len(r.rows), bool)
+        entries[r.kind] += int(ok_on.sum() + ok_off.sum())
+        occ[r.kind] += int(ok_on.sum())
+        meters.update(int(m) for m in r.rows[ok_on | ok_off])
+    ep = {"over": sum(1 for r in runs if r.kind == "over"), "low": sum(1 for r in runs if r.kind == "low")}
+    return {"dt_phase_episodes": ep, "occurrence_entries": occ, "log_entries": entries,
+            "meters_with_a_voltage_event": len(meters), "meters": fleet.n_meters,
+            "dt_phases_with_an_episode": len({(r.k, r.phase) for r in runs})}
+
+
 def build_events(fleet: ConsumerFleet, outages: Iterable[Outage] = (), params: EventParams = EventParams(),
                  link: LinkParams = LinkParams(), rng: Optional[np.random.Generator] = None,
                  amap=None) -> EventSet:
@@ -361,30 +429,12 @@ def build_events(fleet: ConsumerFleet, outages: Iterable[Outage] = (), params: E
                 raw.append((int(m), t_fb, EV_POWER_RESTORE, None, (t_fb, amap.bit_first_breath)))
 
     # ---- voltage events from the block-average voltage of each DT phase
-    v_nom = params.nominal_voltage_ln_v
-    hi = v_nom * (1 + params.over_voltage_pct / 100.0)
-    lo = v_nom * (1 - params.low_voltage_pct / 100.0)
-    persist = pd.Timedelta(seconds=params.voltage_persistence_s)
-    for k, dt in enumerate(fleet.dt_names):
-        for ph in range(3):
-            rows = fleet.groups[dt][fleet.phase[fleet.groups[dt]] == ph]
-            if not len(rows):
-                continue
-            v = fleet.v100[k, ph].astype(float) / 100.0
-            for kind, mask, ev_on, ev_off in (("over", v > hi, EV_OVER_V, EV_OVER_V_END),
-                                              ("low", v < lo, EV_LOW_V, EV_LOW_V_END)):
-                for a, b in _runs(mask):
-                    if (b - a) * STEP < persist:
-                        continue
-                    t_on = fleet.block_start(a) + persist
-                    t_off = fleet.block_end(b - 1)
-                    v_on = int(fleet.v100[k, ph, a])
-                    v_off = int(fleet.v100[k, ph, b]) if b < fleet.n_blocks else None
-                    for m in rows:
-                        if day_ok(m, t_on):
-                            raw.append((int(m), t_on, ev_on, v_on, None))
-                        if day_ok(m, t_off):
-                            raw.append((int(m), t_off, ev_off, v_off, None))
+    for r in voltage_runs(fleet, params):
+        for m in r.rows:
+            if day_ok(m, r.t_on):
+                raw.append((int(m), r.t_on, r.ev_on, r.v_on, None))
+            if day_ok(m, r.t_off):
+                raw.append((int(m), r.t_off, r.ev_off, r.v_off, None))
 
     # ---- log: per meter in time order, seq from 1
     raw.sort(key=lambda r: (r[1], r[0], r[2]))

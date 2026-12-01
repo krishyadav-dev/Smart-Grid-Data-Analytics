@@ -99,7 +99,8 @@ def test_ami_schema_file_is_up_to_date_and_telemetry_schema_untouched():
 def _ami_docs(tmp_path):
     f = make_fleet(n=12, n_days=1)
     roster = write_roster(tmp_path / "r.csv", f)
-    es = C.build_events(f, [C.Outage(T0 + pd.Timedelta(minutes=60, seconds=7), 1800.0)], C.EventParams(), C.LinkParams(),
+    es = C.build_events(f, [C.Outage(T0 + pd.Timedelta(minutes=60, seconds=7), 1800.0)],
+                        C.EventParams(nominal_voltage_ln_v=250.0), C.LinkParams(),
                         np.random.default_rng(1))
     return f, es, roster
 
@@ -276,7 +277,7 @@ def test_block_stamps_are_period_ends(rig):
 def test_unreachable_meters_are_flagged_partial(tmp_path):
     f = make_fleet(n=12, n_days=1, offline=[(0, 0)])
     roster = write_roster(tmp_path / "r.csv", f)
-    es = C.build_events(f, [], C.EventParams(), C.LinkParams(), np.random.default_rng(1))
+    es = C.build_events(f, [], C.EventParams(nominal_voltage_ln_v=250.0), C.LinkParams(), np.random.default_rng(1))
     resp = FieldResponder(f, es)
     core = HesCore("ieee13_11kv", AmiRoster.load(roster))
     core.handle(W.decode_frame(resp.hello(900.0, T0)), NOW)

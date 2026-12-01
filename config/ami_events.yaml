@@ -25,12 +25,21 @@ voltage_persistence_s:         # an out-of-band voltage must last this long to b
 over_voltage_pct:              # over-voltage threshold, percent above the nominal line-to-neutral voltage
   grid: [3.0, 4.0, 6.0, 10.0]
   nominal: 10.0
-  anchor: "none for LV.  IS 17036 Table 4 (PDF p. 7) gives MV Un +/- 10 % (99 % of the week); it does not apply to a consumer's LV terminals"
+  anchor: "the 6 % member: DERC 2017 Reg. 4(4)(i), PDF p. 9 (LT supply voltage within +/- 6 %, a regulatory limit, not a meter setting).  The 10 % nominal member has no source.  IS 17036 Table 4 (PDF p. 7) gives MV Un +/- 10 % (99 % of the week); it does not apply to a consumer's LV terminals"
 low_voltage_pct:
   grid: [3.0, 4.0, 6.0, 10.0]
   nominal: 10.0
-  anchor: "none (as above)"
-nominal_voltage_ln_v: 250.0    # 11 000/433 V DT, 433/sqrt(3) = 250.0 V (IS 1180 Table 1/4 no-load ratio, README "IS 1180"); same base as the 14-meter path (config/meters.yaml v_base_ln_v)
+  anchor: "the 6 % member: DERC 2017 Reg. 4(4)(i), PDF p. 9 (as above).  The 10 % nominal member has no source"
+# The consumer's declared voltage.  Changed from 250 V on the owner's decision of 2026-12-01 (Checkpoint 2, item 6):
+# DERC (Supply Code and Performance Standards) Regulations 2017, Reg. 4(2)(i)(a), PDF p. 9: LT single phase 230 V between
+# phase and neutral.  (The 250 V of the first version was the DT no-load secondary 433/sqrt(3), IS 1180 Table 1/4, which is
+# also the base of the 14 physical meters, config/meters.yaml v_base_ln_v; it is not the consumer's declared voltage.)
+# Reg. 4(4)(i), PDF p. 9: the voltage at the point of supply shall remain within +/- 6 % for low tension (a regulatory limit,
+# not a meter setting: the 6 % member of the threshold grids below is anchored to it).
+# CAUTION: in this model every consumer reports exactly its DT's terminal voltage (no LV network, no LV voltage drop), which
+# sits at about 250 V (238-258 V).  Against a 230 V base the over-voltage events therefore fire for most of the year.  They are
+# an ARTEFACT of the model, and voltage events stay out of every claim (owner decision, Checkpoint 2, items 6 and 7).
+nominal_voltage_ln_v: 230.0
 
 # ---- outages (what the field network is asked to report) --------------------------------------------------------
 # Duration of a supply interruption after a feeder-head trip.  The fault model has no restoration (faults.py:

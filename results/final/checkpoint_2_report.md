@@ -68,7 +68,7 @@ once a day yields `AmiEventLog` per meter. Topics: `sg/v2/{feeder}/ami/{group|me
    (`faults.py`: "No auto-reclose"; the 15-min frames never show an interruption). Consumer power-failure events therefore exist
    only when an outage is *given*: one feeder-head outage per cleared fault (the single relay interrupts every DT), with a
    **duration that is a sweep value**. The year energy profile stays frozen and shows no interruption during such an outage (stated limit).
-3. **No natural voltage events either.** DT LV phase voltages on dataset v2 lie in 238–258 V (mean 252 V); at ±10 % (nominal sweep
+3. **(Superseded by section 10 item 6: the 250 V base was wrong; at the declared 230 V the over-voltage events fire for most of the year, as an artefact.)** **No natural voltage events either.** DT LV phase voltages on dataset v2 lie in 238–258 V (mean 252 V); at ±10 % (nominal sweep
    member) or ±6 % thresholds on a 250 V base nothing fires. The path is exercised on synthetic runs and at tight thresholds (±3 %).
 4. **Event storms are slow end to end.** One feeder-head outage makes all 5,824 meters push Last Gasp (and later First Breath):
    11,554 pushes for one day with one outage. See §4: they take about 60 s to reach the validated topic, and they delay the
@@ -116,7 +116,7 @@ Windows machine (the same machine ran all processes and the recorder).
    duration 60 s–6 h, link delay 0–600 s, loss 0–50 %, attempts 1–3). The nominal member is a demonstration setting and carries no claim.
    Anchors named in the file: IS 17036 Cl. 3.19 and Table 12 (interruptions), DERC 2017 Sch. II Reg. 3(2)(ii) (≤ 5 min is momentary,
    PDF p. 117), DERC Sch. I item 14(a) (guaranteed restoration 2–6 h, PDF p. 112: upper bound only).
-2. **Offline meters record nothing on an offline day** (V-b mask = the export's nulls): no blocks, no events, no push. Alternative: the
+2. **Offline meters record nothing on an offline day** (confirmed 2026-12-01; a stated limitation, section 10 item 2) (V-b mask = the export's nulls): no blocks, no events, no push. Alternative: the
    meter keeps logging and the head-end reads the log later. I chose the first so every report is consistent with the frozen export. **Please confirm.**
 3. Push loss is per attempt, with retries; delivery is coupled across loss rates and attempt counts (fixed random matrix on the new
    stream `ami.link/v2`): a push delivered at loss p is delivered at every smaller loss. The meter's log is never affected by loss,
@@ -213,3 +213,45 @@ the 200 existing faults untouched. Any LV network that feeds back into the power
   there is not read as a Phase 2 regression.
 - The throughput record (§4) was taken before the clock fix of §3 item 6; it had exactly 312 profile batches, so the fix does not change it.
 - Commit `424a8c4` "Phase 2: consumer meters through Layer 2 (schema 2.1, additive)" (this report was committed with it; the hash is added afterwards).
+
+## 10. Owner decisions at Checkpoint 2 (2026-12-01)
+
+Checkpoint 2 was approved. Decisions, also recorded in `results/final/progress.json` (`owner_decisions_checkpoint_2`):
+
+| # | Decision |
+|---|---|
+| 1 | **Phase 3: GO via an LV overlay.** LV topology is used only for protection and outage mapping; the dataset v2 power flow, loads, AMI export, the 200 HV events and the relay stay untouched. The full Phase 3 specification comes at the start of the Phase 3 session; Phase 3 was not started in the Phase 2 session. |
+| 2 | **Offline meters record nothing on an offline day: confirmed.** Limitation, to be stated in every report that uses consumer events: a meter that is offline on a day (the V-b mask, the AMI export's nulls) contributes no profile blocks, no events and no push for that day, so a consumer outage on such a day is invisible to the head-end even if the meter was powered. |
+| 3 | Single-phase meters push only Last Gasp and First Breath: accepted (IS 15959-2 Table 10). |
+| 4 | **Event-storm latency: no redesign.** Reported as measured (section 4). Phase 3 timing will use meter timestamps plus the link model, not live-pipeline wall time. |
+| 5 | Read schedule: the defaults stay, as [our choice]. |
+| 6 | **Voltage base 230 V** (below). |
+| 7 | **Phase rule for all later phases.** In this model every consumer reports exactly its DT's phase voltage (no LV drop, no LV network), so voltage values reveal the phase perfectly. **No engine (Phase 3 location, Phase 4 theft) may infer a consumer's phase from voltage values.** The roster has no phase (your decision of 2026-10-27); this rule closes the back door through the profile voltage. |
+| 8 | The doc changes of section 8 are approved; the owner applies them. `docs/` is not edited. |
+
+### Item 6: the voltage base (own commit)
+
+`config/ami_events.yaml` `nominal_voltage_ln_v` is now **230.0 V**, the consumer's declared voltage: DERC (Supply Code and Performance
+Standards) Regulations 2017, **Reg. 4(2)(i)(a)**, PDF p. 9 ("Single Phase: 230 volts between phase and neutral"; read on the page image
+2026-12-01). The earlier 250 V was the DT no-load secondary (433/sqrt(3), IS 1180), which is also the base of the 14 physical meters; it is not what a consumer is
+declared. The same page, **Reg. 4(4)(i)**, limits the LT supply voltage to **+/- 6 %**; that is a regulatory limit, not a meter setting, and is now named as the anchor of the 6 % member of the two
+threshold grids (the 10 % nominal member still has no source). `EventParams.nominal_voltage_ln_v` in the code defaults to 230.0; the mechanics tests keep an explicit
+250 V base because their synthetic fleets sit near 252 V.
+
+Only the voltage-event count was re-run (`scripts/ami_voltage_event_count.py`, `results/final/phase2_voltage_event_count.json`; whole year 2024 of dataset v2, all 5,824
+meters, nominal thresholds: 10 % over and under, persistence 300 s). The count uses the same `voltage_runs` code as the event generator (a test compares the two).
+
+| Setting | Over-voltage threshold | DT-phase episodes | Log entries (occurrence + restoration) | Meters affected |
+|---|---|---|---|---|
+| **Nominal: 230 V, +/- 10 %** | 253.0 V | **82,539** over, 0 low | 23,051,878 (11,528,506 occurrences) | 5,824 of 5,824 |
+| For information: 230 V, +/- 6 % (DERC Reg. 4(4)(i)) | 243.8 V | 975 over, 0 low | 279,144 | 5,804 |
+| Before: 250 V, +/- 10 % (the first version) | 275.0 V | 0 | 0 | 0 |
+
+The DT-phase voltage on the year lies in 238.2-258.1 V (median 252.5 V). With the 253 V threshold, 38.6 % of all DT-phase blocks are above it; at the 6 % threshold (243.8 V)
+99.9 % are. **Over-voltage events therefore fire for most of the year: 82,539 episodes on the 39 DT phases (about 2,100 per DT phase), and about 63,000 log entries per simulated day;
+no low-voltage event fires.** They are an **artefact of the model**: every consumer reports exactly its DT's terminal voltage because there is no LV network and so no LV voltage drop,
+and a real LV network would pull consumer voltages below the DT's. **Voltage events stay out of all claims** (Phase 3 location, Phase 4 theft, the final report). Practical consequence:
+the 50-entry "other events" ring buffer of every meter is filled by over-voltage entries almost at once, and a year-long event build holds tens of millions of log entries; Phase 3 should
+build events for its own windows and not rely on the nominal voltage thresholds.
+
+Phase 2 results that do not use voltage values are unchanged (block energy, daily energy, power-failure events, pushes).

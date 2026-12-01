@@ -14,7 +14,7 @@ from src.data_source import consumer_meters as C
 from src.offline_pipeline import OfflineAmi, ami_blocks_from_docs, ami_daily_from_docs
 from tests.ami_helpers import T0, make_fleet, write_roster
 
-EV = C.EventParams()
+EV = C.EventParams(nominal_voltage_ln_v=250.0)    # explicit: these tests exercise mechanics on synthetic fleets near 252 V
 LINK = C.LinkParams()
 
 
@@ -271,3 +271,26 @@ def test_hello_with_other_meters_than_the_roster_is_refused(tmp_path):
     es = C.build_events(f, [], EV, LINK, _rng())
     with pytest.raises(Exception, match="different meters"):
         OfflineAmi(f, es, roster_path=roster)
+
+
+# ---- voltage base (owner decision 2026-12-01: 230 V, DERC 2017 Reg. 4(2)(i)(a)) --------------------------------------------
+
+def test_the_default_voltage_base_is_the_declared_230_v():
+    assert C.EventParams().nominal_voltage_ln_v == 230.0
+    assert C.load_settings()["nominal_voltage_ln_v"] == 230.0 and C.nominal_params()[0].nominal_voltage_ln_v == 230.0
+
+
+def test_voltage_event_count_equals_the_entries_build_events_makes():
+    f = make_fleet(n=18, n_days=2, offline=[(0, 0), (4, 1)], v_ln=252.0)
+    f.v100[0, 0, 5:20] = 26000                    # a long over-voltage run on dt 0, phase a (meters 0, 9)
+    f.v100[1, 2, 40:44] = 21000                   # a low-voltage run on dt 1, phase c
+    for p in (C.EventParams(), C.EventParams(nominal_voltage_ln_v=250.0, over_voltage_pct=3.0, low_voltage_pct=3.0,
+                                            voltage_persistence_s=0.0)):
+        c = C.count_voltage_events(f, p)
+        es = C.build_events(f, [], p, LINK, _rng())
+        got = {"over": 0, "low": 0}
+        for lg in es.log.values():
+            for e in lg:
+                got["over" if e.event_id in (C.EV_OVER_V, C.EV_OVER_V_END) else "low"] += 1
+        assert c["log_entries"] == got and sum(got.values()) > 0
+        assert c["meters_with_a_voltage_event"] == len(es.log)

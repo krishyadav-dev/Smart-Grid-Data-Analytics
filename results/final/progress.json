@@ -30,7 +30,7 @@
     "obis_event_push": "use 0.4.25.9.0.255 (IS 15959 Part 2, Amendment No. 1, April 2017, PDF p. 24, replacing 0.0.25.9.5.255 of Cl. 6.1.5); cite the amendment",
     "readme": "README.md stays unstaged and is never committed"
   },
-  "next": "Checkpoint 2 decision, then Phase 3 (gate or fallback) and Phase 4",
+  "next": "Phase 3 (GO via the LV overlay) in a new session, on the owner's full Phase 3 specification",
   "phase_1": {
     "status": "complete; Checkpoint 1 APPROVED by the owner 2026-11-30; F4 interval addenda done 2026-12-01",
     "commits": {
@@ -49,11 +49,12 @@
     "interval_addenda": "every F4 addendum is labelled 'added after results, descriptive'"
   },
   "phase_2": {
-    "status": "complete; stopped at Checkpoint 2 for the owner's decision on Phase 3 (fallback or GO via an LV overlay)",
+    "status": "complete and APPROVED by the owner at Checkpoint 2 (2026-12-01); item 6 (voltage base 230 V) done in its own commit",
     "report": "results/final/checkpoint_2_report.md",
     "regression_baseline": "results/final/phase2_regression_baseline.json, written BEFORE any Phase 2 code change; scripts/phase2_regression.py recomputes it: IDENTICAL after the change",
     "throughput": "results/final/phase2_throughput_900x_1day.json (2024-01-01, one outage, 5,824 meters, 900x)",
-    "commit": "424a8c4", "tests": "659 passed, 0 failed, 1187 s (second full run; the first runs under heavy host load had timing-sensitive old live tests fail (test_live_day, test_c4_meter_server_restart) which pass in isolation and in the final run)",
+    "commit": "424a8c4",
+    "tests": "659 passed (661 after the voltage-base change), 0 failed, 1187 s (second full run; the first runs under heavy host load had timing-sensitive old live tests fail (test_live_day, test_c4_meter_server_restart) which pass in isolation and in the final run)",
     "owner_decisions_needed": [
       "Phase 3: fallback or GO via LV overlay (and D8 order)",
       "offline meters record nothing on an offline day",
@@ -61,5 +62,16 @@
       "event-storm latency: leave, or approve a batch envelope for event pushes and concurrent publishing",
       "read schedule defaults"
     ]
+  },
+  "owner_decisions_checkpoint_2": {
+    "label": "owner decisions at Checkpoint 2, 2026-12-01; Phase 2 approved",
+    "1_phase_3": "GO via an LV overlay: LV topology used only for protection and outage mapping; dataset v2 power flow, loads, AMI export, the 200 HV events and the relay stay untouched. The full Phase 3 specification is given at the start of the Phase 3 session; Phase 3 is NOT started in the Phase 2 session",
+    "2_offline_meters": "confirmed: an offline meter records nothing on an offline day (no blocks, no events, no push). State it as a limitation",
+    "3_single_phase_push": "accepted: single-phase meters push only Last Gasp and First Breath (IS 15959-2 Table 10)",
+    "4_event_storm_latency": "no redesign; report as measured. Phase 3 timing uses meter timestamps plus the link model, not live-pipeline wall time",
+    "5_read_schedule": "keep the defaults, as [our choice]",
+    "6_voltage_base": "consumer declared voltage 230 V (DERC 2017 Reg. 4(2)(i)(a), PDF p. 9), not 250 V; config/ami_events.yaml changed; voltage-event count re-run on dataset v2 at the nominal thresholds (results/final/phase2_voltage_event_count.json); the over-voltage events are an artefact (consumers see the DT terminal voltage, no LV drop) and voltage events stay out of every claim; own commit after the full suite",
+    "7_phase_rule": "in this model every consumer reports exactly its DT phase voltage, so voltage values reveal phases perfectly. No engine (Phase 3 location, Phase 4 theft) may infer a consumer's phase from voltage values",
+    "8_doc_changes": "the doc changes proposed in checkpoint_2_report.md section 8 are approved; the owner applies them; docs/ is not edited"
   }
 }
