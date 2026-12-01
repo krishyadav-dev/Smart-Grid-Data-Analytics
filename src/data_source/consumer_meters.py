@@ -253,11 +253,14 @@ class ConsumerFleet:
 
 @dataclass(frozen=True)
 class Outage:
-    """A supply interruption: ``dts=None`` = every DT of the feeder (a feeder-head trip)."""
+    """A supply interruption: ``dts=None`` = every DT of the feeder (a feeder-head trip).  ``meters`` (Phase 3, additive)
+    names the fleet rows that lose supply (an LV circuit, a phase of it, a pillar); when given it takes precedence over
+    ``dts``."""
     t_start: pd.Timestamp            # IST, supply lost
     duration_s: float
     dts: Optional[tuple[str, ...]] = None
     label: str = ""
+    meters: Optional[tuple[int, ...]] = None
 
 
 def outages_from_faults(fault_events: pd.DataFrame, duration_s: float) -> list[Outage]:
@@ -391,7 +394,7 @@ def count_voltage_events(fleet: ConsumerFleet, params: EventParams) -> dict:
 
 def build_events(fleet: ConsumerFleet, outages: Iterable[Outage] = (), params: EventParams = EventParams(),
                  link: LinkParams = LinkParams(), rng: Optional[np.random.Generator] = None,
-                 amap=None) -> EventSet:
+                 amap=None, voltage_events: bool = True) -> EventSet:
     """Generate what every meter logs and pushes in the fleet's window.
 
     Power failures: an outage of at least ``power_fail_detection_s`` is logged as 101 at the moment supply is
@@ -416,8 +419,11 @@ def build_events(fleet: ConsumerFleet, outages: Iterable[Outage] = (), params: E
     for o in outages:
         if o.duration_s < params.power_fail_detection_s:
             continue                      # too short to be declared: nothing is logged
-        rows = np.arange(fleet.n_meters) if o.dts is None else np.concatenate(
-            [fleet.groups[d] for d in o.dts if d in fleet.groups] or [np.empty(0, int)])
+        if o.meters is not None:
+            rows = np.asarray(o.meters, int)
+        else:
+            rows = np.arange(fleet.n_meters) if o.dts is None else np.concatenate(
+                [fleet.groups[d] for d in o.dts if d in fleet.groups] or [np.empty(0, int)])
         t_loss = pd.Timestamp(o.t_start)
         t_restore = t_loss + pd.Timedelta(seconds=o.duration_s)
         t_fb = t_restore + pd.Timedelta(seconds=params.first_breath_delay_s)
@@ -428,8 +434,8 @@ def build_events(fleet: ConsumerFleet, outages: Iterable[Outage] = (), params: E
             if day_ok(m, t_fb):
                 raw.append((int(m), t_fb, EV_POWER_RESTORE, None, (t_fb, amap.bit_first_breath)))
 
-    # ---- voltage events from the block-average voltage of each DT phase
-    for r in voltage_runs(fleet, params):
+    # ---- voltage events from the block-average voltage of each DT phase (off for the Phase 3 overlay: power events only)
+    for r in (voltage_runs(fleet, params) if voltage_events else ()):
         for m in r.rows:
             if day_ok(m, r.t_on):
                 raw.append((int(m), r.t_on, r.ev_on, r.v_on, None))

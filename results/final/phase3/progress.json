@@ -1,0 +1,36 @@
+{
+ "stages": {
+  "topology": {
+   "done": "2026-12-01 18:08:33",
+   "circuits": 102,
+   "incomers": 25,
+   "households": 5824,
+   "households_per_circuit": {
+    "min": 18,
+    "median": 48.0,
+    "max": 118
+   },
+   "sha256": {
+    "truth": "366ea3018b75597f7249427e3b808d12d247ae936678f1b5425524feb4e29662",
+    "devices": "af83018ab3c45de50118b0eba417c57b3d6aa155a77ff9491380d1ce9193c408",
+    "gis_nominal": "5376c595db5f03993d2f59690d150407de43401d77aeb1715c7b0bd410ebeeee"
+   }
+  },
+  "events": {
+   "done": "2026-12-01 18:08:46",
+   "n_events": 2100,
+   "by_class": {
+    "lv": 1800,
+    "feeder": 200,
+    "dt": 100
+   },
+   "n_tune": 1050,
+   "n_test": 1050,
+   "sha256": {
+    "events": "3289f58df4b67af0215899610c0362ed8fb58010b7aa19315550d67d9d242636",
+    "split": "f1c426b8dadb13e3e6e49ac6c117ff952eec776373b83c5e4f1f249ea7d16fba"
+   }
+  }
+ },
+ "updated": "2026-12-01 18:08:46"
+}

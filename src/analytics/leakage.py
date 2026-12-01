@@ -23,6 +23,11 @@ LABEL_FILES = (
     "reinject_info.json",               # results/year_2024_inj2: thieves per attack (Stage 4, D1)
     "run_info.json",                    # results/year_2024*: thieves per attack, meter gains
     "selection_v2.parquet",             # results/year_2024_v2: each household's eMARC source (F4: evaluator only, as the cluster-bootstrap unit)
+    "lv_topology_truth.parquet",        # results/final/phase3: household -> circuit and LV phase (Phase 3 truth)
+    "lv_events.parquet",                # results/final/phase3: LV-overlay event draws (Phase 3 truth)
+    "lv_outages_test_nominal.parquet",  # results/final/phase3: realised true outages (Phase 3 truth)
+    "test_scores_nominal_engine.parquet",  # results/final/phase3: scored predictions (contain the truth)
+    "test_scores_nominal_calls.parquet",
 )
 
 # Label columns (by column name)
@@ -48,9 +53,10 @@ LABEL_COLUMNS = (
 # metered-format inputs).  Engines read their outputs, never import them.
 LABEL_MODULES = ("simulation", "metering", "ntl_inputs", "households", "theft_reinjection",
                  "simulation_v2", "offline_sweep",        # Stage 5: the v2 population and the V-b sweep inputs
-                 "consumer_meters", "ami_field")          # Phase 2: the consumer-meter fleet reads households.parquet
+                 "consumer_meters", "ami_field",          # Phase 2: the consumer-meter fleet reads households.parquet
                                                           # (placement) and the fault table (outages); engines read only
                                                           # what the head-end publishes (schema 2.1)
+                 "lv_overlay")                            # Phase 3: the LV-overlay truth (topology, events, calls)
 
 # Stage 4 run sheet §0: the input directories added for injection 2.  Every
 # Parquet file an engine reads there must carry no label column; the label

@@ -30,7 +30,7 @@
     "obis_event_push": "use 0.4.25.9.0.255 (IS 15959 Part 2, Amendment No. 1, April 2017, PDF p. 24, replacing 0.0.25.9.5.255 of Cl. 6.1.5); cite the amendment",
     "readme": "README.md stays unstaged and is never committed"
   },
-  "next": "Phase 3 build: commit gate files, draw event set and split, build engine, tune, pre-register, test once, Checkpoint 3",
+  "next": "Phase 3: tune on the tune half, freeze and pre-register, test once, Checkpoint 3",
   "phase_1": {
     "status": "complete; Checkpoint 1 APPROVED by the owner 2026-11-30; F4 interval addenda done 2026-12-01",
     "commits": {
@@ -75,7 +75,7 @@
     "8_doc_changes": "the doc changes proposed in checkpoint_2_report.md section 8 are approved; the owner applies them; docs/ is not edited"
   },
   "phase_3": {
-    "status": "gate PASSED after the owner decisions of 2026-12-01 (Siemens 3NA data); building",
+    "status": "gate passed (commit f92da9d); topology, GIS, events and split drawn (results/final/phase3/progress.json); split committed before any engine run",
     "report": "results/final/phase3_design_gate.md",
     "gate_computation": "scripts/lv_overlay_gate.py -> results/final/phase3_gate.json (reuses faults.simulate_fault, relay_operate, step_from_cache, config/relay.yaml unchanged); fuse values config/lv_fuses_is13703.yaml (IS 13703-1:1993 Tables II, III, VI, PDF pp. 20, 21, 28, page images)",
     "stop_reason": null,
@@ -100,6 +100,9 @@
       "data": "results/final/phase3_gate_addendum.json; results/final/phase3/fuse_curve_readings.json; config/lv_fuses_siemens.yaml",
       "coordination": "pass at all 13 DTs (261 cases: 235 pass, 26 relay does not pick up); tightest Eq. 9.4 spare 0.441 s (dt_611_1, 400 A), fixed-margin spare 0.415 s (dt_675_x, 400 A); option (c) not needed",
       "selectivity": "proven (p_upstream nominal 0): 100/250 at 230 and 400 V; 250/400 at 230 V. Not proven (sweep): 250/400 at 400 V (nominal 0.1), 250/250 (nominal 0.5)"
+    },
+    "commits": {
+      "gate": "f92da9d"
     }
   }
 }

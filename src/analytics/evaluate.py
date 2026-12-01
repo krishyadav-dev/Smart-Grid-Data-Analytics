@@ -1231,3 +1231,179 @@ def paired_accuracy_bootstrap(a_ok: np.ndarray, b_ok: np.ndarray, rng, n: int = 
     return {"n_items": int(m), "resamples": n, "point": float(a_ok.mean() - b_ok.mean()),
             "ci95": percentile_ci(boot), "a_correct": int(a_ok.sum()), "b_correct": int(b_ok.sum()),
             "mcnemar": mcnemar_exact(int((a_ok & ~b_ok).sum()), int((~a_ok & b_ok).sum()))}
+
+
+# --------------------------------------------------------------------------
+# Phase 3: LV outage location (LV overlay).  Definitions fixed in the
+# pre-registration (results/final/phase3/preregistration.md) before the test half.
+# --------------------------------------------------------------------------
+
+LV_LEVELS = ("dt", "incomer", "circuit", "device", "phase")
+LV_MAX_LAG = pd.Timedelta(days=1)
+
+
+def _lv_true_sets(outages: pd.DataFrame, topo) -> list:
+    from src.data_source import lv_overlay as LV
+    return [LV.dark_rows(topo, r.kind, r.device, r.phases) for r in outages.itertuples()]
+
+
+def _lv_phases_present(topo, kind: str, device: str, rows: np.ndarray) -> frozenset:
+    return frozenset(topo.truth.phase.to_numpy()[rows])
+
+
+def lv_predicted_phases(topo, kind: str, device: str, op) -> frozenset:
+    """Phases a prediction names: a full operation names every phase present on the device (true membership); a
+    partial one names each phase whose true members on that device are at least half in its dark subset."""
+    t = topo.truth
+    if kind == "circuit":
+        sel = (t.circuit == device).to_numpy()
+    elif kind == "incomer":
+        sel = (t.incomer == device).to_numpy()
+    else:
+        return frozenset("abc")
+    rows, ph = t.row.to_numpy()[sel], t.phase.to_numpy()[sel]
+    if not op.partial:
+        return frozenset(ph)
+    dark = np.zeros(len(t), bool)
+    dark[op.dark] = True
+    return frozenset(p for p in set(ph) if dark[rows[ph == p]].mean() >= 0.5)
+
+
+def lv_match(outages: pd.DataFrame, topo, incs: list, which: str = "push") -> pd.DataFrame:
+    """One row per true outage that operated: the matched predicted operation (greedy one-to-one by the Jaccard of
+    the dark sets, decision at or after the operation and within a day) and its scores.
+
+    Correctness: ``device`` = same device (kind and id); ``phase`` (the primary) = ``device`` and, for LV devices,
+    the phases named (:func:`lv_predicted_phases`) equal the phases of the true dark set; ``dt`` / ``incomer`` /
+    ``circuit`` = the hierarchical levels (the prediction is at that level or finer and agrees there)."""
+    dev = topo.devices.set_index("device")
+    op_rows = []
+    for k, inc in enumerate(incs):
+        ops, t = (inc.ops, inc.t_decision) if which == "push" else (inc.ops_log, inc.t_log)
+        for j, op in enumerate(ops or []):
+            op_rows.append((k, j, t, op))
+    out_ok = outages[outages.operated].reset_index(drop=True)
+    truth = _lv_true_sets(out_ok, topo)
+    cand = []
+    times = np.array([o[2] for o in op_rows], dtype="datetime64[ns]") if op_rows else np.array([], "datetime64[ns]")
+    order = np.argsort(times, kind="stable")
+    ts = times[order]
+    for a, r in enumerate(out_ok.itertuples()):
+        T = truth[a]
+        if not len(T):
+            continue
+        lo = np.searchsorted(ts, np.datetime64(r.t_op), side="left")
+        hi = np.searchsorted(ts, np.datetime64(r.t_op + LV_MAX_LAG), side="right")
+        for b in order[lo:hi]:
+            op = op_rows[b][3]
+            inter = len(np.intersect1d(T, op.dark, assume_unique=True))
+            if inter:
+                cand.append((inter / (len(T) + len(op.dark) - inter), a, int(b)))
+    cand.sort(key=lambda x: (-x[0], x[1], x[2]))
+    used_a, used_b, match = set(), set(), {}
+    for jac, a, b in cand:
+        if a in used_a or b in used_b:
+            continue
+        used_a.add(a), used_b.add(b)
+        match[a] = (b, jac)
+    rows = []
+    for a, r in enumerate(out_ok.itertuples()):
+        T = truth[a]
+        rec = {"lv_event": r.lv_event, "part": r.part, "cls": r.cls, "kind": r.kind, "device": r.device,
+               "phases": "".join(sorted(_lv_phases_present(topo, r.kind, r.device, T))) if len(T) else "",
+               "n_dark": len(T), "matched": a in match, "jaccard": 0.0, "t_to_locate_s": np.nan,
+               **{f"ok_{lv}": False for lv in LV_LEVELS}, "pred_level": None, "pred_device": None, "pred_partial": None}
+        if a in match:
+            b, jac = match[a]
+            _, _, t, op = op_rows[b]
+            rec.update(jaccard=jac, t_to_locate_s=(t - r.t_op).total_seconds(), pred_level=op.level,
+                       pred_device=op.device, pred_partial=op.partial)
+            lvl = {"circuit": "circuit", "incomer": "incomer", "dt": "dt", "feeder": "feeder"}
+            same = lvl.get(r.kind) == op.level and op.device == r.device
+            rec["ok_device"] = bool(same)
+            if r.kind in ("circuit", "incomer"):
+                p_dt = dev.dt.get(op.device) if op.level in ("circuit", "incomer") else (op.device if op.level == "dt" else None)
+                t_inc = dev.incomer.get(r.device)
+                p_inc = dev.incomer.get(op.device) if op.level in ("circuit", "incomer") else None
+                rec["ok_dt"] = p_dt == dev.dt.get(r.device)
+                rec["ok_incomer"] = p_inc is not None and p_inc == t_inc
+                rec["ok_circuit"] = bool(same) if r.kind == "incomer" else (op.level == "circuit" and op.device == r.device)
+                rec["ok_phase"] = bool(same) and lv_predicted_phases(topo, op.level, op.device, op) == frozenset(rec["phases"])
+            else:
+                rec["ok_dt"] = rec["ok_incomer"] = rec["ok_circuit"] = rec["ok_phase"] = bool(same)
+        rows.append(rec)
+    df = pd.DataFrame(rows)
+    df.attrs["n_predicted_ops"] = len(op_rows)
+    df.attrs["n_unmatched_ops"] = len(op_rows) - len(used_b)
+    return df
+
+
+def lv_dt_baseline(outages: pd.DataFrame, topo) -> pd.DataFrame:
+    """The generous DT-meter baseline: it knows the DT and the phase of every LV operation and every DT / feeder
+    outage at the operation time, and never names a circuit or a pillar.  Scored like :func:`lv_match`."""
+    out_ok = outages[outages.operated].reset_index(drop=True)
+    truth = _lv_true_sets(out_ok, topo)
+    rows = []
+    for a, r in enumerate(out_ok.itertuples()):
+        lv = r.kind in ("circuit", "incomer")
+        rows.append({"lv_event": r.lv_event, "part": r.part, "cls": r.cls, "kind": r.kind, "n_dark": len(truth[a]),
+                     "matched": len(truth[a]) > 0, "t_to_locate_s": 0.0,
+                     "ok_dt": True, "ok_dt_phase": True, "ok_incomer": not lv, "ok_circuit": not lv,
+                     "ok_device": not lv, "ok_phase": not lv})
+    return pd.DataFrame(rows)
+
+
+def lv_summary(df: pd.DataFrame, lv_events: Iterable[int], rng=None, n_boot: int = 2000) -> dict:
+    """Primary and secondary metrics on the outages of the given events.  LV-protection outages = kind circuit or
+    incomer of class lv.  Wilson intervals for proportions; bootstrap interval for the mean Jaccard."""
+    ids = set(int(i) for i in lv_events)
+    d = df[df.lv_event.isin(ids)]
+    lvp = d[(d.cls == "lv") & d.kind.isin(["circuit", "incomer"])]
+    out = {"n_outages": int(len(d)), "n_lv_protection": int(len(lvp))}
+    if len(lvp):
+        out["primary_accuracy"] = wilson(int(lvp.ok_phase.sum()), len(lvp))
+        out["hierarchical"] = {lv: wilson(int(lvp[f"ok_{lv}"].sum()), len(lvp)) for lv in LV_LEVELS}
+        single = lvp[lvp.phases.str.len() < 3] if "phases" in lvp else lvp.iloc[0:0]
+        if len(single):
+            out["primary_on_one_or_two_phase_ops"] = wilson(int(single.ok_phase.sum()), len(single))
+        full = lvp[lvp.phases.str.len() == 3] if "phases" in lvp else lvp.iloc[0:0]
+        if len(full):
+            out["primary_on_three_phase_ops"] = wilson(int(full.ok_phase.sum()), len(full))
+        for k in ("circuit", "incomer"):
+            s = lvp[lvp.kind == k]
+            if len(s):
+                out[f"primary_on_{k}_ops"] = wilson(int(s.ok_phase.sum()), len(s))
+        if "jaccard" in lvp:
+            j = lvp.jaccard.to_numpy(float)
+            rng = rng if rng is not None else np.random.default_rng(0)
+            boot = j[rng.integers(0, len(j), (n_boot, len(j)))].mean(axis=1)
+            out["extent_jaccard_mean"] = {"point": float(j.mean()), "ci95": percentile_ci(boot)}
+        tt = lvp.t_to_locate_s[lvp.ok_phase].to_numpy(float)
+        if len(tt):
+            out["time_to_locate_s_correct"] = {"n": int(len(tt)), "median": float(np.median(tt)),
+                                               "p95": float(np.percentile(tt, 95))}
+    for cls in ("dt", "feeder"):
+        s = d[d.kind == cls]
+        if len(s):
+            out[f"{cls}_accuracy"] = wilson(int(s.ok_device.sum()), len(s))
+    return out
+
+
+def lv_paired_time(a: pd.DataFrame, b: pd.DataFrame, lv_events: Iterable[int], rng, level: str = "ok_circuit",
+                   n_boot: int = 2000) -> dict:
+    """Paired comparison of time-to-locate (engine ``a`` against baseline ``b``) on the LV-protection outages both
+    locate correctly at ``level``: medians, p95 and a paired bootstrap of the median difference (a - b)."""
+    ids = set(int(i) for i in lv_events)
+    key = ["lv_event", "part"]
+    m = a.merge(b, on=key, suffixes=("_a", "_b"))
+    m = m[m.lv_event.isin(ids) & (m.cls_a == "lv") & m.kind_a.isin(["circuit", "incomer"])
+          & m[f"{level}_a"] & m[f"{level}_b"]]
+    if not len(m):
+        return {"n": 0}
+    ta, tb = m.t_to_locate_s_a.to_numpy(float), m.t_to_locate_s_b.to_numpy(float)
+    idx = rng.integers(0, len(m), (n_boot, len(m)))
+    boot = np.median(ta[idx], axis=1) - np.median(tb[idx], axis=1)
+    return {"n": int(len(m)), "level": level, "median_a_s": float(np.median(ta)), "median_b_s": float(np.median(tb)),
+            "p95_a_s": float(np.percentile(ta, 95)), "p95_b_s": float(np.percentile(tb, 95)),
+            "median_diff_s": float(np.median(ta) - np.median(tb)), "median_diff_ci95": percentile_ci(boot),
+            "resamples": n_boot}
