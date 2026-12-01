@@ -314,3 +314,96 @@ def ami_daily_from_docs(docs: Iterable[dict], ids: list[str], t0, n_days: int) -
             if m["energy_kwh"] is not None:
                 out[row[m["meter_id"]], c] = np.float32(m["energy_kwh"])
     return out
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Phase 4a: the head-end's consumer data as the theft engine's store
+# --------------------------------------------------------------------------------------------------------------
+
+U16_NO_DATA = 0xFFFF
+
+
+class AmiArchive:
+    """Sink for :meth:`OfflineAmi.run` (Phase 4a): keeps what the head-end published for the theft engine.
+
+    It stands in for the Layer 4 store (teammates' TimescaleDB): validated ``AmiProfileBatch`` documents fill a
+    (meters x blocks) Wh table and ``AmiDailyBatch`` documents a (meters x days) kWh table; every other document
+    (pushes, event logs) is counted and dropped.  Values are copied as published (integer Wh, float32 kWh), never
+    altered.  A block or day delivered twice is an error; :meth:`check_complete` lists what never arrived.
+    Meters are the roster's, in roster order; ``households`` maps them to the utility's consumer ids."""
+
+    def __init__(self, roster, t0, n_days: int, interval_min: int = 15):
+        self.meter_ids = list(roster.meter_ids)
+        self.households = [roster.household[m] for m in self.meter_ids]
+        self.row = {m: i for i, m in enumerate(self.meter_ids)}
+        self.t0 = pd.Timestamp(t0)
+        self.n_days = int(n_days)
+        self.step = pd.Timedelta(minutes=interval_min)
+        self.n_blocks = self.n_days * int(pd.Timedelta(days=1) / self.step)
+        n = len(self.meter_ids)
+        self.wh = np.full((n, self.n_blocks), U16_NO_DATA, np.uint16)
+        self.wh_seen = np.zeros((n, self.n_blocks), np.uint8)
+        self.daily = np.full((n, self.n_days), np.nan, np.float32)
+        self.daily_seen = np.zeros((n, self.n_days), np.uint8)
+        self.counts = {"profile": 0, "daily": 0, "other": 0}
+
+    def __call__(self, doc: dict) -> None:
+        if "t_first_end" in doc:
+            self.counts["profile"] += 1
+            k0 = int((pd.Timestamp(doc["t_first_end"][:19]) - self.t0) / self.step) - 1
+            ms_ = doc["meters"]
+            if not ms_:
+                return
+            rows = np.array([self.row[m["meter_id"]] for m in ms_])
+            e = [m["energy_wh"] for m in ms_]
+            n = len(e[0])
+            if any(len(x) != n for x in e):
+                raise ValueError("a profile document has meters with different block counts")
+            if k0 < 0 or k0 + n > self.n_blocks:
+                raise ValueError(f"profile block outside the archive window: {doc['t_first_end']}")
+            none = np.array([[x is None for x in r] for r in e], bool).reshape(len(e), n)
+            vals = np.array([[0 if x is None else x for x in r] for r in e], np.int64).reshape(len(e), n)
+            if ((vals < 0) | (vals >= U16_NO_DATA)).any():
+                raise ValueError("a published block does not fit the uint16 Wh store")
+            ks = np.arange(k0, k0 + n)
+            self.wh_seen[rows[:, None], ks[None, :]] += 1
+            self.wh[rows[:, None], ks[None, :]] = np.where(none, U16_NO_DATA, vals).astype(np.uint16)
+        elif "day" in doc and "meters" in doc:
+            self.counts["daily"] += 1
+            c = (pd.Timestamp(doc["day"]) - self.t0).days
+            if not 0 <= c < self.n_days:
+                raise ValueError(f"daily energy outside the archive window: {doc['day']}")
+            for m in doc["meters"]:
+                i = self.row[m["meter_id"]]
+                self.daily_seen[i, c] += 1
+                if m["energy_kwh"] is not None:
+                    self.daily[i, c] = np.float32(m["energy_kwh"])
+        else:
+            self.counts["other"] += 1
+
+    def check_complete(self) -> dict:
+        """Blocks and days delivered exactly once (``complete``), with the counts of any that were not."""
+        rec = {"blocks_missing": int((self.wh_seen == 0).sum()), "blocks_duplicated": int((self.wh_seen > 1).sum()),
+               "days_missing": int((self.daily_seen == 0).sum()), "days_duplicated": int((self.daily_seen > 1).sum()),
+               "documents": dict(self.counts)}
+        rec["complete"] = not any(rec[k] for k in ("blocks_missing", "blocks_duplicated", "days_missing", "days_duplicated"))
+        return rec
+
+    def write_profile_month(self, path) -> None:
+        """The archive's blocks in the AMI export's layout (rows = block start times, columns = household ids, Wh as
+        uint16, null = no data; ``simulation.write_ami_export``), so the theft engine's readers are unchanged."""
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+        ts = pd.date_range(self.t0, periods=self.n_blocks, freq=self.step)
+        missing = self.wh == U16_NO_DATA
+        arrays = [pa.array(ts.values)] + [pa.array(np.where(missing[i], 0, self.wh[i]).astype(np.uint16), mask=missing[i])
+                                          for i in range(len(self.meter_ids))]
+        pq.write_table(pa.Table.from_arrays(arrays, names=["timestamp"] + self.households), path, compression="zstd")
+
+    def daily_long(self) -> pd.DataFrame:
+        """``household, date, metered_kwh`` (float32, NaN = no data): the engine-facing columns of
+        ``household_daily.parquet``, household-major like the Layer 1 table."""
+        days = pd.date_range(self.t0, periods=self.n_days, freq="D")
+        return pd.DataFrame({"household": np.repeat(self.households, self.n_days),
+                             "date": np.tile(days.values, len(self.households)),
+                             "metered_kwh": self.daily.reshape(-1)})

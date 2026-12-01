@@ -154,3 +154,39 @@ def test_consumer_index_columns():
         pytest.skip("consumer_index.parquet is written by scripts/build_ntl_inputs.py (step A)")
     import pyarrow.parquet as pq
     assert tuple(pq.read_schema(path).names) == L.CONSUMER_INDEX_COLUMNS
+
+
+def test_phase4a_archive_carries_engine_columns_only():
+    """Phase 4a: the head-end archive the theft engine reads holds exactly the engine columns (household daily)
+    and timestamps x household ids (block-load profiles); no label column, no label file."""
+    import pyarrow.parquet as pq
+    base = ROOT / L.PHASE4A_INPUT_DIR
+    for rel, cols in L.PHASE4A_ENGINE_FILES.items():
+        assert rel.startswith(L.PHASE4A_INPUT_DIR + "/") and not set(cols) & set(L.LABEL_COLUMNS)
+    files = sorted(base.rglob("*.parquet")) if base.exists() else []
+    if not files:
+        pytest.skip("the head-end archive is written by scripts/build_hes_archive.py (Phase 4a)")
+    for p in files:
+        rel = p.relative_to(ROOT).as_posix()
+        assert p.name not in L.LABEL_FILES, rel
+        names = pq.read_schema(p).names
+        if p.parent.name == "ami":
+            assert names[0] == "timestamp" and all(n.startswith("hh_") for n in names[1:]), rel
+        else:
+            assert tuple(names) == ("household", "date", "metered_kwh"), rel
+
+
+def test_roster_index_is_household_and_dt_only():
+    """Phase 4a: the head-end roster gives the consumer index household -> DT (no LV phase)."""
+    import csv
+    from src.analytics import ntl_engine as N
+    path = ROOT / "config" / "consumer_roster_v2.csv"
+    with path.open(encoding="utf-8") as fh:
+        header = next(csv.reader(fh))
+    assert header == ["meter_id", "household", "dt", "bus"]
+    idx = N.read_roster_index(path)
+    assert idx.index.name == "household" and idx.name == "dt" and len(idx) == 5824
+    ci = ROOT / "results" / "layer3_v2" / "ntl" / "consumer_index.parquet"
+    if ci.exists():
+        import pandas as pd
+        pd.testing.assert_series_equal(idx, N.read_consumer_index(ci), check_exact=True)

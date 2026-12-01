@@ -1,0 +1,30 @@
+{
+  "phase_4a": {
+    "hes_archive": {
+      "step": "done",
+      "months_done": [
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12"
+      ],
+      "record": "results\\layer3_v2\\ntl\\hes_archive\\archive.json"
+    },
+    "status": "complete 2026-12-02: equality passed (D6); full suite 700 passed, 1158.9 s; committed (see git log 'Phase 4a')",
+    "equality": "results/final/phase4/phase4a_equality.json: input hashes equal (ami 96 and 24, household daily, consumer index); 12/12 AMI files byte-identical; balance 861 leaves, 0 differences; feeder_day, dt_day, dt_ntl_lambda0 equal",
+    "archive_run_s": 2948.3,
+    "documents": {
+      "profile": 114192,
+      "daily": 4758
+    }
+  },
+  "next": "commit 4a; then draw and seal injection 3 (reinject_theft.py --dataset v2 --tag v2_inj3, output to a file not opened)"
+}

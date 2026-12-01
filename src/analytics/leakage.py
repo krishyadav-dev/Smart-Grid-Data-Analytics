@@ -72,6 +72,13 @@ STAGE4_ENGINE_FILES = {
     "results/layer3/ntl_inj2/ideal_meter/household_daily.parquet": ("household", "date", "metered_kwh"),
 }
 
+# Phase 4a: the consumer data the theft engine reads from the Phase 2 head-end path
+# (scripts/build_hes_archive.py).  Only engine columns; the AMI files are timestamps x household ids.
+PHASE4A_INPUT_DIR = "results/layer3_v2/ntl/hes_archive"
+PHASE4A_ENGINE_FILES = {
+    "results/layer3_v2/ntl/hes_archive/household_daily.parquet": ("household", "date", "metered_kwh"),
+}
+
 # The consumer index the theft engine reads (step A; user decision 27 Oct:
 # consumer-to-DT indexing only, no LV phase)
 CONSUMER_INDEX_COLUMNS = ("household", "dt", "bus")

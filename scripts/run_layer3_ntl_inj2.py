@@ -29,11 +29,18 @@ lambda_true, ideal meters, consumer index; ``build_ntl_inputs.py --dataset v2``,
 ``results/layer3_v2/ntl/reproduction_check.json`` (``reinject_theft.py --dataset v2``).
 Outputs ``results/layer3_v2/ntl/``; frozen detector ``config/layer3_ntl_params_v2.yaml``.
 The 300-household tuning sample is drawn by whole source groups (run sheet §9) [our choice].
+
+``--source hes`` (Phase 4a, dataset v2): the consumer meters' block-load profiles and daily energies come from the
+Phase 2 head-end path (``results/layer3_v2/ntl/hes_archive/``, ``scripts/build_hes_archive.py``) and the consumer
+index from the head-end roster.  ``phase4a-equality`` proves the switch changes nothing (owner decision D6)::
+
+    python scripts/run_layer3_ntl_inj2.py --dataset v2 phase4a-equality
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import logging
 import os
@@ -179,7 +186,151 @@ V1_A_MINUS_LTECH_MWH = -58.089                     # run sheet §3 check (v1, 20
 
 
 def _consumer_index() -> pd.Series:
+    if SOURCE == "hes":
+        return N.read_roster_index(ROSTER)
     return N.read_consumer_index(V1_NTL / "consumer_index.parquet")
+
+
+# --------------------------------------------------------------------------
+# Phase 4a: consumer data from the Phase 2 head-end path (owner decision D6)
+# --------------------------------------------------------------------------
+HES_ARCHIVE = ROOT / "results" / "layer3_v2" / "ntl" / "hes_archive"   # scripts/build_hes_archive.py
+ROSTER = ROOT / "config" / "consumer_roster_v2.csv"
+SOURCE = "export"
+PHASE4 = ROOT / "results" / "final" / "phase4"
+HES_COMMANDS: set = set()          # subcommands that may run on --source hes (the equality check switches itself)
+
+
+def set_source(src: str) -> None:
+    """``export``: the Layer 1 AMI export and household table (Stage 5).  ``hes`` (Phase 4a, dataset v2 only):
+    the block-load profiles and daily energies the head-end published (``hes_archive``) and the head-end's
+    roster as the consumer index.  The meter frames of the 14 physical meters, L^_tech and the ideal-meter
+    inputs are not consumer-meter data and keep their paths."""
+    global SOURCE, AMI
+    if src not in ("export", "hes"):
+        raise ValueError(src)
+    if src == "hes" and DATASET != "v2":
+        raise SystemExit("the Phase 2 head-end path exists for dataset v2 only")
+    SOURCE = src
+    base = HES_ARCHIVE if src == "hes" else INJ2
+    AMI = base / "ami"
+    INPUTS["real"]["household_daily"] = base / "household_daily.parquet"
+
+
+def _array_hash(*arrays) -> str:
+    h = hashlib.sha256()
+    for a in arrays:
+        a = np.ascontiguousarray(a)
+        h.update(f"{a.dtype.str}{a.shape}".encode())
+        h.update(a.tobytes())
+    return h.hexdigest()
+
+
+def _input_hashes() -> dict:
+    """SHA-256 of every array the theft engine receives from the consumer meters, on the current source."""
+    out = {}
+    for samples in (96, 24):
+        ids, days, x = D.ami_vectors(AMI, samples)
+        out[f"ami_vectors_{samples}"] = {"sha256": _array_hash(np.array(ids, dtype=str), days.asi8, x),
+                                          "shape": list(x.shape), "dtype": str(x.dtype),
+                                          "missing_values": int(np.isnan(x).sum())}
+        del x
+    hh = N.read_household_daily(INPUTS["real"]["household_daily"])
+    out["household_daily_matrix"] = {"sha256": _array_hash(np.array(hh.index, dtype=str), hh.columns.asi8,
+                                                           hh.to_numpy()),
+                                     "shape": list(hh.shape), "offline_household_days": int(hh.isna().to_numpy().sum())}
+    idx = _consumer_index()
+    out["consumer_index"] = {"sha256": _array_hash(np.array(idx.index, dtype=str), np.array(idx.values, dtype=str)),
+                             "households": int(len(idx))}
+    return out
+
+
+def _json_norm(x):
+    return json.loads(json.dumps(x, default=str))
+
+
+def _diff_keys(a, b, path="") -> list:
+    """Paths where two JSON values differ (exact)."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        out = [f"{path}.{k}: missing on one side" for k in sorted(set(a) ^ set(b))]
+        for k in sorted(set(a) & set(b)):
+            out += _diff_keys(a[k], b[k], f"{path}.{k}")
+        return out
+    if isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+        return [d for i, (u, v) in enumerate(zip(a, b)) for d in _diff_keys(u, v, f"{path}[{i}]")]
+    return [] if a == b else [path]
+
+
+def _count_leaves(x) -> int:
+    if isinstance(x, dict):
+        return sum(_count_leaves(v) for v in x.values())
+    if isinstance(x, list):
+        return sum(_count_leaves(v) for v in x)
+    return 1
+
+
+def _frame_equal(a: pd.DataFrame, path: Path):
+    try:
+        pd.testing.assert_frame_equal(a, pd.read_parquet(path), check_exact=True)
+        return True
+    except AssertionError as e:
+        return str(e)[:300]
+
+
+def cmd_phase4a_equality(args) -> int:
+    """Owner decision D6: (1) the arrays the theft engine receives are hash-equal on the export and the head-end
+    path; (2) the balance engine re-run on the head-end path equals the committed ``summary.json`` ``balance``
+    key by key, and its day tables equal the stored ones.  No detector re-run.  Any difference is a stop."""
+    if DATASET != "v2":
+        raise SystemExit("Phase 4a runs on dataset v2")
+    t0 = time.perf_counter()
+    rec = {"label": "Phase 4a: theft engine on the Phase 2 head-end path; equality with Stage 5 (decision D6)",
+           "archive": _load_json(HES_ARCHIVE / "archive.json")}
+    hashes = {}
+    for src in ("export", "hes"):
+        set_source(src)
+        hashes[src] = _input_hashes()
+        logging.info("input hashes on %s done", src)
+    rec["input_hashes"] = hashes
+    rec["inputs_equal"] = {k: hashes["export"][k] == hashes["hes"][k] for k in hashes["export"]}
+    files = {}
+    for f in sorted((INJ2 / "ami").glob("ami_*.parquet")):
+        g = HES_ARCHIVE / "ami" / f.name
+        files[f.name] = g.exists() and _sha256(f) == _sha256(g)
+    rec["ami_files_byte_identical"] = files                  # stronger than needed; recorded, not required
+    rec["inputs_equal"]["ami_file_set"] = sorted(p.name for p in (HES_ARCHIVE / "ami").glob("ami_*.parquet")) == sorted(files)
+    # (2) balance re-run on the head-end path, compared with the committed record
+    set_source("hes")
+    idx = _consumer_index()
+    est = _balance_checked(idx)
+    res, frames = _balance_result(est, idx)
+    committed = json.loads(SUMMARY.read_text(encoding="utf-8"))["balance"]
+    committed = {k: v for k, v in committed.items() if k != "elapsed_s"}
+    diffs = _diff_keys(committed, _json_norm(res))
+    rec["balance"] = {"compared_with": "results/layer3_v2/ntl/summary.json key 'balance' (all keys but elapsed_s)",
+                      "leaves_compared": _count_leaves(committed), "differences": diffs[:50],
+                      "n_differences": len(diffs), "equal": not diffs}
+    tables = {name: _frame_equal(df, OUT / name) for name, df in frames.items()}
+    lam0 = N.balance_estimates(N.read_meter_frame(INPUTS["real"]["frame"]),
+                               N.read_household_daily(INPUTS["real"]["household_daily"]), idx, None,
+                               offline="neighbour")["ntl_dt"][0.0]
+    tables["dt_ntl_lambda0.parquet (detector gate input)"] = _frame_equal(lam0, OUT / "dt_ntl_lambda0.parquet")
+    rec["day_tables_equal"] = tables
+    rec["passed"] = bool(all(rec["inputs_equal"].values()) and rec["balance"]["equal"]
+                         and all(v is True for v in tables.values()))
+    rec["elapsed_s"] = round(time.perf_counter() - t0, 1)
+    PHASE4.mkdir(parents=True, exist_ok=True)
+    (PHASE4 / "phase4a_equality.json").write_text(json.dumps(rec, indent=2), encoding="utf-8")
+    print(json.dumps({k: rec[k] for k in ("inputs_equal", "day_tables_equal", "passed")}, indent=2))
+    print(json.dumps({k: rec["balance"][k] for k in ("leaves_compared", "n_differences", "equal")}))
+    if not rec["passed"]:
+        print("STOP: the head-end path does not reproduce the Stage 5 inputs or balances", file=sys.stderr)
+        return 1
+    return 0
+
+
+def _load_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
 def _estimates(name: str, idx: pd.Series, lambdas=(0.0,)) -> dict:
@@ -224,6 +375,20 @@ def cmd_balance(args) -> int:
     if (OUT / "balance_scored.json").exists():
         raise SystemExit(f"the balance results on {_label()} were already scored (run once)")
     idx = _consumer_index()
+    est = _balance_checked(idx)
+    (OUT / "balance_scored.json").write_text(json.dumps({"opened_at": time.strftime("%Y-%m-%dT%H:%M:%S")}),
+                                             encoding="utf-8")
+    res, frames = _balance_result(est, idx)
+    for name, df in frames.items():
+        df.to_parquet(OUT / name)
+    res["elapsed_s"] = round(time.perf_counter() - t0, 1)
+    _write_summary("balance", res)
+    print(json.dumps({k: res[k] for k in ("a_minus_ltech_check_vs_v1", "annual_mwh", "feeder")}, indent=2))
+    return 0
+
+
+def _balance_checked(idx: pd.Series) -> dict:
+    """The balance estimates with the Stage 2 §6 stops (split out of :func:`cmd_balance` in Phase 4a, unchanged)."""
     est = _estimates("real", idx, LAMBDA_BAND)
     a_year = float(est["a_minus_ltech"][V._in(est["A"].index, V.NTL_YEAR)].sum() / 1e3)
     if DATASET == "v2":
@@ -241,8 +406,14 @@ def cmd_balance(args) -> int:
         raise SystemExit("STOP: A - L^_tech differs from v1 (run sheet §6)")
     if abs(a_year * 1e3 / est["head_day"].sum()) > 0.01:
         raise SystemExit("STOP: balance A residual exceeds about 1 % of head energy (Stage 2 run sheet §6)")
-    (OUT / "balance_scored.json").write_text(json.dumps({"opened_at": time.strftime("%Y-%m-%dT%H:%M:%S")}),
-                                             encoding="utf-8")
+    est["_check"] = check
+    return est
+
+
+def _balance_result(est: dict, idx: pd.Series) -> tuple[dict, dict]:
+    """(summary ``balance`` record without ``elapsed_s``, the day tables written beside it); split out of
+    :func:`cmd_balance` in Phase 4a, unchanged."""
+    check = est["_check"]
     truth = V.theft_truth(INJ2)
     ideal = _estimates("ideal", idx)
     feeder = {"bottom_up_primary": est["bottom_up"], "head_netted_raw": est["ntl_feeder"],
@@ -297,16 +468,15 @@ def cmd_balance(args) -> int:
                                         / 1e3)}
             for w, r in {"year": V.NTL_YEAR, **V.NTL_WINDOWS}.items()},
     }
-    pd.DataFrame({"A": est["A"], "C": est["C"], "billed": est["billed"], "ltech": est["ltech_day"].ltech_kw,
-                  "eoff": est["eoff_day"], "head_corrected": est["head_corrected_day"],
-                  "ntl_feeder": est["ntl_feeder"], "ntl_feeder_corrected": est["ntl_feeder_corrected"],
-                  "bottom_up": est["bottom_up"]}).to_parquet(OUT / "feeder_day.parquet")
-    pd.concat({"B": est["B"], "billed_dt": est["billed_dt"], "eoff_dt": est["eoff_dt"],
-               "ntl_dt_lambda_0": est["ntl_dt"][0.0]}, axis=1).to_parquet(OUT / "dt_day.parquet")
-    res["elapsed_s"] = round(time.perf_counter() - t0, 1)
-    _write_summary("balance", res)
-    print(json.dumps({k: res[k] for k in ("a_minus_ltech_check_vs_v1", "annual_mwh", "feeder")}, indent=2))
-    return 0
+    frames = {
+        "feeder_day.parquet": pd.DataFrame({
+            "A": est["A"], "C": est["C"], "billed": est["billed"], "ltech": est["ltech_day"].ltech_kw,
+            "eoff": est["eoff_day"], "head_corrected": est["head_corrected_day"],
+            "ntl_feeder": est["ntl_feeder"], "ntl_feeder_corrected": est["ntl_feeder_corrected"],
+            "bottom_up": est["bottom_up"]}),
+        "dt_day.parquet": pd.concat({"B": est["B"], "billed_dt": est["billed_dt"], "eoff_dt": est["eoff_dt"],
+                                     "ntl_dt_lambda_0": est["ntl_dt"][0.0]}, axis=1)}
+    return res, frames
 
 
 # --------------------------------------------------------------------------
@@ -904,6 +1074,8 @@ def main(argv=None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dataset", choices=["v1", "v2"], default="v1")
+    ap.add_argument("--source", choices=["export", "hes"], default="export",
+                    help="consumer data: Layer 1 export (Stage 5) or the Phase 2 head-end path (Phase 4a)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("injection", help="step A: injection report").set_defaults(func=cmd_injection)
     sub.add_parser("balance", help="step C: balance results on injection 2, scored once").set_defaults(func=cmd_balance)
@@ -917,8 +1089,14 @@ def main(argv=None) -> int:
                    ).set_defaults(func=cmd_jokar_convert_dates)
     sub.add_parser("jokar-metrics", help="step E recovery: metrics from the saved test scores, once"
                    ).set_defaults(func=cmd_jokar_metrics)
+    sub.add_parser("phase4a-equality", help="Phase 4a: head-end path vs Stage 5 inputs and balances (D6)"
+                   ).set_defaults(func=cmd_phase4a_equality)
     args = ap.parse_args(argv)
     set_dataset(args.dataset)
+    if args.source != "export":
+        if args.cmd not in HES_COMMANDS:
+            raise SystemExit(f"--source hes is allowed for {sorted(HES_COMMANDS)} only")
+        set_source(args.source)
     return args.func(args)
 
 

@@ -1,0 +1,303 @@
+{
+  "label": "Phase 4a: theft engine on the Phase 2 head-end path; equality with Stage 5 (decision D6)",
+  "archive": {
+    "months": {
+      "2024-01": {
+        "blocks_missing": 0,
+        "blocks_duplicated": 0,
+        "days_missing": 0,
+        "days_duplicated": 0,
+        "documents": {
+          "profile": 9672,
+          "daily": 403,
+          "other": 0
+        },
+        "complete": true,
+        "days": 31,
+        "sha256_ami": "768bb8059243c85beec4b9d572454877cfcf0fb552525b1450171e151780e336",
+        "elapsed_s": 255.4
+      },
+      "2024-02": {
+        "blocks_missing": 0,
+        "blocks_duplicated": 0,
+        "days_missing": 0,
+        "days_duplicated": 0,
+        "documents": {
+          "profile": 9048,
+          "daily": 377,
+          "other": 0
+        },
+        "complete": true,
+        "days": 29,
+        "sha256_ami": "0f9d56bb6ff8673933c93ab168ca069b753c51c0f904c334380a4ff43b41877d",
+        "elapsed_s": 230.3
+      },
+      "2024-03": {
+        "blocks_missing": 0,
+        "blocks_duplicated": 0,
+        "days_missing": 0,
+        "days_duplicated": 0,
+        "documents": {
+          "profile": 9672,
+          "daily": 403,
+          "other": 0
+        },
+        "complete": true,
+        "days": 31,
+        "sha256_ami": "c5119b4bf2188839f08d3598fe7a0e2b534c07652fe779e186622d28cb4f7be5",
+        "elapsed_s": 229.1
+      },
+      "2024-04": {
+        "blocks_missing": 0,
+        "blocks_duplicated": 0,
+        "days_missing": 0,
+        "days_duplicated": 0,
+        "documents": {
+          "profile": 9360,
+          "daily": 390,
+          "other": 0
+        },
+        "complete": true,
+        "days": 30,
+        "sha256_ami": "b2995eb6fd757c4b68a75da09980172df8ad9bd40d69728ecbcb6b2054cf87ef",
+        "elapsed_s": 239.3
+      },
+      "2024-05": {
+        "blocks_missing": 0,
+        "blocks_duplicated": 0,
+        "days_missing": 0,
+        "days_duplicated": 0,
+        "documents": {
+          "profile": 9672,
+          "daily": 403,
+          "other": 0
+        },
+        "complete": true,
+        "days": 31,
+        "sha256_ami": "020331d3f2e94ff9cdf811575f411a18c0d81befffa3ed81405e0d5823020c16",
+        "elapsed_s": 240.5
+      },
+      "2024-06": {
+        "blocks_missing": 0,
+        "blocks_duplicated": 0,
+        "days_missing": 0,
+        "days_duplicated": 0,
+        "documents": {
+          "profile": 9360,
+          "daily": 390,
+          "other": 0
+        },
+        "complete": true,
+        "days": 30,
+        "sha256_ami": "9c6a3c476ac3fa133915ed518feeacbb72d4a005b8724b28534e8718e9b6e686",
+        "elapsed_s": 228.6
+      },
+      "2024-07": {
+        "blocks_missing": 0,
+        "blocks_duplicated": 0,
+        "days_missing": 0,
+        "days_duplicated": 0,
+        "documents": {
+          "profile": 9672,
+          "daily": 403,
+          "other": 0
+        },
+        "complete": true,
+        "days": 31,
+        "sha256_ami": "a5c60b450bc3882007fd8628946990cce0d2faeb17f08daa70ef59b84fa02d02",
+        "elapsed_s": 263.8
+      },
+      "2024-08": {
+        "blocks_missing": 0,
+        "blocks_duplicated": 0,
+        "days_missing": 0,
+        "days_duplicated": 0,
+        "documents": {
+          "profile": 9672,
+          "daily": 403,
+          "other": 0
+        },
+        "complete": true,
+        "days": 31,
+        "sha256_ami": "4468bbe8f83226cd04c81583a881b1d4f1ff0f735fe1c133fe2740f1f44823a8",
+        "elapsed_s": 302.7
+      },
+      "2024-09": {
+        "blocks_missing": 0,
+        "blocks_duplicated": 0,
+        "days_missing": 0,
+        "days_duplicated": 0,
+        "documents": {
+          "profile": 9360,
+          "daily": 390,
+          "other": 0
+        },
+        "complete": true,
+        "days": 30,
+        "sha256_ami": "ed5dff2f94d9c119220fd67f9d268f50e5c3eea67c1801bdf4ec5a1170bc28fb",
+        "elapsed_s": 290.1
+      },
+      "2024-10": {
+        "blocks_missing": 0,
+        "blocks_duplicated": 0,
+        "days_missing": 0,
+        "days_duplicated": 0,
+        "documents": {
+          "profile": 9672,
+          "daily": 403,
+          "other": 0
+        },
+        "complete": true,
+        "days": 31,
+        "sha256_ami": "72a519742753b1b1e06d1fc3878a95a822552e7ff3214dbe4d56900d0fa4cb97",
+        "elapsed_s": 230.3
+      },
+      "2024-11": {
+        "blocks_missing": 0,
+        "blocks_duplicated": 0,
+        "days_missing": 0,
+        "days_duplicated": 0,
+        "documents": {
+          "profile": 9360,
+          "daily": 390,
+          "other": 0
+        },
+        "complete": true,
+        "days": 30,
+        "sha256_ami": "2e350314384b296c83bce43e2cd86d195d5544d2774a21363f5fff5b8696ce44",
+        "elapsed_s": 216.2
+      },
+      "2024-12": {
+        "blocks_missing": 0,
+        "blocks_duplicated": 0,
+        "days_missing": 0,
+        "days_duplicated": 0,
+        "documents": {
+          "profile": 9672,
+          "daily": 403,
+          "other": 0
+        },
+        "complete": true,
+        "days": 31,
+        "sha256_ami": "71151f35e1b9f3d90cf734401ef982ad7d4df8beb5ffe1475d99761367a94de0",
+        "elapsed_s": 222.0
+      }
+    },
+    "source": "Phase 2 in-process path (offline_pipeline.OfflineAmi) on dataset v2",
+    "events": "none (no outages, no voltage events, event-log reads off) [our choice]",
+    "profile_read_blocks": 4,
+    "roster": "config/consumer_roster_v2.csv",
+    "cache": "results/year_2024_v2",
+    "household_daily": {
+      "rows": 2131584,
+      "households": 5824,
+      "days": 366,
+      "sha256": "6398ca9f2ad5799e9df1bd32023ed21d4bd1144a04f171d8bc9b8e658bfcdfe6"
+    }
+  },
+  "input_hashes": {
+    "export": {
+      "ami_vectors_96": {
+        "sha256": "417e3102023999a09f41325d1a95188727241d2b077417cf830efa6c6b475022",
+        "shape": [
+          5824,
+          366,
+          96
+        ],
+        "dtype": "float32",
+        "missing_values": 1336704
+      },
+      "ami_vectors_24": {
+        "sha256": "46af6264cbb4db41a10e005d08e67a7c069a3724f9a3413a4f3feba8404392af",
+        "shape": [
+          5824,
+          366,
+          24
+        ],
+        "dtype": "float32",
+        "missing_values": 334176
+      },
+      "household_daily_matrix": {
+        "sha256": "a19e5c38eecc59ce0bf2553904abbec82ce2c00d716259d7412eec28509ca3b7",
+        "shape": [
+          5824,
+          366
+        ],
+        "offline_household_days": 13924
+      },
+      "consumer_index": {
+        "sha256": "bbc55f812a699cfa7b649261ae64983b3451f7cb0759c3cdc6e8972e967d7d42",
+        "households": 5824
+      }
+    },
+    "hes": {
+      "ami_vectors_96": {
+        "sha256": "417e3102023999a09f41325d1a95188727241d2b077417cf830efa6c6b475022",
+        "shape": [
+          5824,
+          366,
+          96
+        ],
+        "dtype": "float32",
+        "missing_values": 1336704
+      },
+      "ami_vectors_24": {
+        "sha256": "46af6264cbb4db41a10e005d08e67a7c069a3724f9a3413a4f3feba8404392af",
+        "shape": [
+          5824,
+          366,
+          24
+        ],
+        "dtype": "float32",
+        "missing_values": 334176
+      },
+      "household_daily_matrix": {
+        "sha256": "a19e5c38eecc59ce0bf2553904abbec82ce2c00d716259d7412eec28509ca3b7",
+        "shape": [
+          5824,
+          366
+        ],
+        "offline_household_days": 13924
+      },
+      "consumer_index": {
+        "sha256": "bbc55f812a699cfa7b649261ae64983b3451f7cb0759c3cdc6e8972e967d7d42",
+        "households": 5824
+      }
+    }
+  },
+  "inputs_equal": {
+    "ami_vectors_96": true,
+    "ami_vectors_24": true,
+    "household_daily_matrix": true,
+    "consumer_index": true,
+    "ami_file_set": true
+  },
+  "ami_files_byte_identical": {
+    "ami_2024-01.parquet": true,
+    "ami_2024-02.parquet": true,
+    "ami_2024-03.parquet": true,
+    "ami_2024-04.parquet": true,
+    "ami_2024-05.parquet": true,
+    "ami_2024-06.parquet": true,
+    "ami_2024-07.parquet": true,
+    "ami_2024-08.parquet": true,
+    "ami_2024-09.parquet": true,
+    "ami_2024-10.parquet": true,
+    "ami_2024-11.parquet": true,
+    "ami_2024-12.parquet": true
+  },
+  "balance": {
+    "compared_with": "results/layer3_v2/ntl/summary.json key 'balance' (all keys but elapsed_s)",
+    "leaves_compared": 861,
+    "differences": [],
+    "n_differences": 0,
+    "equal": true
+  },
+  "day_tables_equal": {
+    "feeder_day.parquet": true,
+    "dt_day.parquet": true,
+    "dt_ntl_lambda0.parquet (detector gate input)": true
+  },
+  "passed": true,
+  "elapsed_s": 104.1
+}
