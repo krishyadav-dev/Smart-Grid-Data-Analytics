@@ -75,8 +75,8 @@
     "8_doc_changes": "the doc changes proposed in checkpoint_2_report.md section 8 are approved; the owner applies them; docs/ is not edited"
   },
   "phase_3": {
-    "status": "tuned on the tune half (frozen W=30 s, theta_full 0.9, theta_part 0.05, n_min 1, groups on; tune primary 0.9426); pre-registration written; test half NOT opened",
-    "report": "results/final/phase3_design_gate.md",
+    "status": "Checkpoint 3: stopped for owner review. Test half opened once (after 83c29cc). Primary 0.933 [0.915, 0.948] (811/869), nominal member, frozen W=30 s, theta_full 0.9, theta_part 0.05, n_min 1, groups on",
+    "report": "results/final/checkpoint_3_report.md",
     "gate_computation": "scripts/lv_overlay_gate.py -> results/final/phase3_gate.json (reuses faults.simulate_fault, relay_operate, step_from_cache, config/relay.yaml unchanged); fuse values config/lv_fuses_is13703.yaml (IS 13703-1:1993 Tables II, III, VI, PDF pp. 20, 21, 28, page images)",
     "stop_reason": null,
     "findings": [
@@ -103,7 +103,20 @@
     },
     "commits": {
       "gate": "f92da9d",
-      "split": "2fbb904"
-    }
+      "split": "2fbb904",
+      "preregistration": "83c29cc"
+    },
+    "gate_report": "results/final/phase3_design_gate.md",
+    "results": "results/final/phase3/test_results.json",
+    "test_findings": [
+      "primary 0.933 [0.915, 0.948]; circuit level 0.977; DT class 50/50; feeder 100/100; time to locate 36 s",
+      "calls (p 0.05, 900 s, 600 s): primary 0.079, circuit 0.564; paired circuit-level diff +0.413 [+0.377, +0.448]; median time diff -906 s [-949, -838]",
+      "DT-meter baseline: 0 on the primary by construction; DT level 1.000 vs engine 0.988",
+      "ablation: phase groups off 0.965 [0.951, 0.976]; groups on - off = -0.032 [-0.045, -0.021], McNemar 0/28 (groups learned and scored in-sample at tuning)",
+      "all 10 misses: one phase-b meter per dt_675 P3 circuit, coverage below theta_part 0.05 (dataset v2 phase imbalance at dt_675)",
+      "false operations 128 at nominal, 4 at GIS 0 %, 601 at GIS 20 %; up to 4,937 with retries (30 s window)",
+      "5 three-phase incomer operations at single-incomer DTs named as DT failures (0/5)",
+      "push loss 0.5 with 1 attempt: 0.690 by pushes, 0.911 log-confirmed"
+    ]
   }
 }

@@ -46,7 +46,33 @@
     "params": "e6243a91b544981fcbfc85f1c2b52d05ef4336a03eeaa8452553dde8c201ff3e",
     "groups": "0b1035e20ed8dfbfe07e71a7e30160282d38d51e5382d1059ac0b5867e06e596"
    }
+  },
+  "test_started": {
+   "at": "2026-12-01 19:49:29",
+   "after_commit": "83c29cc",
+   "note": "test half opened once; if interrupted, results.partial.json holds finished members"
+  },
+  "test": {
+   "done": "2026-12-01 21:02:51",
+   "members": 49,
+   "seconds": 4381,
+   "sha256": {
+    "results": "a49ec1010509565fae1b2e9fbc857ddc4e140addd74ca54cdee4ceeb1093c63e"
+   }
+  },
+  "checkpoint_3": {
+   "report": "results/final/checkpoint_3_report.md",
+   "primary_test_nominal": {
+    "k": 811,
+    "n": 869,
+    "p": 0.9333,
+    "wilson95": [
+     0.9147,
+     0.948
+    ]
+   },
+   "note": "test half opened once; no setting changed after the test"
   }
  },
- "updated": "2026-12-01 18:58:23"
+ "updated": "2026-12-01"
 }
