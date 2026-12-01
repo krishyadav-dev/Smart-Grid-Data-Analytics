@@ -26,7 +26,7 @@
       "daily": 4758
     }
   },
-  "next": "owner decision on results/final/phase4/phase4b_design.md section 8",
+  "next": "Phase 4b step 2: development and nested out-of-sample selection on the v2 draw",
   "injection_3": {
     "status": "drawn and sealed 2026-12-02T00:44:30, before any 4b development; labels not read",
     "record": "results/layer3_v2/ntl_inj3/sealed.json",
@@ -38,8 +38,22 @@
     "commit": "see git log 'Phase 4b: injection 3 drawn and sealed'; full suite 701 passed, 1119.7 s"
   },
   "phase_4b": {
-    "status": "STOPPED for owner approval of the method shortlist and pre-registration draft; no 4b development run",
+    "status": "approved 2026-12-02 with changes; step 1 (source-group file and guard) committed; full suite 707 passed, 1146.2 s",
     "design": "results/final/phase4/phase4b_design.md",
-    "stop_reason": "owner approval required before development and before the blind test (handoff order)"
+    "source_groups": {
+      "file": "results/layer3_v2/ntl/source_groups_v2.parquet (git-ignored, regenerable)",
+      "record": "results/layer3_v2/ntl/source_groups_v2.json",
+      "script": "scripts/build_source_groups_v2.py",
+      "guard": "tests/analytics/test_leakage.py::test_source_groups_reader_is_exclusion_mask_only"
+    }
+  },
+  "owner_decisions_4b_2026_12_02": {
+    "date": "2026-12-02",
+    "label": "owner decisions on results/final/phase4/phase4b_design.md section 8 (approved with changes)",
+    "1_shortlist": "C0-C3 approved, plus C2-lin: b_j,d = c_j + k_j E_DT,j,d + sum_i s_i 1[d >= tau_i] + e_d, |k_j| <= 0.1 [our choice]; reason: fixed DT-meter gain error (class 0.5S) and I2R-shaped lambda_true make the non-theft part of b_j scale with load and season (order 10 kWh/day per DT for 0.5 % gain vs order 2.6 kWh/day per thief); trade-off: theft present all year is partly absorbed by k_j; C2-lin added to the configurations (score x W, and C3 member sets) so the out-of-sample selection decides; report the new configuration count",
+    "2_twin_rule": "approved as in design sections 3 and 4 (C1 excludes same-source peers; C2's balance keeps every household; two-column D3 file, exclusion mask only)",
+    "3_preregistration": "approved with changes: the frozen method's primary and paired difference on injection 3 reported at lambda_true = 0, 2 % and 4 % in the same main results table (not descriptive); headline sentence states that dataset v2's DT balance has no technical LV loss at lambda_true = 0 and the claim holds only as far as the 2 % and 4 % results hold; the nested out-of-sample estimate of the selection procedure is reported next to the test primary",
+    "4_head_end_path": "injection 3 through the head-end path approved",
+    "order": "section 7: source-group file and guard (commit) -> development and nested selection -> freeze and commit with the pre-registration (full suite first) -> injection 3 archive -> baseline and method on injection 3 -> open the labels once -> Checkpoint 4 report; stop if any stop rule fires"
   }
 }

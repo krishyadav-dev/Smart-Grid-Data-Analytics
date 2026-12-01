@@ -219,3 +219,63 @@ def test_injection3_is_sealed_and_unchanged():
         assert names[0] == "timestamp" and all(n.startswith("hh_") for n in names[1:])
     for p in [*engine_modules(), *sorted((ROOT / "scripts").glob("*.py"))]:
         assert "v2_inj3/sealed" not in p.read_text(encoding="utf-8"), f"{p.name} names the sealed directory"
+
+
+def _string_owners(text: str, needle: str) -> set:
+    """Names of the top-level functions whose body holds a string constant containing ``needle``, plus
+    '<module>' if such a constant sits outside every top-level function."""
+    import ast
+
+    def count(node) -> int:
+        return sum(isinstance(n, ast.Constant) and isinstance(n.value, str) and needle in n.value
+                   for n in ast.walk(node))
+    tree = ast.parse(text)
+    owners, inside = set(), 0
+    for fn in tree.body:
+        if isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)) and count(fn):
+            owners.add(fn.name)
+            inside += count(fn)
+    if count(tree) > inside:
+        owners.add("<module>")
+    return owners
+
+
+def test_string_owner_helper():
+    src = "X = 'a'\ndef f():\n    return 'xa_file'\ndef g():\n    return 1\n"
+    assert _string_owners(src, "a_file") == {"f"}
+    assert _string_owners("Y = 'a_file'\n", "a_file") == {"<module>"}
+
+
+def test_source_groups_reader_is_exclusion_mask_only():
+    """Phase 4b, owner decision D3: the source-group file has exactly household and an integer group; among the
+    engine modules only ``ntl_step.same_source_mask`` names it or its group column, and that function returns a
+    boolean (n, n) same-source mask.  The groups agree with the evaluator's source groups (same partition)."""
+    import numpy as np
+    import pyarrow.parquet as pq
+    fname, func = L.SOURCE_GROUPS_READER
+    stem = Path(L.SOURCE_GROUPS_FILE).stem
+    for p in engine_modules():
+        text = p.read_text(encoding="utf-8")
+        for needle in (stem, "source_group"):
+            owners = _string_owners(text, needle)
+            if p.name == fname:
+                assert owners == {func}, f"{p.name}: {needle!r} named outside {func}: {owners}"
+            else:
+                assert not owners and needle not in text, f"{p.name} names {needle!r}"
+    path = ROOT / L.SOURCE_GROUPS_FILE
+    if not path.exists():
+        pytest.skip("the source-group file is written by scripts/build_source_groups_v2.py (Phase 4b)")
+    schema = pq.read_schema(path)
+    assert tuple(schema.names) == L.SOURCE_GROUPS_COLUMNS
+    assert str(schema.field("source_group").type).startswith("int")
+    import pandas as pd
+    from src.analytics import ntl_step
+    from src.analytics import evaluate as V
+    g = pd.read_parquet(path).set_index("household").source_group
+    assert g.min() == 0 and g.max() == 55 and g.nunique() == 56 and len(g) == 5824
+    ev = V.load_source_groups(ROOT / "results" / "year_2024_v2").reindex(g.index)
+    assert pd.crosstab(g, ev).astype(bool).sum(axis=1).eq(1).all(), "a group spans two evaluator sources"
+    hh = list(g.index[:300])
+    m = ntl_step.same_source_mask(hh)
+    assert m.dtype == bool and m.shape == (300, 300) and m.diagonal().all() and (m == m.T).all()
+    assert np.array_equal(m, g.to_numpy()[:300, None] == g.to_numpy()[None, :300])

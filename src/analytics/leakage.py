@@ -88,6 +88,12 @@ INJ3_ENGINE_FILES = {
     "results/year_2024_v2_inj3/household_daily.parquet": ("household", "date", "metered_kwh"),
 }
 
+# Phase 4b, owner decision D3 (twin rule): household -> integer source group, construction metadata.  Engines may
+# read it only in SOURCE_GROUPS_READER, which returns a boolean same-source exclusion mask and nothing else.
+SOURCE_GROUPS_FILE = "results/layer3_v2/ntl/source_groups_v2.parquet"
+SOURCE_GROUPS_COLUMNS = ("household", "source_group")
+SOURCE_GROUPS_READER = ("ntl_step.py", "same_source_mask")
+
 # The consumer index the theft engine reads (step A; user decision 27 Oct:
 # consumer-to-DT indexing only, no LV phase)
 CONSUMER_INDEX_COLUMNS = ("household", "dt", "bus")
