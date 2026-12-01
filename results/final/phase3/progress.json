@@ -30,7 +30,23 @@
     "events": "3289f58df4b67af0215899610c0362ed8fb58010b7aa19315550d67d9d242636",
     "split": "f1c426b8dadb13e3e6e49ac6c117ff952eec776373b83c5e4f1f249ea7d16fba"
    }
+  },
+  "tune": {
+   "done": "2026-12-01 18:58:23",
+   "best": {
+    "window_s": 30.0,
+    "theta_full": 0.9,
+    "theta_part": 0.05,
+    "n_min": 1,
+    "use_groups": true,
+    "primary_tune": 0.9425556858147714
+   },
+   "seconds": 1431,
+   "sha256": {
+    "params": "e6243a91b544981fcbfc85f1c2b52d05ef4336a03eeaa8452553dde8c201ff3e",
+    "groups": "0b1035e20ed8dfbfe07e71a7e30160282d38d51e5382d1059ac0b5867e06e596"
+   }
   }
  },
- "updated": "2026-12-01 18:08:46"
+ "updated": "2026-12-01 18:58:23"
 }

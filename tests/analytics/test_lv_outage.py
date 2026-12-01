@@ -109,6 +109,25 @@ def test_incidents_by_window():
     assert len(inc) == 2 and list(inc[0][1]) == [1, 2] and inc[0][2] == {"dt_x"} and list(inc[1][1]) == [3]
 
 
+def test_log_confirmed_recovers_lost_pushes(toy):
+    _, _, g = toy
+    t = pd.Timestamp("2024-01-01 10:00:00")
+    det = 1.0
+    pushes = pd.DataFrame({"src": "c", "row": [0, 1, 2, 3], "dt": None, "bit": 85,
+                           "t_rtc": [t + pd.Timedelta(seconds=det)] * 4,
+                           "arrival": [t + pd.Timedelta(seconds=6)] * 4})            # 5 of C1's 9 pushes lost
+    rows = np.arange(9)
+    logs = pd.DataFrame({"row": np.r_[rows, 20], "ev": 101, "t_min": [t.floor("min")] * 10,
+                         "available_at": [pd.Timestamp("2024-01-02")] * 9 + [pd.NaT]})
+    reach = np.ones((24, 366), bool)
+    p = LO.LocParams(60, 0.8, 0.2, 2, False)
+    inc = LO.run(pushes, logs, reach, pd.Timestamp("2024-01-01"), g, p, det)
+    assert len(inc) == 1
+    assert [(o.device, o.partial) for o in inc[0].ops] == [("dt_x/P1/S1/C1", True)]
+    assert [(o.device, o.partial) for o in inc[0].ops_log] == [("dt_x/P1/S1/C1", False)]
+    assert inc[0].t_log == pd.Timestamp("2024-01-02")
+
+
 def test_call_baseline(toy):
     _, _, g = toy
     t = pd.Timestamp("2024-01-01 10:00:00")

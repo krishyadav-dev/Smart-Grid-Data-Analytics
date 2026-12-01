@@ -1,0 +1,417 @@
+{
+ "date": "2026-12-01",
+ "frozen_params": {
+  "window_s": 30.0,
+  "theta_full": 0.9,
+  "theta_part": 0.05,
+  "n_min": 1,
+  "use_groups": true
+ },
+ "primary_tune": 0.9425556858147714,
+ "params_sha256": "e6243a91b544981fcbfc85f1c2b52d05ef4336a03eeaa8452553dde8c201ff3e",
+ "phase_groups_sha256": "0b1035e20ed8dfbfe07e71a7e30160282d38d51e5382d1059ac0b5867e06e596",
+ "phase_groups": {
+  "circuits": 101,
+  "groups": 256
+ },
+ "split_sha256": "f1c426b8dadb13e3e6e49ac6c117ff952eec776373b83c5e4f1f249ea7d16fba",
+ "events_sha256": "3289f58df4b67af0215899610c0362ed8fb58010b7aa19315550d67d9d242636",
+ "members": [
+  {
+   "name": "nominal",
+   "overrides": {}
+  },
+  {
+   "name": "loss_0.01",
+   "overrides": {
+    "link": {
+     "loss_prob": 0.01
+    }
+   }
+  },
+  {
+   "name": "loss_0.01_attempts3",
+   "overrides": {
+    "link": {
+     "loss_prob": 0.01,
+     "attempts": 3
+    }
+   }
+  },
+  {
+   "name": "loss_0.05",
+   "overrides": {
+    "link": {
+     "loss_prob": 0.05
+    }
+   }
+  },
+  {
+   "name": "loss_0.05_attempts3",
+   "overrides": {
+    "link": {
+     "loss_prob": 0.05,
+     "attempts": 3
+    }
+   }
+  },
+  {
+   "name": "loss_0.1",
+   "overrides": {
+    "link": {
+     "loss_prob": 0.1
+    }
+   }
+  },
+  {
+   "name": "loss_0.1_attempts3",
+   "overrides": {
+    "link": {
+     "loss_prob": 0.1,
+     "attempts": 3
+    }
+   }
+  },
+  {
+   "name": "loss_0.2",
+   "overrides": {
+    "link": {
+     "loss_prob": 0.2
+    }
+   }
+  },
+  {
+   "name": "loss_0.2_attempts3",
+   "overrides": {
+    "link": {
+     "loss_prob": 0.2,
+     "attempts": 3
+    }
+   }
+  },
+  {
+   "name": "loss_0.5",
+   "overrides": {
+    "link": {
+     "loss_prob": 0.5
+    }
+   }
+  },
+  {
+   "name": "loss_0.5_attempts3",
+   "overrides": {
+    "link": {
+     "loss_prob": 0.5,
+     "attempts": 3
+    }
+   }
+  },
+  {
+   "name": "delay_0s",
+   "overrides": {
+    "link": {
+     "delay_s": 0.0
+    }
+   }
+  },
+  {
+   "name": "delay_30s",
+   "overrides": {
+    "link": {
+     "delay_s": 30.0
+    }
+   }
+  },
+  {
+   "name": "delay_120s",
+   "overrides": {
+    "link": {
+     "delay_s": 120.0
+    }
+   }
+  },
+  {
+   "name": "delay_600s",
+   "overrides": {
+    "link": {
+     "delay_s": 600.0
+    }
+   }
+  },
+  {
+   "name": "detection_0s",
+   "overrides": {
+    "params": {
+     "power_fail_detection_s": 0.0
+    }
+   }
+  },
+  {
+   "name": "detection_5s",
+   "overrides": {
+    "params": {
+     "power_fail_detection_s": 5.0
+    }
+   }
+  },
+  {
+   "name": "detection_60s",
+   "overrides": {
+    "params": {
+     "power_fail_detection_s": 60.0
+    }
+   }
+  },
+  {
+   "name": "detection_300s",
+   "overrides": {
+    "params": {
+     "power_fail_detection_s": 300.0
+    }
+   }
+  },
+  {
+   "name": "dt_lg_loss_0.1",
+   "overrides": {
+    "dt_lg_loss": 0.1
+   }
+  },
+  {
+   "name": "dt_lg_loss_0.5",
+   "overrides": {
+    "dt_lg_loss": 0.5
+   }
+  },
+  {
+   "name": "dt_lg_loss_1.0",
+   "overrides": {
+    "dt_lg_loss": 1.0
+   }
+  },
+  {
+   "name": "offline_0.007",
+   "overrides": {
+    "offline": 0.007
+   }
+  },
+  {
+   "name": "offline_0.02",
+   "overrides": {
+    "offline": 0.02
+   }
+  },
+  {
+   "name": "offline_0.05",
+   "overrides": {
+    "offline": 0.05
+   }
+  },
+  {
+   "name": "gis_0.0",
+   "overrides": {
+    "gis": 0.0
+   }
+  },
+  {
+   "name": "gis_0.02",
+   "overrides": {
+    "gis": 0.02
+   }
+  },
+  {
+   "name": "gis_0.1",
+   "overrides": {
+    "gis": 0.1
+   }
+  },
+  {
+   "name": "gis_0.2",
+   "overrides": {
+    "gis": 0.2
+   }
+  },
+  {
+   "name": "p_upstream_0.0",
+   "overrides": {
+    "event": {
+     "p_upstream": 0.0
+    }
+   }
+  },
+  {
+   "name": "p_upstream_0.05",
+   "overrides": {
+    "event": {
+     "p_upstream": 0.05
+    }
+   }
+  },
+  {
+   "name": "p_upstream_0.1",
+   "overrides": {
+    "event": {
+     "p_upstream": 0.1
+    }
+   }
+  },
+  {
+   "name": "p_upstream_0.25",
+   "overrides": {
+    "event": {
+     "p_upstream": 0.25
+    }
+   }
+  },
+  {
+   "name": "p_upstream_0.5",
+   "overrides": {
+    "event": {
+     "p_upstream": 0.5
+    }
+   }
+  },
+  {
+   "name": "p_upstream_equal_0.25",
+   "overrides": {
+    "event": {
+     "p_upstream_equal": 0.25
+    }
+   }
+  },
+  {
+   "name": "p_upstream_equal_0.75",
+   "overrides": {
+    "event": {
+     "p_upstream_equal": 0.75
+    }
+   }
+  },
+  {
+   "name": "p_no_operation_0.0",
+   "overrides": {
+    "event": {
+     "p_no_operation": 0.0
+    }
+   }
+  },
+  {
+   "name": "p_no_operation_0.1",
+   "overrides": {
+    "event": {
+     "p_no_operation": 0.1
+    }
+   }
+  },
+  {
+   "name": "p_no_operation_0.2",
+   "overrides": {
+    "event": {
+     "p_no_operation": 0.2
+    }
+   }
+  },
+  {
+   "name": "fault_mix_0.333333_0.333333_0.333334",
+   "overrides": {
+    "event": {
+     "fault_mix": [
+      0.333333,
+      0.333333,
+      0.333334
+     ]
+    }
+   }
+  },
+  {
+   "name": "fault_mix_1_0_0",
+   "overrides": {
+    "event": {
+     "fault_mix": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "fault_mix_0.5_0.5_0",
+   "overrides": {
+    "event": {
+     "fault_mix": [
+      0.5,
+      0.5,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "p_busbar_0.05",
+   "overrides": {
+    "event": {
+     "p_busbar": 0.05
+    }
+   }
+  },
+  {
+   "name": "p_busbar_0.2",
+   "overrides": {
+    "event": {
+     "p_busbar": 0.2
+    }
+   }
+  },
+  {
+   "name": "p_overlap_0.05",
+   "overrides": {
+    "event": {
+     "p_overlap": 0.05
+    }
+   }
+  },
+  {
+   "name": "p_overlap_0.1",
+   "overrides": {
+    "event": {
+     "p_overlap": 0.1
+    }
+   }
+  },
+  {
+   "name": "p_overlap_0.25",
+   "overrides": {
+    "event": {
+     "p_overlap": 0.25
+    }
+   }
+  },
+  {
+   "name": "p_partial_0.5",
+   "overrides": {
+    "event": {
+     "p_partial": 0.5
+    }
+   }
+  },
+  {
+   "name": "p_partial_1.0",
+   "overrides": {
+    "event": {
+     "p_partial": 1.0
+    }
+   }
+  }
+ ],
+ "primary": "operated-device accuracy (device + phases) on test-half LV-protection outages, nominal member, Wilson 95 %",
+ "bootstrap_resamples": 2000,
+ "bootstrap_seed": 20261201,
+ "w_curve": [
+  30.0,
+  60.0,
+  120.0,
+  300.0,
+  600.0
+ ],
+ "ablation": "use_groups=False at nominal"
+}

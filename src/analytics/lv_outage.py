@@ -193,7 +193,12 @@ def run(pushes: pd.DataFrame, logs: pd.DataFrame, reach: np.ndarray, t0: pd.Time
         detection_s: float, groups: Optional[dict] = None, with_log: bool = True) -> list:
     """Locate every incident in a push stream; ``reach`` (n, n_days) True = the meter answered reads that day."""
     res = []
-    lg101 = logs[logs.ev == EV_POWER_FAIL] if with_log and len(logs) else None
+    lg101 = None
+    if with_log and len(logs):
+        lg101 = logs[logs.ev == EV_POWER_FAIL].sort_values("t_min", kind="stable")
+        lg_t = lg101.t_min.to_numpy("datetime64[ns]")
+        lg_av = pd.to_datetime(lg101.available_at).to_numpy("datetime64[ns]")
+        lg_row = lg101.row.to_numpy(int)
     for t_first, rows, dts, rtc0, rtc1 in incidents(pushes, p.window_s):
         day = int((t_first.normalize() - t0).days)
         known = reach[:, min(max(day, 0), reach.shape[1] - 1)]
@@ -203,8 +208,10 @@ def run(pushes: pd.DataFrame, logs: pd.DataFrame, reach: np.ndarray, t0: pd.Time
             t_read = inc.t_decision.normalize() + pd.Timedelta(days=1)
             lo = rtc0 - pd.Timedelta(seconds=detection_s + LOG_SLACK_S)
             hi = rtc1 - pd.Timedelta(seconds=detection_s - LOG_SLACK_S)
-            sel = lg101[(lg101.t_min >= lo) & (lg101.t_min <= hi) & (lg101.available_at <= t_read)]
-            rows_log = np.union1d(rows, sel.row.to_numpy(int))
+            a = np.searchsorted(lg_t, np.datetime64(lo), side="left")
+            b = np.searchsorted(lg_t, np.datetime64(hi), side="right")
+            ok = lg_av[a:b] <= np.datetime64(t_read)                  # NaT (never read) compares False
+            rows_log = np.union1d(rows, lg_row[a:b][ok])
             inc.t_log = t_read
             inc.ops_log = locate(rows_log, dts, known, grid, p, groups)
         res.append(inc)

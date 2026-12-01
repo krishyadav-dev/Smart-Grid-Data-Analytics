@@ -1,0 +1,14 @@
+# Phase 3 location engine settings, FROZEN (tuned on the tune half only, nominal member; grid and objective in
+# results/final/phase3/preregistration.md).  Phase groups learned from tune-half incidents only.
+params:
+  window_s: 30.0
+  theta_full: 0.9
+  theta_part: 0.05
+  n_min: 1
+  use_groups: true
+tuned_on: tune half (split.yaml), nominal member, GIS error 0.05
+objective: 'primary accuracy on tune-half LV-protection outages; ties: smaller window,
+  then grid order'
+primary_tune: 0.9425556858147714
+phase_groups: results/final/phase3/phase_groups.json
+phase_groups_sha256: 0b1035e20ed8dfbfe07e71a7e30160282d38d51e5382d1059ac0b5867e06e596

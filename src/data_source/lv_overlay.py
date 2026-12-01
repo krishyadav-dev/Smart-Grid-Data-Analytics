@@ -460,7 +460,7 @@ def build_stream(outages: pd.DataFrame, topo: Topology, offline: np.ndarray, t0:
             a = int(good[0])
             dtp.append({"src": "dt", "row": -1, "dt": d, "bit": 85, "t_rtc": t,
                         "arrival": t + pd.Timedelta(seconds=link.delay_s + a * link.retry_gap_s)})
-    pushes = pd.concat([p, pd.DataFrame(dtp, columns=p.columns)], ignore_index=True)
+    pushes = pd.concat([x for x in (p, pd.DataFrame(dtp, columns=p.columns)) if len(x)] or [p], ignore_index=True)
     pushes = pushes.sort_values(["arrival", "src", "row"], kind="stable").reset_index(drop=True)
     # event log: available at the first midnight read on a day the meter is online
     lr, le, lt = [], [], []
@@ -478,9 +478,8 @@ def build_stream(outages: pd.DataFrame, topo: Topology, offline: np.ndarray, t0:
             okd = (avail < 0) & (d < n_days)
             okd[okd] = ~offline[logs.row.to_numpy()[okd], d[okd]]
             avail[okd] = d[okd]
-        logs["available_at"] = pd.NaT
-        has = avail >= 0
-        logs.loc[has, "available_at"] = t0 + pd.to_timedelta(avail[has], unit="D")
+        days = pd.to_timedelta(np.where(avail >= 0, avail, 0), unit="D")
+        logs["available_at"] = pd.Series(t0 + days, index=logs.index).where(avail >= 0, pd.NaT)
         logs = logs.drop(columns="t")
     else:
         logs = pd.DataFrame(columns=["row", "ev", "t_min", "available_at"])
