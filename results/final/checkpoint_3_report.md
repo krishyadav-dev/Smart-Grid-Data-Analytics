@@ -15,6 +15,10 @@ No setting was changed after the test. Every number below comes from `results/fi
 test half at the nominal member:
 
 > **0.933, Wilson 95 % [0.915, 0.948]; 811 of 869.**
+>
+> **Operation precision, quoted with it:** the engine predicted 1,137 operations at nominal, of which 128 are false (unmatched to any
+> true outage). The retry members (3 attempts) raise the false count to 248, 568, 2,636 and 4,937 at push loss 0.05, 0.1, 0.2 and 0.5
+> while the primary stays near 0.93 (§3 item 3, §4.1).
 
 The tune-half value at the frozen settings was 0.943 (804 of 853). The test interval contains it.
 
@@ -336,7 +340,7 @@ The cost of the short window shows up in the false operations under retries (§3
 
 with
 
-> **Out of scope:** TimescaleDB and the dashboard, an LV power-flow network model (LV voltage drop and LV losses), and auto-reclose. **LV overlay (Phase 3):** an LV fuse topology (BSES feeder pillars, Cl. 4–5; IS 13703 gG links with Siemens 3NA data as representative links) is used only for protection and outage mapping. It does not change the dataset v2 power flow, loads, AMI export, the 200 HV events or the relay. Coordination with the head relay was checked at all 13 DTs (NPAG §9.12.3) and I²t selectivity per fuse pair and fault voltage (`results/final/phase3_design_gate.md` §13); where selectivity is not proven, upstream operation is swept. Consumer-meter outage location on this overlay: operated-device accuracy 0.933 [0.915, 0.948] on the test half (`results/final/checkpoint_3_report.md`).
+> **Out of scope:** TimescaleDB and the dashboard, an LV power-flow network model (LV voltage drop and LV losses), and auto-reclose. **LV overlay (Phase 3):** an LV fuse topology (BSES feeder pillars, Cl. 4–5; IS 13703 gG links with Siemens 3NA data as representative links) is used only for protection and outage mapping. It does not change the dataset v2 power flow, loads, AMI export, the 200 HV events or the relay. Coordination with the head relay was checked at all 13 DTs (NPAG §9.12.3) and I²t selectivity per fuse pair and fault voltage (`results/final/phase3_design_gate.md` §13); where selectivity is not proven, upstream operation is swept. Consumer-meter outage location on this overlay: operated-device accuracy 0.933 [0.915, 0.948] on the test half, with 1,137 predicted operations of which 128 are false at nominal (`results/final/checkpoint_3_report.md`).
 
 **Construction fact 3** (programme brief). Replace
 
@@ -377,7 +381,8 @@ with
   - `f92da9d`: gate and Siemens addendum;
   - `2fbb904`: topology, GIS, event set, split, engine;
   - `83c29cc`: frozen settings and pre-registration; full suite 689 passed.
-  - "Phase 3: test half opened once; Checkpoint 3 report" (this report and the test results; its hash is added afterwards).
+  - "Phase 3: test half opened once; Checkpoint 3 report" (`ca103c6`: this report and the test results).
+  - "Phase 3: owner decisions at Checkpoint 3" (§11 and the progress file; hash not recorded here).
 - On the `83c29cc` suite run: `test_live_day` had a fixture timeout under host load, then passed in isolation and in the full re-run
   (recorded in that commit message).
 
@@ -389,3 +394,16 @@ with
 2. **Absence of the DT meter's Last Gasp** would separate single-incomer outages from DT failures (§3 item 4). This is a method change,
    so it would need a new event set and test, or to be stated as future work.
 3. **The doc text of §7.**
+
+## 11. Owner decisions at Checkpoint 3 (2026-12-01)
+
+Checkpoint 3 was approved. Decisions, also recorded in `results/final/progress.json` (`owner_decisions_checkpoint_3`):
+
+| # | Decision |
+|---|---|
+| 1 | **Phase groups.** The frozen engine (groups on, **0.933 [0.915, 0.948]**) is the result of record and leads in every report. Groups-off (0.965) is shown only as a descriptive ablation, with no claim, and with its cause stated: the groups were learned and scored on the same tune half, so tuning could not show the harm. The final report recommends **dropping group learning**, and names out-of-sample tuning of learned components as future work. |
+| 2 | **Absence of the DT meter's Last Gasp** for single-incomer DTs (§3 item 4): future work. No new event set and no new test. |
+| 3 | **Doc text of §7:** approved; the owner applies it. `docs/` is not edited. |
+| 4 | **Reporting rules.** Wherever the 0.933 primary is quoted (this report, the final report, the Phase 5 stub), operation precision is quoted next to it: 1,137 predicted operations and 128 false at nominal, plus the retry members. Also stated each time: (a) the call-baseline time advantage rests on an **unsourced call model** (`p_call`, mean delay and window are [our choice]; the sweeps in §4.3 show the dependence); (b) time to locate has **no jitter at nominal** (median equals p95; §3 item 6). |
+
+Phase 4 runs in a new session.

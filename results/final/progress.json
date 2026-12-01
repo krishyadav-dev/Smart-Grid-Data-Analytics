@@ -75,7 +75,7 @@
     "8_doc_changes": "the doc changes proposed in checkpoint_2_report.md section 8 are approved; the owner applies them; docs/ is not edited"
   },
   "phase_3": {
-    "status": "Checkpoint 3: stopped for owner review. Test half opened once (after 83c29cc). Primary 0.933 [0.915, 0.948] (811/869), nominal member, frozen W=30 s, theta_full 0.9, theta_part 0.05, n_min 1, groups on",
+    "status": "Checkpoint 3 approved 2026-12-01 (owner_decisions_checkpoint_3). Primary 0.933 [0.915, 0.948] (811/869; 1,137 predicted operations, 128 false at nominal). Phase 3 closed; Phase 4 in a new session",
     "report": "results/final/checkpoint_3_report.md",
     "gate_computation": "scripts/lv_overlay_gate.py -> results/final/phase3_gate.json (reuses faults.simulate_fault, relay_operate, step_from_cache, config/relay.yaml unchanged); fuse values config/lv_fuses_is13703.yaml (IS 13703-1:1993 Tables II, III, VI, PDF pp. 20, 21, 28, page images)",
     "stop_reason": null,
@@ -104,7 +104,8 @@
     "commits": {
       "gate": "f92da9d",
       "split": "2fbb904",
-      "preregistration": "83c29cc"
+      "preregistration": "83c29cc",
+      "checkpoint_3": "ca103c6"
     },
     "gate_report": "results/final/phase3_design_gate.md",
     "results": "results/final/phase3/test_results.json",
@@ -118,5 +119,13 @@
       "5 three-phase incomer operations at single-incomer DTs named as DT failures (0/5)",
       "push loss 0.5 with 1 attempt: 0.690 by pushes, 0.911 log-confirmed"
     ]
+  },
+  "owner_decisions_checkpoint_3": {
+    "date": "2026-12-01",
+    "1": "frozen engine (groups on, 0.933 [0.915, 0.948]) is the result of record and leads in every report; groups-off 0.965 is a descriptive ablation only, with the in-sample tuning cause stated; the final report recommends dropping group learning and names out-of-sample tuning of learned components as future work",
+    "2": "absence of DT-meter Last Gasp for single-incomer DTs: future work; no new event set or test",
+    "3": "doc text of checkpoint_3_report.md section 7 approved; the owner applies it; docs/ is not edited",
+    "4": "wherever the 0.933 primary is quoted (Checkpoint 3, final report, Phase 5 stub) give operation precision next to it (1,137 predicted, 128 false at nominal, plus the retry members) and state that the call-baseline time advantage rests on an unsourced call model and that time-to-locate has no jitter at nominal",
+    "next": "Phase 4 in a new session"
   }
 }
