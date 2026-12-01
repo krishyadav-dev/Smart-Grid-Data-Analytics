@@ -79,6 +79,15 @@ PHASE4A_ENGINE_FILES = {
     "results/layer3_v2/ntl/hes_archive/household_daily.parquet": ("household", "date", "metered_kwh"),
 }
 
+# Phase 4b blind test: injection 3 (scripts/reinject_theft.py --dataset v2 --tag v2_inj3).  Its label files
+# are in the sealed directory; only the evaluator reads them, and only after the improved method is frozen.
+INJ3_DIR = "results/year_2024_v2_inj3"
+INJ3_SEALED_DIR = "results/year_2024_v2_inj3/sealed"
+INJ3_RECORD = "results/layer3_v2/ntl_inj3/sealed.json"
+INJ3_ENGINE_FILES = {
+    "results/year_2024_v2_inj3/household_daily.parquet": ("household", "date", "metered_kwh"),
+}
+
 # The consumer index the theft engine reads (step A; user decision 27 Oct:
 # consumer-to-DT indexing only, no LV phase)
 CONSUMER_INDEX_COLUMNS = ("household", "dt", "bus")

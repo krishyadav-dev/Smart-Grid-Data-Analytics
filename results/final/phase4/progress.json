@@ -26,5 +26,20 @@
       "daily": 4758
     }
   },
-  "next": "commit 4a; then draw and seal injection 3 (reinject_theft.py --dataset v2 --tag v2_inj3, output to a file not opened)"
+  "next": "owner decision on results/final/phase4/phase4b_design.md section 8",
+  "injection_3": {
+    "status": "drawn and sealed 2026-12-02T00:44:30, before any 4b development; labels not read",
+    "record": "results/layer3_v2/ntl_inj3/sealed.json",
+    "streams": [
+      "theft.pick/v2_inj3",
+      "theft.attack/v2_inj3"
+    ],
+    "console_output": "results/layer3_v2/ntl_inj3/draw.log (not opened; untracked *.log)",
+    "commit": "see git log 'Phase 4b: injection 3 drawn and sealed'; full suite 701 passed, 1119.7 s"
+  },
+  "phase_4b": {
+    "status": "STOPPED for owner approval of the method shortlist and pre-registration draft; no 4b development run",
+    "design": "results/final/phase4/phase4b_design.md",
+    "stop_reason": "owner approval required before development and before the blind test (handoff order)"
+  }
 }

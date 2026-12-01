@@ -30,7 +30,7 @@
     "obis_event_push": "use 0.4.25.9.0.255 (IS 15959 Part 2, Amendment No. 1, April 2017, PDF p. 24, replacing 0.0.25.9.5.255 of Cl. 6.1.5); cite the amendment",
     "readme": "README.md stays unstaged and is never committed"
   },
-  "next": "Phase 3: commit pre-registration and frozen settings (full suite first), then test once (run_lv_overlay.py test), Checkpoint 3",
+  "next": "Phase 4b: owner approval of the design, then development, freeze, blind test on injection 3, Checkpoint 4",
   "phase_1": {
     "status": "complete; Checkpoint 1 APPROVED by the owner 2026-11-30; F4 interval addenda done 2026-12-01",
     "commits": {
@@ -127,5 +127,10 @@
     "3": "doc text of checkpoint_3_report.md section 7 approved; the owner applies it; docs/ is not edited",
     "4": "wherever the 0.933 primary is quoted (Checkpoint 3, final report, Phase 5 stub) give operation precision next to it (1,137 predicted, 128 false at nominal, plus the retry members) and state that the call-baseline time advantage rests on an unsourced call model and that time-to-locate has no jitter at nominal",
     "next": "Phase 4 in a new session"
+  },
+  "phase_4": {
+    "status": "4a complete (6f90766); injection 3 sealed; 4b design awaiting owner approval",
+    "progress": "results/final/phase4/progress.json",
+    "design": "results/final/phase4/phase4b_design.md"
   }
 }

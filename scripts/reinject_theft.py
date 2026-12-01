@@ -18,6 +18,8 @@ PowerShell::
     python scripts/reinject_theft.py --tag '""' --out results/year_2024_repro/
     python scripts/reinject_theft.py --tag inj2 --out results/year_2024_inj2/
     python scripts/reinject_theft.py --dataset v2     # Stage 5.2 reproduction check
+    python scripts/reinject_theft.py --dataset v2 --tag v2_inj3 > results/layer3_v2/ntl_inj3/draw.log 2>&1
+                                                      # Phase 4b: injection 3, sealed (main_v2_inj3)
 
 ``--dataset v2`` (Stage 5.2): rebuilds the v2 population from ``config/dataset_v2.yaml``
 (:func:`simulation_v2.build_population_v2`), checks it against the generated year by hash
@@ -83,6 +85,57 @@ def main_v2(keep: bool) -> int:
     return 0
 
 
+INJ3_TAG = "v2_inj3"                                     # Phase 4b blind test [our choice of name]
+INJ3_OUT = ROOT / "results" / "year_2024_v2_inj3"
+INJ3_RECORD = ROOT / "results" / "layer3_v2" / "ntl_inj3" / "sealed.json"
+# files of T.write that carry labels: moved to <out>/sealed/ unopened (households.parquet: thief, attack,
+# onset; household_daily.parquet: true/reported kWh, attack_active; the labels table; thieves per attack)
+INJ3_SEALED = ("households.parquet", "household_daily.parquet", "household_daily_labels.parquet", T.INFO_FILE)
+
+
+def main_v2_inj3() -> int:
+    """Phase 4b, before any development: injection 3 on dataset v2 with new streams (``theft.pick/v2_inj3``,
+    ``theft.attack/v2_inj3``) by the existing re-injection code (:func:`theft_reinjection.redraw`, ``write``).
+
+    Engine-facing files in ``results/year_2024_v2_inj3/``: ``ami/`` (the AMI export) and ``household_daily.parquet``
+    with ``household, date, metered_kwh`` only.  Every file that carries a label is moved to ``sealed/`` without
+    being read, and every file's SHA-256 is recorded in ``results/layer3_v2/ntl_inj3/sealed.json``.  Nothing about
+    the draw (thieves, attacks, onsets) is printed or logged: the theft logger is silenced."""
+    import pyarrow.parquet as pq
+    from src.data_source import simulation_v2 as S2
+    logging.getLogger("src.data_source.metering").setLevel(logging.WARNING)   # it logs thieves per attack
+    t0 = time.perf_counter()
+    if INJ3_OUT.exists() or INJ3_RECORD.exists():
+        print(f"STOP: injection 3 exists already ({INJ3_OUT} / {INJ3_RECORD}); it is drawn once", file=sys.stderr)
+        return 1
+    pop = S2.build_population_v2()
+    repro = S2.check_reproduction(pop, V2_CACHE)               # raises on a mismatch (a stop)
+    theft = T.redraw(pop, INJ3_TAG)
+    T.write(pop, theft, INJ3_OUT, None, INJ3_TAG, v1_cache=V2_CACHE, write_ami=True, sweep=False)
+    sealed = INJ3_OUT / "sealed"
+    sealed.mkdir()
+    for f in INJ3_SEALED:
+        (INJ3_OUT / f).replace(sealed / f)
+    # the engine-facing household table: the three engine columns of the sealed table, nothing else read
+    pq.write_table(pq.read_table(sealed / "household_daily.parquet", columns=["household", "date", "metered_kwh"]),
+                   INJ3_OUT / "household_daily.parquet", compression="snappy")
+    files = {p.relative_to(INJ3_OUT).as_posix(): T.sha256(p) for p in sorted(INJ3_OUT.rglob("*")) if p.is_file()}
+    rec = {"label": "injection 3 on dataset v2: Phase 4b blind test, drawn before any 4b development",
+           "drawn": time.strftime("%Y-%m-%dT%H:%M:%S"), "streams": list(T.stream_names(INJ3_TAG)),
+           "code": "theft_reinjection.redraw + write (prevalence and h1-h6 unchanged), population check: "
+                   "simulation_v2.check_reproduction equal" if repro["equal"] else "population check failed",
+           "out": INJ3_OUT.relative_to(ROOT).as_posix(),
+           "sealed_files": [f"sealed/{f}" for f in INJ3_SEALED],
+           "engine_files": ["ami/ami_2024-MM.parquet", "household_daily.parquet (household, date, metered_kwh)"],
+           "sha256": files,
+           "rule": "labels are not read until the improved method is frozen and committed (owner brief Phase 4b)",
+           "elapsed_s": round(time.perf_counter() - t0, 1)}
+    INJ3_RECORD.parent.mkdir(parents=True, exist_ok=True)
+    INJ3_RECORD.write_text(json.dumps(rec, indent=2), encoding="utf-8")
+    print(f"injection 3 written: {len(files)} files, record {INJ3_RECORD.relative_to(ROOT)}")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dataset", choices=["v1", "v2"], default="v1")
@@ -93,6 +146,10 @@ def main(argv=None) -> int:
     if args.dataset == "v2":
         logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
         warnings.simplefilter("ignore", FutureWarning)
+        if args.tag == INJ3_TAG:
+            return main_v2_inj3()
+        if args.tag is not None:
+            ap.error(f"--dataset v2 takes no --tag or --tag {INJ3_TAG}")
         return main_v2(args.keep)
     if args.tag is None:
         ap.error("--tag is required for dataset v1")

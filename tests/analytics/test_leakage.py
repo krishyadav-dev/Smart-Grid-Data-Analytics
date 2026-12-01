@@ -190,3 +190,32 @@ def test_roster_index_is_household_and_dt_only():
     if ci.exists():
         import pandas as pd
         pd.testing.assert_series_equal(idx, N.read_consumer_index(ci), check_exact=True)
+
+
+def test_injection3_is_sealed_and_unchanged():
+    """Phase 4b: injection 3's label files sit in the sealed directory with the SHA-256 recorded at the draw; the
+    engine-facing files carry no label column; no engine module or script names the sealed directory (only the
+    evaluator-driving test step will, after the method is frozen)."""
+    import hashlib
+    import json
+    import pyarrow.parquet as pq
+    rec_path = ROOT / L.INJ3_RECORD
+    if not rec_path.exists():
+        pytest.skip("injection 3 not drawn yet")
+    rec = json.loads(rec_path.read_text(encoding="utf-8"))
+    base = ROOT / L.INJ3_DIR
+    on_disk = {p.relative_to(base).as_posix() for p in base.rglob("*") if p.is_file()}
+    assert on_disk == set(rec["sha256"]), "files added to or removed from injection 3 since the draw"
+    for rel, h in rec["sha256"].items():
+        assert hashlib.sha256((base / rel).read_bytes()).hexdigest() == h, rel
+    sealed = {f"sealed/{n}" for n in ("households.parquet", "household_daily.parquet", "household_daily_labels.parquet",
+                                      "reinject_info.json")}
+    assert sealed == set(rec["sealed_files"]) and all(n.split("/", 1)[1] in L.LABEL_FILES or "daily" in n
+                                                      for n in sealed)
+    for rel, cols in L.INJ3_ENGINE_FILES.items():
+        assert tuple(pq.read_schema(ROOT / rel).names) == cols
+    for p in (base / "ami").glob("*.parquet"):
+        names = pq.read_schema(p).names
+        assert names[0] == "timestamp" and all(n.startswith("hh_") for n in names[1:])
+    for p in [*engine_modules(), *sorted((ROOT / "scripts").glob("*.py"))]:
+        assert "v2_inj3/sealed" not in p.read_text(encoding="utf-8"), f"{p.name} names the sealed directory"
