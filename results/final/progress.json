@@ -129,11 +129,24 @@
     "next": "Phase 4 in a new session"
   },
   "phase_4": {
-    "status": "4a complete (6f90766); 4b method frozen (56edd6f); injection 3 opened once at bf478ba; Checkpoint 4 report written; stopped for the owner",
+    "status": "Checkpoint 4 approved 2026-12-02; owner decisions recorded; pooled-interval addendum and h2 trace done; Phase 5 in a new session",
     "progress": "results/final/phase4/progress.json",
     "design": "results/final/phase4/phase4b_design.md",
     "owner_decisions_4b": "results/final/phase4/progress.json owner_decisions_4b_2026_12_02",
     "report": "results/final/checkpoint_4_report.md",
     "test_results": "results/final/phase4/test_results.json"
+  },
+  "owner_decisions_checkpoint_4": {
+    "date": "2026-12-02",
+    "1": "result of record: every report leads with both in one sentence - ranking improved (macro AP +0.166 [+0.062, +0.383]) but no gain at the 1 % monthly operating point (precision 0.299 vs 0.302) and half as many distinct thieves found (105 vs 210); state plainly that the balance-based candidates (C2, C2-lin) lost in development and why it matters; a deployed system is described as running both detectors (C1 for h1-h4, Stage 5 for h5-h6) as a design, with no combined score claimed",
+    "2": "skip-already-inspected list rule: future work; no new draw",
+    "3": "pooled AP and pooled recall at precision 0.5: cluster-bootstrap intervals as a descriptive addendum after results, code committed first, no other change, marked 'added after results, descriptive' (as F4). DONE: code 297f3b6, results/final/phase4/test_addendum_pooled.json",
+    "4": "section 8 doc text of checkpoint_4_report.md approved; the owner applies it; docs/ is not edited",
+    "5": "h2: trace on development data only, one hour, descriptive, no method change, report the finding. DONE: results/final/phase4/h2_trace_dev.json. lambda_true oddity: report only (no tracing)",
+    "next": "Phase 5 in a new session"
+  },
+  "standing_instructions_from_owner_2026_12_02": {
+    "full_suite_exception": "commits that change only report or progress files under results/final/ need no suite run; say so in the commit message. Every other commit: full suite first, machine idle",
+    "report_lead_sentence": "see owner_decisions_checkpoint_4 item 1 (both results in one sentence)"
   }
 }

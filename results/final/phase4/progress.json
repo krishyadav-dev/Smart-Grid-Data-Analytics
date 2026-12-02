@@ -26,7 +26,7 @@
       "daily": 4758
     }
   },
-  "next": "Checkpoint 4: owner decisions (report \u00a79)",
+  "next": "Phase 5 in a new session",
   "injection_3": {
     "status": "drawn and sealed 2026-12-02T00:44:30, before any 4b development; labels not read",
     "record": "results/layer3_v2/ntl_inj3/sealed.json",
@@ -38,7 +38,7 @@
     "commit": "see git log 'Phase 4b: injection 3 drawn and sealed'; full suite 701 passed, 1119.7 s"
   },
   "phase_4b": {
-    "status": "Checkpoint 4: injection 3 opened once; report written; stopped for the owner",
+    "status": "Checkpoint 4 approved 2026-12-02; addendum and h2 trace done; stopped; Phase 5 in a new session",
     "design": "results/final/phase4/phase4b_design.md",
     "source_groups": {
       "file": "results/layer3_v2/ntl/source_groups_v2.parquet (git-ignored, regenerable)",
@@ -184,7 +184,26 @@
       "source": "results/final/phase4/test_results.json"
     },
     "report": "results/final/checkpoint_4_report.md",
-    "deviation_pooled_intervals": "pooled AP and pooled recall at precision 0.5 have point values only (as in development); intervals would need a second read of injection 3's labels: owner decision (report \u00a79 item 3)"
+    "deviation_pooled_intervals": "pooled AP and pooled recall at precision 0.5 have point values only (as in development); intervals would need a second read of injection 3's labels: owner decision (report \u00a79 item 3)",
+    "inj3_addendum_pooled": {
+      "opened_at": "2026-12-02T11:51:26",
+      "head_commit": "297f3b6",
+      "reason": "owner decision 3 at Checkpoint 4 (2026-12-02): intervals for the pooled AP and recall at precision 0.5, descriptive, no other change",
+      "method_scores_sha256": "13e2a4003cfe5a43f0126dfa0609a8d01c92a6b4cf7967114cb1100107e244f9",
+      "baseline_sha256": "eba8f1f934ff95a945f6a6cdbbce0081704fb15c8152c432cc4aded5f3993ad3",
+      "results": "results\\final\\phase4\\test_addendum_pooled.json",
+      "code_commit": "297f3b6 (full suite 721 passed before it touched injection 3)",
+      "results_sha256": "71a7f696995a5be1f41c23798397e0082b59cc997af744eff369366997766d3f",
+      "label": "added after results, descriptive (owner decision 3 at Checkpoint 4)"
+    },
+    "h2_trace": {
+      "date": "2026-12-02",
+      "decision": "owner decision 5 at Checkpoint 4: development data only, one hour, descriptive, no method change",
+      "script": "scripts/diag_h2_dev.py",
+      "results": "results/final/phase4/h2_trace_dev.json",
+      "results_sha256": "872003fc1bf646bf2ef1d5c2275e0a6ea49295b4bf95765805e333252bcc4983",
+      "injection_3_used": false
+    }
   },
   "owner_decisions_4b_2026_12_02": {
     "date": "2026-12-02",
