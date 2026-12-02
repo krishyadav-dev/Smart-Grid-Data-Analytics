@@ -46,6 +46,11 @@ def build(args) -> tuple[C.ConsumerFleet, C.EventSet]:
         fe = pd.read_parquet(args.faults)
         outages = [o for o in C.outages_from_faults(fe, args.outage_duration)
                    if fleet.t0 <= o.t_start < fleet.t0 + pd.Timedelta(days=fleet.n_days)]
+    if getattr(args, "outages_file", None):
+        import json
+        outages += [C.Outage(pd.Timestamp(o["t_start"]), float(o["duration_s"]), None, o.get("label", ""),
+                             tuple(int(m) for m in o["meters"]))
+                    for o in json.loads(Path(args.outages_file).read_text(encoding="utf-8"))]
     return fleet, C.build_events(fleet, outages, ev, link)
 
 
@@ -60,6 +65,9 @@ def main(argv=None) -> None:
     ap.add_argument("--start-delay", type=float, default=0.0)
     ap.add_argument("--faults", default=str(FAULTS))
     ap.add_argument("--outage-duration", type=float, default=None, help="s; one feeder-head outage per cleared fault")
+    ap.add_argument("--outages-file", default=None,
+                    help="JSON list of outages (Phase 5 demo): {t_start, duration_s, label, meters: [fleet rows]}; "
+                         "added to the feeder-head outages")
     for name, typ in (("pf-detect", float), ("fb-delay", float), ("v-persist", float), ("over-pct", float),
                       ("low-pct", float), ("link-delay", float), ("loss", float), ("attempts", int)):
         ap.add_argument(f"--{name}", type=typ, default=None)

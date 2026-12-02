@@ -6,10 +6,12 @@ from datetime import datetime
 from typing import Any, Optional
 
 from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from ..schema import utc_now
 from .service import ListenerService
+from .stream import KINDS, sse_frames
 
 router = APIRouter()
 
@@ -131,3 +133,31 @@ def history(meter_id: str, request: Request,
 @router.get("/api/v1/stats", response_model=StatsResponse)
 def stats(request: Request) -> StatsResponse:
     return StatsResponse.model_validate(_svc(request).stats())
+
+
+@router.get("/api/v1/stream")
+async def stream(request: Request, kinds: Optional[str] = Query(
+        None, description="Comma-separated document kinds (default: all): " + ", ".join(KINDS)),
+        max_events: Optional[int] = Query(None, ge=1, description="Close the stream after this many events")):
+    """Server-sent events: every validated document the hub publishes (read-only; bursts and AMI bulk batches are
+    sent as summaries).  Added in Phase 5 for the dashboard stub (owner decision D7)."""
+    want = None
+    if kinds:
+        want = {k.strip() for k in kinds.split(",") if k.strip()}
+        bad = want - set(KINDS)
+        if bad:
+            raise HTTPException(status_code=422, detail=f"unknown kinds {sorted(bad)}; valid: {list(KINDS)}")
+    svc = _svc(request)
+    sub = svc.hub.subscribe(maxsize=svc.s.hub_queue_size, name="sse")
+
+    async def body():
+        try:
+            async for chunk in sse_frames(sub, want, max_events):
+                yield chunk
+                if await request.is_disconnected():
+                    break
+        finally:
+            sub.close()
+
+    return StreamingResponse(body(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
