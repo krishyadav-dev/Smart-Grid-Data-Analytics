@@ -192,6 +192,26 @@ def test_group_folds_are_whole_groups_of_14(runner):
     assert np.array_equal(g, g2)                                          # named stream: reproducible
 
 
+def test_pooled_boot_point_resamples_and_stacking(runner):
+    from sklearn.metrics import average_precision_score
+    rng = np.random.default_rng(11)
+    hs = {}
+    for k, n in (("h1", 150), ("h2", 120)):
+        y = (rng.random(n) < 0.15).astype(float)
+        hs[k] = (y, np.round(rng.random(n) + 0.5 * y, 3), np.arange(n) + (0 if k == "h1" else 150))
+    ones = np.ones((3, 270))
+    r = runner.pooled_boot(hs, ones, folds=("h1", "h2"))
+    y = np.concatenate([hs["h1"][0], hs["h2"][0]])
+    s = np.concatenate([hs["h1"][1], hs["h2"][1]])
+    assert r["point"]["average_precision"] == pytest.approx(average_precision_score(y, s))
+    assert r["_boot"]["average_precision"] == pytest.approx([r["point"]["average_precision"]] * 3)
+    assert r["_boot"]["recall_at_precision_0.5"] == pytest.approx([r["point"]["recall_at_precision_0.5"]] * 3)
+    cnt = rng.integers(0, 3, (4, 270)).astype(float)
+    rb = runner.pooled_boot(hs, cnt, folds=("h1", "h2"))
+    for i in range(4):                                                   # the weights follow the folds' positions
+        assert rb["_boot"]["average_precision"][i] == pytest.approx(average_precision_score(y, s, sample_weight=cnt[i]))
+
+
 def test_c0_day_flag_rate_b_counts_honest_online_days_over_six_folds(runner):
     from types import SimpleNamespace
     ids = ["a", "b", "c"]

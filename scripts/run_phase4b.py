@@ -19,6 +19,9 @@ Subcommands (PowerShell: ``venv\\Scripts\\python scripts\\run_phase4b.py <comman
 - ``inj3-method``: engine.  The frozen method on injection 3 at lambda_true 0 / 2 / 4 %
   -> ``results/layer3_v2/ntl_inj3/method_scores.npz``.
 - ``inj3-open``: evaluator, once.  Opens injection 3's labels and writes ``results/final/phase4/test_results.json``.
+- ``rehearse-addendum`` / ``inj3-addendum``: evaluator.  Descriptive addendum added after the results (owner decision 3
+  at Checkpoint 4): cluster-bootstrap intervals for the pooled AP and pooled recall at precision 0.5.  The second
+  command reads injection 3's labels once more, by owner decision; its code is committed first.
 """
 
 from __future__ import annotations
@@ -737,6 +740,111 @@ def blind_test_report(store: dict, c0_path: Path, labels: pd.DataFrame, frozen: 
     return res
 
 
+# --------------------------------------------------------------------------
+# Descriptive addendum, added after the results (owner decision 3 at Checkpoint 4, 2026-12-02): cluster-bootstrap
+# intervals for the pooled AP and the pooled recall at precision 0.5, which the blind-test report gave as points.
+# Nothing else changes: the same scores, the same resamples (stream phase4.inj3.boot), the same pooling.
+# --------------------------------------------------------------------------
+
+def pooled_boot(hs: dict, counts: np.ndarray, folds=FOLDS) -> dict:
+    """Pooled AP and pooled recall at precision 0.5 over the folds' stacked rows: the point value and the value on
+    every resample (``counts`` is (B, n households); each fold's rows are ``hs[k] = (y, s, positions)``)."""
+    y = np.concatenate([hs[k][0] for k in folds])
+    s = np.concatenate([hs[k][1] for k in folds])
+    w = np.hstack([counts[:, hs[k][2]] for k in folds])
+    ap, r05 = V.weighted_pr(y, s, np.ones(len(y)))
+    bap, br05 = V.weighted_pr(y, s, w)
+    return {"point": {"average_precision": float(ap[0]), "recall_at_precision_0.5": float(r05[0])},
+            "_boot": {"average_precision": bap, "recall_at_precision_0.5": br05}}
+
+
+def _fold_rows(sc: Scores, tg: Targets, name: str, folds=FOLDS) -> dict:
+    hs = {}
+    for k in folds:
+        s = sc.household(name, k)
+        keep = sc.keep(k, tg.y[k])
+        hs[k] = (tg.y[k][keep], s[keep], np.flatnonzero(keep))
+    return hs
+
+
+def blind_addendum(store: dict, c0_path: Path, labels: pd.DataFrame, frozen: dict, stream: str) -> dict:
+    sc = Scores(store, c0_path, 0)
+    if sorted(labels.index) != sorted(sc.ids):
+        raise SystemExit("STOP: the labels and the scored households differ")
+    tg = Targets(labels, sc.ids)
+    counts, _ = cluster_counts(sc.ids, N_BOOT, stream)
+    name = frozen["configuration"]
+    m = pooled_boot(_fold_rows(sc, tg, name), counts)
+    b = pooled_boot(_fold_rows(sc, tg, "C0"), counts)
+    out = {"label": "added after results, descriptive (owner decision 3 at Checkpoint 4, 2026-12-02)",
+           "configuration": name,
+           "interval": f"cluster bootstrap over the 56 source groups, {N_BOOT} resamples, stream {stream} (the "
+                       "resamples of the main results), percentile 2.5-97.5; method and baseline on the same resample",
+           "note": "the main results' pooled values were points only; the points below must equal them",
+           "pooled": {}}
+    for key in ("average_precision", "recall_at_precision_0.5"):
+        out["pooled"][key] = {
+            "method": {"point": m["point"][key], "ci95": V.percentile_ci(m["_boot"][key])},
+            "baseline": {"point": b["point"][key], "ci95": V.percentile_ci(b["_boot"][key])},
+            "method_minus_baseline": {"point": m["point"][key] - b["point"][key],
+                                      "ci95": V.percentile_ci(m["_boot"][key] - b["_boot"][key])}}
+    return out
+
+
+def _check_points(add: dict, reported: dict) -> None:
+    """The addendum's point values must equal the pooled values already reported (a mismatch is a stop)."""
+    for key in ("average_precision", "recall_at_precision_0.5"):
+        for who, ref in (("method", reported["method"]), ("baseline", reported["baseline"])):
+            if abs(add["pooled"][key][who]["point"] - ref["pooled"][key]) > 1e-12:
+                raise SystemExit(f"STOP: pooled {key} of the {who} differs from the reported value")
+
+
+ADDENDUM = PHASE4 / "test_addendum_pooled.json"
+INJ3_ADDENDUM_OPENED = INJ3 / "labels_addendum.json"
+
+
+def cmd_inj3_addendum(args) -> int:
+    """Injection 3's labels, a second read by owner decision: the pooled intervals only.  Once, after the code is
+    committed; the opening is recorded before the labels are read."""
+    frozen = _frozen_committed()
+    if not INJ3_OPENED.exists():
+        raise SystemExit("the main opening (inj3-open) has not happened")
+    if INJ3_ADDENDUM_OPENED.exists() or ADDENDUM.exists():
+        raise SystemExit("the addendum was already computed (once)")
+    reported = _load(TEST_RESULTS)
+    rec = {"opened_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "head_commit": _git("rev-parse", "--short", "HEAD"),
+           "reason": "owner decision 3 at Checkpoint 4 (2026-12-02): intervals for the pooled AP and recall at "
+                     "precision 0.5, descriptive, no other change",
+           "method_scores_sha256": sha256(INJ3_METHOD), "baseline_sha256": sha256(INJ3_BASELINE)}
+    INJ3_ADDENDUM_OPENED.write_text(json.dumps(rec, indent=2), encoding="utf-8")
+    add = blind_addendum(dict(np.load(INJ3_METHOD)), INJ3_BASELINE, V.load_inj3_household_labels(), frozen,
+                         STREAMS["test_boot"])
+    _check_points(add, {"method": reported["main_table_by_lambda_true_pct"]["0"]["method"],
+                        "baseline": reported["baseline"]})
+    add["opened"] = rec
+    ADDENDUM.write_text(json.dumps(add, indent=2, default=float), encoding="utf-8")
+    _progress("inj3_addendum_pooled", {**rec, "results": str(ADDENDUM.relative_to(ROOT))})
+    print(json.dumps(add["pooled"], indent=2, default=float))
+    return 0
+
+
+def cmd_rehearse_addendum(args) -> int:
+    """The addendum's code run end to end on the development draw (its scores, its C0, its labels) before it
+    touches injection 3; checks that its points equal the rehearsal's reported pooled values.  Not a result."""
+    dev = _load(DEV_RESULTS)
+    name = dev["selected"]["configuration"]
+    frozen = {"configuration": name, "components": components(name), "uses_dt_balance": needs_balance(name)}
+    add = blind_addendum(dict(np.load(DEV_SCORES)), NTL / "jokar_test.npz", V.load_household_labels(DEV_LABELS), frozen,
+                         "phase4.rehearsal")
+    reh = _load(DEV / "rehearsal.json")
+    _check_points(add, {"method": reh["main_table_by_lambda_true_pct"]["0"]["method"], "baseline": reh["baseline"]})
+    out = DEV / "rehearsal_addendum.json"
+    out.write_text(json.dumps(add, indent=2, default=float), encoding="utf-8")
+    print(json.dumps(add["pooled"], indent=2, default=float))
+    print(f"rehearsal written to {out.relative_to(ROOT)}; development data, not a result")
+    return 0
+
+
 def cmd_rehearse(args) -> int:
     """Before the freeze: the test report's code run end to end on the development draw (its scores, its C0, its
     labels), with the selected configuration, so the one-time test step has run once before.  Not a result."""
@@ -757,7 +865,8 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name, fn in (("dev-scores", cmd_dev_scores), ("select", cmd_select), ("rehearse", cmd_rehearse), ("freeze", cmd_freeze),
                      ("inj3-baseline", cmd_inj3_baseline), ("inj3-method", cmd_inj3_method),
-                     ("inj3-open", cmd_inj3_open)):
+                     ("inj3-open", cmd_inj3_open), ("inj3-addendum", cmd_inj3_addendum),
+                     ("rehearse-addendum", cmd_rehearse_addendum)):
         sub.add_parser(name).set_defaults(fn=fn)
     args = ap.parse_args(argv)
     return args.fn(args)

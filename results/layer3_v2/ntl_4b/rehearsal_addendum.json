@@ -1,0 +1,54 @@
+{
+  "label": "added after results, descriptive (owner decision 3 at Checkpoint 4, 2026-12-02)",
+  "configuration": "C1__t__whole",
+  "interval": "cluster bootstrap over the 56 source groups, 2000 resamples, stream phase4.rehearsal (the resamples of the main results), percentile 2.5-97.5; method and baseline on the same resample",
+  "note": "the main results' pooled values were points only; the points below must equal them",
+  "pooled": {
+    "average_precision": {
+      "method": {
+        "point": 0.461616849388848,
+        "ci95": [
+          0.35984022046608133,
+          0.7099120137204353
+        ]
+      },
+      "baseline": {
+        "point": 0.1958143187882538,
+        "ci95": [
+          0.13613604624325834,
+          0.2901029427370921
+        ]
+      },
+      "method_minus_baseline": {
+        "point": 0.2658025306005942,
+        "ci95": [
+          0.16985189167447232,
+          0.4886853608050081
+        ]
+      }
+    },
+    "recall_at_precision_0.5": {
+      "method": {
+        "point": 0.37900874635568516,
+        "ci95": [
+          0.2877440539581115,
+          0.7013439360998204
+        ]
+      },
+      "baseline": {
+        "point": 0.13994169096209913,
+        "ci95": [
+          0.09141237005927383,
+          0.24214080628149537
+        ]
+      },
+      "method_minus_baseline": {
+        "point": 0.23906705539358603,
+        "ci95": [
+          0.13608105449537675,
+          0.5380390032502708
+        ]
+      }
+    }
+  }
+}
