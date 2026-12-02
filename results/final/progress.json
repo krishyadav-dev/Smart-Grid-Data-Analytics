@@ -30,7 +30,7 @@
     "obis_event_push": "use 0.4.25.9.0.255 (IS 15959 Part 2, Amendment No. 1, April 2017, PDF p. 24, replacing 0.0.25.9.5.255 of Cl. 6.1.5); cite the amendment",
     "readme": "README.md stays unstaged and is never committed"
   },
-  "next": "Phase 4b: owner approval of the design, then development, freeze, blind test on injection 3, Checkpoint 4",
+  "next": "Phase 6 in a new session",
   "phase_1": {
     "status": "complete; Checkpoint 1 APPROVED by the owner 2026-11-30; F4 interval addenda done 2026-12-01",
     "commits": {
@@ -150,19 +150,32 @@
     "report_lead_sentence": "see owner_decisions_checkpoint_4 item 1 (both results in one sentence)"
   },
   "phase_5": {
-    "status": "complete; stopped at Checkpoint 5 (stub), awaiting owner approval",
+    "status": "complete; Checkpoint 5 (stub) APPROVED by the owner 2026-12-02 with three fixes, which are done",
     "report": "results/final/checkpoint_5_stub_report.md",
     "code_commit": "8981c60",
-    "tests": "835 passed (second full run; first run had 5 errors from a regression in run_ami_field.build, fixed before the commit)",
+    "tests": "845 passed (full suite before d3373e9); 835 before the fixes",
     "interface": "src/dashboard_stub/INTERFACE.md",
     "demo_command": "venv\\Scripts\\python scripts\\run_demo.py",
-    "screenshots": "results/final/phase5/ (headless Edge; Playwright not installed)",
+    "screenshots": "results/final/phase5/ (re-taken after the fixes with scripts/screenshot_stub.py over a DevTools client; Playwright not installed)",
     "findings": [
       "one-phase LV outage came with one false extra operation (GIS error), shown with the operation-precision caveat",
       "fault alarm latency 0.15-14.7 s in one non-idle demo run; Phase 6 measures",
       "live runner: no log-confirmed re-location, no DT-meter Last Gasp",
       "theft lists computed offline from the v2 development draw archive"
     ],
-    "next": "Phase 6 after owner approval of Checkpoint 5 (stub)"
+    "next": "Phase 6 (end-to-end week and final report) in a new session",
+    "fix_commit": "d3373e9"
+  },
+  "owner_decisions_checkpoint_5_stub": {
+    "date": "2026-12-02",
+    "label": "owner decisions at Checkpoint 5 (stub): approved with three fixes",
+    "1_readings_table": "show all 14 meters (m10-m23); the table showed m10-m21 only. DONE: the cause was a 330 px scroll box; a page test reads the rendered page",
+    "2_stream": "confirm the page receives live updates through GET /api/v1/stream (not only polling) and that the indicator reflects the connection; fix with a test. DONE: before the fix the stream was opened but only counted, updates came from polling, and the screenshot's '-' came from ?nostream in the URL; the page is now stream-driven with a connection pill",
+    "3_caveats": "the 0.933 note appears only on LV-protection alerts (circuit / incomer / phase); feeder-wide alerts quote the feeder class result (recognised 100/100 on the Phase 3 test half) and state that the fault engine handles the fault. DONE; DT alerts quote the DT class result (50/50), my addition, flagged in the report",
+    "screenshots": "the three screenshots re-taken after the fixes (plus a mid-replay header showing the stream live)",
+    "full_suite": "845 passed before the code commit d3373e9",
+    "live_log_confirmed_relocation": "not needed; stated as a limitation of the live path (INTERFACE.md section 7); the batch Phase 3 results stand",
+    "phase_6": "go, in a new session",
+    "record": "decisions recorded here and in results/final/checkpoint_5_stub_report.md appendix; then stop"
   }
 }

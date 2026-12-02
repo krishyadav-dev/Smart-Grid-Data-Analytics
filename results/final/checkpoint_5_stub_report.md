@@ -25,7 +25,7 @@ Findings you should know (said plainly):
    correctly as a partial circuit operation (9 of its dark meters). The engine also named `dt_675_1/P2/S1/C2` (partial, 1 dark meter),
    because the GIS puts one dark meter on the wrong circuit of the same DT (swept GIS error, nominal 5 %). This is the false-operation
    behaviour behind "1,137 predicted operations, 128 false at nominal" (Checkpoint 3, decision 4), seen live. The page shows
-   that sentence on every LV alert.
+   that sentence on circuit and incomer alerts (after Checkpoint 5 fix 3; feeder and DT alerts carry their own class result).
 2. **Fault alarm latency in this run was 0.15 s to 14.7 s** (alarm minus burst poll: 5.5, 14.7, 12.1, 0.15 s; the three slow ones
    coincide with the 5,824-meter Last Gasp storm of the feeder-wide outage). One run, not on an idle host (I took screenshots
    while it ran). It is not a measured latency; Phase 6 measures every hop with the host otherwise idle.
@@ -66,7 +66,7 @@ build step, no external assets), `claims.json` (tested figures with sources), `I
 |---|---|
 | Stub never reads labels, truth, the blind-test draw | `app.Files` whitelist (`config`: meters, zones, GIS; `feed`: 5 files; `live`: 2 files), `tests/dashboard_stub/test_guard.py` (no leakage-list name, no truth/labels file, no forbidden path, no engine or Layer 1 import, every label file refused, feed files carry no label key) |
 | Stub package in the leakage guard | the same tests; the three new engine-side modules are scanned by the existing `tests/analytics/test_leakage.py` |
-| Operation precision beside 0.933 | `claims.json` and every LV alert's `caveat`; `test_app.py::test_claims_are_served_with_both_numbers_for_the_lv_engine` |
+| Operation precision beside 0.933 | `claims.json` and the `caveat` of every circuit / incomer alert (feeder and DT alerts carry their own class result, fix 3); `test_app.py::test_claims_are_served_with_both_numbers_for_the_lv_engine` |
 | Result of record for theft (decision 1, Checkpoint 4) | the C1 claim block says: ranking improved, no gain at the 1 % list (0.299 against 0.302), 105 against 210 distinct thieves, the balance-based candidates lost, h5/h6 go to Stage 5; no combined score |
 | No phase from voltage | no stub or live-runner code reads a voltage for a consumer; the LV alert names "one phase" only |
 | No Layer 2 behaviour change | existing ingestion tests pass unchanged (suite below); the stream endpoint only reads the hub |
@@ -99,7 +99,7 @@ tune-half incidents as approved). That file is an engine setting, not read by th
 |---|---|---|
 | 1 | The fault alert id is the first alarm's onset, so an alert and the batch event match through their meter set, not through an equal onset | before results |
 | 2 | The alert carries a one-sentence `caveat` for LV alerts; the figures live in `claims.json` | before results |
-| 3 | Screenshots from headless Edge instead of Playwright (not installed) | before results |
+| 3 | Screenshots from headless Edge instead of Playwright (not installed); after Checkpoint 5 they are taken over a small DevTools client (`scripts/cdp_min.py`, `scripts/screenshot_stub.py`) because Edge's own `--screenshot` hangs on a page with an open stream | before results |
 | 4 | Thresholds of the one-line colour scale (0.5, 0.8 of rated current) are a display choice `[our choice]`, labelled "not an alarm" on the page | before results |
 
 ## 7. What I need from you
@@ -107,3 +107,50 @@ tune-half incidents as approved). That file is an engine setting, not read by th
 1. Approval of the stub, or changes to the page.
 2. Whether the live runner should also run the log-confirmed re-location in Phase 6 (the demo day is too short to include the next-day log read; a two-day replay would).
 3. Phase 6 plan as in `p0_plan.md`: one week of 2024 at 900x with every process real; I will measure latency per hop with the host idle, which this checkpoint did not.
+
+## Owner decisions at Checkpoint 5 (stub), 2026-12-02
+
+Checkpoint 5 (stub) was **approved with three fixes**. The decisions are also in `results/final/progress.json`
+(`owner_decisions_checkpoint_5_stub`). Fixes commit: `d3373e9` (full suite 845 passed before it).
+
+| # | Decision | Status |
+|---|---|---|
+| 1 | The live-readings table shows all 14 meters (m10-m23); it showed m10-m21 only. A test is required. | Done |
+| 2 | Confirm the page gets live updates through `GET /api/v1/stream` (not only polling) and that the indicator reflects the connection; fix if not, with a test. | Done (it did not; fixed) |
+| 3 | The "tested primary accuracy (0.933)" note appears only on LV-protection alerts (circuit / incomer / phase). Feeder-wide alerts quote the feeder class result (recognised 100/100 on the Phase 3 test half) and say the fault engine handles the fault. | Done |
+| - | Re-take the three screenshots after the fixes; full suite before the code commit. | Done |
+| - | Live log-confirmed re-location: **not needed.** State it as a limitation of the live path; the batch Phase 3 results stand. | Done (`INTERFACE.md` section 7) |
+| - | **Phase 6: go, in a new session.** | Next |
+
+### What I found for each fix (said plainly)
+
+1. **Readings table.** The endpoint always returned the 14 physical meters. The table sat in a scroll box with a 330 px height cap, which hid the last
+   two rows (m22, m23); my first screenshot showed the clipped box and I did not catch it. The box has no height cap now. The page publishes
+   `data-readings-rows` and `data-readings-clipped` on `<body>`, and `tests/dashboard_stub/test_page.py` loads the page in headless Edge and requires
+   14 rows `m10` to `m23`, none clipped. I checked that the test fails with the old scroll box (`readingsClipped` = `true`).
+2. **Stream.** Before the fix the answer was **no**: the page opened the stream but only counted events in a pill, every refresh came from polling,
+   and the "stream: -" in `stub_full.png` came from `?nostream` in the URL I used for the screenshots, so the pill did not show the connection at all.
+   Now `telemetry` events trigger a debounced refresh of the readings and `event` / `ami_event` of the alerts and consumer summary; polling is a
+   10 s safety net while connected and runs every 2-3 s when not; the header pill reads `connecting`, `live · N events`, `down, polling` or
+   `disabled (?nostream)`. Evidence: `stub_stream_live_header.png`, taken mid-replay, reads `stream: live · 161 events` after 6 s; the test
+   `test_stream_events_drive_the_refreshes_not_only_polling` needs at least 6 table refreshes in 4 s (polling alone would give about 2), and further tests
+   cover the connected, disabled and down states. Testing found a second defect, also fixed: with the listener unreachable the stub answered 200 and then sent
+   an error event, so the pill flapped. The stub now answers **502 before any byte**, and the page retries every 3 s and keeps saying "down" until the
+   connection opens (`INTERFACE.md` section 2.1).
+3. **Caveats.** `live_alerts.py` now has one caveat per outage class. Circuit and incomer alerts carry the 0.933 with the operation precision (1,137
+   predicted, 128 false at nominal). Feeder-wide alerts say: recognised in 100/100 feeder-wide outages of the Phase 3 test half (Wilson [0.963, 1.000]), not
+   located by this engine, the fault engine handles the fault. **One addition of mine you did not specify:** DT alerts quote the DT class result (50/50,
+   [0.929, 1.000], and that a three-phase operation of the only incomer is also named a DT outage, 0 of 5 told apart, from Checkpoint 3) and contain no
+   circuit-level figure. Say if you want that text changed. `claims.json` has two new entries with checks against the result file, and
+   `test_the_primary_accuracy_note_is_only_on_lv_protection_alerts` requires the 0.933 only on circuit / incomer alerts.
+
+### Other changes in this round
+
+- **Tooling.** Edge's own `--screenshot` and `--dump-dom` never return on a page with an open stream, which is also why my first screenshot attempt after the demo hung.
+  `scripts/cdp_min.py` is a standard-library DevTools client (load, wait in real time, read the page, capture); `scripts/screenshot_stub.py` uses it. Playwright is still not installed.
+- **Tests:** 845 passed (835 before): `test_page.py` (5 tests in headless Edge, skipped when no browser is found), 2 caveat tests, and the stream tests of `test_app.py` extended (502, mid-stream cut).
+- **Screenshots** re-taken after the fixes (`stub_full.png`, `stub_theft_stage5.png`, `stub_narrow.png`) plus `stub_stream_live_header.png`. In the post-replay shots the pill reads
+  `stream: live · 0 events` because the replay has finished and the connection is idle; it is connected, with nothing to deliver.
+- **Limitation, as decided:** the live path does not run the log-confirmed re-location (the daily log read is a day of simulated time away); the batch Phase 3 results stand.
+
+Next: Phase 6 in a new session.
