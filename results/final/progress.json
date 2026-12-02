@@ -129,9 +129,11 @@
     "next": "Phase 4 in a new session"
   },
   "phase_4": {
-    "status": "4a complete (6f90766); injection 3 sealed (d1d962f); 4b design approved with changes 2026-12-02; 4b in progress",
+    "status": "4a complete (6f90766); 4b method frozen (56edd6f); injection 3 opened once at bf478ba; Checkpoint 4 report written; stopped for the owner",
     "progress": "results/final/phase4/progress.json",
     "design": "results/final/phase4/phase4b_design.md",
-    "owner_decisions_4b": "results/final/phase4/progress.json owner_decisions_4b_2026_12_02"
+    "owner_decisions_4b": "results/final/phase4/progress.json owner_decisions_4b_2026_12_02",
+    "report": "results/final/checkpoint_4_report.md",
+    "test_results": "results/final/phase4/test_results.json"
   }
 }
