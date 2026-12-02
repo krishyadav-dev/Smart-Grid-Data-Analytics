@@ -148,5 +148,21 @@
   "standing_instructions_from_owner_2026_12_02": {
     "full_suite_exception": "commits that change only report or progress files under results/final/ need no suite run; say so in the commit message. Every other commit: full suite first, machine idle",
     "report_lead_sentence": "see owner_decisions_checkpoint_4 item 1 (both results in one sentence)"
+  },
+  "phase_5": {
+    "status": "complete; stopped at Checkpoint 5 (stub), awaiting owner approval",
+    "report": "results/final/checkpoint_5_stub_report.md",
+    "code_commit": "8981c60",
+    "tests": "835 passed (second full run; first run had 5 errors from a regression in run_ami_field.build, fixed before the commit)",
+    "interface": "src/dashboard_stub/INTERFACE.md",
+    "demo_command": "venv\\Scripts\\python scripts\run_demo.py",
+    "screenshots": "results/final/phase5/ (headless Edge; Playwright not installed)",
+    "findings": [
+      "one-phase LV outage came with one false extra operation (GIS error), shown with the operation-precision caveat",
+      "fault alarm latency 0.15-14.7 s in one non-idle demo run; Phase 6 measures",
+      "live runner: no log-confirmed re-location, no DT-meter Last Gasp",
+      "theft lists computed offline from the v2 development draw archive"
+    ],
+    "next": "Phase 6 after owner approval of Checkpoint 5 (stub)"
   }
 }
