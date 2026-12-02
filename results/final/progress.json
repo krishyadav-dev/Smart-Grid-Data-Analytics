@@ -155,7 +155,7 @@
     "code_commit": "8981c60",
     "tests": "835 passed (second full run; first run had 5 errors from a regression in run_ami_field.build, fixed before the commit)",
     "interface": "src/dashboard_stub/INTERFACE.md",
-    "demo_command": "venv\\Scripts\\python scripts\run_demo.py",
+    "demo_command": "venv\\Scripts\\python scripts\\run_demo.py",
     "screenshots": "results/final/phase5/ (headless Edge; Playwright not installed)",
     "findings": [
       "one-phase LV outage came with one false extra operation (GIS error), shown with the operation-precision caveat",
