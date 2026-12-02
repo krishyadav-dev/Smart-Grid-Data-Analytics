@@ -1,0 +1,196 @@
+{
+  "months": {
+    "2024-01": {
+      "blocks_missing": 0,
+      "blocks_duplicated": 0,
+      "days_missing": 0,
+      "days_duplicated": 0,
+      "documents": {
+        "profile": 9672,
+        "daily": 403,
+        "other": 0
+      },
+      "complete": true,
+      "days": 31,
+      "sha256_ami": "0a35c4055ddd6778c16fb5ef42a0e2c7fce3e3fccf521c15be71c17fe677306d",
+      "elapsed_s": 121.8
+    },
+    "2024-02": {
+      "blocks_missing": 0,
+      "blocks_duplicated": 0,
+      "days_missing": 0,
+      "days_duplicated": 0,
+      "documents": {
+        "profile": 9048,
+        "daily": 377,
+        "other": 0
+      },
+      "complete": true,
+      "days": 29,
+      "sha256_ami": "3b195f56d4438ec13e6fd68cdcf8fd5d7f4013e4900e7eaa5637a0b5d09d1cfb",
+      "elapsed_s": 112.8
+    },
+    "2024-03": {
+      "blocks_missing": 0,
+      "blocks_duplicated": 0,
+      "days_missing": 0,
+      "days_duplicated": 0,
+      "documents": {
+        "profile": 9672,
+        "daily": 403,
+        "other": 0
+      },
+      "complete": true,
+      "days": 31,
+      "sha256_ami": "76f9c0c4dd7d2a0ccd99f73b1666dabb7c08e28d377e95714e399e59fa8d50eb",
+      "elapsed_s": 120.3
+    },
+    "2024-04": {
+      "blocks_missing": 0,
+      "blocks_duplicated": 0,
+      "days_missing": 0,
+      "days_duplicated": 0,
+      "documents": {
+        "profile": 9360,
+        "daily": 390,
+        "other": 0
+      },
+      "complete": true,
+      "days": 30,
+      "sha256_ami": "2b36d4eb5c17e5c1d85dc5367a7fa76b6209d53b087d335c9c756d32eff1cb05",
+      "elapsed_s": 116.7
+    },
+    "2024-05": {
+      "blocks_missing": 0,
+      "blocks_duplicated": 0,
+      "days_missing": 0,
+      "days_duplicated": 0,
+      "documents": {
+        "profile": 9672,
+        "daily": 403,
+        "other": 0
+      },
+      "complete": true,
+      "days": 31,
+      "sha256_ami": "213e00106d227daf45fbf60d58ec2b357f82d5914190ebe0ddf7cd52b09d535b",
+      "elapsed_s": 122.3
+    },
+    "2024-06": {
+      "blocks_missing": 0,
+      "blocks_duplicated": 0,
+      "days_missing": 0,
+      "days_duplicated": 0,
+      "documents": {
+        "profile": 9360,
+        "daily": 390,
+        "other": 0
+      },
+      "complete": true,
+      "days": 30,
+      "sha256_ami": "639f1041d16a815750d33701f5436f07a2a8157befc25cf4c45d291344e0aed1",
+      "elapsed_s": 116.6
+    },
+    "2024-07": {
+      "blocks_missing": 0,
+      "blocks_duplicated": 0,
+      "days_missing": 0,
+      "days_duplicated": 0,
+      "documents": {
+        "profile": 9672,
+        "daily": 403,
+        "other": 0
+      },
+      "complete": true,
+      "days": 31,
+      "sha256_ami": "1c9b915670778c4bcd59863906b8ef038119cf5ed18c2b24567693e6280985b1",
+      "elapsed_s": 121.4
+    },
+    "2024-08": {
+      "blocks_missing": 0,
+      "blocks_duplicated": 0,
+      "days_missing": 0,
+      "days_duplicated": 0,
+      "documents": {
+        "profile": 9672,
+        "daily": 403,
+        "other": 0
+      },
+      "complete": true,
+      "days": 31,
+      "sha256_ami": "157dd80b6d167f0acc3c127e886bd9f10540b6fbe65305d87f49b880db54d806",
+      "elapsed_s": 120.6
+    },
+    "2024-09": {
+      "blocks_missing": 0,
+      "blocks_duplicated": 0,
+      "days_missing": 0,
+      "days_duplicated": 0,
+      "documents": {
+        "profile": 9360,
+        "daily": 390,
+        "other": 0
+      },
+      "complete": true,
+      "days": 30,
+      "sha256_ami": "664d341fdcc1b2995092aeaf4f14d6205055db2193f41e5bcc68b1cf91417802",
+      "elapsed_s": 117.6
+    },
+    "2024-10": {
+      "blocks_missing": 0,
+      "blocks_duplicated": 0,
+      "days_missing": 0,
+      "days_duplicated": 0,
+      "documents": {
+        "profile": 9672,
+        "daily": 403,
+        "other": 0
+      },
+      "complete": true,
+      "days": 31,
+      "sha256_ami": "f34a596a308a2c7a665a8b7303eb4fc8f5f004b7375bff827152aea7347f756b",
+      "elapsed_s": 120.2
+    },
+    "2024-11": {
+      "blocks_missing": 0,
+      "blocks_duplicated": 0,
+      "days_missing": 0,
+      "days_duplicated": 0,
+      "documents": {
+        "profile": 9360,
+        "daily": 390,
+        "other": 0
+      },
+      "complete": true,
+      "days": 30,
+      "sha256_ami": "a110347f07aa0243439a8f2a80b0bda06976996926b8f40afc25c8d4f3855046",
+      "elapsed_s": 117.9
+    },
+    "2024-12": {
+      "blocks_missing": 0,
+      "blocks_duplicated": 0,
+      "days_missing": 0,
+      "days_duplicated": 0,
+      "documents": {
+        "profile": 9672,
+        "daily": 403,
+        "other": 0
+      },
+      "complete": true,
+      "days": 31,
+      "sha256_ami": "dc984e2b190fce071fb24223720a829609cecccc1ec8d46e8c1b3504afd12c39",
+      "elapsed_s": 126.9
+    }
+  },
+  "source": "Phase 2 in-process path (offline_pipeline.OfflineAmi) on dataset v2, injection 3 (theft re-draw)",
+  "events": "none (no outages, no voltage events, event-log reads off) [our choice]",
+  "profile_read_blocks": 4,
+  "roster": "config/consumer_roster_v2.csv",
+  "cache": "results/year_2024_v2_inj3",
+  "placement_and_dt_frame": "results/year_2024_v2",
+  "household_daily": {
+    "rows": 2131584,
+    "households": 5824,
+    "days": 366,
+    "sha256": "683b48897b9f6e377c87209680a8405d0e60fedbf38a945a9dad45f0ded76432"
+  }
+}

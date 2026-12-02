@@ -369,6 +369,14 @@
           "inspections_per_true_positive": 2.8421052631578947
         }
       }
+    },
+    "honest_day_flag_rate_definition_b": {
+      "definition": "(b) Stage 5: honest households' scored online July-December days flagged, pooled over the six leave-one-attack-out folds",
+      "k": 2229985,
+      "n": 5840004,
+      "p": 0.3818464850366541,
+      "lo": 0.3814525212850451,
+      "hi": 0.3822406042327608
     }
   },
   "method_per_fold_lambda_0": {
@@ -784,5 +792,5 @@
       }
     }
   },
-  "elapsed_s": 26.6
+  "elapsed_s": 20.9
 }

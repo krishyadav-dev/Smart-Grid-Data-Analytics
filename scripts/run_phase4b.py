@@ -644,6 +644,20 @@ def _onset_months(sc: Scores, tg: Targets, labels: pd.DataFrame, name: str) -> d
                      "top_1pct": V.wilson(int((g["rank"] <= 0.01).sum()), int(len(g)))} for m, g in d.groupby("month")}
 
 
+def _c0_day_flag_rate_b(sc: Scores, labels: pd.DataFrame) -> dict:
+    """Pre-registration §4, the baseline's honest-day rate definition (b): Stage 5's flagged-day share, i.e. honest
+    households' scored online July-December days flagged, pooled over the six leave-one-attack-out folds (the same
+    count as scripts/run_layer3_ntl_inj2.py, ``honest_day_flag_rate``), with a Wilson interval."""
+    honest = ~labels.reindex(sc.ids).thief.astype(bool).to_numpy()
+    k = n = 0
+    for f in D.LOO_FOLDS:
+        fl = sc.c0[f]["flag"][honest]
+        k += int((fl == 1).sum())
+        n += int((fl >= 0).sum())
+    return {"definition": "(b) Stage 5: honest households' scored online July-December days flagged, pooled over "
+                          "the six leave-one-attack-out folds", **V.wilson(k, n)}
+
+
 def _fold_ap(sc: Scores, tg: Targets, name: str, k: str) -> float:
     keep = sc.keep(k, tg.y[k])
     return float(V.weighted_pr(tg.y[k][keep], sc.household(name, k)[keep], np.ones(int(keep.sum())))[0][0])
@@ -702,7 +716,8 @@ def blind_test_report(store: dict, c0_path: Path, labels: pd.DataFrame, frozen: 
                                  "only as far as the lambda_true = 2 % and 4 % results hold",
            "main_table_by_lambda_true_pct": table,
            "baseline": {**base["macro"], "pooled": base["pooled"], "ci95": ci_block(base, base["_boot"]),
-                        "per_fold": compact(base)["per_fold"]},
+                        "per_fold": compact(base)["per_fold"],
+                        "honest_day_flag_rate_definition_b": _c0_day_flag_rate_b(sc, labels)},
            "method_per_fold_lambda_0": compact(meth[0])["per_fold"],
            "nested_estimate_development": {k: dev["nested"][k] for k in ("macro_ap", "macro_ap_ci95", "picks")},
            "interval": f"cluster bootstrap over the 56 source groups, {N_BOOT} resamples, stream "

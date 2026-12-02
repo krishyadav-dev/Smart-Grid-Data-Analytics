@@ -38,7 +38,7 @@
     "commit": "see git log 'Phase 4b: injection 3 drawn and sealed'; full suite 701 passed, 1119.7 s"
   },
   "phase_4b": {
-    "status": "method frozen (C1__t__whole) and committed with the pre-registration; full suite 718 passed, 1 skipped (injection 3 archive not built yet), 687.1 s",
+    "status": "baseline and method scored on injection 3; pre-open amendment (definition (b)) to be committed with the full suite before the labels are opened",
     "design": "results/final/phase4/phase4b_design.md",
     "source_groups": {
       "file": "results/layer3_v2/ntl/source_groups_v2.parquet (git-ignored, regenerable)",
@@ -66,7 +66,60 @@
       "dev_c0_macro_ap": 0.254
     },
     "source_groups_commit": "e15f1f2 (full suite 707 passed)",
-    "rehearsal": "test report code run once on development data (results/layer3_v2/ntl_4b/rehearsal.json); not a result"
+    "rehearsal": "test report code run once on development data (results/layer3_v2/ntl_4b/rehearsal.json); not a result",
+    "inj3_hes_archive": {
+      "step": "done",
+      "months_done": [
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12"
+      ],
+      "record": "results\\layer3_v2\\ntl_inj3\\hes_archive\\archive.json",
+      "check": "12/12 AMI files byte-identical to results/year_2024_v2_inj3/ami; daily energies equal (2,131,584 rows); every block and day delivered once; 1,435 s; leakage guards 57 passed"
+    },
+    "freeze_commit": "56edd6f (full suite 718 passed, 1 skipped)",
+    "inj3_baseline": {
+      "file": "results\\layer3_v2\\ntl_inj3\\jokar_test.npz",
+      "sha256": "eba8f1f934ff95a945f6a6cdbbce0081704fb15c8152c432cc4aded5f3993ad3",
+      "params_sha256": "78b1b7371d73185da16f98cb584d0dd885346104e33f66101a76c51e4be80d35",
+      "samples_per_day": 96,
+      "households": 5824,
+      "skipped_fewer_than_min_train_days": 0,
+      "elapsed_s": 8079.7,
+      "ami": "results\\layer3_v2\\ntl_inj3\\hes_archive\\ami",
+      "check": "households 5,824 = the roster, 0 skipped (fewer than the minimum training days), as in Stage 5: consistent, no stop"
+    },
+    "inj3_method": {
+      "file": "results\\layer3_v2\\ntl_inj3\\method_scores.npz",
+      "sha256": "13e2a4003cfe5a43f0126dfa0609a8d01c92a6b4cf7967114cb1100107e244f9",
+      "kinds": [
+        "C1",
+        "C1twin"
+      ],
+      "lambdas_true_pct": [
+        0
+      ],
+      "elapsed_s": 7.6,
+      "check": "the frozen method does not read the DT balance, so lambda_true 0 only (by construction)"
+    },
+    "pre_open_amendment": {
+      "date": "2026-12-02",
+      "what": "scripts/run_phase4b.py blind_test_report gains the baseline's honest-day rate definition (b) (_c0_day_flag_rate_b), an item pre-registration \u00a74 promised but the report code did not compute; on development it had come from Stage 5's stored summary, which injection 3 does not have",
+      "when": "after the method scores and the baseline were computed, before the labels were opened (labels not read)",
+      "not_changed": "the frozen method, its file, src/analytics/ntl_step.py, src/analytics/evaluate.py, the pre-registration, the primary and every other secondary",
+      "regression_proof": "on development data it equals Stage 5's stored honest_day_flag_rate.update exactly (k 2,229,985, n 5,840,004, p 0.38185); the rehearsal re-run differs from the committed one only by the added key (and elapsed_s); unit test test_c0_day_flag_rate_b_counts_honest_online_days_over_six_folds",
+      "committed": true,
+      "suite": "720 passed, 0 failed, 0 skipped (699 s, machine idle)"
+    }
   },
   "owner_decisions_4b_2026_12_02": {
     "date": "2026-12-02",

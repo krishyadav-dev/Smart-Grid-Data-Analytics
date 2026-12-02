@@ -190,3 +190,15 @@ def test_group_folds_are_whole_groups_of_14(runner):
     assert pd.crosstab(src, g).astype(bool).sum(axis=1).eq(1).all()
     g2, _ = runner.group_folds(src)
     assert np.array_equal(g, g2)                                          # named stream: reproducible
+
+
+def test_c0_day_flag_rate_b_counts_honest_online_days_over_six_folds(runner):
+    from types import SimpleNamespace
+    ids = ["a", "b", "c"]
+    flag = np.array([[1, 0, -1, 1], [1, 1, 1, 1], [0, 0, -1, -1]], dtype=np.int8)   # b is the thief
+    sc = SimpleNamespace(ids=ids, c0={f: {"flag": flag} for f in runner.D.LOO_FOLDS})
+    labels = pd.DataFrame({"thief": [False, True, False]}, index=["c", "b", "a"])   # reindexed to sc.ids
+    r = runner._c0_day_flag_rate_b(sc, labels)
+    n_folds = len(runner.D.LOO_FOLDS)
+    assert (r["k"], r["n"]) == (2 * n_folds, 5 * n_folds)                # a: 2 of 3 online; c: 0 of 2
+    assert r["p"] == pytest.approx(0.4) and r["lo"] < 0.4 < r["hi"]
