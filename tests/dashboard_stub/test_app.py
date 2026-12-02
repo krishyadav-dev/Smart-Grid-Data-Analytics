@@ -17,6 +17,12 @@ FEEDER = "ieee13_11kv"
 LOAD = {"m10": "feeder_head_650", "m11": "dt_634_1", "m12": "dt_645_1"}
 
 
+class _Cut(httpx.AsyncByteStream):
+    async def __aiter__(self):
+        yield b": stream open\n\n"
+        raise httpx.ReadError("cut")
+
+
 def run(coro):
     return asyncio.run(coro)
 
@@ -130,7 +136,14 @@ def test_stream_is_passed_through_and_upstream_errors_become_an_event(tmp_path):
         raise httpx.ConnectError("down")
     app2 = A.create_app(A.StubSettings(feed_dir=tmp_path, live_dir=tmp_path),
                         client=httpx.AsyncClient(transport=httpx.MockTransport(boom), base_url="http://x"))
-    assert b"event: stub_error" in run(go(app2)).content
+    r2 = run(go(app2))
+    assert r2.status_code == 502 and "not reachable" in r2.json()["detail"]      # refused before any byte: the page sees a failed connection
+
+    def cut(request):                                                          # the listener goes away mid-stream
+        return httpx.Response(200, stream=_Cut())
+    app3 = A.create_app(A.StubSettings(feed_dir=tmp_path, live_dir=tmp_path),
+                        client=httpx.AsyncClient(transport=httpx.MockTransport(cut), base_url="http://x"))
+    assert b"event: stub_error" in run(go(app3)).content
 
 
 def _alert(aid, stage, kind="fault", **detail):

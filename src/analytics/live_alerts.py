@@ -52,9 +52,19 @@ LV_GROUPS = ROOT / "results" / "final" / "phase3" / "phase_groups.json"
 DTS_FILE = ROOT / "results" / "year_2024_v2" / "dts.parquet"
 IST = "Asia/Kolkata"
 
+# One caveat per outage class (owner decision at Checkpoint 5): the 0.933 primary accuracy belongs to LV-protection
+# operations (circuit, pillar incomer, phase of a circuit) only; the other classes quote their own tested result.
 LV_CAVEAT = ("Located from consumer-meter pushes with the Phase 3 engine. Its tested primary accuracy (0.933) is "
              "quoted with operation precision: 1,137 predicted operations, 128 false at the nominal sweep member; "
              "GIS errors, push loss and meter offline share are swept, not measured.")
+DT_CAVEAT = ("DT outage named from the DT's consumer meters (and its own coverage). Tested class result on given DT "
+             "failures: 50/50 (Wilson [0.929, 1.000]) on the Phase 3 test half. A three-phase pillar-incomer operation "
+             "at a DT with one incomer is also named a DT outage (0 of 5 told apart in that test). This is not a "
+             "circuit-level result.")
+FEEDER_CAVEAT = ("Feeder-wide outage: recognised in 100/100 feeder-wide outages of the Phase 3 test half (Wilson "
+                 "[0.963, 1.000]). This engine does not locate it: the fault engine handles the fault (see the fault "
+                 "alert with type and zone).")
+CAVEAT = {"feeder": FEEDER_CAVEAT, "dt": DT_CAVEAT, "incomer": LV_CAVEAT, "circuit": LV_CAVEAT}
 FAULT_ENGINE = {"name": "fault_engine (IS 17036 rule-based)", "settings": "config/layer3_params_v2.yaml"}
 LV_ENGINE = {"name": "lv_outage (consumer Last Gasp, GIS)", "settings": "config/lv_outage_params_v2.yaml"}
 THERMAL_ENGINE = {"name": "thermal (IS 2026-7 hot-spot)", "settings": "config/layer3_thermal_params_v2.yaml"}
@@ -226,7 +236,7 @@ class LvAlerts:
                 "n_dark_meters": int(len(op.dark)), "coverage": round(float(op.coverage), 4), "dts": dts,
                 "n_last_gasp": inc.n_last_gasp, "t_decision": inc.t_decision.tz_localize(IST).isoformat(),
                 "time_to_locate_s": float(self.p.window_s)},
-            severity="critical" if op.level in ("feeder", "dt") else "warning", engine=LV_ENGINE, caveat=LV_CAVEAT)
+            severity="critical" if op.level in ("feeder", "dt") else "warning", engine=LV_ENGINE, caveat=CAVEAT[op.level])
 
 
 # ---------------------------------------------------------------------------------------------------------------

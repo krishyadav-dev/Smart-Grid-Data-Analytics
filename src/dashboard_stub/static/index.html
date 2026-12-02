@@ -86,7 +86,7 @@ svg .mut { fill: var(--text-2); }
 
   <section class="c5" aria-labelledby="h-live">
     <h2 id="h-live">Live readings <span class="sub">listener REST, 14 physical meters</span></h2>
-    <div class="scroll"><table id="readings"><thead><tr><th>meter</th><th>load point</th><th class="n">V pu (a / b / c)</th><th class="n">I (A) a / b / c</th><th class="n">kW</th><th>t_sim</th></tr></thead><tbody></tbody></table></div>
+    <div id="readings-box" style="overflow-x:auto"><table id="readings"><thead><tr><th>meter</th><th>load point</th><th class="n">V pu (a / b / c)</th><th class="n">I (A) a / b / c</th><th class="n">kW</th><th>t_sim</th></tr></thead><tbody></tbody></table></div>
   </section>
 
   <section class="c6" aria-labelledby="h-alerts">
@@ -204,6 +204,8 @@ async function refreshLive() {
       const tr = el("tr", {}, `<td>${m.meter_id}</td><td>${esc(m.load_id)}</td><td class="n">${m.voltage_pu ? ["a", "b", "c"].map((p) => fmt(m.voltage_pu[p], 3)).join(" / ") : "–"}</td><td class="n">${m.current_a ? ["a", "b", "c"].map((p) => fmt(m.current_a[p], 0)).join(" / ") : "–"}</td><td class="n">${fmt(m.active_power_kw, 0)}</td><td>${esc((m.t_sim || "").replace("T", " ").slice(0, 16))}</td>`);
       tb.append(tr);
     });
+    document.body.dataset.readingsRows = String(tb.querySelectorAll("tr").length);
+    const box = $("#readings-box"); document.body.dataset.readingsClipped = String(box.scrollHeight > box.clientHeight + 1);
     if (!d.meters.length) tb.innerHTML = `<tr><td colspan="6" class="empty">${d.listener === "ok" ? "no data yet" : "listener not reachable"}</td></tr>`;
   } catch (e) { $("#hdr-listener").textContent = "listener: error"; }
   try {
@@ -316,6 +318,34 @@ function renderClaims() {
   claimBlock("thermal", $("#th-claims"));
 }
 
+/* ---- live stream (GET /api/stub/live/stream -> listener GET /api/v1/stream) --------------------------------- */
+let streamState = "connecting", streamN = 0;
+const lastRun = { live: 0, alerts: 0, cons: 0 }, timers = {};
+function setStream(state) {
+  streamState = state; document.body.dataset.stream = state;
+  const pill = $("#hdr-stream");
+  pill.textContent = state === "connected" ? `stream: live · ${streamN} events` : state === "connecting" ? "stream: connecting…" : state === "disabled" ? "stream: disabled (?nostream)" : "stream: down, polling";
+}
+/* while the stream is connected, refreshes are driven by its events and polling is only a 10 s safety net;
+   when it is down, polling runs every 2-3 s */
+function poll(key, fn, every) { const gap = streamState === "connected" ? 10000 : every; if (Date.now() - lastRun[key] >= gap) { lastRun[key] = Date.now(); fn(); } }
+function onStream(key, fn) { if (timers[key]) return; timers[key] = setTimeout(() => { timers[key] = null; lastRun[key] = Date.now(); fn(); }, 400); }
+function startStream() {
+  if (location.search.includes("nostream")) { setStream("disabled"); return; }
+  if (streamState !== "down") setStream("connecting");    // a retry keeps saying "down" until the connection opens
+  const es = new EventSource("/api/stub/live/stream");
+  es.onopen = () => setStream("connected");
+  es.onerror = () => {                                       // EventSource reconnects by itself unless the server refused (non-200)
+    setStream("down");
+    if (es.readyState === EventSource.CLOSED) { es.close(); setTimeout(startStream, 3000); }
+  };
+  es.addEventListener("stub_error", () => setStream("down"));
+  const count = () => { streamN++; document.body.dataset.streamEvents = String(streamN); if (streamState === "connected") setStream("connected"); };
+  es.addEventListener("telemetry", () => { count(); onStream("live", refreshLive); });
+  es.addEventListener("event", () => { count(); onStream("alerts", refreshAlerts); });
+  es.addEventListener("ami_event", () => { count(); onStream("alerts", refreshAlerts); onStream("cons", refreshConsumers); });
+}
+
 /* ---- boot ----------------------------------------------------------------------------------------- */
 async function boot() {
   try { const m = await get("/api/stub/meta"); $("#banner").textContent = m.banner; } catch (e) {}
@@ -325,10 +355,11 @@ async function boot() {
   $("#t-month").onchange = async () => { TDATA = await get(`/api/stub/theft?method=${TMETHOD}&month=${$("#t-month").value}`); renderTheft(); };
   $("#t-dt").onchange = renderTheft; $("#th-dt").onchange = drawThermal;
   if (location.search.includes("theft=stage5")) { TMETHOD = "stage5"; $("#t-s5").setAttribute("aria-pressed", "true"); $("#t-c1").setAttribute("aria-pressed", "false"); }
+  startStream();                                            // first: the connection does not wait for the data loads
   await Promise.allSettled([refreshLive(), refreshAlerts(), refreshConsumers(), loadTheft(), loadBalance(), refreshThermal()]);
-  setInterval(refreshLive, 2000); setInterval(refreshAlerts, 2000); setInterval(refreshConsumers, 3000); setInterval(refreshThermal, 3000);
+  setInterval(() => poll("live", refreshLive, 2000), 1000); setInterval(() => poll("alerts", refreshAlerts, 2000), 1000);
+  setInterval(() => poll("cons", refreshConsumers, 3000), 1000); setInterval(refreshThermal, 3000);
   setInterval(() => ($("#hdr-clock").textContent = new Date().toLocaleTimeString()), 1000);
-  if (!location.search.includes("nostream")) try { const es = new EventSource("/api/stub/live/stream"); let n = 0; es.addEventListener("telemetry", () => { n++; }); es.addEventListener("ami_event", () => { n++; }); es.onerror = () => {}; setInterval(() => { $("#hdr-stream").textContent = "stream: " + n + " events"; }, 1000); } catch (e) {}
 }
 boot();
 </script>

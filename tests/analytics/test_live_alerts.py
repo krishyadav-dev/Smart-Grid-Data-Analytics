@@ -243,3 +243,46 @@ def test_runner_routes_documents_and_writes_state(tmp_path):
     assert on_disk["alerts_emitted"] >= 1
     rows = A.read_jsonl(tmp_path / "alerts.jsonl")
     assert rows and rows[0]["kind"] == "lv_outage" and rows[0]["detail"]["level"] in ("dt", "incomer", "circuit")
+
+
+# ------------------------------------------------------------------------------------------------------ caveats
+def _levels(lv, rows_by_case):
+    out = {}
+    for name, rows in rows_by_case.items():
+        sink, la = make(lv)
+        for m in meters_of(lv, rows):
+            la.on_push(push(m, "2024-03-11T10:00:05+05:30"), now=0.0)
+        out[name] = la.tick(now=2.0)
+    return out
+
+
+def test_the_primary_accuracy_note_is_only_on_lv_protection_alerts(lv):
+    grid = lv[0]
+    c = max(range(len(grid.circuits)), key=lambda k: len(grid.members_c[k]))
+    multi = [i for i in range(len(grid.incomers)) if (grid.dt_of_inc == grid.dt_of_inc[i]).sum() >= 2]
+    cases = {"circuit": grid.members_c[c], "dt": grid.members_dt[0], "feeder": np.arange(grid.n)}
+    if multi:
+        cases["incomer"] = grid.members_inc[multi[0]]
+    out = _levels(lv, cases)
+    for name, alerts_ in out.items():
+        assert [a["detail"]["level"] for a in alerts_] == [name], name
+        cav = alerts_[0]["caveat"]
+        assert ("0.933" in cav) == (name in ("circuit", "incomer")), name
+    feeder = out["feeder"][0]["caveat"]
+    assert "100/100" in feeder and "[0.963, 1.000]" in feeder and "fault engine handles the fault" in feeder
+    assert "operation precision" not in feeder and "1,137" not in feeder
+    dt = out["dt"][0]["caveat"]
+    assert "50/50" in dt and "0 of 5" in dt and "not a circuit-level result" in dt
+    for name in ("circuit", "incomer"):
+        if name in out:
+            assert "operation precision" in out[name][0]["caveat"] and "1,137" in out[name][0]["caveat"]
+
+
+def test_class_caveat_numbers_equal_the_phase3_result_file():
+    p = ROOT / "results" / "final" / "phase3" / "test_results.json"
+    if not p.exists():
+        pytest.skip("phase 3 results absent")
+    e = json.loads(p.read_text(encoding="utf-8"))["members"]["nominal"]["engine"]
+    assert (e["feeder_accuracy"]["k"], e["feeder_accuracy"]["n"]) == (100, 100)
+    assert (e["dt_accuracy"]["k"], e["dt_accuracy"]["n"]) == (50, 50)
+    assert round(e["feeder_accuracy"]["lo"], 3) == 0.963 and round(e["dt_accuracy"]["lo"], 3) == 0.929

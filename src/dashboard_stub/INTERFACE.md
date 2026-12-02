@@ -45,7 +45,8 @@ Base URL: the listener (`python -m src.ingestion.listener --port N`).
 - Each frame: `event: <kind>`, `id: <ingest_seq>`, `data: <JSON>`. A comment line `: heartbeat` every 15 s.
 - `telemetry`, `ami_event` and `ami_eventlog` carry the validated document unchanged. The large kinds are summaries (the full documents stay on the MQTT `validated_*` topics): `event` -> `{kind, meter_id, n_samples, t_start, ingest}` (no `event_id`); `ami_profile` -> `{kind, group_id, n_meters, n_blocks, t_first_end, quality, ingest}`; `ami_daily` -> `{kind, group_id, n_meters, day, quality, ingest}`.
 - Read-only and bounded: a slow client drops its oldest messages (see `stats.hub.subscribers[].dropped`) and never stalls ingestion.
-- The stub passes it through at `GET /api/stub/live/stream` (kinds `telemetry,event,ami_event`) so the page needs one same-origin connection.
+- The stub passes it through at `GET /api/stub/live/stream` (kinds `telemetry,event,ami_event`) so the page needs one same-origin connection. If the listener is unreachable the stub answers **502 before any byte** (so the page sees a failed connection); if the listener goes away mid-stream the stub sends one `event: stub_error` and ends the stream.
+- **How the page uses it:** `telemetry` events trigger a debounced (0.4 s) refresh of the readings, `event` and `ami_event` of the alerts and the consumer summary; polling stays as a 10 s safety net while the stream is connected and runs every 2-3 s when it is not. The header pill is the connection state: `connecting`, `live · N events`, `down, polling` (retries every 3 s after a refused connection; the browser reconnects by itself after a dropped one) or `disabled (?nostream)`. The state is also on `<body data-stream=... data-stream-events=...>`, which `tests/dashboard_stub/test_page.py` reads in headless Edge.
 
 ## 3. MQTT topics (QoS 1; prefix `sg/v2`, feeder `ieee13_11kv`)
 
@@ -79,6 +80,8 @@ One alert per physical event; later stages reuse `alert_id`.
 
 `detail` for **lv_outage** (frozen `config/lv_outage_params_v2.yaml`; stage `located`): `level` (`feeder` = every DT dark, handed to the fault engine; `dt`; `incomer`; `circuit`), `device` (GIS device name, e.g. `dt_671_2/P1/S1/C3`), `partial` (true = one phase of it), `phase_note`, `n_dark_meters`, `coverage` (dark share of the device's reachable meters), `dts`, `n_last_gasp`, `t_decision` (IST ISO), `time_to_locate_s` (the engine's collection window, s). Inputs: consumer Last Gasp pushes, the utility GIS (no phase), reachability. A false operation next to a true one is possible (GIS error moves meters between circuits of one DT); that is why the caveat is attached.
 
+The `caveat` depends on the outage class (owner decision at Checkpoint 5): the **0.933 primary accuracy with its operation precision appears only on LV-protection alerts** (`level` = `circuit` or `incomer`, including the one-phase case). A `feeder` alert quotes the feeder-class result instead (recognised 100/100 on the Phase 3 test half, Wilson [0.963, 1.000]) and says the fault engine handles the fault. A `dt` alert quotes the DT-class result (50/50, [0.929, 1.000]; a three-phase operation of the only incomer is also named a DT outage, 0 of 5 told apart) and no circuit-level figure.
+
 `detail` for **hotspot** (thermal engine, IS 2026-7; stage `detected`): `dt`, `threshold_c` (98, 120 or 140), `theta_h_max_c`, `k_hs`. None occurs on dataset v2.
 
 ## 5. Files the stub reads
@@ -106,6 +109,6 @@ All paths are relative to the repository root. The stub reads **only** these nam
 
 ## 7. What the interface does not cover (stated limits)
 
-- The live runner does not run the log-confirmed re-location (the daily event-log read is a day away at simulated time) and receives no DT-meter Last Gasp (the Phase 2 path has none); unreachable meters come from the latest bulk read's quality block.
+- The live path does not run the log-confirmed re-location (the daily event-log read is a day of simulated time away). **The owner decided it is not needed** (Checkpoint 5, 2026-12-02): it stays a limitation of the live path and the batch Phase 3 results stand. The live runner also receives no DT-meter Last Gasp (the Phase 2 path has none); unreachable meters come from the latest bulk read's quality block.
 - Live fault alerts under the 5,824-meter push storm showed alarm latencies of 0.1 s to 15 s on this machine in the first demo run (single run, host not idle). The measured latency per hop is Phase 6.
 - Theft lists are computed offline from the head-end archive of the development draw, not live.

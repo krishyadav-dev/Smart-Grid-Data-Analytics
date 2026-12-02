@@ -220,15 +220,26 @@ def create_app(settings: Optional[StubSettings] = None, client: Optional[httpx.A
 
     @app.get("/api/stub/live/stream")
     async def live_stream(kinds: str = STREAM_KINDS):
-        """The listener's SSE stream, passed through (the page needs one same-origin connection)."""
+        """The listener's SSE stream, passed through (the page needs one same-origin connection).  An unreachable
+        listener is a 502 before any byte is sent, so the page's connection indicator sees a failed connection."""
+        try:
+            req = app.state.client.build_request("GET", "/api/v1/stream", params={"kinds": kinds},
+                                                 timeout=httpx.Timeout(s.http_timeout_s, read=None))
+            r = await app.state.client.send(req, stream=True)
+        except Exception as exc:  # noqa: BLE001
+            raise HTTPException(502, f"listener not reachable ({type(exc).__name__})")
+        if r.status_code != 200:
+            await r.aclose()
+            raise HTTPException(502, f"listener answered {r.status_code}")
+
         async def body():
             try:
-                async with app.state.client.stream("GET", "/api/v1/stream", params={"kinds": kinds},
-                                                   timeout=httpx.Timeout(s.http_timeout_s, read=None)) as r:
-                    async for chunk in r.aiter_raw():
-                        yield chunk
-            except Exception as exc:  # noqa: BLE001
-                yield f"event: stub_error\ndata: {json.dumps({'error': type(exc).__name__})}\n\n".encode()
+                async for chunk in r.aiter_raw():
+                    yield chunk
+            except Exception as exc:  # noqa: BLE001 — the listener went away mid-stream
+                yield ("event: stub_error\ndata: " + json.dumps({"error": type(exc).__name__}) + "\n\n").encode()
+            finally:
+                await r.aclose()
         return StreamingResponse(body(), media_type="text/event-stream",
                                  headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
