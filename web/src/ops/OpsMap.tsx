@@ -194,7 +194,7 @@ export default function OpsMap(p: Props) {
       const all = flat({ coordinates: (p.layout.features as Json[]).map((f) => f.geometry.coordinates) });
       const m = new lib.Map({
         container: el.current,
-        style: styleFor(p.basemap, p.mode),
+        style: styleFor(pRef.current.basemap, pRef.current.mode),
         bounds: boundsOf(all)!,
         fitBoundsOptions: { padding: 80 },
         attributionControl: false,
@@ -203,6 +203,7 @@ export default function OpsMap(p: Props) {
         maxZoom: 19.5,
       });
       mapRef.current = m;
+      shownStyle.current = `${pRef.current.basemap}|${pRef.current.mode}`;
       m.touchZoomRotate?.disableRotation?.();
       m.addControl(new lib.AttributionControl({ compact: true }), "bottom-right");
       m.addControl(new lib.NavigationControl({ showCompass: false }), "bottom-right");
@@ -210,10 +211,15 @@ export default function OpsMap(p: Props) {
       m.addControl(new lib.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: true }), "bottom-right");
       ro = new ResizeObserver(() => m.resize());
       ro.observe(el.current);
-      m.on("style.load", () => {
+      // Our network is not part of any base style: put it back whenever a style
+      // (re)load leaves the map without it.
+      const ensureNet = () => {
+        if (!m.style?._loaded || m.getSource("net")) return;   // style JSON in (tiles may still be loading)
         addLayers(m);
         setStyleTick((t) => t + 1);
-      });
+      };
+      m.on("style.load", ensureNet);
+      m.on("styledata", ensureNet);
       m.on("error", (ev: any) => {
         const msg = String(ev?.error?.message || "");
         if (msg && !/Image .* could not be loaded/.test(msg)) console.error("map:", msg);
@@ -433,12 +439,16 @@ export default function OpsMap(p: Props) {
 
   // ---------------------------------------------------------------- reactions
   // basemap / theme -> style (custom layers come back on style.load)
-  const firstStyle = useRef(true);
+  // (the map is created asynchronously, so compare with the style it was built
+  // with instead of skipping the first run, which ate the first switch)
+  const shownStyle = useRef(`${p.basemap}|${p.mode}`);
   useEffect(() => {
     const m = mapRef.current;
-    if (!m) return;
-    if (firstStyle.current) { firstStyle.current = false; return; }
-    m.setStyle(styleFor(p.basemap, p.mode));
+    const key = `${p.basemap}|${p.mode}`;
+    if (!m || key === shownStyle.current) return;
+    shownStyle.current = key;
+    // diff: false — a diffed swap silently drops our layers and fires no style.load
+    m.setStyle(styleFor(p.basemap, p.mode), { diff: false });
   }, [p.basemap, p.mode]);
 
   useEffect(() => {
