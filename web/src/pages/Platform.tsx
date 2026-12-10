@@ -39,7 +39,7 @@ export default function Platform(_: Ctx) {
       <Gate s={sum} h={84}>
         {(d) => (
           <Record>
-            All {fmt.int(d.completeness.telemetry.expected)} readings, {d.completeness.bursts.expected} bursts and {fmt.int(d.completeness.ami.validated_total)} consumer-meter messages were accounted for, with {d.completeness.listener.rejected + d.completeness.listener_ami.rejected} rejected and {d.completeness.dlq.messages} dead-lettered.
+            All {fmt.int(d.completeness.telemetry.expected)} readings, {d.completeness.bursts.expected} bursts and {fmt.int(d.completeness.ami.validated_total)} consumer-meter messages were accounted for, with {d.completeness.listener.rejected + d.completeness.listener_ami.rejected_total} rejected and {d.completeness.dlq.messages} dead-lettered.
             {" "}Every fault (<b>{d.faults.alerted}/{d.faults.scenario}</b>) and every LV outage (<b>{d.lv_outages.scenario_outages_alerted}/{d.lv_outages.scenario}</b>) raised an alert, {d.lv_outages.device_named_correctly} of the {d.lv_outages.scenario} outages with the device exactly right, plus <b>{d.lv_outages.extra_operations.length} false LV operations</b>.
             {" "}The fault alert took a median {fmt.n(d.faults.alert_chain_ms.total_poll_to_alert.p50, 0)} ms from the meter poll and at most {fmt.n(d.faults.alert_chain_ms.total_poll_to_alert.max, 0)} ms: <span className="miss">the 1 s target is missed</span>. {d.latency_target.why}
           </Record>
@@ -50,7 +50,7 @@ export default function Platform(_: Ctx) {
         {(d) => (
           <div className="kpis">
             <Kpi label="Week" value={`${d.week[0].slice(5)} → ${d.week[1].slice(5)}`} sub={`2024, ${d.scenario.faults} HV faults, ${d.scenario.lv_outages} LV outages`} />
-            <Kpi label="Messages lost / rejected / DLQ" value={`${d.completeness.ami.expected_pushes.lost} / ${d.completeness.listener.rejected + d.completeness.listener_ami.rejected} / ${d.completeness.dlq.messages}`} sub={`${fmt.int(d.completeness.listener.received + d.completeness.listener_ami.received)} received by the listener`} />
+            <Kpi label="Messages lost / rejected / DLQ" value={`${d.completeness.ami.expected_pushes.lost} / ${d.completeness.listener.rejected + d.completeness.listener_ami.rejected_total} / ${d.completeness.dlq.messages}`} sub={`${fmt.int(d.completeness.listener.received + d.completeness.listener_ami.received)} received by the listener`} />
             <Kpi label="Faults alerted" value={`${d.faults.alerted}/${d.faults.scenario}`} sub={`live = batch ${d.faults.live_equals_batch.equal}/${d.faults.live_equals_batch.compared}`} />
             <Kpi label="LV outages alerted" value={`${d.lv_outages.scenario_outages_alerted}/${d.lv_outages.scenario}`} sub={`${d.lv_outages.device_named_correctly} device right; ${d.lv_outages.extra_operations.length} false operations`} />
             <Kpi label="Broker peak" value={fmt.int(d.broker_rate.peak_per_s)} unit="msg/s" sub={`mean ${fmt.n(d.broker_rate.mean_per_s, 0)}/s, ${fmt.int(d.broker_rate.messages_total)} messages`} />
@@ -74,7 +74,7 @@ export default function Platform(_: Ctx) {
                   <tr><td>Event-log reads (meter-days with entries)</td><td className="num">{fmt.int(d.completeness.ami.expected_eventlog_reads_meter_days)}</td><td className="num">{fmt.int(d.completeness.ami.raw_on_broker.eventlog)}</td><td className="num">{fmt.int(d.completeness.ami.validated.eventlog)}</td></tr>
                 </tbody>
               </table></div>
-              <p className="note">Listener: physical path {fmt.int(d.completeness.listener.received)} received, {d.completeness.listener.rejected} rejected, DLQ {d.completeness.listener.dlq_published}; AMI path {fmt.int(d.completeness.listener_ami.received)} received, {d.completeness.listener_ami.rejected} rejected. The extra event-log documents are not duplicates (every meter and read time is unique); a meter's entries for one day split across two reads is the likely cause, not verified (final report §5.2).</p>
+              <p className="note">Listener: physical path {fmt.int(d.completeness.listener.received)} received, {d.completeness.listener.rejected} rejected, DLQ {d.completeness.listener.dlq_published}; AMI path {fmt.int(d.completeness.listener_ami.received)} received, {d.completeness.listener_ami.rejected_total} rejected. The extra event-log documents are not duplicates (every meter and read time is unique); a meter's entries for one day split across two reads is the likely cause, not verified (final report §5.2).</p>
             </Card>
             <Card title="Alerts matched to scenario events" sub={`${d.alerts.total} alert stages: ${Object.entries(d.alerts.by_kind_stage).map(([k, v]) => `${k} ${v}`).join(", ")}.`}>
               <div className="tablewrap"><table>

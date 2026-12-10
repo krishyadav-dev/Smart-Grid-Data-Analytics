@@ -174,6 +174,7 @@ def test_platform_headline_equals_source(client):
     assert (p["lv_outages"]["scenario_outages_alerted"], p["lv_outages"]["scenario"]) == (21, 21)
     assert p["lv_outages"]["device_named_correctly"] == 18 and len(p["lv_outages"]["extra_operations"]) == 7
     assert p["completeness"]["dlq"]["messages"] == 0
+    assert p["completeness"]["listener"]["rejected"] == 0 and p["completeness"]["listener_ami"]["rejected_total"] == 0
     assert p["completeness"]["telemetry"]["expected"] == 15456 and p["completeness"]["bursts"]["expected"] == 276
     assert p["completeness"]["ami"]["validated_total"] == 173546
     assert p["host_cpu_total_pct"]["idle_baseline_before"]["cpu_total_pct_mean"] == 7.8

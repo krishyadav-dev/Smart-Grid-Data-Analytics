@@ -509,6 +509,13 @@ def lv_outage(results: Path) -> dict:
 
 # --------------------------------------------------------------------------- platform week (Phase 6)
 
+def _total(x) -> Optional[int]:
+    """A count, or the sum of a {reason: count} breakdown."""
+    if isinstance(x, dict):
+        return sum(int(v) for v in x.values())
+    return None if x is None else int(x)
+
+
 def platform(results: Path) -> dict:
     """The end-to-end week of dataset v2 at 900x through every real process (``W6``)."""
     p = results / W6
@@ -526,8 +533,9 @@ def platform(results: Path) -> dict:
                                       "expected_by_schedule", "expected_eventlog_reads_meter_days", "raw_on_broker",
                                       "validated"),
                          "listener": _pick(c["listener_stats"], "received", "accepted", "rejected", "dlq_published"),
-                         "listener_ami": _pick(c["listener_ami_stats"], "received", "accepted", "rejected",
-                                               "dlq_published"),
+                         "listener_ami": {**_pick(c["listener_ami_stats"], "received", "accepted", "rejected",
+                                                  "dlq_published"),
+                                          "rejected_total": _total(c["listener_ami_stats"].get("rejected"))},
                          "gateway_log": c.get("gateway_log")},
         "alerts": w["alerts"],
         "faults": {k: w["faults"][k] for k in ("scenario", "alerted", "missed", "alerts_without_fault",

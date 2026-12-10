@@ -165,33 +165,36 @@ export default function Thermal({ mode, meta }: Ctx) {
           <Card title="Ambient air, same day" sub="ERA5 2 m temperature, 28.6 N 77.2 E (IST)">
             <Gate s={dayData}>{() => ambient ? <Chart mode={mode} option={ambient} className="chart short" ariaLabel="Ambient temperature" /> : <div className="empty">ERA5 file not present.</div>}</Gate>
           </Card>
-          <Card title="Hot-spot forecast RMSE" sub="Pooled over 244 test origins and 13 DTs (K)">
-            <Gate s={sum}>
-              {(t) => (
-                <>
-                  <table>
-                    <thead><tr><th>Model</th><th className="num">1 h</th><th className="num">6 h</th><th className="num">24 h</th><th className="num">all 96</th></tr></thead>
-                    <tbody>
-                      {ALL_MODELS.map(([m, label]) => (
-                        <tr key={m}><td>{label}</td>{["1h", "6h", "24h", "all_96"].map((h) => <td key={h} className="num">{fmt.n(rmse(m, h), 3)}</td>)}</tr>
-                      ))}
-                    </tbody>
-                  </table>
-                  <table>
-                    <thead><tr><th>Paired bootstrap over 244 days (K)</th><th className="num">Difference</th></tr></thead>
-                    <tbody>
-                      <tr><td>Persistence − LSTM</td><td className="num">{diff(t.bootstrap?.rmse_persistence_minus_lstm_k)}</td></tr>
-                      <tr><td>Seasonal naive − LSTM</td><td className="num">{diff(t.bootstrap?.rmse_seasonal_naive_minus_lstm_k)}</td></tr>
-                      <tr><td>LSTM without temperature − LSTM</td><td className="num">{diff(t.bootstrap?.rmse_lstm_no_temp_minus_lstm_k)}</td></tr>
-                    </tbody>
-                  </table>
-                  <p className="note">Selected size: {t.selection?.chosen}; {t.selection?.diverged} seeds diverged in selection.</p>
-                </>
-              )}
-            </Gate>
-          </Card>
         </div>
       </div>
+
+      <Card title="Hot-spot forecast RMSE" sub="Pooled over 244 test origins and 13 DTs (K)">
+        <Gate s={sum}>
+          {(t) => (
+            <>
+              <div className="grid g2">
+              <table>
+                <thead><tr><th>Model</th><th className="num">1 h</th><th className="num">6 h</th><th className="num">24 h</th><th className="num">all 96</th></tr></thead>
+                <tbody>
+                  {ALL_MODELS.map(([m, label]) => (
+                    <tr key={m}><td>{label}</td>{["1h", "6h", "24h", "all_96"].map((h) => <td key={h} className="num">{fmt.n(rmse(m, h), 3)}</td>)}</tr>
+                  ))}
+                </tbody>
+              </table>
+              <table>
+                <thead><tr><th>Paired bootstrap over 244 days (K)</th><th className="num">Difference</th></tr></thead>
+                <tbody>
+                  <tr><td>Persistence − LSTM</td><td className="num">{diff(t.bootstrap?.rmse_persistence_minus_lstm_k)}</td></tr>
+                  <tr><td>Seasonal naive − LSTM</td><td className="num">{diff(t.bootstrap?.rmse_seasonal_naive_minus_lstm_k)}</td></tr>
+                  <tr><td>LSTM without temperature − LSTM</td><td className="num">{diff(t.bootstrap?.rmse_lstm_no_temp_minus_lstm_k)}</td></tr>
+                </tbody>
+              </table>
+              </div>
+              <p className="note">Selected size: {t.selection?.chosen}; {t.selection?.diverged} seeds diverged in selection.</p>
+            </>
+          )}
+        </Gate>
+      </Card>
 
       <Card title="Loss of life, 2024" sub="IS 2026-7 ageing hours per DT, summed over the year (reference trajectory).">
         <Gate s={daily}>{() => <Chart mode={mode} option={lol} className="chart" ariaLabel="Loss of life per DT" />}</Gate>

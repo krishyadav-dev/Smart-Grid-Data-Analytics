@@ -20,12 +20,12 @@ export default function LvOutage({ mode }: Ctx) {
     const pts: Json[] = c.points;
     return {
       grid: { left: 48, right: 52, top: 32, bottom: 40 },
-      legend: {},
+      legend: { left: "center", top: 0 },
       tooltip: { trigger: "axis" },
       xAxis: { type: "category", data: pts.map((q) => String(q.x)), name: xlabel, nameLocation: "middle", nameGap: 26 },
       yAxis: [
-        { type: "value", name: "primary accuracy", min: 0, max: 1 },
-        { type: "value", name: "false operations", splitLine: { show: false } },
+        { type: "value", min: 0, max: 1 },
+        { type: "value", splitLine: { show: false } },
       ],
       series: [
         { type: "line", name: "Primary accuracy", data: pts.map((q) => q.primary_accuracy.p), showSymbol: true, symbolSize: 7, lineStyle: { width: 2 }, color: SERIES[mode][0],
@@ -93,7 +93,7 @@ export default function LvOutage({ mode }: Ctx) {
 
       <Gate s={sum}>
         {(d) => (
-          <div className="grid g2">
+          <div className="grid">
             <Card title="Hierarchical accuracy against the baselines" sub={`Nominal member, test half, n = ${d.nominal.engine.n_lv_protection} LV-protection outages. Wilson 95 % intervals.`}>
               <div className="tablewrap"><table>
                 <thead><tr><th>Level</th>{WHO.map(([k, l]) => <th key={k} className="num">{l}</th>)}</tr></thead>
