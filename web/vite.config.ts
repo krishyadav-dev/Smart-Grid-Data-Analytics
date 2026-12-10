@@ -10,6 +10,6 @@ export default defineConfig({
   build: {
     outDir: "dist",
     chunkSizeWarningLimit: 1800,
-    rollupOptions: { output: { manualChunks: { mapbox: ["mapbox-gl"], maplibre: ["maplibre-gl"], echarts: ["echarts"] } } },
+    rollupOptions: { output: { manualChunks: { maplibre: ["maplibre-gl"], echarts: ["echarts"] } } },
   },
 });

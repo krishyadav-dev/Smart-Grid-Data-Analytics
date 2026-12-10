@@ -1,6 +1,5 @@
-// Full-screen operations map.  Provider: Mapbox GL JS when a public token is
-// configured (MAPBOX_TOKEN in .env), else MapLibre GL over OpenFreeMap vector
-// tiles (free, no key).  Satellite without a token: Esri World Imagery.
+// Full-screen operations map: MapLibre GL over OpenStreetMap data (OpenFreeMap
+// vector tiles, free, no key); satellite: Esri World Imagery.
 // Network: 11 kV feeder (config/geo_layout.geojson) + the LT network of the
 // dataset-v2 GIS (/api/ops/network).  Placement is illustrative.
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -15,7 +14,6 @@ export type Layers = { ht: boolean; lt: boolean; poles: boolean; consumers: bool
 
 type Props = {
   mode: Mode;
-  token: string | null;
   basemap: Basemap;
   layout: Json;
   net: Json;
@@ -50,12 +48,7 @@ const ESRI_SAT = {
   layers: [{ id: "sat", type: "raster", source: "sat" }],
 };
 
-function styleFor(provider: "mapbox" | "maplibre", basemap: Basemap, mode: Mode): any {
-  if (provider === "mapbox") {
-    if (basemap === "satellite") return "mapbox://styles/mapbox/satellite-streets-v12";
-    if (basemap === "streets") return mode === "dark" ? "mapbox://styles/mapbox/navigation-night-v1" : "mapbox://styles/mapbox/streets-v12";
-    return mode === "dark" ? "mapbox://styles/mapbox/dark-v11" : "mapbox://styles/mapbox/light-v11";
-  }
+function styleFor(basemap: Basemap, mode: Mode): any {
   if (basemap === "satellite") return ESRI_SAT;
   if (basemap === "streets") return mode === "dark" ? OFM + "fiord" : OFM + "liberty";
   return mode === "dark" ? OFM + "dark" : OFM + "positron";
@@ -106,7 +99,6 @@ export default function OpsMap(p: Props) {
   const el = useRef<HTMLDivElement>(null);
   const mapRef = useRef<any>(null);
   const libRef = useRef<any>(null);
-  const providerRef = useRef<"mapbox" | "maplibre">("maplibre");
   const [styleTick, setStyleTick] = useState(0);              // bumps after every (re)loaded style
   const [failed, setFailed] = useState<string | null>(null);
   const pRef = useRef(p);
@@ -189,37 +181,29 @@ export default function OpsMap(p: Props) {
     let cancelled = false;
     let ro: ResizeObserver | null = null;
     (async () => {
-      const useMapbox = !!p.token;
       let lib: any;
       try {
-        if (useMapbox) {
-          lib = (await import("mapbox-gl")).default;
-          await import("mapbox-gl/dist/mapbox-gl.css");
-          lib.accessToken = p.token;
-        } else {
-          lib = (await import("maplibre-gl")).default;
-          await import("maplibre-gl/dist/maplibre-gl.css");
-        }
+        lib = (await import("maplibre-gl")).default;
+        await import("maplibre-gl/dist/maplibre-gl.css");
       } catch (e) {
         setFailed(String((e as Error).message || e));
         return;
       }
       if (cancelled || !el.current) return;
       libRef.current = lib;
-      providerRef.current = useMapbox ? "mapbox" : "maplibre";
       const all = flat({ coordinates: (p.layout.features as Json[]).map((f) => f.geometry.coordinates) });
       const m = new lib.Map({
         container: el.current,
-        style: styleFor(providerRef.current, p.basemap, p.mode),
+        style: styleFor(pRef.current.basemap, pRef.current.mode),
         bounds: boundsOf(all)!,
         fitBoundsOptions: { padding: 80 },
         attributionControl: false,
         dragRotate: false,
         pitchWithRotate: false,
         maxZoom: 19.5,
-        ...(useMapbox ? { projection: "mercator" } : {}),
       });
       mapRef.current = m;
+      shownStyle.current = `${pRef.current.basemap}|${pRef.current.mode}`;
       m.touchZoomRotate?.disableRotation?.();
       m.addControl(new lib.AttributionControl({ compact: true }), "bottom-right");
       m.addControl(new lib.NavigationControl({ showCompass: false }), "bottom-right");
@@ -227,19 +211,23 @@ export default function OpsMap(p: Props) {
       m.addControl(new lib.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: true }), "bottom-right");
       ro = new ResizeObserver(() => m.resize());
       ro.observe(el.current);
-      m.on("style.load", () => {
+      // Our network is not part of any base style: put it back whenever a style
+      // (re)load leaves the map without it.
+      const ensureNet = () => {
+        if (!m.style?._loaded || m.getSource("net")) return;   // style JSON in (tiles may still be loading)
         addLayers(m);
         setStyleTick((t) => t + 1);
-      });
+      };
+      m.on("style.load", ensureNet);
+      m.on("styledata", ensureNet);
       m.on("error", (ev: any) => {
         const msg = String(ev?.error?.message || "");
-        if (/access token|401|Unauthorized/i.test(msg)) setFailed("The Mapbox token was refused; check MAPBOX_TOKEN.");
-        else if (msg && !/Image .* could not be loaded/.test(msg)) console.error("map:", msg);
+        if (msg && !/Image .* could not be loaded/.test(msg)) console.error("map:", msg);
       });
       popup.current = new lib.Popup({ closeButton: false, closeOnClick: false, offset: 10, maxWidth: "280px", className: "ops-pop" });
       wireEvents(m);
       buildMarkers(m, lib);
-      pRef.current.onReady?.(useMapbox ? "Mapbox" : "OpenFreeMap");
+      pRef.current.onReady?.("OpenStreetMap");
     })();
     return () => {
       cancelled = true;
@@ -252,7 +240,7 @@ export default function OpsMap(p: Props) {
       mapRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [p.token]);
+  }, []);
 
   // ---------------------------------------------------------------- layers (re-added after every style change)
   function addLayers(m: any) {
@@ -334,14 +322,16 @@ export default function OpsMap(p: Props) {
   function applyVisibility(m: any) {
     const L = pRef.current.layers;
     const vis = (ids: string[], on: boolean) => ids.forEach((id) => m.getLayer(id) && m.setLayoutProperty(id, "visibility", on ? "visible" : "none"));
-    vis(["ht-glow", "ht-case", "ht-lines", "ht-lines-off"], L.ht);
-    vis(["lt-glow", "lt-lines", "lt-lines-off", "pillars"], L.lt);
-    vis(["lt-poles", "ht-poles"], L.poles);
     const lensNow = pRef.current.lens ?? "network";
+    // Health / Theft / Meters show their own data on a clean map: no network lines, no fault drawing
+    const net = lensNow === "network";
+    vis(["ht-glow", "ht-case", "ht-lines", "ht-lines-off"], L.ht && net);
+    vis(["lt-glow", "lt-lines", "lt-lines-off", "pillars"], L.lt && net);
+    vis(["lt-poles", "ht-poles"], L.poles && net);
+    vis(["switches"], L.switches && net);
     vis(["consumers"], L.consumers || lensNow === "meters");
     vis(["suspects"], lensNow === "theft");
     if (m.getLayer("consumers")) m.setLayerZoomRange("consumers", lensNow === "meters" ? 12.5 : 15, 24);
-    vis(["switches"], L.switches);
     vis(["area-fill", "area-line"], true);
   }
 
@@ -449,12 +439,16 @@ export default function OpsMap(p: Props) {
 
   // ---------------------------------------------------------------- reactions
   // basemap / theme -> style (custom layers come back on style.load)
-  const firstStyle = useRef(true);
+  // (the map is created asynchronously, so compare with the style it was built
+  // with instead of skipping the first run, which ate the first switch)
+  const shownStyle = useRef(`${p.basemap}|${p.mode}`);
   useEffect(() => {
     const m = mapRef.current;
-    if (!m) return;
-    if (firstStyle.current) { firstStyle.current = false; return; }
-    m.setStyle(styleFor(providerRef.current, p.basemap, p.mode));
+    const key = `${p.basemap}|${p.mode}`;
+    if (!m || key === shownStyle.current) return;
+    shownStyle.current = key;
+    // diff: false — a diffed swap silently drops our layers and fires no style.load
+    m.setStyle(styleFor(p.basemap, p.mode), { diff: false });
   }, [p.basemap, p.mode]);
 
   useEffect(() => {
@@ -476,8 +470,8 @@ export default function OpsMap(p: Props) {
     const zoneDts = new Set<string>(inc?.open && inc?.level === "feeder" ? inc?.location?.dts_in_zone ?? [] : []);
     const lvDt = inc?.open && inc?.level !== "feeder" && inc?.device ? String(inc.device).split("/")[0] : null;
     dtMarkers.current.forEach(({ el }, id) => {
-      el.classList.toggle("is-off", offDt.has(id));
-      el.classList.toggle("is-fault", zoneDts.has(id) || id === lvDt);
+      el.classList.toggle("is-off", lens === "network" && offDt.has(id));
+      el.classList.toggle("is-fault", lens === "network" && (zoneDts.has(id) || id === lvDt));
       el.classList.toggle("is-picked", p.picked === id);
       el.classList.toggle("pickable", !!p.pickMode);
       const cd = cond?.dts?.[id];
@@ -510,7 +504,8 @@ export default function OpsMap(p: Props) {
   useEffect(() => {
     const m = mapRef.current;
     if (!m || !styleTick) return;
-    const inc = p.incident;
+    // the condition views cover the whole feeder: frame all of it, not the incident
+    const inc = lens === "network" ? p.incident : null;
     let pts: number[][] = [];
     if (inc?.open) {
       const segs = new Set(inc.location?.faulty_segments ?? []);
@@ -527,7 +522,7 @@ export default function OpsMap(p: Props) {
     m.resize();
     m.fitBounds(b, { padding: 64, maxZoom: inc?.open ? (inc.level === "feeder" ? 15.2 : 17) : 15, duration: 700 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [p.focus, p.incident?.id, styleTick > 0]);
+  }, [p.focus, p.incident?.id, styleTick > 0, lens]);
 
   // faulted-section colour (results view: engine zone right / wrong)
   useEffect(() => {
@@ -559,7 +554,7 @@ export default function OpsMap(p: Props) {
   }, [p.incident?.id, p.incident?.open, styleTick]);
 
   return (
-    <div className={`opsmap ${p.pickMode ? "picking" : ""}`}>
+    <div className={`opsmap ${p.pickMode ? "picking" : ""} lens-${lens}`}>
       <div ref={el} className="opsmap-canvas" />
       {failed && <div className="opsmap-error">Map could not load: {failed}</div>}
     </div>

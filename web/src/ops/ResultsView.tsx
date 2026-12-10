@@ -143,7 +143,7 @@ const when = (t: string) => String(t).replace("T", " ").slice(0, 16);
 const loadLog = (): Log[] => { try { return JSON.parse(sessionStorage.getItem(LOG_KEY) || "[]"); } catch { return []; } };
 const saveLog = (l: Log[]) => { try { sessionStorage.setItem(LOG_KEY, JSON.stringify(l.slice(0, 50))); } catch { /* storage blocked */ } };
 
-function TriggerLab({ mode, config, layout, net }: Props) {
+function TriggerLab({ mode, layout, net }: Props) {
   const opts = useApi("/api/faults/options");
   const recorded = useApi("/api/results/faults/events");
   const study = useApi("/api/results/faults");
@@ -232,7 +232,7 @@ function TriggerLab({ mode, config, layout, net }: Props) {
   return (
     <div className={`rs-lab ${result ? "has-result" : ""}`}>
       <div className="rs-lab-map">
-        <OpsMap mode={mode} token={config.mapbox_token || null} basemap="map" layout={layout} net={net} layers={LAYERS}
+        <OpsMap mode={mode} basemap="map" layout={layout} net={net} layers={LAYERS}
           areaColor="none" incident={incident} focus={runNo}
           pickMode={picking ? "bus" : null} picked={picking ? form.bus : null} onPick={(b) => set({ bus: b })}
           zoneColor={eng?.zone_ok ? "#12a150" : "#d92d20"} faultTag="TRUE FAULT" />

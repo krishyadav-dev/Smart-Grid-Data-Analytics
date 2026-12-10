@@ -104,7 +104,6 @@
 .rs-page .empty { background: var(--subtle); border-color: var(--border-strong); }
 .rs-page .seg { display: inline-grid; }
 .rs-page .note { margin: 0; padding: 0; border: 0; background: none; color: var(--text-3); font-size: 12px; }
-.rs-page .mapbox { border-radius: 6px; }
 
 @media (max-width: 1100px) {
   .rs-grid { grid-template-columns: 1fr; }

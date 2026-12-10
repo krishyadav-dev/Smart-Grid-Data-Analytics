@@ -16,7 +16,7 @@ const SOURCES: [string, string][] = [
   ["/api/results/thermal/daily", "Thermal reference trajectories"],
 ];
 
-export default function System({ mode, config, layout }: Ctx) {
+export default function System({ mode, layout }: Ctx) {
   const ing = useApi("/api/results/ingestion");
   const faults = useApi("/api/results/faults");
   const [avail, setAvail] = useState<Record<string, Json>>({});
@@ -54,9 +54,8 @@ export default function System({ mode, config, layout }: Ctx) {
       <PageHead title="System" sub="Ingestion benchmarks (Layer 2), the live-replay check of the fault engine, and which regenerable data files this checkout has." />
 
       <div className="kpis">
-        <Kpi label="Mapbox token" value={config.mapbox_token ? <Pill status="good">Set</Pill> : <Pill status="neutral">Not set</Pill>}
-          sub={config.mapbox_token ? "base maps on" : "feeder layers only"} />
-        <Kpi label="Map layout" value={layout.metadata?.mode === "mapbox" ? "Road-routed" : "Schematic"}
+        <Kpi label="Base map" value="OpenStreetMap" sub="OpenFreeMap tiles, no key" />
+        <Kpi label="Map layout" value="Schematic"
           sub={`${layout.features.length} features, worst length ratio ${fmt.n(Math.max(...Object.values(layout.metadata?.length_ratio ?? { x: 1 }).map((v) => Math.abs((v as number) - 1))) * 100, 1)} %`} />
         <Kpi label="Live replay" value={live ? (live.passed ? <Pill status="good">Passed</Pill> : <Pill status="critical">Failed</Pill>) : "–"}
           sub={live ? `${Object.keys(live.pooled).join(", ")} replays` : "summary not present"} />

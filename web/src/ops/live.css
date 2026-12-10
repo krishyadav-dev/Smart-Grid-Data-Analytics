@@ -140,3 +140,5 @@
 .ops.has-replay .ops-card { bottom: 128px; max-height: calc(100% - var(--top) - 250px); }
 /* toasts stay over the map, not the side panel */
 .ops.has-panel .toast { left: calc((100% - var(--side)) / 2); max-width: calc(100% - var(--side) - 24px); }
+/* Health / Theft / Meters: the fault marker is part of the network drawing */
+.opsmap:not(.lens-network) .mk-fault { display: none; }

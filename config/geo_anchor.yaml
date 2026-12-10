@@ -1,6 +1,6 @@
 # Illustrative geographic placement of the Stage B 11 kV feeder (Layer 4 map, plan.md §5.1).
 # NOT a real DISCOM network: the IEEE 13-bus test feeder has line lengths only, so it
-# is laid out here so that it can be drawn on a Mapbox base map of Delhi.
+# is laid out here so that it can be drawn on an OpenStreetMap base map of Delhi.
 #
 # scripts/build_geo_layout.py reads this file and writes config/geo_layout.geojson.
 # Segment lengths are never set here: they come from the network data
@@ -43,7 +43,3 @@ dt_ring:
 
 # DT service-area circles: radius = k * sqrt(households) metres.
 service_area_k_m: 12
-
-# Mapbox mode (--mode mapbox): Directions API profile used to route each line segment
-# along real roads.
-mapbox_profile: walking
