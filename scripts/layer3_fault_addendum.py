@@ -19,6 +19,8 @@ through src/analytics/evaluate.py only).
 3. Descriptive: the smallest feeder-head current rise rho_p among the no-dip
    test faults and the largest rho_p on the 100 test quiet windows (signal
    statistics of the bursts, the same formula as Step 2), around rho* = 1.70.
+
+``--dataset v2`` (Stage 5.1): the same analyses on results/layer3_v2/fault/.
 """
 
 from __future__ import annotations
@@ -42,6 +44,9 @@ from src.data_source.config import YEAR_CACHE_DIR  # noqa: E402
 from src.data_source.unbalance_scenarios import vu_true  # noqa: E402
 
 OUT = ROOT / "results" / "layer3" / "fault"
+YEAR_DIR = YEAR_CACHE_DIR
+LABELS = V.FAULT_EVENTS
+RHO_NOTE = "descriptive only; rho* stays 1.70 (frozen, commit 70b0941)"
 LABEL = ("consistency check against the power flow: VU from line-to-line magnitudes is an exact identity "
          "and meter error does not touch voltage, so agreement is expected; not detection skill")
 
@@ -60,7 +65,7 @@ def unbalance_per_meter(summary: dict) -> dict:
     reproduces = (int(eng[head].alarm.sum()) == summary["stream_2024"]["engine_unbalance_alarms_feeder_head"]
                   and int(eng[~head].alarm.sum()) == summary["stream_2024"]["engine_unbalance_alarms_dt_meters"])
     ids = list(lid.values())
-    f = pd.read_parquet(YEAR_CACHE_DIR / "meter_frame_true.parquet",
+    f = pd.read_parquet(YEAR_DIR / "meter_frame_true.parquet",
                         columns=["timestamp", "load_id", "phase", "voltage_v", "voltage_angle_deg"],
                         filters=[("load_id", "in", ids)])
     t = vu_true(f)
@@ -88,7 +93,7 @@ def unbalance_per_meter(summary: dict) -> dict:
 
 
 def addendum(summary: dict) -> dict:
-    split, labels = V.load_split(), V.load_labels()
+    split, labels = V.load_split(), V.load_labels(LABELS)
     ft, qt = split["faults_test"], split["quiet_test"]
     ev = pd.read_parquet(OUT / "summary_events.parquet")
     first = V.first_alert(ev, ft)
@@ -142,11 +147,21 @@ def addendum(summary: dict) -> dict:
             "max_rho_any_meter_quiet_test": max(quiet_all),
             "margin_above_rho_star": min(rho_nodip.values()) - rho_star,
             "margin_below_rho_star_head": rho_star - max(quiet_head),
-            "label": "descriptive only; rho* stays 1.70 (frozen, commit 70b0941)"},
+            "label": RHO_NOTE},
     }
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    import argparse
+    global OUT, YEAR_DIR, LABELS, RHO_NOTE
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--dataset", choices=["v1", "v2"], default="v1")
+    args = ap.parse_args(argv)
+    if args.dataset == "v2":          # Stage 5.1: the same analyses on the frozen v2 test outputs
+        OUT = ROOT / "results" / "layer3_v2" / "fault"
+        YEAR_DIR = ROOT / "results" / "year_2024_v2"
+        LABELS = ROOT / "results" / "faults_2024_v2" / "fault_events.parquet"
+        RHO_NOTE = "descriptive only; rho* frozen on v2 (config/layer3_params_v2.yaml, commit D1)"
     path = OUT / "summary.json"
     summary = json.loads(path.read_text(encoding="utf-8"))
     summary["unbalance_per_meter_2024"] = unbalance_per_meter(summary)

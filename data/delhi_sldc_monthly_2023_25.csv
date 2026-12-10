@@ -1,0 +1,88 @@
+# SLDC Delhi, Annual Report 2024-25, Section 8 'Key highlights' charts (PDF page = printed page):
+#   i) Maximum demand, ii) Minimum demand (p. 12); v) Energy consumption (p. 14); FY months April..March.
+# Transcribed 2026-11-20. Used by the dataset v2 seasonal calibration (FY 2023-24 energy only; user decision 2026-11-20, generator_v2.seasonal_shares).
+# reading_1 = the chart's data label from the PDF text layer, assigned to month and series by the chart's
+#   vector geometry (line points, axis ticks); reading_2 = visual reading of a 200-220 dpi render.
+#   reading_2 'overprinted' = labels overlap and cannot be read visually with confidence (value rests on reading 1).
+# Series-year caveat (energy chart v): BOTH legend entries read '2023-24' ('Consumption(Mus) in 2023-24',
+#   'Consumption in MUs FY 2023-24'). Years assigned from the p. 21 'Salient features' table (energy consumed
+#   during the year: 2023-24 35233.25 MU, 2024-25 38276.44 MU): the red series sums to 35233.25, the blue to
+#   38276.45 -> blue = 2024-25, red = 2023-24 (opposite of the demand charts' colours). Consistent with blue
+#   peaking in June (2024 peak 8656 MW, 19.06.2024) and red in August (2023-24 peak 7438 MW, 22.08.2023, p. 21).
+# Demand charts: blue = 2023-24, red = 2024-25 (legends). Max-demand April: the two lines nearly coincide
+#   (5422 / 5447), geometry cannot order them; text-layer order and p. 67 (April 2024 peak 5447) give red = 2024-25.
+# Disagreement inside the source: 2024-25 max demand, chart vs p. 67 table: Nov 4259 vs 4295, Feb 4657 vs 4588.
+# SLDC figures are system-wide (all consumer categories), not residential.
+fy,month,calendar_year,quantity,unit,value,page,chart,series_colour,reading_1,reading_2,flag
+2023-24,Apr,2023,max_demand_mw,MW,5422,12,i,blue,5422,overprinted,"visual reading not confident (overprinted labels); series order from text layer and p.67 (lines coincide)"
+2024-25,Apr,2024,max_demand_mw,MW,5447,12,i,red,5447,overprinted,"visual reading not confident (overprinted labels); series order from text layer and p.67 (lines coincide)"
+2023-24,May,2023,max_demand_mw,MW,6916,12,i,blue,6916,6916,
+2024-25,May,2024,max_demand_mw,MW,8302,12,i,red,8302,8302,
+2023-24,Jun,2023,max_demand_mw,MW,7226,12,i,blue,7226,7226,
+2024-25,Jun,2024,max_demand_mw,MW,8656,12,i,red,8656,8656,
+2023-24,Jul,2023,max_demand_mw,MW,7398,12,i,blue,7398,7398,
+2024-25,Jul,2024,max_demand_mw,MW,8175,12,i,red,8175,8175,
+2023-24,Aug,2023,max_demand_mw,MW,7438,12,i,blue,7438,7438,
+2024-25,Aug,2024,max_demand_mw,MW,6890,12,i,red,6890,6890,
+2023-24,Sep,2023,max_demand_mw,MW,6993,12,i,blue,6993,overprinted,"visual reading not confident (overprinted labels)"
+2024-25,Sep,2024,max_demand_mw,MW,6780,12,i,red,6780,overprinted,"visual reading not confident (overprinted labels)"
+2023-24,Oct,2023,max_demand_mw,MW,5583,12,i,blue,5583,5583,
+2024-25,Oct,2024,max_demand_mw,MW,6161,12,i,red,6161,6161,
+2023-24,Nov,2023,max_demand_mw,MW,4320,12,i,blue,4320,overprinted,"visual reading not confident (overprinted labels)"
+2024-25,Nov,2024,max_demand_mw,MW,4259,12,i,red,4259,overprinted,"visual reading not confident (overprinted labels); disagrees with p.67 table (4295)"
+2023-24,Dec,2023,max_demand_mw,MW,4884,12,i,blue,4884,4884,
+2024-25,Dec,2024,max_demand_mw,MW,5213,12,i,red,5213,5213,
+2023-24,Jan,2024,max_demand_mw,MW,5816,12,i,blue,5816,overprinted,"visual reading not confident (overprinted labels)"
+2024-25,Jan,2025,max_demand_mw,MW,5655,12,i,red,5655,overprinted,"visual reading not confident (overprinted labels)"
+2023-24,Feb,2024,max_demand_mw,MW,5406,12,i,blue,5406,5406,
+2024-25,Feb,2025,max_demand_mw,MW,4657,12,i,red,4657,4657,"disagrees with p.67 table (4588)"
+2023-24,Mar,2024,max_demand_mw,MW,4482,12,i,blue,4482,overprinted,"visual reading not confident (overprinted labels)"
+2024-25,Mar,2025,max_demand_mw,MW,4361,12,i,red,4361,overprinted,"visual reading not confident (overprinted labels)"
+2023-24,Apr,2023,min_demand_mw,MW,1875,12,ii,blue,1875,1875,
+2024-25,Apr,2024,min_demand_mw,MW,2601,12,ii,red,2601,2601,
+2023-24,May,2023,min_demand_mw,MW,2136,12,ii,blue,2136,2136,
+2024-25,May,2024,min_demand_mw,MW,3307,12,ii,red,3307,3307,
+2023-24,Jun,2023,min_demand_mw,MW,3017,12,ii,blue,3017,3017,
+2024-25,Jun,2024,min_demand_mw,MW,3799,12,ii,red,3799,3799,
+2023-24,Jul,2023,min_demand_mw,MW,3570,12,ii,blue,3570,3570,
+2024-25,Jul,2024,min_demand_mw,MW,3914,12,ii,red,3914,3914,
+2023-24,Aug,2023,min_demand_mw,MW,3906,12,ii,blue,3906,3906,
+2024-25,Aug,2024,min_demand_mw,MW,3644,12,ii,red,3644,3644,
+2023-24,Sep,2023,min_demand_mw,MW,3418,12,ii,blue,3418,3418,
+2024-25,Sep,2024,min_demand_mw,MW,3168,12,ii,red,3168,3168,
+2023-24,Oct,2023,min_demand_mw,MW,2145,12,ii,blue,2145,2145,
+2024-25,Oct,2024,min_demand_mw,MW,3031,12,ii,red,3031,3031,
+2023-24,Nov,2023,min_demand_mw,MW,1620,12,ii,blue,1620,1620,
+2024-25,Nov,2024,min_demand_mw,MW,1732,12,ii,red,1732,1732,
+2023-24,Dec,2023,min_demand_mw,MW,1560,12,ii,blue,1560,overprinted,"visual reading not confident (overprinted labels)"
+2024-25,Dec,2024,min_demand_mw,MW,1520,12,ii,red,1520,overprinted,"visual reading not confident (overprinted labels)"
+2023-24,Jan,2024,min_demand_mw,MW,1610,12,ii,blue,1610,1610,
+2024-25,Jan,2025,min_demand_mw,MW,1450,12,ii,red,1450,1450,
+2023-24,Feb,2024,min_demand_mw,MW,1538,12,ii,blue,1538,overprinted,"visual reading not confident (overprinted labels)"
+2024-25,Feb,2025,min_demand_mw,MW,1609,12,ii,red,1609,overprinted,"visual reading not confident (overprinted labels)"
+2023-24,Mar,2024,min_demand_mw,MW,1561,12,ii,blue,1561,1561,
+2024-25,Mar,2025,min_demand_mw,MW,1797,12,ii,red,1797,1797,
+2024-25,Apr,2024,energy_mu,MU,2854.64,14,v,blue,2854.64,2854.64,"series year from p.21 annual totals (legend says 2023-24 for both)"
+2023-24,Apr,2023,energy_mu,MU,2561.03,14,v,red,2561.03,2561.03,"series year from p.21 annual totals (legend says 2023-24 for both)"
+2024-25,May,2024,energy_mu,MU,4221.56,14,v,blue,4221.56,4221.56,"series year from p.21 annual totals (legend says 2023-24 for both)"
+2023-24,May,2023,energy_mu,MU,3130.1,14,v,red,3130.1,3130.1,"series year from p.21 annual totals (legend says 2023-24 for both)"
+2024-25,Jun,2024,energy_mu,MU,4576.65,14,v,blue,4576.65,4576.65,"series year from p.21 annual totals (legend says 2023-24 for both)"
+2023-24,Jun,2023,energy_mu,MU,3670.18,14,v,red,3670.18,3670.18,"series year from p.21 annual totals (legend says 2023-24 for both)"
+2024-25,Jul,2024,energy_mu,MU,4383.95,14,v,blue,4383.95,4383.95,"series year from p.21 annual totals (legend says 2023-24 for both)"
+2023-24,Jul,2023,energy_mu,MU,3897.23,14,v,red,3897.23,3897.23,"series year from p.21 annual totals (legend says 2023-24 for both)"
+2024-25,Aug,2024,energy_mu,MU,3938.03,14,v,blue,3938.03,overprinted,"visual reading not confident (overprinted labels); series year from p.21 annual totals (legend says 2023-24 for both)"
+2023-24,Aug,2023,energy_mu,MU,4079.63,14,v,red,4079.63,4079.63,"series year from p.21 annual totals (legend says 2023-24 for both)"
+2024-25,Sep,2024,energy_mu,MU,3539.82,14,v,blue,3539.82,overprinted,"visual reading not confident (overprinted labels); series year from p.21 annual totals (legend says 2023-24 for both)"
+2023-24,Sep,2023,energy_mu,MU,3707.45,14,v,red,3707.45,overprinted,"visual reading not confident (overprinted labels); series year from p.21 annual totals (legend says 2023-24 for both)"
+2024-25,Oct,2024,energy_mu,MU,3242.06,14,v,blue,3242.06,3242.06,"series year from p.21 annual totals (legend says 2023-24 for both)"
+2023-24,Oct,2023,energy_mu,MU,2811.55,14,v,red,2811.55,2811.55,"series year from p.21 annual totals (legend says 2023-24 for both)"
+2024-25,Nov,2024,energy_mu,MU,2243.06,14,v,blue,2243.06,overprinted,"visual reading not confident (overprinted labels); series year from p.21 annual totals (legend says 2023-24 for both)"
+2023-24,Nov,2023,energy_mu,MU,2090.15,14,v,red,2090.15,2090.15,"series year from p.21 annual totals (legend says 2023-24 for both)"
+2024-25,Dec,2024,energy_mu,MU,2338.75,14,v,blue,2338.75,overprinted,"visual reading not confident (overprinted labels); series year from p.21 annual totals (legend says 2023-24 for both)"
+2023-24,Dec,2023,energy_mu,MU,2213.86,14,v,red,2213.86,overprinted,"visual reading not confident (overprinted labels); series year from p.21 annual totals (legend says 2023-24 for both)"
+2024-25,Jan,2025,energy_mu,MU,2589.59,14,v,blue,2589.59,2589.59,"series year from p.21 annual totals (legend says 2023-24 for both)"
+2023-24,Jan,2024,energy_mu,MU,2719.23,14,v,red,2719.23,2719.23,"series year from p.21 annual totals (legend says 2023-24 for both)"
+2024-25,Feb,2025,energy_mu,MU,2038.83,14,v,blue,2038.83,2038.83,"series year from p.21 annual totals (legend says 2023-24 for both)"
+2023-24,Feb,2024,energy_mu,MU,2154.1,14,v,red,2154.1,overprinted,"visual reading not confident (overprinted labels); series year from p.21 annual totals (legend says 2023-24 for both)"
+2024-25,Mar,2025,energy_mu,MU,2309.51,14,v,blue,2309.51,overprinted,"visual reading not confident (overprinted labels); series year from p.21 annual totals (legend says 2023-24 for both)"
+2023-24,Mar,2024,energy_mu,MU,2198.74,14,v,red,2198.74,overprinted,"visual reading not confident (overprinted labels); series year from p.21 annual totals (legend says 2023-24 for both)"

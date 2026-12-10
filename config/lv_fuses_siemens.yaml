@@ -1,0 +1,42 @@
+# Manufacturer gG fuse-link data for the Phase 3 LV overlay (relay coordination and fuse-fuse selectivity).
+#
+# Owner decision 2026-12-01 (Phase 3 gate, item 1): Siemens 3NA gG links are used as REPRESENTATIVE IS 13703 gG
+# links [our choice]: BSES GN101-03-SP-17-01 names no fuse make.  Values read from the PAGE IMAGES on 2026-12-01.
+#
+# Sources (docs/References/LV network/):
+# - "Siemens Fuse Systems technical information 2012.pdf" (Fuse Systems Configuration Manual 2012):
+#   PDF p. 59 (printed 57): series 3NA3 1 (size 1), gG, 500 V AC; PDF p. 61 (printed 59): series 3NA3 2 (size 2).
+#   Table "I2t_s" = pre-arcing (melting) I2t at a pre-arcing time of 1 ms and 4 ms (column headers);
+#   table "I2t_a" = total-clearing I2t at 230 / 400 / 500 V AC.
+#   PDF p. 6 (printed 4), Selectivity: "Siemens fuses of operational class gG, at an operational voltage of up to
+#   400 V AC and a ratio of 1:1.25, are interselective ... spread of +/- 5 % of the time/current characteristics".
+# - "Siemens 3NA HRC DIN fuse catalogue.pdf" (Siemens India; standards IS 13703 Part 2 Sec 1 (1993), IEC 60269-2):
+#   PDF p. 3, Selectivity: gG "for a rated voltage up to ~230V are mutually selective in the ratio 1:1.25";
+#   tolerance +/- 5 % of the time/current characteristic.  Pre-arcing time-current charts PDF p. 9 (3NA7 1, 50-250 A)
+#   and p. 10 (3NA7 2, 315-400 A): read by scripts/lv_fuse_curve_read.py -> results/final/phase3/fuse_curve_readings.json.
+#
+# The selectivity statements are NOT used as the verdict (owner decision: verdict by I2t, downstream total clearing
+# against upstream pre-arcing); they are quoted in the gate addendum.
+
+links:
+  100:
+    type: "3NA3 130 (size 1)"
+    source: "Fuse Systems manual 2012, PDF p. 59"
+    i2t_prearc_a2s: {t_1ms: 24000, t_4ms: 30600}
+    i2t_total_a2s: {v230: 40800, v400: 56200, v500: 80000}
+  250:
+    type: "3NA3 144 (size 1) / 3NA3 244 (size 2): identical values"
+    source: "Fuse Systems manual 2012, PDF p. 59 (3NA3 144) and p. 61 (3NA3 244)"
+    i2t_prearc_a2s: {t_1ms: 205000, t_4ms: 230000}
+    i2t_total_a2s: {v230: 420000, v400: 551000, v500: 780000}
+    curve: {pdf: "Siemens 3NA HRC DIN fuse catalogue.pdf", pdf_page: 9, readings: "results/final/phase3/fuse_curve_readings.json"}
+  400:
+    type: "3NA3 260 (size 2)"
+    source: "Fuse Systems manual 2012, PDF p. 61"
+    i2t_prearc_a2s: {t_1ms: 529000, t_4ms: 676000}
+    i2t_total_a2s: {v230: 1155000, v400: 1515000, v500: 2150000}
+    curve: {pdf: "Siemens 3NA HRC DIN fuse catalogue.pdf", pdf_page: 10, readings: "results/final/phase3/fuse_curve_readings.json"}
+
+# +/- 5 % on the time/current characteristic (both Siemens statements above), applied as a current tolerance:
+# the slowest admissible downstream link is read at I / 1.05 and the fastest admissible upstream link at 1.05 I.
+current_tolerance: 0.05

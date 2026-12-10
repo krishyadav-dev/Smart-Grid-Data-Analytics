@@ -1,0 +1,112 @@
+{
+  "dataset": "v2",
+  "population_reproduction": {
+    "columns": [
+      "household",
+      "source",
+      "dt",
+      "lv_phase",
+      "thief",
+      "attack",
+      "onset"
+    ],
+    "rebuilt": {
+      "sha256": "4c56ead7b9a7a6a7f86b8ae2be194149d6680f0b4a8d50aca3651ec0eddaefcd",
+      "households": 5824,
+      "thieves": 497
+    },
+    "generated_year": {
+      "sha256": "4c56ead7b9a7a6a7f86b8ae2be194149d6680f0b4a8d50aca3651ec0eddaefcd",
+      "households": 5824,
+      "thieves": 497
+    },
+    "equal": true
+  },
+  "streams": [
+    "theft.pick/v2",
+    "theft.attack/v2"
+  ],
+  "files": [
+    {
+      "file": "households.parquet",
+      "sha256_equal": true,
+      "frame_equal": true
+    },
+    {
+      "file": "household_daily.parquet",
+      "sha256_equal": true,
+      "frame_equal": true
+    },
+    {
+      "file": "household_daily_labels.parquet",
+      "sha256_equal": true,
+      "frame_equal": true
+    },
+    {
+      "file": "ami_2024-01.parquet",
+      "sha256_equal": true,
+      "frame_equal": true
+    },
+    {
+      "file": "ami_2024-02.parquet",
+      "sha256_equal": true,
+      "frame_equal": true
+    },
+    {
+      "file": "ami_2024-03.parquet",
+      "sha256_equal": true,
+      "frame_equal": true
+    },
+    {
+      "file": "ami_2024-04.parquet",
+      "sha256_equal": true,
+      "frame_equal": true
+    },
+    {
+      "file": "ami_2024-05.parquet",
+      "sha256_equal": true,
+      "frame_equal": true
+    },
+    {
+      "file": "ami_2024-06.parquet",
+      "sha256_equal": true,
+      "frame_equal": true
+    },
+    {
+      "file": "ami_2024-07.parquet",
+      "sha256_equal": true,
+      "frame_equal": true
+    },
+    {
+      "file": "ami_2024-08.parquet",
+      "sha256_equal": true,
+      "frame_equal": true
+    },
+    {
+      "file": "ami_2024-09.parquet",
+      "sha256_equal": true,
+      "frame_equal": true
+    },
+    {
+      "file": "ami_2024-10.parquet",
+      "sha256_equal": true,
+      "frame_equal": true
+    },
+    {
+      "file": "ami_2024-11.parquet",
+      "sha256_equal": true,
+      "frame_equal": true
+    },
+    {
+      "file": "ami_2024-12.parquet",
+      "sha256_equal": true,
+      "frame_equal": true
+    }
+  ],
+  "all_equal": true,
+  "all_sha256_equal": true,
+  "lambda_sweep": "not compared: the v2 year cache has no lambda_sweep/ (run_year_v2 does not write it)",
+  "out": "results\\layer3_v2\\ntl\\reproduction",
+  "elapsed_s": 127.9,
+  "passed": true
+}

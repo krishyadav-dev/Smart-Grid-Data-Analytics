@@ -1,0 +1,10 @@
+{
+  "file": "results\\layer3_v2\\ntl_inj3\\jokar_test.npz",
+  "sha256": "eba8f1f934ff95a945f6a6cdbbce0081704fb15c8152c432cc4aded5f3993ad3",
+  "params_sha256": "78b1b7371d73185da16f98cb584d0dd885346104e33f66101a76c51e4be80d35",
+  "samples_per_day": 96,
+  "households": 5824,
+  "skipped_fewer_than_min_train_days": 0,
+  "elapsed_s": 8079.7,
+  "ami": "results\\layer3_v2\\ntl_inj3\\hes_archive\\ami"
+}

@@ -3,10 +3,14 @@
 Decoding is table-driven from config/register_map.yaml, so this script follows
 the register map instead of hard-coding addresses.
 
-    python read_meter.py            # unit 1 on 127.0.0.1:5020
+    venv/Scripts/python scripts/legacy/read_meter.py    # unit 1 on 127.0.0.1:5020 (moved from the repository root, Phase 6)
 """
 
+import sys
 import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # repository root, so src.* imports work from here
 
 from pymodbus.client import ModbusTcpClient
 

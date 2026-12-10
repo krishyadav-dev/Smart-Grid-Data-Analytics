@@ -1,0 +1,9 @@
+{
+  "dataset": "v2",
+  "inputs": "ideal",
+  "steps": 35136,
+  "elapsed_s": 8146.1,
+  "ltech_mwh": 196.51318435496634,
+  "line_losses_mwh": 102.65786365835663,
+  "dt_losses_mwh": 93.8553206966097
+}

@@ -15,6 +15,11 @@ scenarios exceed the IS 17036 weekly limit at each meter.
 PowerShell::
 
     python scripts/run_unbalance_scenarios.py          # ~40 min
+    python scripts/run_unbalance_scenarios.py --dataset v2
+
+``--dataset v2`` (Stage 5.1): the same generator, rules and seed stream on the v2 year
+(``results/year_2024_v2``), written to ``results/layer3_v2/unbalance_scenarios/`` [our choice:
+regenerated on v2 so the unbalance metrics are those of the v2 loads].
 """
 
 from __future__ import annotations
@@ -39,16 +44,16 @@ HALF_QUANTUM = {"voltage_v": 0.005, "load_current_a": 0.0005, "current_a": 0.000
                 "active_power_kw": 0.0005, "reactive_power_kvar": 0.0005}
 
 
-def check_baseline(out: Path, meta: dict) -> dict:
+def check_baseline(out: Path, meta: dict, cache: Path = config.YEAR_CACHE_DIR) -> dict:
     t0, t1 = (pd.Timestamp(x) for x in meta["week"])
     new = pd.read_parquet(out / "baseline_true_frame.parquet")
-    old = pd.read_parquet(config.YEAR_CACHE_DIR / "meter_frame_true.parquet",
+    old = pd.read_parquet(Path(cache) / "meter_frame_true.parquet",
                           filters=[("timestamp", ">=", t0), ("timestamp", "<=", t1)])
     key = ["timestamp", "load_id", "phase"]
     m = old.merge(new, on=key, suffixes=("_old", "_new"), validate="one_to_one")
     worst = {c: float(np.max(np.abs(m[f"{c}_old"] - m[f"{c}_new"]))) for c in HALF_QUANTUM}
     st_new = pd.read_parquet(out / "states.parquet", filters=[("scenario_id", "==", "s00_base")])
-    st_old = pd.read_parquet(config.YEAR_CACHE_DIR / "state.parquet", columns=["timestamp", "oltc_tap"],
+    st_old = pd.read_parquet(Path(cache) / "state.parquet", columns=["timestamp", "oltc_tap"],
                              filters=[("timestamp", ">=", t0), ("timestamp", "<=", t1)])
     taps_equal = bool(np.array_equal(st_old.sort_values("timestamp").oltc_tap.to_numpy(),
                                      st_new.sort_values("timestamp").oltc_tap.to_numpy()))
@@ -79,13 +84,20 @@ def report(out: Path, meta: dict) -> dict:
 
 
 def main(argv=None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--dataset", choices=["v1", "v2"], default="v1")
+    args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     logging.getLogger("src.data_source.stage_b").setLevel(logging.WARNING)
-    out = U.OUT_DIR
+    out, cache = U.OUT_DIR, config.YEAR_CACHE_DIR
+    if args.dataset == "v2":
+        out = ROOT / "results" / "layer3_v2" / "unbalance_scenarios"
+        cache = ROOT / "results" / "year_2024_v2"
     t0 = time.perf_counter()
-    meta = U.generate(out)
-    base = check_baseline(out, meta)
-    summary = {"week": meta["week"], "week_choice": meta["week_choice"], "note": meta["note"],
+    meta = U.generate(out, cache=cache)
+    base = check_baseline(out, meta, cache)
+    summary = {"dataset": args.dataset, "year_cache": str(Path(cache).relative_to(ROOT)), "week": meta["week"], "week_choice": meta["week_choice"], "note": meta["note"],
                "n_scenarios": len(meta["scenarios"]), "baseline_check": base,
                "all_power_flows_converged": True, "report": report(out, meta),
                "run_time_s": round(time.perf_counter() - t0, 1)}

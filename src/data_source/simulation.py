@@ -279,12 +279,15 @@ def peak_memory_mb() -> Optional[float]:
 
 def run_year(out_dir: Path | str = config.YEAR_CACHE_DIR, start="2024-01-01",
              end="2024-12-31 23:45", sgcc_path=None, write_ami: bool = True,
-             progress_every: int = 960) -> dict:
-    """Run the window once and write the cache.  Returns the run info."""
+             progress_every: int = 960, pop: Optional[Population] = None) -> dict:
+    """Run the window once and write the cache.  Returns the run info.
+
+    ``pop``: a population built elsewhere (dataset v2, ``simulation_v2``); default the
+    v1 population of the window."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter()
-    pop = build_population(start, end, sgcc_path)
+    pop = build_population(start, end, sgcc_path) if pop is None else pop
     t_pop = time.perf_counter() - t0
     t1 = time.perf_counter()
     frame, state = run_timeseries(start, end, net=pop.net, return_state=True,
@@ -550,6 +553,42 @@ def year_acceptance(state: pd.DataFrame, dts: pd.DataFrame) -> dict:
     }
     res["passed"] = res["band"]["passed"] and res["dt_loading_limit"]["passed"] and dtl["passed"]
     return res
+
+
+def energy_identity(cache: Path | str = config.YEAR_CACHE_DIR) -> dict:
+    """Feeder energy identity over the cached year (Layer 3 P3, N5): head energy - billed
+    = MV and DT losses + theft + offline (would-have-reported) + meter error, plus the
+    split true = reported + offline + theft and head (true) = true + losses.  Tolerance:
+    the largest per-step feeder balance error (acceptance.json) over every step, plus
+    float32 storage rounding of the household daily values (2^-23 of their total)."""
+    c_dir = Path(cache)
+    f = [("load_id", "==", "feeder_head_650")]
+    head_true = pd.read_parquet(c_dir / "meter_frame_true.parquet", columns=["load_id", "active_power_kw"],
+                                filters=f).active_power_kw.sum() * STEP_H
+    head_met = pd.read_parquet(c_dir / "meter_frame_metered.parquet", columns=["load_id", "active_power_kw"],
+                               filters=f).active_power_kw.sum() * STEP_H
+    st = pd.read_parquet(c_dir / "state.parquet", columns=["line_losses_mw", "dt_losses_mw"])
+    hd = pd.read_parquet(c_dir / "household_daily.parquet",
+                         columns=["household", "date", "true_kwh", "reported_kwh", "metered_kwh"])
+    lab = pd.read_parquet(c_dir / LABELS_FILE)
+    acc = json.loads((c_dir / "acceptance.json").read_text(encoding="utf-8"))
+    if not (np.array_equal(hd.household.to_numpy(), lab.household.to_numpy())
+            and np.array_equal(hd.date.to_numpy(), lab.date.to_numpy())):
+        raise ValueError("household_daily and the label file are not aligned")
+    true = hd.true_kwh.to_numpy(float)
+    tol = acc["feeder_balance_max_abs_mw"] * 1e3 * STEP_H * acc["steps"] + 2.0 ** -23 * np.abs(true).sum()
+    c = {"head_true": float(head_true), "head_metered": float(head_met),
+         "losses": float((st.line_losses_mw + st.dt_losses_mw).sum() * 1e3 * STEP_H),
+         "true": float(true.sum()), "reported": float(np.nansum(hd.reported_kwh.to_numpy(float))),
+         "billed": float(np.nansum(hd.metered_kwh.to_numpy(float))),
+         "theft": float(lab.theft_kwh.sum()), "offline": float(lab.offline_kwh.sum()), "tol": float(tol)}
+    meter_error = (c["head_metered"] - c["head_true"]) - (c["billed"] - c["reported"])
+    resid = (c["head_metered"] - c["billed"]) - (c["losses"] + c["theft"] + c["offline"] + meter_error)
+    split = c["true"] - (c["reported"] + c["offline"] + c["theft"])
+    head = c["head_true"] - c["true"] - c["losses"]
+    return {**c, "meter_error": meter_error, "residual_kwh": float(resid), "split_residual_kwh": float(split),
+            "head_residual_kwh": float(head),
+            "passed": bool(abs(resid) <= tol and abs(split) <= tol and abs(head) <= tol)}
 
 
 SLDC_LABEL = "Delhi system-level reference, not residential"

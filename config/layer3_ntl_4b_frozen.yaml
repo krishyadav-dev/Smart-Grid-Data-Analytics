@@ -1,0 +1,42 @@
+label: Phase 4b frozen method (design results/final/phase4/phase4b_design.md; owner approval 2026-12-02); chosen
+  by the pre-stated rule on the v2 development draw; not changed after
+frozen_at: '2026-12-02T03:44:42'
+configuration: C1__t__whole
+components:
+- C1__t__whole
+uses_dt_balance: false
+settings:
+  eps_kwh: 0.1
+  min_segment_days: 14
+  windows_days:
+    w28: 28
+    w56: 56
+    whole: null
+  u_factor: 2.0
+  k_bound: 0.1
+  se2_floor: 1.0e-12
+  engine_module: src/analytics/ntl_step.py
+c0:
+  params: config/layer3_ntl_params_v2.yaml
+  variant: update
+  gate: ungated
+  phase: test (January-June training, July-December scored)
+lambda_true_pct:
+  primary: 0
+  also_in_main_table:
+  - 2
+  - 4
+selection:
+  rule: 'largest in-sample macro AP over h1-h4 on all development households, lambda_true 0; ties: the earlier configuration
+    (C0 first)'
+  in_sample_macro_ap: 0.4384436299425809
+  nested_macro_ap: 0.4384436299425809
+  nested_macro_ap_ci95:
+  - 0.34890775331113194
+  - 0.6810384780512407
+  nested_picks:
+    C1__t__whole: 16
+development:
+  results: results/final/phase4/phase4b_development.json
+  results_sha256: 0b569a2702aced7d9b3d67c1c53faa2b6d45f75d3ed5b51829371a9b0c15a699
+  dev_scores_sha256: b16348d83c0423a062d8fdec0140ab2db75a2e8bd397b4949582b1fe1b0a0a87

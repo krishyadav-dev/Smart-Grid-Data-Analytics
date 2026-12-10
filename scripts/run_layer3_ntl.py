@@ -10,6 +10,11 @@ Commands (PowerShell)::
     python scripts/run_layer3_ntl.py jokar-test              # step E: July-December, run once
 
 Outputs under ``results/layer3/ntl/`` (``summary.json`` key ``balance``).
+
+``--dataset v2 ltech --inputs real|ideal`` (Stage 5.2): L^_tech on the v2 year's metered frame
+(``results/year_2024_v2``) and on v2's ideal-meter frame (``results/layer3_v2/ntl/ideal_meter``),
+written to ``results/layer3_v2/ntl/``.  Only ``ltech`` takes ``--dataset v2``; the Stage 4 steps
+on v2 run in ``run_layer3_ntl_inj2.py --dataset v2``.
 Labels are read through :mod:`src.analytics.evaluate` only.
 """
 
@@ -131,12 +136,19 @@ def cmd_balance(args) -> int:
 
 
 def cmd_ltech(args) -> int:
+    global OUT
     t0 = time.perf_counter()
-    frame = N.read_meter_frame(INPUTS[args.inputs]["frame"])
+    if args.dataset == "v2":
+        OUT = ROOT / "results" / "layer3_v2" / "ntl"
+        frames = {"real": ROOT / "results" / "year_2024_v2" / "meter_frame_metered.parquet",
+                  "ideal": OUT / "ideal_meter" / "meter_frame_metered.parquet"}
+        frame = N.read_meter_frame(frames[args.inputs])
+    else:
+        frame = N.read_meter_frame(INPUTS[args.inputs]["frame"])
     lt = N.ltech_run(frame, args.start, args.end, progress_every=960)
     OUT.mkdir(parents=True, exist_ok=True)
     lt.to_parquet(OUT / f"ltech_{args.inputs}.parquet")
-    rec = {"inputs": args.inputs, "steps": int(len(lt)), "elapsed_s": round(time.perf_counter() - t0, 1),
+    rec = {"dataset": args.dataset, "inputs": args.inputs, "steps": int(len(lt)), "elapsed_s": round(time.perf_counter() - t0, 1),
            "ltech_mwh": float(lt.ltech_kw.sum() * N.STEP_H / 1e3),
            "line_losses_mwh": float(lt.line_losses_kw.sum() * N.STEP_H / 1e3),
            "dt_losses_mwh": float(lt.dt_losses_kw.sum() * N.STEP_H / 1e3)}
@@ -411,6 +423,7 @@ def cmd_jokar_test(args) -> int:
 def main(argv=None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--dataset", choices=["v1", "v2"], default="v1")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("ltech", help="L^_tech power flow on the DT-meter loads")
     p.add_argument("--inputs", choices=sorted(INPUTS), default="real")
@@ -424,6 +437,8 @@ def main(argv=None) -> int:
                         ("jokar-test", cmd_jokar_test, "step E: score July-December once")):
         sub.add_parser(name, help=h).set_defaults(func=fn)
     args = ap.parse_args(argv)
+    if args.dataset == "v2" and args.cmd != "ltech":
+        ap.error("--dataset v2 applies to ltech only; use run_layer3_ntl_inj2.py --dataset v2")
     return args.func(args)
 
 

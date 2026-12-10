@@ -1,0 +1,584 @@
+{
+  "note": "s and the choice of DTs and phases are scenario parameters for testing the IS 17036 unbalance alarm, not claims about real feeders",
+  "week": [
+    "2024-10-14 00:00:00",
+    "2024-10-20 23:45:00"
+  ],
+  "week_choice": {
+    "rule": "complete Monday-Sunday week of 2024 with the median feeder-head energy (lower middle of the sorted weekly energies)",
+    "complete_weeks": 52,
+    "week_energy_mwh": 178.05362833833104,
+    "min_week_mwh": 133.38566324813758,
+    "max_week_mwh": 314.86158326034416
+  },
+  "initial_tap": 2.0,
+  "s_sweep": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.6
+  ],
+  "seed_stream": "unbalance.scenarios",
+  "master_seed": 42,
+  "limit": {
+    "vu_pct": 2.0,
+    "exceed_share": 0.05,
+    "source": "IS 17036:2018 Cl. 4.2.4, Table 8, PDF p. 7 (95 % of each week)"
+  },
+  "scenarios": [
+    {
+      "scenario_id": "s00_base",
+      "s": 0.0,
+      "kind": "baseline",
+      "shift": {}
+    },
+    {
+      "scenario_id": "s10_all_a",
+      "s": 0.1,
+      "kind": "common_phase",
+      "shift": {
+        "dt_634_1": "a",
+        "dt_645_1": "a",
+        "dt_646_1": "a",
+        "dt_652_1": "a",
+        "dt_671_1": "a",
+        "dt_671_2": "a",
+        "dt_671_3": "a",
+        "dt_675_1": "a",
+        "dt_675_2": "a",
+        "dt_675_3": "a",
+        "dt_692_1": "a",
+        "dt_611_1": "a",
+        "dt_670_1": "a"
+      }
+    },
+    {
+      "scenario_id": "s10_all_b",
+      "s": 0.1,
+      "kind": "common_phase",
+      "shift": {
+        "dt_634_1": "b",
+        "dt_645_1": "b",
+        "dt_646_1": "b",
+        "dt_652_1": "b",
+        "dt_671_1": "b",
+        "dt_671_2": "b",
+        "dt_671_3": "b",
+        "dt_675_1": "b",
+        "dt_675_2": "b",
+        "dt_675_3": "b",
+        "dt_692_1": "b",
+        "dt_611_1": "b",
+        "dt_670_1": "b"
+      }
+    },
+    {
+      "scenario_id": "s10_all_c",
+      "s": 0.1,
+      "kind": "common_phase",
+      "shift": {
+        "dt_634_1": "c",
+        "dt_645_1": "c",
+        "dt_646_1": "c",
+        "dt_652_1": "c",
+        "dt_671_1": "c",
+        "dt_671_2": "c",
+        "dt_671_3": "c",
+        "dt_675_1": "c",
+        "dt_675_2": "c",
+        "dt_675_3": "c",
+        "dt_692_1": "c",
+        "dt_611_1": "c",
+        "dt_670_1": "c"
+      }
+    },
+    {
+      "scenario_id": "s10_rand1",
+      "s": 0.1,
+      "kind": "random",
+      "shift": {
+        "dt_645_1": "c",
+        "dt_646_1": "a",
+        "dt_671_2": "c",
+        "dt_675_2": "c",
+        "dt_675_3": "c"
+      }
+    },
+    {
+      "scenario_id": "s10_rand2",
+      "s": 0.1,
+      "kind": "random",
+      "shift": {
+        "dt_634_1": "c",
+        "dt_646_1": "b",
+        "dt_652_1": "c",
+        "dt_671_1": "c",
+        "dt_671_2": "b",
+        "dt_671_3": "c",
+        "dt_675_1": "a",
+        "dt_675_2": "a",
+        "dt_675_3": "c",
+        "dt_692_1": "b",
+        "dt_611_1": "a",
+        "dt_670_1": "c"
+      }
+    },
+    {
+      "scenario_id": "s10_rand3",
+      "s": 0.1,
+      "kind": "random",
+      "shift": {
+        "dt_646_1": "a",
+        "dt_652_1": "b",
+        "dt_671_1": "b",
+        "dt_671_2": "a",
+        "dt_671_3": "c",
+        "dt_675_2": "b",
+        "dt_692_1": "a",
+        "dt_611_1": "c"
+      }
+    },
+    {
+      "scenario_id": "s20_all_a",
+      "s": 0.2,
+      "kind": "common_phase",
+      "shift": {
+        "dt_634_1": "a",
+        "dt_645_1": "a",
+        "dt_646_1": "a",
+        "dt_652_1": "a",
+        "dt_671_1": "a",
+        "dt_671_2": "a",
+        "dt_671_3": "a",
+        "dt_675_1": "a",
+        "dt_675_2": "a",
+        "dt_675_3": "a",
+        "dt_692_1": "a",
+        "dt_611_1": "a",
+        "dt_670_1": "a"
+      }
+    },
+    {
+      "scenario_id": "s20_all_b",
+      "s": 0.2,
+      "kind": "common_phase",
+      "shift": {
+        "dt_634_1": "b",
+        "dt_645_1": "b",
+        "dt_646_1": "b",
+        "dt_652_1": "b",
+        "dt_671_1": "b",
+        "dt_671_2": "b",
+        "dt_671_3": "b",
+        "dt_675_1": "b",
+        "dt_675_2": "b",
+        "dt_675_3": "b",
+        "dt_692_1": "b",
+        "dt_611_1": "b",
+        "dt_670_1": "b"
+      }
+    },
+    {
+      "scenario_id": "s20_all_c",
+      "s": 0.2,
+      "kind": "common_phase",
+      "shift": {
+        "dt_634_1": "c",
+        "dt_645_1": "c",
+        "dt_646_1": "c",
+        "dt_652_1": "c",
+        "dt_671_1": "c",
+        "dt_671_2": "c",
+        "dt_671_3": "c",
+        "dt_675_1": "c",
+        "dt_675_2": "c",
+        "dt_675_3": "c",
+        "dt_692_1": "c",
+        "dt_611_1": "c",
+        "dt_670_1": "c"
+      }
+    },
+    {
+      "scenario_id": "s20_rand1",
+      "s": 0.2,
+      "kind": "random",
+      "shift": {
+        "dt_634_1": "a",
+        "dt_645_1": "c",
+        "dt_652_1": "a",
+        "dt_671_1": "b",
+        "dt_671_2": "a",
+        "dt_671_3": "b",
+        "dt_675_1": "c",
+        "dt_675_2": "a",
+        "dt_692_1": "b",
+        "dt_611_1": "b",
+        "dt_670_1": "a"
+      }
+    },
+    {
+      "scenario_id": "s20_rand2",
+      "s": 0.2,
+      "kind": "random",
+      "shift": {
+        "dt_634_1": "a",
+        "dt_675_1": "c",
+        "dt_670_1": "c"
+      }
+    },
+    {
+      "scenario_id": "s20_rand3",
+      "s": 0.2,
+      "kind": "random",
+      "shift": {
+        "dt_634_1": "b",
+        "dt_646_1": "c",
+        "dt_652_1": "c",
+        "dt_671_2": "c",
+        "dt_671_3": "b",
+        "dt_675_3": "c",
+        "dt_692_1": "b"
+      }
+    },
+    {
+      "scenario_id": "s30_all_a",
+      "s": 0.3,
+      "kind": "common_phase",
+      "shift": {
+        "dt_634_1": "a",
+        "dt_645_1": "a",
+        "dt_646_1": "a",
+        "dt_652_1": "a",
+        "dt_671_1": "a",
+        "dt_671_2": "a",
+        "dt_671_3": "a",
+        "dt_675_1": "a",
+        "dt_675_2": "a",
+        "dt_675_3": "a",
+        "dt_692_1": "a",
+        "dt_611_1": "a",
+        "dt_670_1": "a"
+      }
+    },
+    {
+      "scenario_id": "s30_all_b",
+      "s": 0.3,
+      "kind": "common_phase",
+      "shift": {
+        "dt_634_1": "b",
+        "dt_645_1": "b",
+        "dt_646_1": "b",
+        "dt_652_1": "b",
+        "dt_671_1": "b",
+        "dt_671_2": "b",
+        "dt_671_3": "b",
+        "dt_675_1": "b",
+        "dt_675_2": "b",
+        "dt_675_3": "b",
+        "dt_692_1": "b",
+        "dt_611_1": "b",
+        "dt_670_1": "b"
+      }
+    },
+    {
+      "scenario_id": "s30_all_c",
+      "s": 0.3,
+      "kind": "common_phase",
+      "shift": {
+        "dt_634_1": "c",
+        "dt_645_1": "c",
+        "dt_646_1": "c",
+        "dt_652_1": "c",
+        "dt_671_1": "c",
+        "dt_671_2": "c",
+        "dt_671_3": "c",
+        "dt_675_1": "c",
+        "dt_675_2": "c",
+        "dt_675_3": "c",
+        "dt_692_1": "c",
+        "dt_611_1": "c",
+        "dt_670_1": "c"
+      }
+    },
+    {
+      "scenario_id": "s30_rand1",
+      "s": 0.3,
+      "kind": "random",
+      "shift": {
+        "dt_634_1": "a",
+        "dt_646_1": "c",
+        "dt_675_1": "b",
+        "dt_675_2": "b",
+        "dt_692_1": "a",
+        "dt_611_1": "b",
+        "dt_670_1": "a"
+      }
+    },
+    {
+      "scenario_id": "s30_rand2",
+      "s": 0.3,
+      "kind": "random",
+      "shift": {
+        "dt_634_1": "c",
+        "dt_646_1": "b",
+        "dt_652_1": "c",
+        "dt_671_1": "c",
+        "dt_675_1": "c",
+        "dt_675_2": "a",
+        "dt_692_1": "a",
+        "dt_670_1": "a"
+      }
+    },
+    {
+      "scenario_id": "s30_rand3",
+      "s": 0.3,
+      "kind": "random",
+      "shift": {
+        "dt_645_1": "a",
+        "dt_652_1": "b",
+        "dt_671_1": "c",
+        "dt_671_2": "a",
+        "dt_671_3": "b",
+        "dt_675_2": "b",
+        "dt_675_3": "c",
+        "dt_611_1": "c",
+        "dt_670_1": "a"
+      }
+    },
+    {
+      "scenario_id": "s40_all_a",
+      "s": 0.4,
+      "kind": "common_phase",
+      "shift": {
+        "dt_634_1": "a",
+        "dt_645_1": "a",
+        "dt_646_1": "a",
+        "dt_652_1": "a",
+        "dt_671_1": "a",
+        "dt_671_2": "a",
+        "dt_671_3": "a",
+        "dt_675_1": "a",
+        "dt_675_2": "a",
+        "dt_675_3": "a",
+        "dt_692_1": "a",
+        "dt_611_1": "a",
+        "dt_670_1": "a"
+      }
+    },
+    {
+      "scenario_id": "s40_all_b",
+      "s": 0.4,
+      "kind": "common_phase",
+      "shift": {
+        "dt_634_1": "b",
+        "dt_645_1": "b",
+        "dt_646_1": "b",
+        "dt_652_1": "b",
+        "dt_671_1": "b",
+        "dt_671_2": "b",
+        "dt_671_3": "b",
+        "dt_675_1": "b",
+        "dt_675_2": "b",
+        "dt_675_3": "b",
+        "dt_692_1": "b",
+        "dt_611_1": "b",
+        "dt_670_1": "b"
+      }
+    },
+    {
+      "scenario_id": "s40_all_c",
+      "s": 0.4,
+      "kind": "common_phase",
+      "shift": {
+        "dt_634_1": "c",
+        "dt_645_1": "c",
+        "dt_646_1": "c",
+        "dt_652_1": "c",
+        "dt_671_1": "c",
+        "dt_671_2": "c",
+        "dt_671_3": "c",
+        "dt_675_1": "c",
+        "dt_675_2": "c",
+        "dt_675_3": "c",
+        "dt_692_1": "c",
+        "dt_611_1": "c",
+        "dt_670_1": "c"
+      }
+    },
+    {
+      "scenario_id": "s40_rand1",
+      "s": 0.4,
+      "kind": "random",
+      "shift": {
+        "dt_646_1": "b",
+        "dt_675_1": "b",
+        "dt_675_2": "a"
+      }
+    },
+    {
+      "scenario_id": "s40_rand2",
+      "s": 0.4,
+      "kind": "random",
+      "shift": {
+        "dt_645_1": "b",
+        "dt_652_1": "c",
+        "dt_671_2": "c",
+        "dt_671_3": "b",
+        "dt_675_1": "b",
+        "dt_675_2": "b",
+        "dt_675_3": "b",
+        "dt_611_1": "b"
+      }
+    },
+    {
+      "scenario_id": "s40_rand3",
+      "s": 0.4,
+      "kind": "random",
+      "shift": {
+        "dt_634_1": "c"
+      }
+    },
+    {
+      "scenario_id": "s60_all_a",
+      "s": 0.6,
+      "kind": "common_phase",
+      "shift": {
+        "dt_634_1": "a",
+        "dt_645_1": "a",
+        "dt_646_1": "a",
+        "dt_652_1": "a",
+        "dt_671_1": "a",
+        "dt_671_2": "a",
+        "dt_671_3": "a",
+        "dt_675_1": "a",
+        "dt_675_2": "a",
+        "dt_675_3": "a",
+        "dt_692_1": "a",
+        "dt_611_1": "a",
+        "dt_670_1": "a"
+      }
+    },
+    {
+      "scenario_id": "s60_all_b",
+      "s": 0.6,
+      "kind": "common_phase",
+      "shift": {
+        "dt_634_1": "b",
+        "dt_645_1": "b",
+        "dt_646_1": "b",
+        "dt_652_1": "b",
+        "dt_671_1": "b",
+        "dt_671_2": "b",
+        "dt_671_3": "b",
+        "dt_675_1": "b",
+        "dt_675_2": "b",
+        "dt_675_3": "b",
+        "dt_692_1": "b",
+        "dt_611_1": "b",
+        "dt_670_1": "b"
+      }
+    },
+    {
+      "scenario_id": "s60_all_c",
+      "s": 0.6,
+      "kind": "common_phase",
+      "shift": {
+        "dt_634_1": "c",
+        "dt_645_1": "c",
+        "dt_646_1": "c",
+        "dt_652_1": "c",
+        "dt_671_1": "c",
+        "dt_671_2": "c",
+        "dt_671_3": "c",
+        "dt_675_1": "c",
+        "dt_675_2": "c",
+        "dt_675_3": "c",
+        "dt_692_1": "c",
+        "dt_611_1": "c",
+        "dt_670_1": "c"
+      }
+    },
+    {
+      "scenario_id": "s60_rand1",
+      "s": 0.6,
+      "kind": "random",
+      "shift": {
+        "dt_634_1": "a",
+        "dt_645_1": "a",
+        "dt_646_1": "c",
+        "dt_671_1": "c",
+        "dt_671_3": "b"
+      }
+    },
+    {
+      "scenario_id": "s60_rand2",
+      "s": 0.6,
+      "kind": "random",
+      "shift": {
+        "dt_634_1": "c",
+        "dt_671_2": "a",
+        "dt_671_3": "c",
+        "dt_675_3": "c"
+      }
+    },
+    {
+      "scenario_id": "s60_rand3",
+      "s": 0.6,
+      "kind": "random",
+      "shift": {
+        "dt_634_1": "b",
+        "dt_652_1": "b",
+        "dt_671_1": "c",
+        "dt_671_2": "a",
+        "dt_671_3": "c",
+        "dt_675_1": "c",
+        "dt_675_2": "c",
+        "dt_675_3": "c",
+        "dt_611_1": "a",
+        "dt_670_1": "a"
+      }
+    }
+  ],
+  "time_s": {
+    "s00_base": 125.6,
+    "s10_all_a": 138.7,
+    "s10_all_b": 141.4,
+    "s10_all_c": 142.0,
+    "s10_rand1": 138.0,
+    "s10_rand2": 134.5,
+    "s10_rand3": 139.6,
+    "s20_all_a": 122.2,
+    "s20_all_b": 113.7,
+    "s20_all_c": 163.1,
+    "s20_rand1": 123.2,
+    "s20_rand2": 118.2,
+    "s20_rand3": 111.4,
+    "s30_all_a": 125.3,
+    "s30_all_b": 127.9,
+    "s30_all_c": 130.2,
+    "s30_rand1": 120.2,
+    "s30_rand2": 119.4,
+    "s30_rand3": 124.0,
+    "s40_all_a": 148.4,
+    "s40_all_b": 129.2,
+    "s40_all_c": 127.4,
+    "s40_rand1": 126.6,
+    "s40_rand2": 137.9,
+    "s40_rand3": 136.2,
+    "s60_all_a": 144.8,
+    "s60_all_b": 138.6,
+    "s60_all_c": 140.7,
+    "s60_rand1": 140.5,
+    "s60_rand2": 133.2,
+    "s60_rand3": 136.1
+  },
+  "inputs": "frames/<scenario_id>.parquet (meter_frame_metered format; engine inputs)",
+  "labels": [
+    "unbalance_labels.parquet",
+    "unbalance_weekly_labels.parquet",
+    "baseline_true_frame.parquet",
+    "states.parquet"
+  ]
+}

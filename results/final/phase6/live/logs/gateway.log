@@ -1,0 +1,88 @@
+2026-12-02 15:30:40,989 INFO sg.gateway: gateway run_id=a575d8b3-9208-4548-9f43-9c8da1b40b82 meters=23 modbus=127.0.0.1:50646 mqtt=127.0.0.1:50645
+2026-12-02 15:30:41,291 INFO sg.gateway: MQTT connected to 127.0.0.1:50645
+2026-12-02 15:30:41,399 INFO sg.gateway: m23 -> reachable
+2026-12-02 15:30:41,399 INFO sg.gateway: m08 -> reachable
+2026-12-02 15:30:41,400 INFO sg.gateway: m07 -> reachable
+2026-12-02 15:30:41,401 INFO sg.gateway: m02 -> reachable
+2026-12-02 15:30:41,402 INFO sg.gateway: m09 -> reachable
+2026-12-02 15:30:41,402 INFO sg.gateway: m10 -> reachable
+2026-12-02 15:30:41,403 INFO sg.gateway: m11 -> reachable
+2026-12-02 15:30:41,403 INFO sg.gateway: m12 -> reachable
+2026-12-02 15:30:41,403 INFO sg.gateway: m13 -> reachable
+2026-12-02 15:30:41,407 INFO sg.gateway: m14 -> reachable
+2026-12-02 15:30:41,407 INFO sg.gateway: m01 -> reachable
+2026-12-02 15:30:41,408 INFO sg.gateway: m15 -> reachable
+2026-12-02 15:30:41,408 INFO sg.gateway: m16 -> reachable
+2026-12-02 15:30:41,408 INFO sg.gateway: m17 -> reachable
+2026-12-02 15:30:41,409 INFO sg.gateway: m03 -> reachable
+2026-12-02 15:30:41,409 INFO sg.gateway: m19 -> reachable
+2026-12-02 15:30:41,409 INFO sg.gateway: m04 -> reachable
+2026-12-02 15:30:41,409 INFO sg.gateway: m20 -> reachable
+2026-12-02 15:30:41,410 INFO sg.gateway: m21 -> reachable
+2026-12-02 15:30:41,411 INFO sg.gateway: m05 -> reachable
+2026-12-02 15:30:41,412 INFO sg.gateway: m22 -> reachable
+2026-12-02 15:30:41,412 INFO sg.gateway: m18 -> reachable
+2026-12-02 15:30:41,415 INFO sg.gateway: m06 -> reachable
+2026-12-02 15:31:00,379 INFO sg.gateway: poll cycle max 0.251 s (m23)
+2026-12-02 15:31:00,379 INFO sg.gateway: poll cycle max 0.251 s (m08)
+2026-12-02 15:31:00,380 INFO sg.gateway: poll cycle max 0.251 s (m07)
+2026-12-02 15:31:00,380 INFO sg.gateway: poll cycle max 0.252 s (m09)
+2026-12-02 15:31:00,381 INFO sg.gateway: poll cycle max 0.252 s (m02)
+2026-12-02 15:31:00,381 INFO sg.gateway: poll cycle max 0.252 s (m10)
+2026-12-02 15:31:00,381 INFO sg.gateway: poll cycle max 0.252 s (m11)
+2026-12-02 15:31:00,382 INFO sg.gateway: poll cycle max 0.252 s (m12)
+2026-12-02 15:31:00,382 INFO sg.gateway: poll cycle max 0.252 s (m13)
+2026-12-02 15:31:00,382 INFO sg.gateway: poll cycle max 0.253 s (m14)
+2026-12-02 15:31:00,384 INFO sg.gateway: poll cycle max 0.254 s (m01)
+2026-12-02 15:31:00,384 INFO sg.gateway: poll cycle max 0.254 s (m15)
+2026-12-02 15:31:00,384 INFO sg.gateway: poll cycle max 0.254 s (m16)
+2026-12-02 15:31:00,385 INFO sg.gateway: poll cycle max 0.254 s (m17)
+2026-12-02 15:31:00,385 INFO sg.gateway: poll cycle max 0.254 s (m03)
+2026-12-02 15:31:00,644 INFO sg.gateway: poll cycle max 0.265 s (m23)
+2026-12-02 15:31:03,512 INFO sg.gateway: poll cycle max 0.266 s (m23)
+2026-12-02 15:31:03,513 INFO sg.gateway: poll cycle max 0.266 s (m08)
+2026-12-02 15:31:03,513 INFO sg.gateway: poll cycle max 0.266 s (m07)
+2026-12-02 15:31:03,513 INFO sg.gateway: poll cycle max 0.266 s (m09)
+2026-12-02 15:31:03,514 INFO sg.gateway: poll cycle max 0.266 s (m02)
+2026-12-02 15:31:03,514 INFO sg.gateway: poll cycle max 0.266 s (m10)
+2026-12-02 15:31:03,514 INFO sg.gateway: poll cycle max 0.267 s (m11)
+2026-12-02 15:31:03,514 INFO sg.gateway: poll cycle max 0.267 s (m12)
+2026-12-02 15:31:03,515 INFO sg.gateway: poll cycle max 0.267 s (m13)
+2026-12-02 15:31:03,515 INFO sg.gateway: poll cycle max 0.267 s (m14)
+2026-12-02 15:31:03,515 INFO sg.gateway: poll cycle max 0.267 s (m01)
+2026-12-02 15:31:03,515 INFO sg.gateway: poll cycle max 0.267 s (m15)
+2026-12-02 15:31:03,516 INFO sg.gateway: poll cycle max 0.267 s (m16)
+2026-12-02 15:31:03,516 INFO sg.gateway: poll cycle max 0.268 s (m17)
+2026-12-02 15:31:03,517 INFO sg.gateway: poll cycle max 0.268 s (m03)
+2026-12-02 15:31:03,517 INFO sg.gateway: poll cycle max 0.268 s (m19)
+2026-12-02 15:31:03,517 INFO sg.gateway: poll cycle max 0.268 s (m20)
+2026-12-02 15:31:03,518 INFO sg.gateway: poll cycle max 0.269 s (m21)
+2026-12-02 15:32:15,464 INFO sg.gateway: poll cycle max 0.274 s (m01)
+2026-12-02 15:32:15,465 INFO sg.gateway: poll cycle max 0.275 s (m05)
+2026-12-02 15:32:15,466 INFO sg.gateway: poll cycle max 0.276 s (m22)
+2026-12-02 15:32:15,466 INFO sg.gateway: poll cycle max 0.276 s (m18)
+2026-12-02 15:32:15,466 INFO sg.gateway: poll cycle max 0.276 s (m06)
+2026-12-02 15:32:15,467 INFO sg.gateway: poll cycle max 0.276 s (m04)
+2026-12-02 15:32:22,297 INFO sg.gateway: m23: event 97 read: 201 samples, 14 reads, 0.086 s
+2026-12-02 15:32:22,299 INFO sg.gateway: m01: event 97 read: 201 samples, 14 reads, 0.083 s
+2026-12-02 15:32:22,300 INFO sg.gateway: m07: event 97 read: 201 samples, 14 reads, 0.089 s
+2026-12-02 15:32:22,301 INFO sg.gateway: m15: event 97 read: 201 samples, 14 reads, 0.088 s
+2026-12-02 15:32:22,301 INFO sg.gateway: m09: event 97 read: 201 samples, 14 reads, 0.087 s
+2026-12-02 15:32:22,302 INFO sg.gateway: m11: event 97 read: 201 samples, 14 reads, 0.090 s
+2026-12-02 15:32:22,304 INFO sg.gateway: m19: event 97 read: 201 samples, 14 reads, 0.089 s
+2026-12-02 15:32:22,305 INFO sg.gateway: m12: event 97 read: 201 samples, 14 reads, 0.092 s
+2026-12-02 15:32:22,306 INFO sg.gateway: m20: event 97 read: 201 samples, 14 reads, 0.091 s
+2026-12-02 15:32:22,308 INFO sg.gateway: m13: event 97 read: 201 samples, 14 reads, 0.095 s
+2026-12-02 15:32:22,310 INFO sg.gateway: m08: event 97 read: 201 samples, 14 reads, 0.097 s
+2026-12-02 15:32:22,312 INFO sg.gateway: m02: event 97 read: 201 samples, 14 reads, 0.098 s
+2026-12-02 15:32:22,314 INFO sg.gateway: m16: event 97 read: 201 samples, 14 reads, 0.100 s
+2026-12-02 15:32:22,316 INFO sg.gateway: m17: event 97 read: 201 samples, 14 reads, 0.098 s
+2026-12-02 15:32:22,319 INFO sg.gateway: m21: event 97 read: 201 samples, 14 reads, 0.100 s
+2026-12-02 15:32:22,320 INFO sg.gateway: m03: event 97 read: 201 samples, 14 reads, 0.103 s
+2026-12-02 15:32:22,321 INFO sg.gateway: m05: event 97 read: 201 samples, 14 reads, 0.104 s
+2026-12-02 15:32:22,322 INFO sg.gateway: m04: event 97 read: 201 samples, 14 reads, 0.100 s
+2026-12-02 15:32:22,324 INFO sg.gateway: m10: event 97 read: 201 samples, 14 reads, 0.109 s
+2026-12-02 15:32:22,326 INFO sg.gateway: m14: event 97 read: 201 samples, 14 reads, 0.111 s
+2026-12-02 15:32:22,328 INFO sg.gateway: m06: event 97 read: 201 samples, 14 reads, 0.106 s
+2026-12-02 15:32:22,330 INFO sg.gateway: m18: event 97 read: 201 samples, 14 reads, 0.109 s
+2026-12-02 15:32:22,332 INFO sg.gateway: m22: event 97 read: 201 samples, 14 reads, 0.109 s

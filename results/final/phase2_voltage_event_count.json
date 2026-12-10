@@ -1,0 +1,84 @@
+{
+  "dataset": "v2, 2024-01-01..2024-12-31",
+  "meters": 5824,
+  "dt_phases": 39,
+  "blocks": 35136,
+  "offline_meter_days": 13924,
+  "dt_phase_voltage_v": {
+    "min": 238.16,
+    "p5": 248.5,
+    "median": 252.45,
+    "p95": 255.2,
+    "max": 258.07
+  },
+  "nominal_event_parameters": {
+    "voltage_base_v": 230.0,
+    "over_voltage_pct": 10.0,
+    "low_voltage_pct": 10.0,
+    "voltage_persistence_s": 300.0
+  },
+  "caveat": "artefact of the model: consumers see exactly the DT terminal voltage (no LV drop); voltage events stay out of every claim",
+  "at_nominal_thresholds_230V_10pct": {
+    "dt_phase_episodes": {
+      "over": 82539,
+      "low": 0
+    },
+    "occurrence_entries": {
+      "over": 11528506,
+      "low": 0
+    },
+    "log_entries": {
+      "over": 23051878,
+      "low": 0
+    },
+    "meters_with_a_voltage_event": 5824,
+    "meters": 5824,
+    "dt_phases_with_an_episode": 39,
+    "over_threshold_v": 253.0,
+    "low_threshold_v": 207.0,
+    "share_of_dt_phase_blocks_above_over_threshold": 0.3856326771285788,
+    "share_of_dt_phase_blocks_below_low_threshold": 0.0
+  },
+  "for_information_6pct_230V": {
+    "dt_phase_episodes": {
+      "over": 975,
+      "low": 0
+    },
+    "occurrence_entries": {
+      "over": 142460,
+      "low": 0
+    },
+    "log_entries": {
+      "over": 279144,
+      "low": 0
+    },
+    "meters_with_a_voltage_event": 5804,
+    "meters": 5824,
+    "dt_phases_with_an_episode": 39,
+    "over_threshold_v": 243.8,
+    "low_threshold_v": 216.2,
+    "share_of_dt_phase_blocks_above_over_threshold": 0.999041088692728,
+    "share_of_dt_phase_blocks_below_low_threshold": 0.0
+  },
+  "previous_base_250V_10pct": {
+    "dt_phase_episodes": {
+      "over": 0,
+      "low": 0
+    },
+    "occurrence_entries": {
+      "over": 0,
+      "low": 0
+    },
+    "log_entries": {
+      "over": 0,
+      "low": 0
+    },
+    "meters_with_a_voltage_event": 0,
+    "meters": 5824,
+    "dt_phases_with_an_episode": 0,
+    "over_threshold_v": 275.0,
+    "low_threshold_v": 225.0,
+    "share_of_dt_phase_blocks_above_over_threshold": 0.0,
+    "share_of_dt_phase_blocks_below_low_threshold": 0.0
+  }
+}

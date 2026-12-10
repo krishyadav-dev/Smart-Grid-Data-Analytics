@@ -1,0 +1,108 @@
+{
+  "label": "pre-specified descriptive item (run sheet \u00a79), definition A' (user decision 2026-11-21, approved before it ran); no pass rule",
+  "definition": "A' (see scripts/dataset_v2_persistence_anchor.py docstring)",
+  "a_real_emarc_56_sources": {
+    "lag1_r_paired_daily_means": 0.9676988305078624,
+    "mean_profile_corr_consecutive_days": 0.6734731534570263,
+    "profile_corr_undefined_pairs": 0,
+    "pairs": 787,
+    "households_per_pair": {
+      "min": 2,
+      "median": 42.0,
+      "max": 54
+    },
+    "households": 56,
+    "days": 789,
+    "first_day": "2018-01-01",
+    "last_day": "2020-02-29"
+  },
+  "b_simulated_one_household_per_source": {
+    "lag1_r_paired_daily_means": 0.9646064377246539,
+    "mean_profile_corr_consecutive_days": 0.6886094802690034,
+    "profile_corr_undefined_pairs": 0,
+    "pairs": 365,
+    "households_per_pair": {
+      "min": 56,
+      "median": 56.0,
+      "max": 56
+    },
+    "households": 56,
+    "days": 366,
+    "first_day": "2024-01-01",
+    "last_day": "2024-12-31",
+    "households_used": {
+      "H001": "hh_00008",
+      "H002": "hh_00011",
+      "H003": "hh_00036",
+      "H004": "hh_00094",
+      "H005": "hh_00099",
+      "H006": "hh_00007",
+      "H007": "hh_00139",
+      "H008": "hh_00192",
+      "H009": "hh_00072",
+      "H010": "hh_00033",
+      "H011": "hh_00111",
+      "H012": "hh_00160",
+      "H013": "hh_00006",
+      "H014": "hh_00023",
+      "H015": "hh_00042",
+      "H016": "hh_00010",
+      "H017": "hh_00066",
+      "H018": "hh_00053",
+      "H019": "hh_00020",
+      "H020": "hh_00068",
+      "H021": "hh_00132",
+      "H022": "hh_00165",
+      "H023": "hh_00178",
+      "H024": "hh_00003",
+      "H025": "hh_00047",
+      "H026": "hh_00026",
+      "H027": "hh_00038",
+      "H028": "hh_00022",
+      "H029": "hh_00063",
+      "H030": "hh_00059",
+      "H031": "hh_00054",
+      "H032": "hh_00086",
+      "H033": "hh_00032",
+      "H034": "hh_00122",
+      "H036": "hh_00057",
+      "H037": "hh_00034",
+      "H038": "hh_00016",
+      "H040": "hh_00098",
+      "H041": "hh_00041",
+      "H042": "hh_00039",
+      "H043": "hh_00050",
+      "H044": "hh_00013",
+      "H070": "hh_00005",
+      "H071": "hh_00001",
+      "H072": "hh_00018",
+      "H073": "hh_00150",
+      "H075": "hh_00025",
+      "H078": "hh_00015",
+      "H080": "hh_00009",
+      "H082": "hh_00126",
+      "H084": "hh_00021",
+      "H085": "hh_00002",
+      "H086": "hh_00088",
+      "H090": "hh_00046",
+      "H091": "hh_00051",
+      "H096": "hh_00090"
+    }
+  },
+  "c_dt_level_from_checkpoint_v": {
+    "median_over_dts": {
+      "v1": 0.946,
+      "v2": 0.9807
+    },
+    "feeder": {
+      "v1": 0.9504,
+      "v2": 0.9836
+    },
+    "household_level_v3": {
+      "v2": 0.6326,
+      "emarc": 0.8053
+    },
+    "source": "results/layer3_v2/checkpoint_v.json posthoc_dt_lag1_daily_energy"
+  },
+  "seconds": 24.7
+}

@@ -1,0 +1,3 @@
+2026-12-02 15:30:41,907 INFO sg.hes: HES run_id=99a3287a-82e6-466e-8a9a-b4619aa37f52 meters=5824 field=127.0.0.1:50648 mqtt=127.0.0.1:50645
+2026-12-02 15:30:42,089 INFO sg.hes: connected to the field process: 5824 meters in 13 groups, speed 900x
+2026-12-02 15:30:42,090 INFO sg.hes: MQTT connected to 127.0.0.1:50645

@@ -1,0 +1,43 @@
+# gG fuse-link limits used by the Phase 3 LV overlay (protection and outage mapping only).
+#
+# Source: IS 13703 (Part 1):1993 (= IEC Pub 269-1, 1986), docs/References/LV network/
+# "IS 13703 Part 1 (1993) LV fuses general.pdf".  Every value below was read from the PAGE IMAGE
+# (the text layer is OCR-noisy) on 2026-12-01.  Cite the 1993 edition; IEC 60269-1 itself is not in
+# the folder.  Only the three ratings used by the BSES pillars (GN101-03-SP-17-01 Cl. 4, PDF p. 4) are
+# transcribed: 100, 250 and 400 A.
+#
+# What the standard does NOT give (stated, not filled in):
+# - a time-current curve per rating: only gates (Table III) and conventional values (Table II);
+# - operating (pre-arcing + arcing) I^2t for gG links: Cl. 3.9 (PDF p. 17) and Cl. 7.7 (PDF p. 27)
+#   defer it to "subsequent parts"; IS 13703 (Part 2/Sec 1):1993 Cl. 7.7 (PDF p. 11) gives maximum
+#   operating I^2t only for aM links (Table C) and says gG examples "may be given in IEC 269-2-1"
+#   (not in the folder);
+# - a discrimination (selectivity) rule: Cl. 7.8 (PDF p. 28) "relevant requirements may be given in
+#   subsequent parts".  No rating-ratio rule is stated in the 1993 text.
+
+source: "IS 13703 (Part 1):1993"
+
+# Table II, Cl. 5.6.2, PDF p. 20 (printed p. 16, IEC page 33).  Conventional time (h) by rated-current band;
+# conventional non-fusing current I_nf = 1.25 I_n and fusing current I_f = 1.6 I_n for I_n >= 16 A.
+conventional:
+  i_nf_factor: 1.25
+  i_f_factor: 1.6
+  time_h: {"63<In<=160": 2, "160<In<=400": 3, "400<In": 4}
+
+# Table III, Cl. 5.6.3, PDF p. 21 (printed p. 17, IEC page 35).  Gates for specified pre-arcing times (A).
+# Footnote ***: I_min(10 s) is the minimum current for which the pre-arcing time is not less than 10 s;
+# I_max(5 s) is the maximum current for which the OPERATING time is not more than 5 s.
+# The 0.1 s columns are pre-arcing gates (table title).
+gates_a:
+  100: {imin_10s: 290,  imax_5s: 580,  imin_0p1s: 820,  imax_0p1s: 1450}
+  250: {imin_10s: 750,  imax_5s: 1650, imin_0p1s: 2590, imax_0p1s: 4500}
+  400: {imin_10s: 1420, imax_5s: 2840, imin_0p1s: 4500, imax_0p1s: 8060}
+
+# Table VI, Cl. 7.7, PDF p. 28 (printed p. 24, IEC page 49).  Pre-arcing I^2t at 0.01 s, 10^3 A^2 s.
+prearc_i2t_0p01s_ka2s:
+  100: {min: 27.0,  max: 86.0}
+  250: {min: 250.0, max: 760.0}
+  400: {min: 760.0, max: 2250.0}
+
+# IS 13703 (Part 2/Sec 1):1993 Table B, Cl. 5.7.2, PDF p. 10: minimum rated breaking capacity 50 kA at <= 660 V a.c.
+min_breaking_capacity_ka: 50.0

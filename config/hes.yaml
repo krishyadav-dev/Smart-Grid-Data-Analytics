@@ -1,0 +1,14 @@
+# Head-end system (HES) for the consumer meters (schema 2.1).  Defaults are in src/ingestion/config.py (HesConfig).
+# Read schedule values are [our choice]: real head-end schedules are utility settings (no source in docs/References).
+feeder_id: ieee13_11kv
+field:
+  host: 127.0.0.1
+  port: 5030
+mqtt:
+  host: 127.0.0.1
+  port: 1883
+  keepalive_s: 10
+  client_id_prefix: sg-hes
+profile_read_blocks: 4      # hourly bulk read of the block-load profiles, per DT group
+daily_read: true            # daily energy of each group after midnight
+log_read_blocks: 96         # event-log catch-up once a simulated day (0 = off)

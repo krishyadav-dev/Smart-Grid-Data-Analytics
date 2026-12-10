@@ -1,0 +1,19 @@
+{
+  "written_at": "2026-12-02T02:56:47",
+  "decision": "D3 (owner, 2026-11-30): construction metadata, engines may read it only to exclude same-source households (twin rule); the exclusion removes a simulation artefact (identical twins from 56 source homes), not information a utility would have",
+  "file": "results/layer3_v2/ntl/source_groups_v2.parquet",
+  "columns": [
+    "household",
+    "source_group"
+  ],
+  "households": 5824,
+  "source_groups": 56,
+  "group_size": {
+    "min": 85,
+    "median": 103.5,
+    "max": 128
+  },
+  "code_rule": "rank of the source name in sorted order (names not carried)",
+  "household_order": "config/consumer_roster_v2.csv",
+  "sha256": "6e6614c726ba0cee13b2e91107d41efcf6a362d63af12976ff7550794e055aec"
+}

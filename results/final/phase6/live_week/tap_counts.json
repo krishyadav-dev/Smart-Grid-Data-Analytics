@@ -1,0 +1,17 @@
+{
+ "gateway_status": 2,
+ "status": 23,
+ "telemetry": 15456,
+ "validated": 15456,
+ "ami_profile": 2184,
+ "validated_ami_profile": 2184,
+ "ami_event": 130886,
+ "validated_ami_event": 130886,
+ "analytics_alert": 61,
+ "event": 276,
+ "validated_event": 276,
+ "ami_daily": 91,
+ "validated_ami_daily": 91,
+ "ami_eventlog": 40385,
+ "validated_ami_eventlog": 40385
+}

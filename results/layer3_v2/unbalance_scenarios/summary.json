@@ -1,0 +1,664 @@
+{
+  "dataset": "v2",
+  "year_cache": "results\\year_2024_v2",
+  "week": [
+    "2024-10-14 00:00:00",
+    "2024-10-20 23:45:00"
+  ],
+  "week_choice": {
+    "rule": "complete Monday-Sunday week of 2024 with the median feeder-head energy (lower middle of the sorted weekly energies)",
+    "complete_weeks": 52,
+    "week_energy_mwh": 178.05362833833104,
+    "min_week_mwh": 133.38566324813758,
+    "max_week_mwh": 314.86158326034416
+  },
+  "note": "s and the choice of DTs and phases are scenario parameters for testing the IS 17036 unbalance alarm, not claims about real feeders",
+  "n_scenarios": 31,
+  "baseline_check": {
+    "rows": 46368,
+    "rows_expected": 46368,
+    "max_abs_diff": {
+      "voltage_v": 1.575004444021033e-05,
+      "load_current_a": 0.0002281608840348781,
+      "current_a": 0.00022816158389105112,
+      "active_power_kw": 6.943648796209345e-05,
+      "reactive_power_kvar": 4.5637670595510826e-05
+    },
+    "tolerance": {
+      "voltage_v": 0.005,
+      "load_current_a": 0.0005,
+      "current_a": 0.0005,
+      "active_power_kw": 0.0005,
+      "reactive_power_kvar": 0.0005
+    },
+    "taps_equal": true,
+    "passed": true
+  },
+  "all_power_flows_converged": true,
+  "report": {
+    "per_s_per_meter": {
+      "0.00": {
+        "dt_611_1": {
+          "vu_max_pct": 1.1597979150521252,
+          "vu_p95_max_pct": 0.7942136151887546,
+          "scenarios": 1,
+          "scenarios_exceeding": 0
+        },
+        "dt_634_1": {
+          "vu_max_pct": 0.8524956453318893,
+          "vu_p95_max_pct": 0.5779785228635498,
+          "scenarios": 1,
+          "scenarios_exceeding": 0
+        },
+        "dt_645_1": {
+          "vu_max_pct": 0.8457055862056043,
+          "vu_p95_max_pct": 0.6423627175478048,
+          "scenarios": 1,
+          "scenarios_exceeding": 0
+        },
+        "dt_646_1": {
+          "vu_max_pct": 0.7167799139952565,
+          "vu_p95_max_pct": 0.4942834748086377,
+          "scenarios": 1,
+          "scenarios_exceeding": 0
+        },
+        "dt_652_1": {
+          "vu_max_pct": 0.976210914112559,
+          "vu_p95_max_pct": 0.7164193220623495,
+          "scenarios": 1,
+          "scenarios_exceeding": 0
+        },
+        "dt_670_1": {
+          "vu_max_pct": 0.9533848832207537,
+          "vu_p95_max_pct": 0.6129252684951053,
+          "scenarios": 1,
+          "scenarios_exceeding": 0
+        },
+        "dt_671_1": {
+          "vu_max_pct": 0.9555787773931514,
+          "vu_p95_max_pct": 0.6506974485588652,
+          "scenarios": 1,
+          "scenarios_exceeding": 0
+        },
+        "dt_671_2": {
+          "vu_max_pct": 0.9466480290526958,
+          "vu_p95_max_pct": 0.6867282131503334,
+          "scenarios": 1,
+          "scenarios_exceeding": 0
+        },
+        "dt_671_3": {
+          "vu_max_pct": 0.9633562705149089,
+          "vu_p95_max_pct": 0.7135095770106474,
+          "scenarios": 1,
+          "scenarios_exceeding": 0
+        },
+        "dt_675_1": {
+          "vu_max_pct": 1.1683459136957903,
+          "vu_p95_max_pct": 0.9312914419036219,
+          "scenarios": 1,
+          "scenarios_exceeding": 0
+        },
+        "dt_675_2": {
+          "vu_max_pct": 1.1323352116627456,
+          "vu_p95_max_pct": 0.9477405453738755,
+          "scenarios": 1,
+          "scenarios_exceeding": 0
+        },
+        "dt_675_3": {
+          "vu_max_pct": 1.2118319943601297,
+          "vu_p95_max_pct": 0.9659893848580668,
+          "scenarios": 1,
+          "scenarios_exceeding": 0
+        },
+        "dt_692_1": {
+          "vu_max_pct": 1.125898530210025,
+          "vu_p95_max_pct": 0.7618582780441872,
+          "scenarios": 1,
+          "scenarios_exceeding": 0
+        },
+        "feeder_head_650": {
+          "vu_max_pct": 0.35093421801749597,
+          "vu_p95_max_pct": 0.2701377456579655,
+          "scenarios": 1,
+          "scenarios_exceeding": 0
+        }
+      },
+      "0.10": {
+        "dt_611_1": {
+          "vu_max_pct": 1.8463216434658534,
+          "vu_p95_max_pct": 1.476072187402489,
+          "scenarios": 6,
+          "scenarios_exceeding": 0
+        },
+        "dt_634_1": {
+          "vu_max_pct": 1.5099434680326795,
+          "vu_p95_max_pct": 1.1850461927704952,
+          "scenarios": 6,
+          "scenarios_exceeding": 0
+        },
+        "dt_645_1": {
+          "vu_max_pct": 1.4930642397161065,
+          "vu_p95_max_pct": 1.187243894603551,
+          "scenarios": 6,
+          "scenarios_exceeding": 0
+        },
+        "dt_646_1": {
+          "vu_max_pct": 1.2672310230925392,
+          "vu_p95_max_pct": 1.0873402963864967,
+          "scenarios": 6,
+          "scenarios_exceeding": 0
+        },
+        "dt_652_1": {
+          "vu_max_pct": 1.6586726929779625,
+          "vu_p95_max_pct": 1.3336404951009961,
+          "scenarios": 6,
+          "scenarios_exceeding": 0
+        },
+        "dt_670_1": {
+          "vu_max_pct": 1.643740924726555,
+          "vu_p95_max_pct": 1.1440336506179731,
+          "scenarios": 6,
+          "scenarios_exceeding": 0
+        },
+        "dt_671_1": {
+          "vu_max_pct": 1.7435055111847204,
+          "vu_p95_max_pct": 1.3649629582652656,
+          "scenarios": 6,
+          "scenarios_exceeding": 0
+        },
+        "dt_671_2": {
+          "vu_max_pct": 1.7124246919823605,
+          "vu_p95_max_pct": 1.3697710395090394,
+          "scenarios": 6,
+          "scenarios_exceeding": 0
+        },
+        "dt_671_3": {
+          "vu_max_pct": 1.7118807536912521,
+          "vu_p95_max_pct": 1.3694708525991777,
+          "scenarios": 6,
+          "scenarios_exceeding": 0
+        },
+        "dt_675_1": {
+          "vu_max_pct": 1.9506879837954334,
+          "vu_p95_max_pct": 1.5443026270346698,
+          "scenarios": 6,
+          "scenarios_exceeding": 0
+        },
+        "dt_675_2": {
+          "vu_max_pct": 1.8993199128322495,
+          "vu_p95_max_pct": 1.5737912773764362,
+          "scenarios": 6,
+          "scenarios_exceeding": 0
+        },
+        "dt_675_3": {
+          "vu_max_pct": 1.899340931414492,
+          "vu_p95_max_pct": 1.563557031226732,
+          "scenarios": 6,
+          "scenarios_exceeding": 0
+        },
+        "dt_692_1": {
+          "vu_max_pct": 1.757208978752721,
+          "vu_p95_max_pct": 1.4059455866329,
+          "scenarios": 6,
+          "scenarios_exceeding": 0
+        },
+        "feeder_head_650": {
+          "vu_max_pct": 0.6289774970772298,
+          "vu_p95_max_pct": 0.5223168237641241,
+          "scenarios": 6,
+          "scenarios_exceeding": 0
+        }
+      },
+      "0.20": {
+        "dt_611_1": {
+          "vu_max_pct": 2.6743053667081544,
+          "vu_p95_max_pct": 2.264329737043591,
+          "scenarios": 6,
+          "scenarios_exceeding": 1
+        },
+        "dt_634_1": {
+          "vu_max_pct": 2.3410156548084435,
+          "vu_p95_max_pct": 1.8710677189513083,
+          "scenarios": 6,
+          "scenarios_exceeding": 0
+        },
+        "dt_645_1": {
+          "vu_max_pct": 2.2572290299420366,
+          "vu_p95_max_pct": 1.8053279476219841,
+          "scenarios": 6,
+          "scenarios_exceeding": 0
+        },
+        "dt_646_1": {
+          "vu_max_pct": 2.0491269136987564,
+          "vu_p95_max_pct": 1.7255384748099103,
+          "scenarios": 6,
+          "scenarios_exceeding": 0
+        },
+        "dt_652_1": {
+          "vu_max_pct": 2.5591563151869337,
+          "vu_p95_max_pct": 2.116650673959418,
+          "scenarios": 6,
+          "scenarios_exceeding": 1
+        },
+        "dt_670_1": {
+          "vu_max_pct": 2.361960942813895,
+          "vu_p95_max_pct": 1.7272306497679955,
+          "scenarios": 6,
+          "scenarios_exceeding": 0
+        },
+        "dt_671_1": {
+          "vu_max_pct": 2.6917975474962788,
+          "vu_p95_max_pct": 2.202321055021251,
+          "scenarios": 6,
+          "scenarios_exceeding": 1
+        },
+        "dt_671_2": {
+          "vu_max_pct": 2.626971821270687,
+          "vu_p95_max_pct": 2.1839866840383038,
+          "scenarios": 6,
+          "scenarios_exceeding": 1
+        },
+        "dt_671_3": {
+          "vu_max_pct": 2.6223087844213535,
+          "vu_p95_max_pct": 2.1588789824841266,
+          "scenarios": 6,
+          "scenarios_exceeding": 1
+        },
+        "dt_675_1": {
+          "vu_max_pct": 2.8087547476861308,
+          "vu_p95_max_pct": 2.2392476539490387,
+          "scenarios": 6,
+          "scenarios_exceeding": 1
+        },
+        "dt_675_2": {
+          "vu_max_pct": 2.737822470058545,
+          "vu_p95_max_pct": 2.27482746130292,
+          "scenarios": 6,
+          "scenarios_exceeding": 1
+        },
+        "dt_675_3": {
+          "vu_max_pct": 2.710931802089312,
+          "vu_p95_max_pct": 2.2618049225073724,
+          "scenarios": 6,
+          "scenarios_exceeding": 1
+        },
+        "dt_692_1": {
+          "vu_max_pct": 2.573267811889354,
+          "vu_p95_max_pct": 2.1778628164267215,
+          "scenarios": 6,
+          "scenarios_exceeding": 1
+        },
+        "feeder_head_650": {
+          "vu_max_pct": 0.9788172235953855,
+          "vu_p95_max_pct": 0.8090205467037832,
+          "scenarios": 6,
+          "scenarios_exceeding": 0
+        }
+      },
+      "0.30": {
+        "dt_611_1": {
+          "vu_max_pct": 3.6687090695365607,
+          "vu_p95_max_pct": 3.0922988025908635,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "dt_634_1": {
+          "vu_max_pct": 3.2011628990593723,
+          "vu_p95_max_pct": 2.6026093729872146,
+          "scenarios": 6,
+          "scenarios_exceeding": 2
+        },
+        "dt_645_1": {
+          "vu_max_pct": 3.038810517344613,
+          "vu_p95_max_pct": 2.440932079395777,
+          "scenarios": 6,
+          "scenarios_exceeding": 2
+        },
+        "dt_646_1": {
+          "vu_max_pct": 2.8701180565934323,
+          "vu_p95_max_pct": 2.4075605474659456,
+          "scenarios": 6,
+          "scenarios_exceeding": 2
+        },
+        "dt_652_1": {
+          "vu_max_pct": 3.5258641951044694,
+          "vu_p95_max_pct": 2.9182301815512814,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "dt_670_1": {
+          "vu_max_pct": 3.0990946439053815,
+          "vu_p95_max_pct": 2.3375827919019097,
+          "scenarios": 6,
+          "scenarios_exceeding": 2
+        },
+        "dt_671_1": {
+          "vu_max_pct": 3.7191337528142197,
+          "vu_p95_max_pct": 3.0573924382561506,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "dt_671_2": {
+          "vu_max_pct": 3.6600463313385663,
+          "vu_p95_max_pct": 3.0315771514941754,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "dt_671_3": {
+          "vu_max_pct": 3.5935227249394504,
+          "vu_p95_max_pct": 3.0067499810517115,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "dt_675_1": {
+          "vu_max_pct": 3.6996383377915327,
+          "vu_p95_max_pct": 2.965834198094265,
+          "scenarios": 6,
+          "scenarios_exceeding": 2
+        },
+        "dt_675_2": {
+          "vu_max_pct": 3.6078011181993555,
+          "vu_p95_max_pct": 3.0210910641886177,
+          "scenarios": 6,
+          "scenarios_exceeding": 2
+        },
+        "dt_675_3": {
+          "vu_max_pct": 3.5817464784559356,
+          "vu_p95_max_pct": 2.997712795816823,
+          "scenarios": 6,
+          "scenarios_exceeding": 2
+        },
+        "dt_692_1": {
+          "vu_max_pct": 3.5694655043384005,
+          "vu_p95_max_pct": 2.9846160371346766,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "feeder_head_650": {
+          "vu_max_pct": 1.3402895005629867,
+          "vu_p95_max_pct": 1.1127686533011412,
+          "scenarios": 6,
+          "scenarios_exceeding": 0
+        }
+      },
+      "0.40": {
+        "dt_611_1": {
+          "vu_max_pct": 4.697761147227095,
+          "vu_p95_max_pct": 3.9395072252623513,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "dt_634_1": {
+          "vu_max_pct": 4.078973358423274,
+          "vu_p95_max_pct": 3.3122230606582237,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "dt_645_1": {
+          "vu_max_pct": 3.836291045921453,
+          "vu_p95_max_pct": 3.0951533394434083,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "dt_646_1": {
+          "vu_max_pct": 3.7059610843845325,
+          "vu_p95_max_pct": 3.0849669438551417,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "dt_652_1": {
+          "vu_max_pct": 4.523324827526331,
+          "vu_p95_max_pct": 3.746833620061994,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "dt_670_1": {
+          "vu_max_pct": 3.8541318199926184,
+          "vu_p95_max_pct": 2.9771354829879795,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "dt_671_1": {
+          "vu_max_pct": 4.768853661907291,
+          "vu_p95_max_pct": 3.903118213262203,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "dt_671_2": {
+          "vu_max_pct": 4.71929043142125,
+          "vu_p95_max_pct": 3.8936126927345236,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "dt_671_3": {
+          "vu_max_pct": 4.60291216668081,
+          "vu_p95_max_pct": 3.8457674219794296,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "dt_675_1": {
+          "vu_max_pct": 4.61420844030931,
+          "vu_p95_max_pct": 3.7180350925600765,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "dt_675_2": {
+          "vu_max_pct": 4.500633242694067,
+          "vu_p95_max_pct": 3.7556814671494076,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "dt_675_3": {
+          "vu_max_pct": 4.482472400176806,
+          "vu_p95_max_pct": 3.741878691992949,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "dt_692_1": {
+          "vu_max_pct": 4.59196394942609,
+          "vu_p95_max_pct": 3.8134343736764675,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "feeder_head_650": {
+          "vu_max_pct": 1.7100242962965775,
+          "vu_p95_max_pct": 1.4220431778686349,
+          "scenarios": 6,
+          "scenarios_exceeding": 0
+        }
+      },
+      "0.60": {
+        "dt_611_1": {
+          "vu_max_pct": 6.829605688648967,
+          "vu_p95_max_pct": 5.709664784603453,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "dt_634_1": {
+          "vu_max_pct": 5.916824962061646,
+          "vu_p95_max_pct": 4.779468304357025,
+          "scenarios": 6,
+          "scenarios_exceeding": 4
+        },
+        "dt_645_1": {
+          "vu_max_pct": 5.483615391669452,
+          "vu_p95_max_pct": 4.45891655603513,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "dt_646_1": {
+          "vu_max_pct": 5.458117245985054,
+          "vu_p95_max_pct": 4.521545298850421,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "dt_652_1": {
+          "vu_max_pct": 6.5980835457529174,
+          "vu_p95_max_pct": 5.456778508120125,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "dt_670_1": {
+          "vu_max_pct": 5.422347864264755,
+          "vu_p95_max_pct": 4.310615797883845,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "dt_671_1": {
+          "vu_max_pct": 6.943274101455383,
+          "vu_p95_max_pct": 5.691142531647257,
+          "scenarios": 6,
+          "scenarios_exceeding": 4
+        },
+        "dt_671_2": {
+          "vu_max_pct": 6.9168908654386,
+          "vu_p95_max_pct": 5.66010021324252,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "dt_671_3": {
+          "vu_max_pct": 6.704950343408656,
+          "vu_p95_max_pct": 5.611271793339572,
+          "scenarios": 6,
+          "scenarios_exceeding": 5
+        },
+        "dt_675_1": {
+          "vu_max_pct": 6.510764714318072,
+          "vu_p95_max_pct": 5.273058975389228,
+          "scenarios": 6,
+          "scenarios_exceeding": 4
+        },
+        "dt_675_2": {
+          "vu_max_pct": 6.351614119750015,
+          "vu_p95_max_pct": 5.270041547582316,
+          "scenarios": 6,
+          "scenarios_exceeding": 4
+        },
+        "dt_675_3": {
+          "vu_max_pct": 6.4276826495646,
+          "vu_p95_max_pct": 5.256970396143126,
+          "scenarios": 6,
+          "scenarios_exceeding": 5
+        },
+        "dt_692_1": {
+          "vu_max_pct": 6.713878035475802,
+          "vu_p95_max_pct": 5.532745087894195,
+          "scenarios": 6,
+          "scenarios_exceeding": 3
+        },
+        "feeder_head_650": {
+          "vu_max_pct": 2.4733942060788547,
+          "vu_p95_max_pct": 2.0445432116205997,
+          "scenarios": 6,
+          "scenarios_exceeding": 1
+        }
+      }
+    },
+    "per_meter_exceeding": [
+      {
+        "load_id": "dt_611_1",
+        "scenarios": 30,
+        "exceeding": 10,
+        "vu_max_pct": 6.829605688648967
+      },
+      {
+        "load_id": "dt_634_1",
+        "scenarios": 30,
+        "exceeding": 9,
+        "vu_max_pct": 5.916824962061646
+      },
+      {
+        "load_id": "dt_645_1",
+        "scenarios": 30,
+        "exceeding": 8,
+        "vu_max_pct": 5.483615391669452
+      },
+      {
+        "load_id": "dt_646_1",
+        "scenarios": 30,
+        "exceeding": 8,
+        "vu_max_pct": 5.458117245985054
+      },
+      {
+        "load_id": "dt_652_1",
+        "scenarios": 30,
+        "exceeding": 10,
+        "vu_max_pct": 6.5980835457529174
+      },
+      {
+        "load_id": "dt_670_1",
+        "scenarios": 30,
+        "exceeding": 8,
+        "vu_max_pct": 5.422347864264755
+      },
+      {
+        "load_id": "dt_671_1",
+        "scenarios": 30,
+        "exceeding": 11,
+        "vu_max_pct": 6.943274101455383
+      },
+      {
+        "load_id": "dt_671_2",
+        "scenarios": 30,
+        "exceeding": 10,
+        "vu_max_pct": 6.9168908654386
+      },
+      {
+        "load_id": "dt_671_3",
+        "scenarios": 30,
+        "exceeding": 12,
+        "vu_max_pct": 6.704950343408656
+      },
+      {
+        "load_id": "dt_675_1",
+        "scenarios": 30,
+        "exceeding": 10,
+        "vu_max_pct": 6.510764714318072
+      },
+      {
+        "load_id": "dt_675_2",
+        "scenarios": 30,
+        "exceeding": 10,
+        "vu_max_pct": 6.351614119750015
+      },
+      {
+        "load_id": "dt_675_3",
+        "scenarios": 30,
+        "exceeding": 11,
+        "vu_max_pct": 6.4276826495646
+      },
+      {
+        "load_id": "dt_692_1",
+        "scenarios": 30,
+        "exceeding": 10,
+        "vu_max_pct": 6.713878035475802
+      },
+      {
+        "load_id": "feeder_head_650",
+        "scenarios": 30,
+        "exceeding": 1,
+        "vu_max_pct": 2.4733942060788547
+      }
+    ],
+    "feeder_head_any_exceeding": true,
+    "feeder_head_vu_max_pct": 2.4733942060788547,
+    "meters_with_positives": [
+      "dt_611_1",
+      "dt_634_1",
+      "dt_645_1",
+      "dt_646_1",
+      "dt_652_1",
+      "dt_670_1",
+      "dt_671_1",
+      "dt_671_2",
+      "dt_671_3",
+      "dt_675_1",
+      "dt_675_2",
+      "dt_675_3",
+      "dt_692_1",
+      "feeder_head_650"
+    ]
+  },
+  "run_time_s": 4127.2,
+  "passed": true
+}

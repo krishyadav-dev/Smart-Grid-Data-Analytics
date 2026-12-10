@@ -1,0 +1,10 @@
+{
+  "rule": "whole source groups, rng 20261027 order, until >= 300 households",
+  "sources": [
+    "H091",
+    "H043",
+    "H016"
+  ],
+  "households": 341,
+  "skipped_sources": []
+}

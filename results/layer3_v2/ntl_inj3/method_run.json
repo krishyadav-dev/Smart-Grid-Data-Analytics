@@ -1,0 +1,32 @@
+{
+  "file": "results\\layer3_v2\\ntl_inj3\\method_scores.npz",
+  "sha256": "13e2a4003cfe5a43f0126dfa0609a8d01c92a6b4cf7967114cb1100107e244f9",
+  "arrays": 96,
+  "input_sha256": "683b48897b9f6e377c87209680a8405d0e60fedbf38a945a9dad45f0ded76432",
+  "kinds": [
+    "C1",
+    "C1twin"
+  ],
+  "lambdas_true_pct": [
+    0
+  ],
+  "cutoffs": [
+    "2024-07-31",
+    "2024-08-31",
+    "2024-09-30",
+    "2024-10-31",
+    "2024-11-30",
+    "2024-12-31"
+  ],
+  "job_s": {
+    "2024-07-31": 3.2,
+    "2024-08-31": 3.9,
+    "2024-09-30": 4.3,
+    "2024-10-31": 4.4,
+    "2024-11-30": 4.5,
+    "2024-12-31": 4.9
+  },
+  "elapsed_s": 7.6,
+  "source": "injection 3, consumer data from the Phase 2 head-end path (results/layer3_v2/ntl_inj3/hes_archive)",
+  "configuration": "C1__t__whole"
+}
