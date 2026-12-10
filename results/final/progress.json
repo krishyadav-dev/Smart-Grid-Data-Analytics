@@ -247,11 +247,11 @@
       },
       "files": {
         "raw": "results/final/phase6/live_week/ (run.json, alerts.jsonl, cpu.csv, logs/, live_state.json)",
-        "results": "results/final/phase6/week_results.json (sha256 a91a9d8d886f6f75f7e81befcb3d91ffe69208e7d5fa93ef686e0c1f086f1999)",
-        "not_committed": {
-          "results/final/phase6/live_week/tap.jsonl.gz": "10,366,868 B, sha256 43b5633869d6e735dfb1b2b10f7fdb3870981704d8cb2191fec22278e1a1973c",
-          "results/final/phase6/live/tap.jsonl.gz": "1,117,043 B, sha256 e2ddef7db3fe8b20e3a25c6005cc0c801b14b645156bd235b75170df8126274e",
-          "decision": "owner (proposals C3 item 8); Phase 4 precedent: large raw arrays untracked with hashes"
+        "results": "results/final/phase6/week_results.json (regenerated 2026-12-10 for the live=batch fix; the first output had sha256 a91a9d8d886f6f75f7e81befcb3d91ffe69208e7d5fa93ef686e0c1f086f1999)",
+        "not_committed": "superseded by owner decision 4 at the final checkpoint: the tap files and the logs are committed (sha256 values kept in 'sha256')",
+        "sha256": {
+          "results/final/phase6/live_week/tap.jsonl.gz": "43b5633869d6e735dfb1b2b10f7fdb3870981704d8cb2191fec22278e1a1973c",
+          "results/final/phase6/live/tap.jsonl.gz": "e2ddef7db3fe8b20e3a25c6005cc0c801b14b645156bd235b75170df8126274e"
         }
       },
       "findings": [
@@ -273,5 +273,14 @@
       "readme": "results/final/README_proposed.md",
       "proposals": "results/final/phase6_proposals.md"
     }
+  },
+  "owner_decisions_final_checkpoint": {
+    "date": "2026-12-10",
+    "label": "final checkpoint approved with five decisions",
+    "1_evaluation_plan_text": "approved; latency target kept and stated for both paths (fault path alone ~10 ms, engine ~1 ms; full platform with consumer meters median 855 ms, p95 2,230 ms, target missed because each HV fault's 5,824-meter Last Gasp storm queues with the burst). Future work added to the final report: prioritise fault bursts over consumer AMI events in the listener. The owner applies the docs/ text; docs/ not edited",
+    "2_readme_licences": "git restore README.md (owner's one-line edit discarded), README.md replaced by results/final/README_proposed.md with the owner's licence table; LICENSE (MIT, copyright 2026 Krish Yadav) added; final report reproducibility licences updated",
+    "3_cleanup_now": "scripts/phase6_analyse.py live=batch matching fixed and the analysis regenerated from the same run files (11/11; only live_equals_batch and the new event_onset_ms key differ); demo.py and read_meter.py git-mv'd to scripts/legacy/; deleted local git-ignored caches results/year_2024_preP3 (616 MB), results/year_2024_june (145 MB), results/faults_2024_preP3 (132 kB); stale docs listed in phase6_proposals.md C3 (docs/ untouched). Deferred: bus_virtual removal, results/superseded/ removal",
+    "4_raw_files": "the two tap.jsonl.gz files and the process logs committed (logs with git add -f)",
+    "5_git": "full suite before the code commit; report-only commits need none; no merge and no push by Claude; exact PR commands given to the owner"
   }
 }

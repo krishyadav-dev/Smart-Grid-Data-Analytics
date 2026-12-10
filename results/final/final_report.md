@@ -386,10 +386,9 @@ detected 17 of 43 events against persistence's 28; `T1` `addendum_i`).
     `host_cpu_total_pct.idle_baseline_before`). It is under the 10 % limit, so no background-load label applies.
   - During the run the platform itself loaded the host: mean 26.2 %, p95 73.5 %, max 91.6 % (`host_cpu_total_pct`).
 - **Code:** commit `12b8d32` (full suite 846 passed). Analysis: `scripts/phase6_analyse.py`, giving `W6`.
-- **Raw files** in `results/final/phase6/live_week/`:
-  - committed: `run.json`, `alerts.jsonl`, `cpu.csv`, `live_state.json`, `tap_counts.json`;
-  - kept locally, not in git: `tap.jsonl.gz` (10.4 MB; SHA-256 in `progress.json`) and `logs/` (git-ignored by the
-    repository's `*.log` rule). The analysis needs both to be re-run.
+- **Raw files** in `results/final/phase6/live_week/`, all committed (owner decision, 2026-12-10): `run.json`, `alerts.jsonl`,
+  `cpu.csv`, `live_state.json`, `tap_counts.json`, `tap.jsonl.gz` (10.4 MB; SHA-256 in `progress.json`) and `logs/` (the
+  `*.log` files were added with `git add -f` because the repository ignores `*.log`). With them the analysis can be re-run.
 
 ### 5.2 Completeness: every message accounted for
 
@@ -423,7 +422,7 @@ detected 17 of 43 events against persistence's 28; `T1` `addendum_i`).
 | | Result | Key (`W6`) |
 |---|---|---|
 | HV faults alerted | **11/11**, each with one `detected` and one `classified` stage; 0 alerts without a fault; 0 in the quiet window | `faults` |
-| Live = batch (type, zone) | **11/11** (stored value 10/11; see below) | `faults.live_equals_batch` |
+| Live = batch (type, zone) | **11/11** | `faults.live_equals_batch` |
 | Feeder-wide Last Gasp storms recognised | 11/11, each matched to its fault | `lv_outages.feeder_alerts_matched_to_faults` |
 | LV outages alerted | **21/21** | `lv_outages.scenario_outages_alerted` |
 | LV outages with the device (and partial flag) right | **18/21** | `lv_outages.device_named_correctly` |
@@ -431,12 +430,14 @@ detected 17 of 43 events against persistence's 28; `T1` `addendum_i`).
 | Hot-spot alerts | 0, as expected: no DT approaches a limit on dataset v2 | `hotspot_alerts` |
 | Alert stages seen by the stub | 61/61 | `stub_probe` |
 
-- **Live = batch.** The stored analysis keys the comparison on the onset in ms, and reports 10/11. The one "difference",
-  `fault-1710231826500` (2024-03-12 13:53, event 39), is a matching artefact. The live alert id carries the first alarm's onset
-  (13:53:46.500, m11); the batch event's onset is 13:53:45.380.
-  - Run on the same documents (done on 2026-12-10 while writing this report), the batch engine gives SLG, zone A, which is
-    the live result. Checkpoint 5 (stub) recorded this id rule as deviation 1. The analysis script is unchanged; this note
-    corrects its reading.
+- **Live = batch.** 11/11 (`faults.live_equals_batch`: 11 compared, 11 equal, no differences).
+  - The first analysis run reported 10/11. It matched the batch event on the live alert id, which carries the *first alarm's*
+    onset. For `fault-1710231826500` (2024-03-12 13:53, event 39) that is 13:53:46.500 (m11), while the batch event's onset is
+    13:53:45.380. The batch engine on the same documents gives SLG, zone A, as the live engine did. Checkpoint 5 (stub)
+    recorded this id rule as deviation 1.
+  - Fixed at the final checkpoint (owner decision, 2026-12-10): `scripts/phase6_analyse.py` now matches on the classified
+    alert's event onset (`event_onset_ms`), and the analysis was regenerated from the same run files, with no new run. Against
+    the first output only `live_equals_batch` and the new `event_onset_ms` key differ; every other number is identical.
 - **The three LV outages not named exactly**, each explained from the stored data:
   - **Two pillar-incomer operations named as DT outages:** dt_652_1 on 03-13 and dt_611_1 on 03-16. These DTs have a single
     pillar with a single incomer, so a three-phase incomer operation darkens exactly the DT's consumers. This is the
@@ -497,8 +498,12 @@ messages (raw and validated counted separately), mean 522/s, **peak 4,635/s** (`
 
 **Fault latency against the Evaluation Plan target** (`docs/Evaluation_Plan.md` §1: processing latency, `t_poll_utc` →
 engine alert, p99 ≤ 1 s at 900×):
-- **The target is not met on this run.** The median is 0.86 s and the maximum 2.27 s; with n = 11 the p99 is close to the maximum.
-- Dataset v1 met it (p99 51.6 ms at 900×, Checkpoint 1) without the consumer-meter path.
+- **State both, keep the target (owner decision, 2026-12-10).**
+  - **The fault path alone**, with no consumer events in flight: about 10 ms poll → alert (the two faults with no push in
+    flight), of which the engine is about 1 ms. Dataset v1 met the target on this path (p99 51.6 ms at 900×, Checkpoint 1).
+  - **The full platform with consumer meters**: median 855 ms, p95 2,230 ms, maximum 2,275 ms over 11 faults. **The target is
+    not met**, because each HV fault's 5,824-meter Last Gasp storm queues with the fault burst. With n = 11 the p99 is close to
+    the maximum.
 - **The cause is measured, not inferred.** Each HV fault interrupts all 5,824 consumers, so its burst reaches the listener
   together with the fault's Last Gasp storm.
   - Nine faults had 704–3,438 consumer pushes validated while their burst was in flight. Their poll → alert latency was
@@ -508,7 +513,8 @@ engine alert, p99 ≤ 1 s at 900×):
   - Counts from `tap.jsonl.gz`, computed on 2026-12-10 for this report; the per-fault latencies are `faults.rows[*].chain_ms`.
 - This is the event-storm queueing measured at Checkpoint 2: one-at-a-time QoS 1 stages in the HES and the listener. Checkpoint 2
   decision 4 was "no redesign, report as measured". A batch envelope for event pushes, or a separate listener for the AMI path,
-  would be the change. Neither is proposed here.
+  would be the change. Neither is built here; the owner's future-work item is to prioritise fault bursts over consumer AMI
+  events in the listener (section 8, item 13).
 
 **What the live timings are not.**
 - They are not the Phase 3 time-to-locate (36 s in simulated time, from the meter model). The live LV alert waits a fixed 1.5 s
@@ -597,7 +603,8 @@ engine alert, p99 ≤ 1 s at 900×):
 | 2026-12-02 | Phase 6 smoke day (2024-03-11 only) run on a busy host (36.4 % baseline); used only to find defects (the state-file `PermissionError`, fixed), not as the measurement | Before the measured run | `results/final/phase6_smoke_results.json`; `progress.json` `phase_6.smoke_run` |
 | 2026-12-10 | Week runner given `--out-dir` (keeps the smoke files) and `--max-idle-cpu` (aborts before starting anything on a busy host) | Before the measured run | commit `12b8d32` |
 | 2026-12-10 | Owner rule for the idle baseline (up to 3 samples 2 minutes apart; ≤ 10 % start; ≤ 15 % with Windows-only load start with a label; else stop), and run started with `--max-idle-cpu 15` under that rule | Before the measured run (two attempts had aborted with nothing started) | `progress.json` `phase_6.measured_run.owner_rule_2026_12_10` |
-| 2026-12-10 | Live = batch read as 11/11, not the stored 10/11 (onset-key artefact, batch re-run on event 39) | **After**, descriptive; analysis script unchanged | section 5.3 |
+| 2026-12-10 | Live = batch: the first analysis output said 10/11 (id-keyed matching artefact on event 39). The matching in `scripts/phase6_analyse.py` was fixed and the analysis regenerated from the same run files (no new run): 11/11, all other numbers identical | **After** results; owner decision at the final checkpoint | section 5.3 |
+| 2026-12-10 | Final checkpoint cleanup: `demo.py` and `read_meter.py` moved to `scripts/legacy/`; local caches `results/year_2024_preP3/`, `results/year_2024_june/`, `results/faults_2024_preP3/` deleted (git-ignored, referenced by no code, test, config or result file); `README.md` replaced; `LICENSE` (MIT) added; the two tap files and the process logs committed | After results; no result changed | `results/final/phase6_proposals.md` §C3 |
 | 2026-12-10 | Per-fault count of pushes in flight, and the offline / GIS check of dt_645_1 C2, computed from the run's files while writing | **After**, descriptive | sections 5.3, 5.5 |
 
 ---
@@ -617,8 +624,9 @@ engine alert, p99 ≤ 1 s at 900×):
 10. Sectionalising devices on the HV feeder, to test fault location where detection is not saturated.
 11. Nuisance events in the fault event set; a measured 15/30-minute load profile (audit L1-16).
 12. Batch envelope for event pushes, if storm latency matters (offered at Checkpoint 2, not adopted).
-13. **Event-storm latency on the live path** (Phase 6): a batch envelope for pushes or a separate listener for the AMI path,
-    so that a feeder-wide Last Gasp storm does not delay the fault alert past the 1 s target (section 5.5).
+13. **Prioritise fault bursts over consumer AMI events in the listener** (owner, final checkpoint): a feeder-wide Last Gasp
+    storm then no longer delays the fault alert past the 1 s target (section 5.5). A batch envelope for pushes or a separate
+    listener for the AMI path would also work.
 14. Live settle times in simulated rather than wall time, so the live LV and classification timings track the batch metric.
 
 ---
@@ -661,13 +669,14 @@ v1: `config/layer3_params.yaml`, `config/layer3_ntl_params*.yaml`, `config/layer
 `lv_overlay.gis/v2`, `lv_overlay.events/v2`, `lv_overlay.split/v2`, `lv_overlay.link/v2`, `lv_overlay.dtlink/v2`,
 `lv_overlay.calls/v2`, `phase4.dev.boot`, `phase4.inj3.boot`, `phase4.rehearsal`, `addenda.f4.*`, `phase5.demo`, `phase6.week`.
 
-**Data sources and licences.**
+**Data sources and licences.** Code: MIT (`LICENSE`, copyright 2026 Krish Yadav). None of the data below is redistributed in
+this repository, except the two small Delhi SLDC tables.
 
-| Data | Source | Licence |
+| Data | Source | Licence / terms |
 |---|---|---|
 | Household load (v2) | Prayas (Energy Group) eMARC, Harvard Dataverse doi:10.7910/DVN/YJ5SP1 | CC0 1.0 (`config/dataset_v2.yaml`) |
-| Daily consumption and theft labels (v1; SGCC check) | SGCC data set as used by Zheng et al., IEEE TII 2018 | **not recorded in the repository**; the owner should confirm before publishing |
-| Temperature | ERA5 single levels (Hersbach et al. 2020, doi:10.1002/qj.3803), Delhi 2024 and Pune 2018–2020 | Copernicus Climate Data Store terms; **not recorded in the repository** |
-| Feeder | IEEE PES "IEEE 13 Node Test Feeder" (2004) | **not recorded in the repository** |
-| Delhi demand | Delhi SLDC Annual Report 2024-25 (public report) | **not recorded in the repository** |
+| Daily consumption and theft labels (v1; SGCC check) | SGCC data set as used by Zheng et al., IEEE TII 2018 | No licence stated by the publishers; released for research with a request to cite Zheng et al. (2018). Not redistributed here. |
+| Temperature | ERA5 single levels (Hersbach et al. 2020), Delhi 2024 and Pune 2018–2020 | CC BY 4.0 (Copernicus Climate Change Service). Cite the CDS entry, doi:10.24381/cds.adbb2d47, and attribute C3S. Not redistributed here. |
+| Feeder | IEEE PES "IEEE 13 Node Test Feeder" (2004) | Published openly by the IEEE PES Test Feeder Working Group for research use; no separate licence stated. Line data transcribed in `src/data_source/ieee13_data.py` with citation (Kersting 1991/2001). |
+| Delhi demand | Delhi SLDC Annual Report 2024-25 | Public annual report; no licence stated. Figures transcribed in `data/delhi_sldc_*.csv` with citation. |
 | Standards and regulations | IS 15959, IS 16444, IS 17036, IS 2026-7, IS 1180, IS 13703, NPAG, CEA, DERC 2017, BSES GN101-03-SP-17-01 | in `docs/References/` (local, never committed) |

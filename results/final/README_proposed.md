@@ -56,16 +56,19 @@ venv\Scripts\python scripts\run_week_phase6.py     # one week end to end with pe
 Main scripts: `scripts/run_layer3_fault.py`, `run_layer3_ntl.py`, `run_layer3_thermal.py`, `run_lv_overlay.py`,
 `run_phase4b.py` (engines and their evaluations); `bench_ingestion.py`, `bench_ami.py` (throughput).
 
-## Licences of the data used
+## Licences
 
-| Data | Source | Licence |
+**Code:** MIT, see [`LICENSE`](LICENSE) (copyright 2026 Krish Yadav).
+
+**Data used.** None of the data below is redistributed in this repository, except the two small Delhi SLDC tables.
+
+| Data | Source | Licence / terms |
 |---|---|---|
 | Household load shapes | Prayas (Energy Group) eMARC, Harvard Dataverse, doi:10.7910/DVN/YJ5SP1 | CC0 1.0 |
-| Daily consumption and theft labels | SGCC data set (Zheng et al., IEEE TII 2018) | [owner to confirm] |
-| Temperature | ERA5 (Hersbach et al. 2020), Copernicus Climate Data Store | [owner to confirm the CDS terms] |
-| Feeder | IEEE PES "IEEE 13 Node Test Feeder" | [owner to confirm] |
-| Delhi demand | Delhi SLDC Annual Report 2024-25 | public report [owner to confirm] |
+| Daily consumption and theft labels | SGCC data set (Zheng et al., IEEE TII 2018) | No licence stated by the publishers; released for research with a request to cite Zheng et al. (2018). Not redistributed here. |
+| Temperature | ERA5 (Hersbach et al. 2020), Copernicus Climate Change Service | CC BY 4.0 (Copernicus Climate Change Service). Cite the CDS entry, doi:10.24381/cds.adbb2d47, and attribute C3S. Not redistributed here. |
+| Feeder | IEEE PES "IEEE 13 Node Test Feeder" | Published openly by the IEEE PES Test Feeder Working Group for research use; no separate licence stated. Line data transcribed in `src/data_source/ieee13_data.py` with citation (Kersting 1991/2001). |
+| Delhi demand | Delhi SLDC Annual Report 2024-25 | Public annual report; no licence stated. Figures transcribed in `data/delhi_sldc_*.csv` with citation. |
 
 The standards and regulations used (IS, CEA, DERC, BSES) are cited by clause and page in the code and reports; their
-texts are not distributed with this repository. Code licence: [owner to confirm; the current README says MIT, but no `LICENSE`
-file is tracked].
+texts are not distributed with this repository.

@@ -1,177 +1,74 @@
-# Smart Grid Data Analytics
+# Smart Grid Analytics & Telemetry Platform
 
----
+A final-year engineering project: a simulated Indian 11 kV distribution feeder and a four-layer platform that ingests its
+meter data and finds **faults, outages, electricity theft and transformer overheating**. The central question was how far
+consumer smart meters, using only features Indian smart meters already have (IS 15959 Part 2, IS 16444), can serve as the
+main source for those tasks.
 
-## Table of Contents
-- [About](#about)
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Architecture](#architecture)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [Configuration](#configuration)
-- [Security](#security)
-- [How to Contribute?](#how-to-contribute)
-- [What's Next?](#whats-next)
-- [License](#license)
-- [Acknowledgements](#acknowledgements)
-- [Author](#author)
+Everything runs on simulated data. The results below say what the methods do **on this simulation**; nothing here is a claim
+about a real feeder. The full report, with every number traced to a result file, is
+[`results/final/final_report.md`](results/final/final_report.md).
 
----
+## The four layers
 
-## About
-Smart Grid Data Analytics is a robust framework designed to bridge unbalanced power-flow simulations with real-world electricity theft datasets. By integrating an IEEE 13-bus test feeder simulation with the State Grid Corporation of China (SGCC) theft dataset, this project creates a high-fidelity testbed for evaluating advanced metering infrastructure (AMI) security, electricity theft detection algorithms, and grid anomaly analysis. It natively exposes the simulated grid state via a Modbus TCP server for integration with external OSI layers or real-world networking equipment.
+| Layer | What it is | Where |
+|---|---|---|
+| 1. Data source | IEEE 13-node test feeder re-based to 11 kV with 13 distribution transformers (DTs); unbalanced power flow for 2024 at 15-minute steps with Delhi weather and calendar; 5,824 households built from 56 real Pune households; theft attacks (Jokar 2016, h1–h6); 200 HV fault events; a Modbus TCP server for the 14 feeder and DT meters; an AMI field process for 5,824 consumer smart meters | `src/data_source/` |
+| 2. Ingestion | Modbus gateway and a smart-meter head-end system → Mosquitto MQTT → FastAPI listener with validation, dead-letter queue, REST API and a live event stream; values are never altered | `src/ingestion/` |
+| 3. Analytics | Fault engine, LV outage-location engine, theft engine (energy balances and two per-customer detectors) and transformer thermal engine; each tuned once and tested once on held-out data by a separate evaluator, the only code allowed to read labels | `src/analytics/` |
+| 4. Dashboard | A read-only **stub** (one FastAPI app, one static page) until the team's full dashboard replaces it; the contract is [`src/dashboard_stub/INTERFACE.md`](src/dashboard_stub/INTERFACE.md) | `src/dashboard_stub/` |
 
----
+## Headline results (with their caveats)
 
-## Features
-- **Unbalanced Feeder Simulation**: Complete implementation of the Kersting 1991 IEEE 13-bus test feeder using `pandapower` for full 3-phase unbalanced power-flow (`runpp_3ph`).
-- **Fault Engine**: Simulates Single-Line-to-Ground (SLG), Line-to-Line (LL), and 3-Phase faults using IEC 60909 standards.
-- **Synthetic Dataset Bridging**: Integrates daily SGCC data into 15-minute feeder intervals via a localized double-hump intra-day shape equation.
-- **Theft Injector Engine**: Dynamically synthesizes 5 types of electricity theft attacks (based on Jokar et al., 2016) directly into the power streams.
-- **Modbus TCP Meter Server**: Simulates real-time smart meters using `pymodbus`, encoding telemetry (voltage, current, power) across 32-bit registers for live network querying.
+| Task | Result | Caveat |
+|---|---|---|
+| LV outage location from consumer meters | Operated fuse and phase named in **93.3 %** [91.5, 94.8] of LV outages on the test half; the DT meter alone cannot name it, customer calls name the phase in 7.9 % | 128 of 1,137 predicted operations were false at the nominal setting (more under message loss); the LV fuse network is a protection overlay on the simulation; outages are given, not simulated in the energy data |
+| Theft, per customer | Ranking improved: average precision **+0.166** [+0.062, +0.383] over the previous detector | **No gain** at a 1 % monthly inspection budget (precision 0.299 against 0.302), and half as many distinct thieves found (105 against 210); attacks are simulated |
+| Theft, energy balance | Year's stolen energy estimated within 1.2 % (171.9 against 169.8 MWh) | LV technical loss can only be swept, not modelled |
+| HV fault | Fault zone right in **91/100** against 67/100 for the simplest rule; type right in 90/100 | Detection (100/100) is saturated: one breaker clears every fault on this feeder |
+| Transformer hot spot | Day-ahead forecast **0.10 K** better than persistence (on a 1.53 K error) | Changes no decision: no transformer overheats in the simulated year; the temperature input adds nothing |
+| Platform | One simulated week replayed at 900× through every real process: all ~190,000 validated messages accounted for (0 rejected, 0 dead-lettered); every scripted fault and LV outage raised an alert | One Windows host, all processes local; the fault alert took up to 2.3 s (median 0.86 s), above the 1 s target, because each fault's 5,824-meter Last Gasp storm queues in the listener |
 
----
+Every result carries more limits than fit here (twin households from 56 sources, Pune load shapes standing in for Delhi,
+no LV wires in the power flow, unsourced smart-meter settings swept); they are listed in section 6 of the report.
 
-## Tech Stack
-- **Python 3.11+**
-- **Simulation**: `pandapower` (Unbalanced load flow & short circuit analysis)
-- **Data Engineering**: `pandas`, `numpy` (Vectorized attack injections and time-series manipulation)
-- **Networking**: `pymodbus` (Modbus TCP server implementation)
-- **Testing**: `pytest`
+## Setup (Windows, PowerShell)
 
----
-
-## Architecture
-The system operates as the **Data Source Layer (Layer 1)** for a broader security or analytics architecture.
-1. **Physical Grid Layer (`feeder_model.py`)**: Solves the electrical state of the network.
-2. **Data Layer (`dataset_loader.py` & `theft_injector.py`)**: Maps historical datasets onto the grid nodes and synthetically manipulates consumption profiles to simulate theft.
-3. **Communication Layer (`meter_server.py`)**: Packages the state of individual loads into DLMS/COSEM-like Modbus registers, exposing them asynchronously over TCP to client applications.
-
----
-
-## Project Structure
-```text
-Smart Grid Data Analytics/
-├── data/               # Raw and processed SGCC datasets
-├── docs/               # Detailed architectural and API documentation
-├── src/
-│   └── data_source/
-│       ├── dataset_loader.py   # SGCC data extraction and interpolation
-│       ├── feeder_model.py     # pandapower IEEE 13-bus implementation
-│       ├── meter_server.py     # Modbus TCP Server
-│       └── theft_injector.py   # Synthetics attack vectors
-├── tests/              # Comprehensive pytest suite
-├── .gitignore          # Repository git exclusions
-└── requirements.txt    # Project dependencies
-```
-
----
-
-## Getting Started
-
-### Prerequisites
-1. Python 3.11 or higher.
-2. Ensure you have `pip` and a virtual environment set up.
-
-### Installation
-1. Clone the repository.
-2. Create and activate a virtual environment:
-   ```bash
+1. Python 3.14 and a virtual environment in the repository root:
+   ```powershell
    python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   venv\Scripts\python -m pip install -r requirements.txt
    ```
-3. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+2. Mosquitto (MQTT broker), installed at `C:\Program Files\mosquitto\mosquitto.exe`, or set `SG_MOSQUITTO_BIN` to its path. The
+   tests and scripts start their own broker on a free port.
+3. Data that is not in the repository (see Licences): eMARC files under `data/emarc/`, SGCC under `data/fallback/`, ERA5 under
+   `data/era5/`. The simulated year and fault caches are regenerated from the master seed (dataset v2:
+   `scripts/run_year_v2.py`, then `scripts/run_faults.py --dataset v2`).
 
-### Dataset Preparation
-The system attempts to automatically download the SGCC dataset from GitHub on first run. If you are in a restricted environment or the download fails, you can download the dataset separately and place it in the fallback directory.
+## Run
 
-1. Download the SGCC dataset manually.
-2. Extract the dataset and place the CSV file in the following structure:
-   ```text
-   data/
-   └── fallback/
-       └── SGCC_theft_detecton_data/
-           ├── data set.csv        # Full dataset
-           └── datasetsmall.csv    # (Optional) Smaller subset for quick testing
-   ```
-
-### Running the System
-**1. Run a Grid Simulation:**
-```python
-from src.data_source.feeder_model import run_timeseries
-timeseries_df = run_timeseries(start="2024-01-01", end="2024-01-02", freq="15min")
+```powershell
+venv\Scripts\python -m pytest                      # the test suite (live tests start real processes)
+venv\Scripts\python scripts\run_demo.py            # one day end to end, dashboard stub at http://127.0.0.1:8080
+venv\Scripts\python scripts\run_week_phase6.py     # one week end to end with per-hop latency measurement
 ```
 
-**2. Start the Modbus TCP Server:**
-```python
-import asyncio
-from src.data_source.meter_server import start_meter_server
-# Expose the simulation data to localhost:5020
-asyncio.run(start_meter_server(timeseries_data=timeseries_df, playback_speed=1.0))
-```
+Main scripts: `scripts/run_layer3_fault.py`, `run_layer3_ntl.py`, `run_layer3_thermal.py`, `run_lv_overlay.py`,
+`run_phase4b.py` (engines and their evaluations); `bench_ingestion.py`, `bench_ami.py` (throughput).
 
-### Ingestion Layer (Layer 2)
-Gateway (Modbus → MQTT) → Mosquitto → FastAPI listener (validate, enrich, hand off).
-```bash
-docker compose up -d mosquitto                       # or a native Mosquitto 2.x
-python -m src.ingestion.listener --port 8000         # REST: /health, /api/v1/stats, /api/v1/meters/...
-python -m src.ingestion.gateway --config config/gateway.yaml
-python scripts/run_meter_server.py --port 5020 --speed 10   # add --profiles sgcc for SGCC load shapes
-```
-Validated stream: MQTT `sg/v1/ieee13_11kv/validated/+`, or the in-process `TelemetryHub`.
-Details: `docs/telemetry_schema.md`, `docs/ingestion_ops.md`, `docs/build_report_C.md`, `docs/build_report_D.md`.
+## Licences
 
-### Testing
-To run the full suite of 79 integration and unit tests:
-```bash
-pytest tests/ -v
-```
+**Code:** MIT, see [`LICENSE`](LICENSE) (copyright 2026 Krish Yadav).
 
----
+**Data used.** None of the data below is redistributed in this repository, except the two small Delhi SLDC tables.
 
-## Configuration
-Currently, configurations for the feeder model and dataset paths can be directly passed into their respective functions. For future enhancements, environment variables or a `.env` file can be utilized to set IP addresses, Modbus port numbers (default `5020`), and dataset remote URLs.
+| Data | Source | Licence / terms |
+|---|---|---|
+| Household load shapes | Prayas (Energy Group) eMARC, Harvard Dataverse, doi:10.7910/DVN/YJ5SP1 | CC0 1.0 |
+| Daily consumption and theft labels | SGCC data set (Zheng et al., IEEE TII 2018) | No licence stated by the publishers; released for research with a request to cite Zheng et al. (2018). Not redistributed here. |
+| Temperature | ERA5 (Hersbach et al. 2020), Copernicus Climate Change Service | CC BY 4.0 (Copernicus Climate Change Service). Cite the CDS entry, doi:10.24381/cds.adbb2d47, and attribute C3S. Not redistributed here. |
+| Feeder | IEEE PES "IEEE 13 Node Test Feeder" | Published openly by the IEEE PES Test Feeder Working Group for research use; no separate licence stated. Line data transcribed in `src/data_source/ieee13_data.py` with citation (Kersting 1991/2001). |
+| Delhi demand | Delhi SLDC Annual Report 2024-25 | Public annual report; no licence stated. Figures transcribed in `data/delhi_sldc_*.csv` with citation. |
 
----
-
-## Security
-- **Simulation Environment**: The Modbus TCP server is designed for simulation and testing. By default, Modbus is an unencrypted, unauthenticated protocol. 
-- **Network Exposure**: Do not bind the meter server to a public IP address (`0.0.0.0`) on untrusted networks unless you are intentionally creating a honeypot. It is recommended to bind strictly to `localhost` (`127.0.0.1`).
-
----
-
-## How to Contribute?
-1. Fork the project.
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`).
-3. Ensure all tests pass (`pytest tests/`).
-4. Commit your changes (`git commit -m 'Add some AmazingFeature'`).
-5. Push to the branch (`git push origin feature/AmazingFeature`).
-6. Open a Pull Request.
-
----
-
-## What's Next?
-- **Layer 2 Integration**: Developing an Intrusion Detection System (IDS) layer that pulls from the Modbus server to classify the injected theft in real-time.
-- **Dynamic Topology**: Allowing dynamic topology changes (e.g., line switching, capacitor bank toggling) mid-simulation.
-- **Distributed Energy Resources (DERs)**: Integrating solar PV profiles and battery storage models into the feeder.
-
----
-
-## License
-Distributed under the MIT License. See `LICENSE` for more information.
-
----
-
-## Acknowledgements
-- [pandapower](https://pandapower.readthedocs.io/) for their exceptional open-source power system analysis framework.
-- State Grid Corporation of China (SGCC) for the foundational dataset used in electricity theft modeling.
-- Jokar et al. (2016) for foundational research on consumption pattern-based theft attacks.
-
----
-
-## Author
-Krish Yadav
+The standards and regulations used (IS, CEA, DERC, BSES) are cited by clause and page in the code and reports; their
+texts are not distributed with this repository.
