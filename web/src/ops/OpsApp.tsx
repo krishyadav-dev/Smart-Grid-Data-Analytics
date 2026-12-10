@@ -150,7 +150,7 @@ export default function OpsApp({ mode, setMode, config, layout, meta, view, sect
       <div className="ops-mapwrap">
         {net.data ? (
           <OpsMap
-            mode={mode} token={config.mapbox_token || null} basemap={basemap} layout={layout} net={net.data}
+            mode={mode} basemap={basemap} layout={layout} net={net.data}
             layers={layers} areaColor={areaColor} loading={loading} incident={mapIncident} focus={focus}
             lens={lens} cond={lens !== "network" ? cond.data ?? null : null}
             pickMode={pick?.mode ?? null} picked={picked}
@@ -171,7 +171,7 @@ export default function OpsApp({ mode, setMode, config, layout, meta, view, sect
             <LayersPanel
               basemap={basemap} setBasemap={setBasemap} layers={layers} setLayers={setLayers}
               areaColor={areaColor} setAreaColor={setAreaColor} hasLoading={!!loading}
-              provider={provider} hasToken={!!config.mapbox_token} onClose={() => setLayersOpen(false)}
+              provider={provider} onClose={() => setLayersOpen(false)}
             />
           )}
 
@@ -313,7 +313,7 @@ function RoleGate({ onPick }: { onPick: (r: Role) => void }) {
 // ======================================================================== layers popover
 function LayersPanel(p: {
   basemap: Basemap; setBasemap: (b: Basemap) => void; layers: Layers; setLayers: (l: Layers) => void;
-  areaColor: AreaColor; setAreaColor: (a: AreaColor) => void; hasLoading: boolean; provider: string; hasToken: boolean; onClose: () => void;
+  areaColor: AreaColor; setAreaColor: (a: AreaColor) => void; hasLoading: boolean; provider: string; onClose: () => void;
 }) {
   const T = (k: keyof Layers, label: string, sw: ReactNode) => (
     <label className="ly-row">
@@ -370,7 +370,7 @@ function LayersPanel(p: {
         </div>
       </div>
       <div className="pp-foot">
-        {p.provider || "…"}{!p.hasToken && " · set MAPBOX_TOKEN to use Mapbox"} · network geometry is illustrative
+        Map data © OpenStreetMap contributors (OpenFreeMap tiles) · network geometry is illustrative
       </div>
     </aside>
   );

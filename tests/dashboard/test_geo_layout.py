@@ -28,8 +28,7 @@ def _kind(layout, kind):
 
 def test_committed_layout_is_current(layout):
     """The committed file equals a fresh schematic build (re-run the script after config changes)."""
-    if layout["metadata"]["mode"] != "schematic":
-        pytest.skip("committed layout was routed with Mapbox; geometry is not reproducible offline")
+    assert layout["metadata"]["mode"] == "schematic"
     assert bgl.build("schematic") == json.loads(json.dumps(bgl.build("schematic")))   # deterministic
     assert layout == json.loads(json.dumps(bgl.build("schematic")))
 

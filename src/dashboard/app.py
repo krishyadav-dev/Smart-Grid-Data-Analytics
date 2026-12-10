@@ -26,7 +26,7 @@ def _s(request: Request) -> DashboardSettings:
 @api.get("/config")
 def config(request: Request) -> dict:
     s = _s(request)
-    return {"feeder_id": s.feeder_id, "mapbox_token": s.mapbox_token,
+    return {"feeder_id": s.feeder_id, "basemap": "OpenStreetMap (OpenFreeMap tiles)",
             "mode": {"report": True, "live": False},
             "map_note": "Illustrative placement of the IEEE 13-bus test feeder (Stage B, 11 kV) in Delhi; "
                         "not a real DISCOM network."}

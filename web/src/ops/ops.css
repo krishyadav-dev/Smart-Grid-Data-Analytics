@@ -79,17 +79,17 @@
 .ops-mapwrap { position: absolute; top: var(--top); left: 0; right: 0; bottom: 0; }
 .ops.has-panel .ops-mapwrap { right: var(--side); }
 .opsmap, .opsmap-canvas { position: absolute; inset: 0; }
-/* the map libraries' own CSS (loaded later, on demand) sets .maplibregl-map / .mapboxgl-map to position: relative */
+/* the map library's own CSS (loaded later, on demand) sets .maplibregl-map to position: relative */
 .opsmap .opsmap-canvas { position: absolute; inset: 0; }
 .opsmap.picking .opsmap-canvas canvas { cursor: crosshair; }
 .opsmap-error { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); background: var(--panel); border: 1px solid var(--crit-line); color: var(--crit); padding: 8px 12px; border-radius: 6px; box-shadow: var(--shadow); z-index: 5; }
 .ops-loading, .ops-fatal { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--text-2); padding: 24px; text-align: center; }
 
 /* map controls */
-.ops .maplibregl-ctrl-group, .ops .mapboxgl-ctrl-group { border-radius: 6px; box-shadow: var(--shadow); border: 1px solid var(--border); background: var(--panel); }
-.ops .maplibregl-ctrl-group button + button, .ops .mapboxgl-ctrl-group button + button { border-top-color: var(--border); }
-.ops .maplibregl-ctrl-bottom-right, .ops .mapboxgl-ctrl-bottom-right { right: 6px; bottom: 6px; }
-.ops .maplibregl-ctrl-scale, .ops .mapboxgl-ctrl-scale { background: var(--panel); color: var(--text-2); border-color: var(--text-3); font: 10.5px var(--font-ui); }
+.ops .maplibregl-ctrl-group { border-radius: 6px; box-shadow: var(--shadow); border: 1px solid var(--border); background: var(--panel); }
+.ops .maplibregl-ctrl-group button + button { border-top-color: var(--border); }
+.ops .maplibregl-ctrl-bottom-right { right: 6px; bottom: 6px; }
+.ops .maplibregl-ctrl-scale { background: var(--panel); color: var(--text-2); border-color: var(--text-3); font: 10.5px var(--font-ui); }
 :root[data-theme="dark"] .ops .maplibregl-ctrl button .maplibregl-ctrl-icon { filter: invert(1); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ops .maplibregl-ctrl button .maplibregl-ctrl-icon { filter: invert(1); } }
 
@@ -374,8 +374,8 @@
 @media (prefers-reduced-motion: reduce) { .mk-fault .ring, .sdot { animation: none !important; } }
 
 /* map popups (both libraries) */
-.ops-pop .maplibregl-popup-content, .ops-pop .mapboxgl-popup-content { background: var(--panel, #fff); color: var(--text, #101828); border: 1px solid var(--border, #e3e6eb); border-radius: 6px; box-shadow: var(--shadow-pop); padding: 10px 12px; font: 12.5px/1.45 var(--font-ui, system-ui); }
-.ops-pop .maplibregl-popup-tip, .ops-pop .mapboxgl-popup-tip { display: none; }
+.ops-pop .maplibregl-popup-content { background: var(--panel, #fff); color: var(--text, #101828); border: 1px solid var(--border, #e3e6eb); border-radius: 6px; box-shadow: var(--shadow-pop); padding: 10px 12px; font: 12.5px/1.45 var(--font-ui, system-ui); }
+.ops-pop .maplibregl-popup-tip { display: none; }
 .pop { min-width: 190px; }
 .pop-h { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--border, #e3e6eb); }
 .pop-h b { font-size: 12.5px; font-weight: 600; }

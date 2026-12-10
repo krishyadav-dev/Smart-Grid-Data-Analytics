@@ -1,31 +1,19 @@
 """Build config/geo_layout.geojson: the Stage B feeder placed on a map of Delhi (plan.md §5.1).
 
 The IEEE 13-bus test feeder has line lengths but no coordinates.  This script
-gives it an *illustrative* placement so the Layer 4 dashboard can draw it on a
-Mapbox base map.  Lengths come from the network data, never from this script:
+gives it an *illustrative* placement so the Layer 4 dashboard can draw it on an
+OpenStreetMap base map.  Lengths come from the network data, never from this script:
 ``ieee13_data.LINE_SEGMENTS`` (feet) x the Stage B length factor (11/4.16)^2,
 with line 632-671 split at 670 one third along, exactly as
 ``feeder_model.build_network`` does.
 
-Modes
------
-``--mode schematic`` (default, no network): starting at the anchor in
-``config/geo_anchor.yaml``, walk the feeder tree (``config/zones.yaml``) and
-draw every edge as a straight line on its configured bearing at its model
-length.
+Starting at the anchor in ``config/geo_anchor.yaml``, the script walks the
+feeder tree (``config/zones.yaml``) and draws every edge as a straight line on
+its configured bearing at its model length.  No network access is needed.
 
-``--mode mapbox`` (needs ``MAPBOX_TOKEN``): the same walk, but each line
-segment is routed along real roads with the Mapbox Directions API, starting at
-the (already routed) parent bus.  The route is cut at the model length, so the
-drawn length equals the model length whenever the road route is long enough;
-otherwise the full route is kept and its ratio is reported (the test allows
-+/- 10 %).
+PowerShell / shell::
 
-PowerShell::
-
-    python scripts/build_geo_layout.py                       # schematic
-    $env:MAPBOX_TOKEN = "pk...."; python scripts/build_geo_layout.py --mode mapbox
-    python scripts/build_geo_layout.py --mode mapbox        # or MAPBOX_TOKEN=pk.... in .env
+    python scripts/build_geo_layout.py
 """
 
 from __future__ import annotations
@@ -33,10 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import os
 import sys
-import urllib.parse
-import urllib.request
 from pathlib import Path
 
 import yaml
@@ -83,20 +68,6 @@ def path_length_m(coords: list) -> float:
     return sum(haversine_m(coords[i], coords[i + 1]) for i in range(len(coords) - 1))
 
 
-def cut_path(coords: list, length_m: float) -> list:
-    """The first length_m metres of a (lon, lat) path (the whole path if shorter)."""
-    out, acc = [coords[0]], 0.0
-    for a, b in zip(coords, coords[1:]):
-        seg = haversine_m(a, b)
-        if acc + seg >= length_m:
-            f = (length_m - acc) / seg if seg else 0.0
-            out.append([a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1])])
-            return out
-        out.append(b)
-        acc += seg
-    return out
-
-
 def circle(lat: float, lon: float, radius_m: float, n: int = 48) -> list:
     ring = [[round(x, 7) for x in reversed(offset(lat, lon, 360.0 * k / n, radius_m))] for k in range(n)]
     return ring + [ring[0]]
@@ -133,23 +104,11 @@ def load_inputs() -> tuple[dict, dict, dict, dict, dict]:
     return anchor, tree, bus_zone, meters, households
 
 
-# --------------------------------------------------------------------------- Mapbox routing
-
-def mapbox_route(token: str, profile: str, a: tuple[float, float], b: tuple[float, float]) -> list:
-    """(lon, lat) road path from a to b (Mapbox Directions API v5, GeoJSON geometry)."""
-    coords = f"{a[0]:.6f},{a[1]:.6f};{b[0]:.6f},{b[1]:.6f}"
-    q = urllib.parse.urlencode({"geometries": "geojson", "overview": "full", "access_token": token})
-    url = f"https://api.mapbox.com/directions/v5/mapbox/{profile}/{coords}?{q}"
-    with urllib.request.urlopen(url, timeout=30) as r:          # honours HTTPS_PROXY
-        doc = json.loads(r.read().decode("utf-8"))
-    if doc.get("code") != "Ok" or not doc.get("routes"):
-        raise RuntimeError(f"Mapbox Directions failed for {coords}: {doc.get('code')} {doc.get('message')}")
-    return doc["routes"][0]["geometry"]["coordinates"]
-
-
 # --------------------------------------------------------------------------- build
 
-def build(mode: str = "schematic", token: str | None = None) -> dict:
+def build(mode: str = "schematic") -> dict:
+    if mode != "schematic":
+        raise ValueError(f"unknown layout mode {mode!r}: only 'schematic'")
     anchor, tree, bus_zone, meters, households = load_inputs()
     edges = model_edges()
     bearings = anchor["bearings_deg"]
@@ -175,9 +134,6 @@ def build(mode: str = "schematic", token: str | None = None) -> dict:
             draw_m = target_m if target_m > 0 else disp
             end = offset(la, lo, float(bearings[key]), draw_m)
             path = [[lo, la], [end[1], end[0]]]
-            if mode == "mapbox" and e["element"] == "line":
-                route = mapbox_route(token, anchor.get("mapbox_profile", "walking"), (lo, la), (end[1], end[0]))
-                path = cut_path([[lo, la]] + route[1:], target_m)
             drawn = path_length_m(path)
             pos[child] = (path[-1][1], path[-1][0])
             order.append(child)
@@ -235,31 +191,16 @@ def build(mode: str = "schematic", token: str | None = None) -> dict:
             "features": features}
 
 
-def dotenv_value(path: Path, key: str) -> str | None:
-    """KEY=value from a .env file (the dashboard reads the same file), or None."""
-    if not path.exists():
-        return None
-    for line in path.read_text(encoding="utf-8").splitlines():
-        k, sep, v = line.strip().partition("=")
-        if sep and k.strip() == key and not line.lstrip().startswith("#"):
-            return v.strip().strip("'\"") or None
-    return None
-
-
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--mode", choices=("schematic", "mapbox"), default="schematic")
     ap.add_argument("--out", type=Path, default=OUT)
     args = ap.parse_args(argv)
-    token = os.environ.get("MAPBOX_TOKEN") or dotenv_value(ROOT / ".env", "MAPBOX_TOKEN")
-    if args.mode == "mapbox" and not token:
-        raise SystemExit("--mode mapbox needs MAPBOX_TOKEN in the environment")
-    doc = build(args.mode, token)
+    doc = build()
     args.out.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
     ratios = doc["metadata"]["length_ratio"]
     worst = max(ratios.items(), key=lambda kv: abs(kv[1] - 1))
     print(f"wrote {args.out.relative_to(ROOT) if args.out.is_relative_to(ROOT) else args.out}: "
-          f"{len(doc['features'])} features, mode={args.mode}, worst length ratio {worst[0]} = {worst[1]}")
+          f"{len(doc['features'])} features, worst length ratio {worst[0]} = {worst[1]}")
     bad = {k: r for k, r in ratios.items() if abs(r - 1) > 0.10}
     if bad:
         print(f"WARNING: drawn length off by more than 10 %: {bad}", file=sys.stderr)
