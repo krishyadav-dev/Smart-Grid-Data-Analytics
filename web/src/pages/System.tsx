@@ -2,18 +2,19 @@ import { useEffect, useMemo, useState } from "react";
 import type { Ctx } from "../App";
 import { fmt, get, useApi, type Json } from "../api";
 import Chart from "../components/Chart";
-import { Card, Gate, Kpi, PageHead, Pill, Explain } from "../components/ui";
+import { Badge, Card, Gate, Kpi, PageHead, Pill, Explain } from "../components/ui";
 import { SERIES } from "../theme";
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const SOURCES: [string, string][] = [
-  ["/api/results/faults/events", "Fault events + fault set (truth)"],
-  ["/api/results/grid/daily", "Simulated year state (results/year_2024)"],
-  ["/api/results/unbalance/daily", "Metered meter frame (results/year_2024)"],
-  ["/api/results/theft/dt-daily", "Theft per DT-day"],
-  ["/api/results/theft/inspection?limit=1", "Jokar test scores"],
-  ["/api/results/thermal/daily", "Thermal reference trajectories"],
+  ["/api/results/faults/events", "Fault events + fault set, dataset v1 (fault trigger lab)"],
+  ["/api/results/grid/daily", "Simulated year state, dataset v1 (operations map)"],
+  ["/api/results/unbalance/daily", "Metered meter frame, dataset v2"],
+  ["/api/results/theft/dt-daily", "Theft per DT-day, dataset v2"],
+  ["/api/results/theft/inspection?limit=1", "Stage 5 test scores, dataset v2"],
+  ["/api/results/thermal/daily", "Thermal reference trajectories, dataset v2"],
+  ["/api/results/thermal/day/2024-06-17", "Thermal day trajectories and forecasts, dataset v2"],
 ];
 
 export default function System({ mode, layout }: Ctx) {
@@ -47,11 +48,11 @@ export default function System({ mode, layout }: Ctx) {
     };
   }, [rows, mode]);
 
-  const live: Json = faults.data?.live;
+  const live: Json = faults.data?.v1_live;
 
   return (
     <>
-      <PageHead title="System" sub="Ingestion benchmarks (Layer 2), the live-replay check of the fault engine, and which regenerable data files this checkout has." />
+      <PageHead title="System" sub={<>Early ingestion benchmarks (Layer 2, physical meters only), the dataset v1 live-replay check of the fault engine, and which regenerable data files this checkout has. The current end-to-end measurement is the Platform section (dataset v2). <Badge d={ing.data} /></>} />
       <Explain
         lead="Before any engine can use a meter reading, the reading has to travel from the meter to the analytics and be checked on the way. This section is about that plumbing: how long a reading takes, whether anything gets lost, and whether the fault engine gives the same answers when it runs on a live stream as when it runs on stored data."
         how={[
@@ -81,16 +82,16 @@ export default function System({ mode, layout }: Ctx) {
         <Kpi label="Base map" value="OpenStreetMap" sub="OpenFreeMap tiles, no key" />
         <Kpi label="Map layout" value="Schematic"
           sub={`${layout.features.length} features, worst length ratio ${fmt.n(Math.max(...Object.values(layout.metadata?.length_ratio ?? { x: 1 }).map((v) => Math.abs((v as number) - 1))) * 100, 1)} %`} />
-        <Kpi label="Live replay" value={live ? (live.passed ? <Pill status="good">Passed</Pill> : <Pill status="critical">Failed</Pill>) : "–"}
+        <Kpi label="Live replay (dataset v1)" value={live ? (live.passed ? <Pill status="good">Passed</Pill> : <Pill status="critical">Failed</Pill>) : "–"}
           sub={live ? `${Object.keys(live.pooled).join(", ")} replays` : "summary not present"} />
-        <Kpi label="Mode" value="Report" sub="live mode (MQTT + WebSocket) is phase P1" />
+        <Kpi label="End-to-end week (dataset v2)" value={<a href="#/results/platform">Platform</a>} sub="every process, consumer meters included" />
       </div>
 
       <div className="grid g2">
-        <Card title="Ingestion latency" sub="Gateway poll to validated subscriber, per benchmark run and playback speed.">
+        <Card title="Ingestion latency" sub={<>{ing.data?.label} <Badge d={ing.data} /></>}>
           <Gate s={ing}>{() => <Chart mode={mode} option={lat} className="chart tall" ariaLabel="Ingestion latency percentiles" />}</Gate>
         </Card>
-        <Card title="Data files in this checkout" sub="Report pages degrade to a notice when a git-ignored file is missing.">
+        <Card title="Data files in this checkout" sub="Report pages read a committed extract, or say “available when run locally”, when a git-ignored file is missing.">
           <table>
             <thead><tr><th>Source</th><th>Status</th><th>How to make it</th></tr></thead>
             <tbody>
@@ -98,7 +99,7 @@ export default function System({ mode, layout }: Ctx) {
                 const a = avail[u];
                 return (
                   <tr key={u}><td>{label}</td>
-                    <td>{!a ? <Pill status="neutral">checking</Pill> : a.available === false ? <Pill status="warning">missing</Pill> : <Pill status="good">present</Pill>}</td>
+                    <td>{!a ? <Pill status="neutral">checking</Pill> : a.available === false ? <Pill status="warning">missing</Pill> : a.from_extract ? <Pill status="neutral">extract</Pill> : <Pill status="good">present</Pill>}</td>
                     <td className="note" style={{ whiteSpace: "normal" }}>{a?.available === false ? a.how : ""}</td></tr>
                 );
               })}
@@ -130,7 +131,7 @@ export default function System({ mode, layout }: Ctx) {
       </Card>
 
       {live && (
-        <Card title="Fault engine live replay" sub="Recorded weeks replayed through MQTT at 1x and 900x; live events must equal the batch run.">
+        <Card title="Fault engine live replay" sub={<>Recorded weeks replayed through MQTT at 1x and 900x without consumer meters; live events must equal the batch run. <Badge d={live} /> Source: <code>{live.source}</code></>}>
           <div className="tablewrap">
             <table>
               <thead><tr><th>Speed</th><th className="num">Faults</th><th className="num">Alarms</th><th className="num">Bursts</th><th className="num">Telemetry</th><th className="num">Alarm p50 ms</th><th className="num">Alarm p95 ms</th><th>Live = batch</th></tr></thead>

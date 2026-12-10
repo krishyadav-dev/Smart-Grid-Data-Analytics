@@ -9,6 +9,13 @@ Everything runs on simulated data. The results below say what the methods do **o
 about a real feeder. The full report, with every number traced to a result file, is
 [`results/final/final_report.md`](results/final/final_report.md).
 
+## Dashboard
+
+The Layer 4 dashboard shows the operations view and the final dataset v2 results, live at
+[smart-grid-data-analytics.vercel.app](https://smart-grid-data-analytics.vercel.app/).
+
+![Results overview of the dashboard](results/final/dashboard_v2/results_overview.png)
+
 ## The four layers
 
 | Layer | What it is | Where |

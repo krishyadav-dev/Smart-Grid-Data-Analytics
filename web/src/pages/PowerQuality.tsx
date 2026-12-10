@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import type { Ctx } from "../App";
 import { dayLabel, fmt, monthAxis, useApi, type Json } from "../api";
 import Chart from "../components/Chart";
-import { Card, Gate, Kpi, PageHead, Pill, Seg, Explain } from "../components/ui";
+import { Badge, Card, Gate, Kpi, PageHead, Pill, Seg, Explain, Source, Superseded } from "../components/ui";
 import { BLUE_RAMP, CHROME, SERIES } from "../theme";
 
 type Stat = "max_pct" | "p95_pct";
@@ -63,7 +63,7 @@ export default function PowerQuality({ mode }: Ctx) {
   return (
     <>
       <PageHead title="Power quality"
-        sub="Voltage unbalance (IS 17036:2018 Cl. 4.2.4: 2 % for 95 % of each week) at the feeder head and the 13 DT LV supply points, from the metered 15-min voltages of the simulated year."
+        sub={<>Voltage unbalance (IS 17036:2018 Cl. 4.2.4: 2 % for 95 % of each week) at the feeder head and the 13 DT LV supply points, from the metered 15-min voltages of the simulated year. <Badge d={s} /></>}
         right={<Seg label="Daily statistic" value={stat} onChange={setStat} options={[{ v: "p95_pct", label: "Daily p95" }, { v: "max_pct", label: "Daily max" }]} />} />
       <Explain
         lead="Electricity is supplied on three phases, and their voltages should be equal. When homes are spread unevenly across the phases the voltages drift apart. That unbalance overheats motors and wastes energy, so the standard limits it. This section measures the unbalance at the substation and at each transformer for every 15 minutes of 2024 and checks it against the limit."
@@ -101,9 +101,11 @@ export default function PowerQuality({ mode }: Ctx) {
           </div>
         )}
       </Gate>
+      <Gate s={sum} h={20}>{(u) => <Source d={u} />}</Gate>
 
       <Card title="Voltage unbalance per meter and day, 2024" sub={d?.method}>
         <Gate s={daily}>{() => <Chart mode={mode} option={heat} className="chart tall" ariaLabel="Voltage unbalance heatmap" />}</Gate>
+        {d?.available && <Source d={d}>{d.from_extract && <> (extract <code>{d.from_extract}</code>)</>}</Source>}
       </Card>
 
       <div className="grid g2">
@@ -129,6 +131,20 @@ export default function PowerQuality({ mode }: Ctx) {
           <Gate s={sum}>{() => <Chart mode={mode} option={scen} className="chart tall" ariaLabel="VU max against scenario severity" />}</Gate>
         </Card>
       </div>
+
+      <Gate s={sum} h={20}>
+        {(u) => u.v1 && (
+          <Superseded d={u.v1} title="Dataset v1 comparison">
+            <div className="tablewrap"><table>
+              <thead><tr><th>Metric</th><th className="num">Dataset v2 (final)</th><th className="num">Dataset v1 (superseded)</th></tr></thead>
+              <tbody>
+                <tr><td>Worst injected scenario, feeder-head VU max</td><td className="num">{fmt.n(u.feeder_head_vu_max_pct, 2)} %</td><td className="num">{fmt.n(u.v1.feeder_head_vu_max_pct, 2)} %</td></tr>
+                <tr><td>2024 stream, DT-meter unbalance alarms</td><td className="num">{u.stream_2024?.engine_unbalance_alarms_dt_meters ?? "–"}</td><td className="num">{u.v1.stream_2024_dt_unbalance_alarms ?? "–"}</td></tr>
+              </tbody>
+            </table></div>
+          </Superseded>
+        )}
+      </Gate>
     </>
   );
 }

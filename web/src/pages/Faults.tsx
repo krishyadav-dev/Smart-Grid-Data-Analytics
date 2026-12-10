@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import type { Ctx } from "../App";
 import { fmt, p, useApi, type Json } from "../api";
 import Chart from "../components/Chart";
-import { Card, Explain, Gate, Kpi, PageHead, Read } from "../components/ui";
+import { Badge, Card, ci, Explain, Gate, kn, Kpi, PageHead, Pill, Read, Record, Source, Superseded } from "../components/ui";
 import { BLUE_RAMP, CHROME, SERIES, type Mode } from "../theme";
 
 function confusion(mode: Mode, m: Record<string, Record<string, number>>, order: string[], title: string) {
@@ -62,27 +62,44 @@ export default function Faults({ mode }: Ctx) {
     };
   }, [s, mode]);
 
+  const lat: Json = s?.latency;
+  const latChart = useMemo(() => {
+    if (!lat) return null;
+    const v: number[] = lat.per_fault_poll_to_alert_ms;
+    return {
+      grid: { left: 52, right: 16, top: 16, bottom: 36 },
+      tooltip: { trigger: "axis", valueFormatter: (x: number) => `${fmt.n(x, 0)} ms` },
+      xAxis: { type: "category", data: v.map((_, i) => `${i + 1}`), name: "fault (sorted)", nameLocation: "middle", nameGap: 22 },
+      yAxis: { type: "value", name: "poll → alert, ms" },
+      series: [{
+        type: "bar", name: "Poll → alert", data: v, barMaxWidth: 18, itemStyle: { borderRadius: [4, 4, 0, 0] }, color: SERIES[mode][0],
+        markLine: { silent: true, symbol: "none", data: [{ yAxis: lat.target_ms, label: { formatter: "1 s target", fontSize: 10 }, lineStyle: { color: "#d03b3b", width: 1, type: "solid" } }] },
+      }],
+    };
+  }, [lat, mode]);
+
   return (
     <>
       <PageHead title="Fault detection"
-        sub="How well the system finds faults on the 11 kV line, names their type and places them on the right section, measured on 100 simulated faults and 100 quiet periods it had never seen. To watch a single fault on the map with its meter recordings, open Fault trigger vs engine." />
+        sub={<>How well the system finds faults on the 11 kV line, names their type and places them on the right section, measured on 100 simulated faults and 100 quiet periods it had never seen. To watch a single fault on the map with its meter recordings, open Fault trigger vs engine. <Badge d={s} /></>} />
       <Explain
         lead="When a wire on the 11 kV feeder touches the ground or another wire, a large current flows from the substation and the voltage falls at every transformer nearby. The fault engine reads the short recordings the meters save at that moment and answers three questions: was there a fault, what kind, and on which section of the feeder. It uses fixed rules from the Indian power-quality standard IS 17036, not a trained model, so every answer can be traced to a measurement."
         how={[
           "Each of the 14 meters (one at the substation, 13 at the transformers) saves a burst of voltage and current values, one every 10 ms, when a voltage leaves 90–110 % of normal or a current jumps.",
           "The gateway reads the bursts, checks them and passes them on. The engine never sees anything else.",
-          <>Detection: a phase current that rises above {s?.params ? fmt.n(s.params.rho_star, 1) : "1.7"} times its level just before the event, or a voltage below 90 %, counts as a fault. Bursts that overlap in time become one event, so one fault gives one alert.</>,
+          <>Detection: a phase current that rises above {s?.params ? fmt.n(s.params.rho_star, 2) : "–"} times its level just before the event, or a voltage below 90 %, counts as a fault. Bursts that overlap in time become one event, so one fault gives one alert.</>,
           "Type: read at the substation meter from how many phases carry fault current (one, two or three). For two phases, near-equal currents mean the wires touch each other; unequal currents mean the ground is involved.",
-          <>Zone: the transformers with the deepest voltage dip (within {s?.params ? fmt.n(s.params.delta_pp, 2) : "1.75"} points of the deepest) are grouped; the point furthest upstream that they share on the feeder gives the zone.</>,
+          <>Zone: the transformers with the deepest voltage dip (within {s?.params ? fmt.n(s.params.delta_pp, 2) : "–"} points of the deepest) are grouped; the point furthest upstream that they share on the feeder gives the zone.</>,
           "Relay check: the time the breaker took to open is compared with what the relay curve predicts for that current.",
         ]}
-        tested={<>The year contains 200 simulated events. Half were used to choose the engine's four settings, which were then frozen. The other half, {s?.detection ? `${s.detection.recall.n} faults and ${s.detection.quiet_windows_with_alarm.n} quiet windows` : "100 faults and 100 quiet windows"}, was run once and scored by a separate program, the only one allowed to read the true answers. Shares are shown with a 95 % range because 100 faults is a small sample.</>}
+        tested={<>Dataset v2's year contains 200 simulated events. Half were used to choose the engine's four settings, which were then frozen. The other half, {s?.detection ? `${s.detection.recall.n} faults and ${s.detection.quiet_windows_with_alarm.n} quiet windows` : "100 faults and 100 quiet windows"}, was run once and scored by a separate program, the only one allowed to read the true answers. Shares are shown with a 95 % range because 100 faults is a small sample.</>}
         limits={[
           "Detection is easy here by construction: one relay at the substation clears every fault and cuts every transformer, so every fault is visible. The engine's value is in the type, the zone and giving exactly one alert.",
           "It names a zone (a section of feeder), not an exact point.",
           "The meters record magnitudes only, not angles, so the two two-phase types are partly confused.",
           "The test set has no harmless look-alikes such as large motors starting, so false alarms against those are untested.",
           "Results hold for this feeder and this relay setting; other networks are not tested.",
+          "The change of the current-rise threshold between dataset v1 and v2 is a re-tune for the lighter v2 load, not a model improvement.",
         ]}
         terms={[
           ["Feeder head", "The substation end of the 11 kV line, where the breaker, the relay and one meter sit."],
@@ -98,16 +115,27 @@ export default function Faults({ mode }: Ctx) {
 
       <Gate s={sum} h={84}>
         {(d) => (
+          <Record>
+            Zone <b>{kn(d.zone.accuracy)}</b> against <b>{kn(d.zone.baseline)}</b> for the deepest-DT baseline
+            {d.zone_difference && <> (paired difference {d.zone_difference.point >= 0 ? "+" : ""}{fmt.n(d.zone_difference.point, 2)} {ci(d.zone_difference.ci95[0], d.zone_difference.ci95[1], 2)}, McNemar p {d.zone_difference.mcnemar.p_two_sided.toExponential(1)})</>};
+            type <b>{d.type.accuracy_4class.k}/{d.type.accuracy_4class.n}</b>; detection <b>{d.detection.recall.k}/{d.detection.recall.n}</b>, <b>saturated by construction</b>: one relay at the feeder head clears every fault and interrupts every DT.
+          </Record>
+        )}
+      </Gate>
+
+      <Gate s={sum} h={84}>
+        {(d) => (
           <div className="kpis">
-            <Kpi label="Detection recall" value={fmt.pct(p(d.detection.recall), 0)} sub={`${d.detection.recall.k}/${d.detection.recall.n} faults`} />
-            <Kpi label="Quiet-window alarms" value={fmt.int(d.detection.quiet_windows_with_alarm.k)} sub={`of ${d.detection.quiet_windows_with_alarm.n} windows`} />
-            <Kpi label="Type accuracy" value={fmt.pct(p(d.type.accuracy_4class), 0)} sub={`LLG ${fmt.pct(p(d.type.per_type_accuracy.LLG), 0)} is the weak spot`} />
-            <Kpi label="Zone accuracy" value={fmt.pct(p(d.zone.accuracy), 0)} sub={`deepest-dip baseline ${fmt.pct(p(d.zone.baseline), 0)}`} />
-            <Kpi label="Live alarm latency p95" value={fmt.n(d.live?.pooled?.["900x"]?.alarm_latency_ms?.p95, 1)} unit="ms"
-              sub={d.live ? `900x replay, live = batch ${d.live.pooled?.["900x"]?.live_batch_identical ? "✓" : "✕"}` : "live summary not present"} />
+            <Kpi label="Zone accuracy" value={fmt.pct(p(d.zone.accuracy), 0)} sub={`${kn(d.zone.accuracy)}; deepest-DT baseline ${kn(d.zone.baseline)}`} />
+            <Kpi label="Type accuracy" value={fmt.pct(p(d.type.accuracy_4class), 0)} sub={`${kn(d.type.accuracy_4class)}; LL and LLG merged ${d.type.accuracy_merged_two_phase.k}/${d.type.accuracy_merged_two_phase.n}`} />
+            <Kpi label="Detection recall" value={fmt.pct(p(d.detection.recall), 0)} sub={`${d.detection.recall.k}/${d.detection.recall.n}: saturated by construction`} />
+            <Kpi label="Quiet-window alarms" value={fmt.int(d.detection.quiet_windows_with_alarm.k)} sub={`of ${d.detection.quiet_windows_with_alarm.n} windows; ${d.detection.faults_with_more_than_one_alert} faults with more than one alert`} />
+            <Kpi label="Fault alert, full platform" value={fmt.n(d.latency?.alert_chain_ms?.total_poll_to_alert?.p50, 0)} unit="ms"
+              sub={d.latency ? <>median; p95 {fmt.n(d.latency.alert_chain_ms.total_poll_to_alert.p95, 0)} ms. <span className="miss">1 s target missed</span></> : "week results not present"} />
           </div>
         )}
       </Gate>
+      <Gate s={sum} h={20}>{(d) => <Source d={d}>{d.zone_difference && <>; interval <code>{d.zone_difference.source}</code></>}</Source>}</Gate>
 
       <Gate s={sum}>
         {(d) => (
@@ -190,7 +218,9 @@ export default function Faults({ mode }: Ctx) {
                 <Kpi label="Such faults in the test" value={fmt.int(d.no_dip.no_dip_faults)} />
                 <Kpi label="Detected" value={`${d.no_dip.detected.k} of ${d.no_dip.detected.n}`} />
                 <Kpi label="Seen as a current rise at the substation" value={fmt.int(d.no_dip.head_current_rise_detected)} />
+                {d.addendum_g?.detected_before_breaker_clears && <Kpi label="All faults detected before the breaker clears" value={`${d.addendum_g.detected_before_breaker_clears.before_breaker_clears} of ${d.addendum_g.detected_before_breaker_clears.detected}`} />}
               </div>
+              {d.addendum_g?.rho_margin && <p className="note">Smallest substation current rise among the no-dip faults: {fmt.n(d.addendum_g.rho_margin.min_head_rho_no_dip_faults, 3)}× against the threshold ρ* {fmt.n(d.addendum_g.rho_margin.rho_star, 2)} (addendum G).</p>}
               <p className="note">A plain “voltage outside 90–110 %” alarm at the substation would miss these; the current-rise rule is what catches them.</p>
             </Card>
             <Card title="Engine settings" sub="Chosen on the tuning half, then frozen before the test.">
@@ -205,9 +235,49 @@ export default function Faults({ mode }: Ctx) {
                   <tr><td>Breaker time</td><td className="num">{fmt.n(d.relay.breaker_s * 1000, 0)} ms</td><td>Time the breaker needs to open once told to</td></tr>
                 </tbody>
               </table></div>
-              <p className="note">{d.window}. Source: {d.source}.</p>
+              <p className="note">{d.window}. Frozen at commit {String(d.params_commit).slice(0, 7)}.</p>
             </Card>
           </div>
+        )}
+      </Gate>
+
+      {lat && (
+        <Card title="Fault alert latency: the 1 s target is missed on the full platform"
+          sub={`The platform week ${lat.week[0]} to ${lat.week[1]} replayed at ${fmt.n(lat.speed, 0)}× through every real process, ${lat.alerted} of ${lat.faults} faults alerted. Wall-clock time from the gateway's poll to the engine's alert.`}>
+          <div className="grid g2">
+            <div className="tablewrap"><table>
+              <thead><tr><th>Path</th><th className="num">Median</th><th className="num">p95</th><th className="num">Max</th></tr></thead>
+              <tbody>
+                <tr><td><b>Full platform</b>, poll → alert (consumer meters in flight)</td><td className="num">{fmt.n(lat.alert_chain_ms.total_poll_to_alert.p50, 0)} ms</td><td className="num">{fmt.n(lat.alert_chain_ms.total_poll_to_alert.p95, 0)} ms</td><td className="num">{fmt.n(lat.alert_chain_ms.total_poll_to_alert.max, 0)} ms</td></tr>
+                <tr><td><b>Fault path alone</b>: the fastest faults, no consumer pushes in flight</td><td className="num" colSpan={3}>{fmt.n(lat.per_fault_poll_to_alert_ms[0], 0)} ms and {fmt.n(lat.per_fault_poll_to_alert_ms[1], 0)} ms</td></tr>
+                <tr><td>Engine only, validated topic → alert</td><td className="num">{fmt.n(lat.alert_chain_ms.validated_topic_to_alert.p50, 1)} ms</td><td className="num">{fmt.n(lat.alert_chain_ms.validated_topic_to_alert.p95, 1)} ms</td><td className="num">{fmt.n(lat.alert_chain_ms.validated_topic_to_alert.max, 1)} ms</td></tr>
+                <tr><td>Meter write → alert</td><td className="num">{fmt.n(lat.alert_chain_ms.total_meter_write_to_alert.p50, 0)} ms</td><td className="num">{fmt.n(lat.alert_chain_ms.total_meter_write_to_alert.p95, 0)} ms</td><td className="num">{fmt.n(lat.alert_chain_ms.total_meter_write_to_alert.max, 0)} ms</td></tr>
+              </tbody>
+            </table></div>
+            <Chart mode={mode} option={latChart} className="chart short" ariaLabel="Poll to alert latency per fault" />
+          </div>
+          <div className="honesty"><Pill status="critical">Target missed</Pill> {lat.target}. {lat.why}</div>
+          <p className="src">Source: <code>{lat.source}</code></p>
+        </Card>
+      )}
+
+      <Gate s={sum} h={20}>
+        {(d) => d.v1 && (
+          <Superseded d={d.v1} title="Dataset v1 comparison">
+            <div className="tablewrap"><table>
+              <thead><tr><th>Metric</th><th className="num">Dataset v2 (final)</th><th className="num">Dataset v1 (superseded)</th></tr></thead>
+              <tbody>
+                <tr><td>Detection recall</td><td className="num">{kn(d.detection.recall)}</td><td className="num">{kn(d.v1.detection.recall)}</td></tr>
+                <tr><td>Type, 4 classes</td><td className="num">{kn(d.type.accuracy_4class)}</td><td className="num">{kn(d.v1.type.accuracy_4class)}</td></tr>
+                <tr><td>Zone</td><td className="num">{kn(d.zone.accuracy)}</td><td className="num">{kn(d.v1.zone.accuracy)}</td></tr>
+                <tr><td>Zone, deepest-DT baseline</td><td className="num">{kn(d.zone.baseline)}</td><td className="num">{kn(d.v1.zone.baseline)}</td></tr>
+                <tr><td>Current-rise threshold ρ*</td><td className="num">{fmt.n(d.params.rho_star, 2)}</td><td className="num">{fmt.n(d.v1.params.rho_star, 2)}</td></tr>
+                <tr><td>2024 stream, DT-meter unbalance alarms</td><td className="num">{d.stream_2024?.engine_unbalance_alarms_dt_meters ?? "–"}</td><td className="num">{d.v1.stream_2024?.engine_unbalance_alarms_dt_meters ?? "–"}</td></tr>
+                {d.v1_live?.pooled?.["900x"] && <tr><td>Live replay at 900×, alarm latency p95 (physical meters only, no consumer meters)</td><td className="num">see the latency card</td><td className="num">{fmt.n(d.v1_live.pooled["900x"].alarm_latency_ms?.p95, 1)} ms</td></tr>}
+              </tbody>
+            </table></div>
+            {d.v1_live && <p className="note">The v1 live replay (<code>{d.v1_live.source}</code>) ran without consumer meters, so no Last Gasp storm queued with the fault bursts.</p>}
+          </Superseded>
         )}
       </Gate>
     </>

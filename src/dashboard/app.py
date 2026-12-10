@@ -117,6 +117,16 @@ def results_unbalance(request: Request) -> dict:
     return results.unbalance(_s(request).results_dir)
 
 
+@api.get("/results/lv-outage")
+def results_lv_outage(request: Request) -> dict:
+    return results.lv_outage(_s(request).results_dir)
+
+
+@api.get("/results/platform")
+def results_platform(request: Request) -> dict:
+    return results.platform(_s(request).results_dir)
+
+
 @api.get("/results/ingestion")
 def results_ingestion(request: Request) -> dict:
     return results.ingestion(_s(request).results_dir)

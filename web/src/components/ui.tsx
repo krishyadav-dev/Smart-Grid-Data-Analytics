@@ -46,6 +46,12 @@ export function Pill({ status, children }: { status: Status; children: ReactNode
 }
 
 export function Unavailable({ d }: { d: Json }) {
+  if (d?.local_only) return (
+    <div className="empty">
+      Available when run locally: this panel reads a git-ignored detail file{d?.file ? <> (<code>{d.file}</code>)</> : null} that the deployment does not have.
+      {d?.how && <> Generate it with <code>{d.how}</code>.</>}
+    </div>
+  );
   return (
     <div className="empty">
       Not available in this checkout{d?.file ? <> (<code>{d.file}</code> missing)</> : null}.
@@ -126,4 +132,48 @@ export function Explain({ lead, how, tested, limits, terms }: {
 /** A short "how to read this" line under a chart or table. */
 export function Read({ children }: { children: ReactNode }) {
   return <p className="ex-read"><b>How to read this.</b> {children}</p>;
+}
+
+/** Dataset badge: "dataset v2 (final)", "dataset v1 (superseded)" or another label the API gives. */
+export function Badge({ d }: { d?: Json }) {
+  if (!d?.dataset_label) return null;
+  return <span className={`ds ${d.dataset ?? ""}`}>{d.dataset_label}</span>;
+}
+
+/** The badge and the source line every results panel carries. */
+export function Source({ d, children }: { d?: Json; children?: ReactNode }) {
+  if (!d) return null;
+  return (
+    <p className="src"><Badge d={d} /> <span>Source: <code>{d.source}</code>{children}</span></p>
+  );
+}
+
+/** A dataset v1 comparison, set apart from the v2 headline and labelled superseded. */
+export function Superseded({ d, title, children }: { d?: Json; title: string; children: ReactNode }) {
+  if (!d) return null;
+  return (
+    <section className="card v1">
+      <div className="card-head"><div><h2>{title}</h2><p><Badge d={d} /> {d.why}</p></div></div>
+      {children}
+      <p className="src">Source: <code>{d.source}</code></p>
+    </section>
+  );
+}
+
+/** The result-of-record sentence of a section, from results/final/final_report.md. */
+export function Record({ children }: { children: ReactNode }) {
+  return <div className="record"><span className="cap">Result of record</span><div>{children}</div></div>;
+}
+
+/** [lo, hi] as in the final report. */
+export function ci(lo?: number | null, hi?: number | null, d = 3): string {
+  if (lo == null || hi == null) return "";
+  const f = (v: number) => v.toFixed(d);
+  return `[${f(lo)}, ${f(hi)}]`;
+}
+
+/** "91/100 [0.838, 0.952]" from a {k, n, lo, hi} proportion. */
+export function kn(x?: Json, d = 3): string {
+  if (!x) return "–";
+  return `${x.k}/${x.n} ${ci(x.lo, x.hi, d)}`;
 }
