@@ -86,6 +86,9 @@ that is not mine (`Smart Grid Data Analytics/` → `SmartGrid/` in the project t
    - `results/final/phase6/live_week/tap.jsonl.gz` (10.4 MB, `43b56338…`): commit it if the raw measurement should be
      reproducible from git; otherwise keep it locally;
    - `results/final/phase6/live/tap.jsonl.gz` (smoke, 1.1 MB, `e2ddef7d…`): same choice.
+   - The process logs `results/final/phase6/live*/logs/*.log` (about 80 kB per run) are excluded by the repository's `*.log`
+     rule. `scripts/phase6_analyse.py` reads `meter.log` and `gateway.log`, so committing them (`git add -f`) belongs to the
+     same decision.
 9. **`scripts/phase6_analyse.py`:** make the live = batch comparison match through the meter set instead of the onset in ms (the
    10/11 artefact, final report §5.3). This is a code change, so it needs a suite run; the corrected reading is already in the
    report.
@@ -98,7 +101,7 @@ Checked 2026-12-10, before the Phase 6 results commit:
   `main`.
 - No file name on the branch looks like a secret (`.env`, credentials, token).
 - The branch has **no upstream** (`origin/feat/dataset-v2` does not exist). A push publishes every commit in `main..HEAD`:
-  38 after the two Phase 6 commits. The diff against `main` is about 234 files and 184,000 inserted lines (before Phase 6).
+  39 after the three Phase 6 commits. The diff against `main` is about 234 files and 184,000 inserted lines (before Phase 6).
   The largest tracked files are `results/layer3_v2/ntl/summary.json` (860 kB) and the three stub screenshots (about 0.5 MB each).
 - Commit authors: your identity only, with no attribution trailers.
 
@@ -106,7 +109,7 @@ Steps for you, in order (I run none of them):
 
 ```powershell
 git status --short                                   # expect only README.md (your change) and the two untracked tap files
-git log --oneline main..feat/dataset-v2              # review the 38 commits
+git log --oneline main..feat/dataset-v2              # review the 39 commits
 git ls-files docs .claude                            # must print nothing
 git log main..feat/dataset-v2 --format="%an <%ae>%n%(trailers)" | Sort-Object -Unique   # one author, no trailers
 git diff --stat main..feat/dataset-v2 | Select-Object -Last 1

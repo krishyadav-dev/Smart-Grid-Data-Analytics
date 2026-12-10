@@ -264,7 +264,9 @@
       ]
     },
     "commits": {
-      "run_code": "12b8d32 (full suite before it, host idle at 8.6 % mean: 846 passed, 0 failed, 783 s)"
+      "run_code": "12b8d32 (full suite before it, host idle: 846 passed, 0 failed, 783 s)",
+      "results_and_reports": "d450473 (results/final only, no suite run)",
+      "note_local_raw_files": "the commit after d450473 (results/final only, no suite run); see git log"
     },
     "drafts": {
       "final_report": "results/final/final_report.md",

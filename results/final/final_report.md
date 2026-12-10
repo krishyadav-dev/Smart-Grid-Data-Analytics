@@ -385,8 +385,11 @@ detected 17 of 43 events against persistence's 28; `T1` `addendum_i`).
   - **The run's own baseline before any process started: 7.8 % mean CPU** (max 35.5 %; `W6`
     `host_cpu_total_pct.idle_baseline_before`). It is under the 10 % limit, so no background-load label applies.
   - During the run the platform itself loaded the host: mean 26.2 %, p95 73.5 %, max 91.6 % (`host_cpu_total_pct`).
-- **Code:** commit `12b8d32` (full suite 846 passed). Raw files: `results/final/phase6/live_week/` (`run.json`, `alerts.jsonl`,
-  `tap.jsonl.gz`, `cpu.csv`, `logs/`). Analysis: `scripts/phase6_analyse.py`, giving `W6`.
+- **Code:** commit `12b8d32` (full suite 846 passed). Analysis: `scripts/phase6_analyse.py`, giving `W6`.
+- **Raw files** in `results/final/phase6/live_week/`:
+  - committed: `run.json`, `alerts.jsonl`, `cpu.csv`, `live_state.json`, `tap_counts.json`;
+  - kept locally, not in git: `tap.jsonl.gz` (10.4 MB; SHA-256 in `progress.json`) and `logs/` (git-ignored by the
+    repository's `*.log` rule). The analysis needs both to be re-run.
 
 ### 5.2 Completeness: every message accounted for
 
