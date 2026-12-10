@@ -292,7 +292,7 @@ def create_app(settings: Optional[DashboardSettings] = None) -> FastAPI:
     app.state.incidents = ops.IncidentStore(s.ops_dir, s.config_dir, s.results_dir)
     app.state.replay = replay.Replay(s.replay_alerts, s.replay_scores, app.state.incidents,
                                      tuple(s.replay_alerts_extra), s.replay_batch_faults)
-    app.state.live = live.LiveFeed(s.live_dir, app.state.incidents, s.live_listener)
+    app.state.live = live.LiveFeed(s.live_dir or s.ops_dir / "live", app.state.incidents, s.live_listener)
     if s.dev_origin:
         app.add_middleware(CORSMiddleware, allow_origins=[s.dev_origin], allow_methods=["GET", "POST"], allow_headers=["*"])
     app.add_middleware(GZipMiddleware, minimum_size=2048)

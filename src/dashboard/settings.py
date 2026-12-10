@@ -35,7 +35,8 @@ class DashboardSettings(BaseSettings):
     replay_scores: Path = PROJECT_ROOT / "results" / "ops_replay"
     # Live mode: the directory the Layer 3 live runner writes (alerts.jsonl, live_state.json) and, optionally,
     # the Layer 2 listener's address for its health and counters.  scripts/run_live.py sets both.
-    live_dir: Path = PROJECT_ROOT / "results" / "ops_dashboard" / "live"
+    # Default: "live" inside ops_dir.
+    live_dir: Optional[Path] = None
     live_listener: Optional[str] = None
     # Development: the Vite dev server origin allowed by CORS.
     dev_origin: Optional[str] = "http://127.0.0.1:5173"
