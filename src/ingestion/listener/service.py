@@ -14,9 +14,12 @@ from ..schema import (
     DlqMessage,
     GatewayStatus,
     MeterStatus,
+    RejectReason,
     dumps_compact,
     utc_now,
 )
+from ..ami_map import AmiMap, AmiRoster
+from .ami_validation import AcceptedAmi, AmiValidator
 from .hub import TelemetryHub
 from .stats import LatencyStats, RateTracker
 from .validation import Accepted, AcceptedEvent, Rejected, Validator
@@ -53,6 +56,20 @@ class ListenerService:
         self.last_message_utc: Optional[datetime] = None
         self.status_errors = 0
         self.events: deque[dict] = deque(maxlen=settings.history_len)
+        # Consumer-meter (AMI) path, schema 2.1: only when a roster is configured (SG_AMI_ROSTER_FILE).
+        self.ami_validator: Optional[AmiValidator] = None
+        self.ami_latency = LatencyStats(settings.latency_sample_size)
+        self.ami_received = 0
+        self.ami_dlq = 0
+        self.ami_events: deque[dict] = deque(maxlen=settings.history_len)
+        self.ami_event_ids: dict[int, int] = {}
+        if settings.ami_roster_file:
+            self.ami_validator = AmiValidator(settings, AmiRoster.load(settings.ami_roster_file),
+                                              AmiMap.load(settings.ami_map_file))
+
+    @property
+    def ami_enabled(self) -> bool:
+        return self.ami_validator is not None
 
     # ------------------------------------------------------------------ #
     def handle(self, topic: str, payload: bytes,
@@ -63,6 +80,8 @@ class ListenerService:
         if pt is not None and pt.kind in ("gateway_status", "status"):
             self._handle_status(pt, payload)
             return []
+        if pt is not None and pt.kind.startswith("ami_"):
+            return self._handle_ami(pt, topic, payload, t_recv)
         self.received += 1
         self.last_message_utc = t_recv
         if pt is not None and pt.kind == "event":
@@ -121,6 +140,51 @@ class ListenerService:
         return Outbound(topics.validated_event(self.s.feeder_id, m.meter_id),
                         dumps_compact(doc), topics.QOS_VALIDATED)
 
+    # -- consumer meters (schema 2.1) ---------------------------------------------------------------- #
+    def _handle_ami(self, pt: topics.ParsedTopic, topic: str, payload: bytes, t_recv: datetime) -> list[Outbound]:
+        self.ami_received += 1
+        self.last_message_utc = t_recv
+        kind = pt.kind[len("ami_"):]
+        if self.ami_validator is None:
+            result: object = Rejected(RejectReason.UNKNOWN_METER, "AMI path not configured (SG_AMI_ROSTER_FILE)")
+        else:
+            result = self.ami_validator.process(kind, topic, payload)
+        if isinstance(result, Rejected):
+            self.ami_dlq += 1
+            dlq = DlqMessage(reason=result.reason, detail=result.detail[:500], topic=topic, t_recv_utc=t_recv,
+                             payload_head=payload[:2048].decode("utf-8", errors="replace"))
+            return [Outbound(topics.dlq(self.s.feeder_id), dlq.model_dump_json().encode(), topics.QOS_DLQ)]
+        assert isinstance(result, AcceptedAmi)
+        m, doc = result.model, result.doc
+        t_in = m.t_recv_hes_utc if kind == "event" else m.t_read_utc
+        latency = {"poll_to_pub": _ms(t_in, m.t_pub_utc), "pub_to_recv": _ms(m.t_pub_utc, t_recv),
+                   "total": _ms(t_in, t_recv)}
+        self.ingest_seq += 1
+        doc["ingest"] = {"t_recv_utc": t_recv.isoformat().replace("+00:00", "Z"), "ingest_seq": self.ingest_seq,
+                         "latency_ms": latency}
+        self.ami_latency.add(latency)
+        if kind == "event":
+            for e in m.event_ids:
+                self.ami_event_ids[e] = self.ami_event_ids.get(e, 0) + 1
+            self.ami_events.append({"meter_id": m.meter_id, "group_id": m.group_id, "t_rtc": doc["t_rtc"],
+                                    "event_ids": m.event_ids})
+        elif kind == "eventlog":
+            for en in m.entries:
+                self.ami_event_ids[en.event_id] = self.ami_event_ids.get(en.event_id, 0) + 1
+        self.hub.publish({"kind": f"ami_{kind}", **doc})
+        return [Outbound(topics.validated_ami(self.s.feeder_id, kind, pt.meter_id), dumps_compact(doc),
+                         topics.QOS_VALIDATED)]
+
+    def _ami_stats(self) -> dict:
+        v = self.ami_validator
+        if v is None:
+            return {}
+        return {"received": self.ami_received, "accepted": dict(v.accepted), "rejected": dict(v.rejected),
+                "dlq_published": self.ami_dlq, "flags": dict(v.flags),
+                "profile_blocks": v.profile_blocks, "profile_meter_blocks": v.profile_meters_blocks,
+                "log_and_push_event_ids": {str(k): n for k, n in sorted(self.ami_event_ids.items())},
+                "latency_ms": self.ami_latency.summary()}
+
     def _handle_status(self, pt: topics.ParsedTopic, payload: bytes) -> None:
         try:
             if pt.kind == "gateway_status":
@@ -152,4 +216,5 @@ class ListenerService:
             "hub": self.hub.stats(),
             "status_parse_errors": self.status_errors,
             "events": {"accepted": v.events_accepted, "samples": v.event_samples},
+            "ami": self._ami_stats(),
         }

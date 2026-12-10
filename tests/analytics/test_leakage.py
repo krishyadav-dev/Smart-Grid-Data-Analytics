@@ -154,3 +154,130 @@ def test_consumer_index_columns():
         pytest.skip("consumer_index.parquet is written by scripts/build_ntl_inputs.py (step A)")
     import pyarrow.parquet as pq
     assert tuple(pq.read_schema(path).names) == L.CONSUMER_INDEX_COLUMNS
+
+
+@pytest.mark.parametrize("archive", [L.PHASE4A_INPUT_DIR, L.INJ3_ARCHIVE_DIR])
+def test_phase4a_archive_carries_engine_columns_only(archive):
+    """Phase 4a (and Phase 4b's injection 3 archive): the head-end archive the theft engine reads holds exactly the
+    engine columns (household daily) and timestamps x household ids (block-load profiles); no label column, no
+    label file."""
+    import pyarrow.parquet as pq
+    base = ROOT / archive
+    for rel, cols in L.PHASE4A_ENGINE_FILES.items():
+        assert rel.startswith(L.PHASE4A_INPUT_DIR + "/") and not set(cols) & set(L.LABEL_COLUMNS)
+    files = sorted(base.rglob("*.parquet")) if base.exists() else []
+    if not files:
+        pytest.skip("the head-end archive is written by scripts/build_hes_archive.py (Phase 4a)")
+    for p in files:
+        rel = p.relative_to(ROOT).as_posix()
+        assert p.name not in L.LABEL_FILES, rel
+        names = pq.read_schema(p).names
+        if p.parent.name == "ami":
+            assert names[0] == "timestamp" and all(n.startswith("hh_") for n in names[1:]), rel
+        else:
+            assert tuple(names) == ("household", "date", "metered_kwh"), rel
+
+
+def test_roster_index_is_household_and_dt_only():
+    """Phase 4a: the head-end roster gives the consumer index household -> DT (no LV phase)."""
+    import csv
+    from src.analytics import ntl_engine as N
+    path = ROOT / "config" / "consumer_roster_v2.csv"
+    with path.open(encoding="utf-8") as fh:
+        header = next(csv.reader(fh))
+    assert header == ["meter_id", "household", "dt", "bus"]
+    idx = N.read_roster_index(path)
+    assert idx.index.name == "household" and idx.name == "dt" and len(idx) == 5824
+    ci = ROOT / "results" / "layer3_v2" / "ntl" / "consumer_index.parquet"
+    if ci.exists():
+        import pandas as pd
+        pd.testing.assert_series_equal(idx, N.read_consumer_index(ci), check_exact=True)
+
+
+def test_injection3_is_sealed_and_unchanged():
+    """Phase 4b: injection 3's label files sit in the sealed directory with the SHA-256 recorded at the draw; the
+    engine-facing files carry no label column; no engine module or script names the sealed directory (only the
+    evaluator-driving test step will, after the method is frozen)."""
+    import hashlib
+    import json
+    import pyarrow.parquet as pq
+    rec_path = ROOT / L.INJ3_RECORD
+    if not rec_path.exists():
+        pytest.skip("injection 3 not drawn yet")
+    rec = json.loads(rec_path.read_text(encoding="utf-8"))
+    base = ROOT / L.INJ3_DIR
+    on_disk = {p.relative_to(base).as_posix() for p in base.rglob("*") if p.is_file()}
+    assert on_disk == set(rec["sha256"]), "files added to or removed from injection 3 since the draw"
+    for rel, h in rec["sha256"].items():
+        assert hashlib.sha256((base / rel).read_bytes()).hexdigest() == h, rel
+    sealed = {f"sealed/{n}" for n in ("households.parquet", "household_daily.parquet", "household_daily_labels.parquet",
+                                      "reinject_info.json")}
+    assert sealed == set(rec["sealed_files"]) and all(n.split("/", 1)[1] in L.LABEL_FILES or "daily" in n
+                                                      for n in sealed)
+    for rel, cols in L.INJ3_ENGINE_FILES.items():
+        assert tuple(pq.read_schema(ROOT / rel).names) == cols
+    for p in (base / "ami").glob("*.parquet"):
+        names = pq.read_schema(p).names
+        assert names[0] == "timestamp" and all(n.startswith("hh_") for n in names[1:])
+    for p in [*engine_modules(), *sorted((ROOT / "scripts").glob("*.py"))]:
+        assert "v2_inj3/sealed" not in p.read_text(encoding="utf-8"), f"{p.name} names the sealed directory"
+
+
+def _string_owners(text: str, needle: str) -> set:
+    """Names of the top-level functions whose body holds a string constant containing ``needle``, plus
+    '<module>' if such a constant sits outside every top-level function."""
+    import ast
+
+    def count(node) -> int:
+        return sum(isinstance(n, ast.Constant) and isinstance(n.value, str) and needle in n.value
+                   for n in ast.walk(node))
+    tree = ast.parse(text)
+    owners, inside = set(), 0
+    for fn in tree.body:
+        if isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)) and count(fn):
+            owners.add(fn.name)
+            inside += count(fn)
+    if count(tree) > inside:
+        owners.add("<module>")
+    return owners
+
+
+def test_string_owner_helper():
+    src = "X = 'a'\ndef f():\n    return 'xa_file'\ndef g():\n    return 1\n"
+    assert _string_owners(src, "a_file") == {"f"}
+    assert _string_owners("Y = 'a_file'\n", "a_file") == {"<module>"}
+
+
+def test_source_groups_reader_is_exclusion_mask_only():
+    """Phase 4b, owner decision D3: the source-group file has exactly household and an integer group; among the
+    engine modules only ``ntl_step.same_source_mask`` names it or its group column, and that function returns a
+    boolean (n, n) same-source mask.  The groups agree with the evaluator's source groups (same partition)."""
+    import numpy as np
+    import pyarrow.parquet as pq
+    fname, func = L.SOURCE_GROUPS_READER
+    stem = Path(L.SOURCE_GROUPS_FILE).stem
+    for p in engine_modules():
+        text = p.read_text(encoding="utf-8")
+        for needle in (stem, "source_group"):
+            owners = _string_owners(text, needle)
+            if p.name == fname:
+                assert owners == {func}, f"{p.name}: {needle!r} named outside {func}: {owners}"
+            else:
+                assert not owners and needle not in text, f"{p.name} names {needle!r}"
+    path = ROOT / L.SOURCE_GROUPS_FILE
+    if not path.exists():
+        pytest.skip("the source-group file is written by scripts/build_source_groups_v2.py (Phase 4b)")
+    schema = pq.read_schema(path)
+    assert tuple(schema.names) == L.SOURCE_GROUPS_COLUMNS
+    assert str(schema.field("source_group").type).startswith("int")
+    import pandas as pd
+    from src.analytics import ntl_step
+    from src.analytics import evaluate as V
+    g = pd.read_parquet(path).set_index("household").source_group
+    assert g.min() == 0 and g.max() == 55 and g.nunique() == 56 and len(g) == 5824
+    ev = V.load_source_groups(ROOT / "results" / "year_2024_v2").reindex(g.index)
+    assert pd.crosstab(g, ev).astype(bool).sum(axis=1).eq(1).all(), "a group spans two evaluator sources"
+    hh = list(g.index[:300])
+    m = ntl_step.same_source_mask(hh)
+    assert m.dtype == bool and m.shape == (300, 300) and m.diagonal().all() and (m == m.T).all()
+    assert np.array_equal(m, g.to_numpy()[:300, None] == g.to_numpy()[None, :300])

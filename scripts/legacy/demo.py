@@ -1,4 +1,12 @@
+"""One-day v1 simulation plus Modbus meters (legacy; moved from the repository root in Phase 6; use scripts/run_demo.py).
+
+    venv/Scripts/python scripts/legacy/demo.py
+"""
 import asyncio
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # repository root, so src.* imports work from here
 import pandas as pd
 from src.data_source.feeder_model import run_timeseries
 from src.data_source.meter_server import start_meter_server

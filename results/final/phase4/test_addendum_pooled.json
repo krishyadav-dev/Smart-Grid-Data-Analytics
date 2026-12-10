@@ -1,0 +1,61 @@
+{
+  "label": "added after results, descriptive (owner decision 3 at Checkpoint 4, 2026-12-02)",
+  "configuration": "C1__t__whole",
+  "interval": "cluster bootstrap over the 56 source groups, 2000 resamples, stream phase4.inj3.boot (the resamples of the main results), percentile 2.5-97.5; method and baseline on the same resample",
+  "note": "the main results' pooled values were points only; the points below must equal them",
+  "pooled": {
+    "average_precision": {
+      "method": {
+        "point": 0.410629909206588,
+        "ci95": [
+          0.32307006520313764,
+          0.6414251640443785
+        ]
+      },
+      "baseline": {
+        "point": 0.1569143969929594,
+        "ci95": [
+          0.11689492137854375,
+          0.22178539069306127
+        ]
+      },
+      "method_minus_baseline": {
+        "point": 0.2537155122136286,
+        "ci95": [
+          0.15254944274138574,
+          0.4683193628976409
+        ]
+      }
+    },
+    "recall_at_precision_0.5": {
+      "method": {
+        "point": 0.3395638629283489,
+        "ci95": [
+          0.25083584445401064,
+          0.623568391211906
+        ]
+      },
+      "baseline": {
+        "point": 0.11214953271028037,
+        "ci95": [
+          0.061537216828478965,
+          0.18020692567567553
+        ]
+      },
+      "method_minus_baseline": {
+        "point": 0.2274143302180685,
+        "ci95": [
+          0.12413182789136405,
+          0.5016728926026046
+        ]
+      }
+    }
+  },
+  "opened": {
+    "opened_at": "2026-12-02T11:51:26",
+    "head_commit": "297f3b6",
+    "reason": "owner decision 3 at Checkpoint 4 (2026-12-02): intervals for the pooled AP and recall at precision 0.5, descriptive, no other change",
+    "method_scores_sha256": "13e2a4003cfe5a43f0126dfa0609a8d01c92a6b4cf7967114cb1100107e244f9",
+    "baseline_sha256": "eba8f1f934ff95a945f6a6cdbbce0081704fb15c8152c432cc4aded5f3993ad3"
+  }
+}

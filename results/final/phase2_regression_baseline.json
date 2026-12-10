@@ -1,0 +1,16 @@
+{
+  "files": {
+    "schemas/telemetry_v2.json": "72e9fd51df39917e44957a92aafc474d0263843c00aab8a297b7518dae76df34",
+    "config/register_map.yaml": "a800b4ed599d26e8b595e68e168aef8ca54bb9e96b5e971655871f897a799607",
+    "config/meters.yaml": "e6024d0710954d0138a2ce6c957576c9af9586e96ccc91d2366a1ba049135de5",
+    "config/gateway.yaml": "bf604e92f1240c31b4e266a419f4514f3ece2ab225abc46f44e7ed4f3488e43e",
+    "tests/ingestion/golden/valid_three_phase.json": "2edbb1c43886db9dea8b7cbc8b7d56c8f43ccc6c5daffb3877791ec68f0b3a2f"
+  },
+  "validated_documents": {
+    "day": "2024-01-01",
+    "meters": 14,
+    "telemetry_docs": 1344,
+    "burst_docs": 28,
+    "sha256": "a7fa3d502afe767291cdd4f9319172f94131f9d4eeb257a4e65d328c2a308d38"
+  }
+}

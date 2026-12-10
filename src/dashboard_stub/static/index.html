@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Grid Stub Dashboard</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f4f5f7; --surface: #ffffff; --line: #d9dce1; --grid: #e6e8ec;
+  --text: #191919; --text-2: #5c6068; --accent: #257de0;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600;
+  --ok: #008a17; --warn: #b87a00; --crit: #c8282a; --stub: #6a4ce2;
+  --load-lo: #cfe3f8; --load-mid: #f6d98a; --load-hi: #ee7476;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #101214; --surface: #191919; --line: #33373d; --grid: #2a2d32;
+    --text: #efefef; --text-2: #9c9c9c; --accent: #338ced;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
+    --ok: #0aac23; --warn: #d28e05; --crit: #eb6263; --stub: #9887ef;
+    --load-lo: #26456b; --load-mid: #6b5a1f; --load-hi: #8a3a3b;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101214; --surface: #191919; --line: #33373d; --grid: #2a2d32;
+  --text: #efefef; --text-2: #9c9c9c; --accent: #338ced;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
+  --ok: #0aac23; --warn: #d28e05; --crit: #eb6263; --stub: #9887ef;
+  --load-lo: #26456b; --load-mid: #6b5a1f; --load-hi: #8a3a3b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.banner { background: var(--stub); color: #fff; padding: 8px 16px; font-weight: 600; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.banner small { font-weight: 400; opacity: .92; }
+.banner .pill { background: rgba(255,255,255,.22); border-radius: 999px; padding: 1px 10px; font-size: 12px; }
+main { padding: 16px; display: grid; gap: 16px; grid-template-columns: repeat(12, 1fr); max-width: 1500px; margin: 0 auto; }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+section h2 { margin: 0 0 8px; font-size: 15px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+section h2 .sub { font-weight: 400; color: var(--text-2); font-size: 12px; }
+.c12 { grid-column: span 12; } .c8 { grid-column: span 8; } .c7 { grid-column: span 7; } .c6 { grid-column: span 6; } .c5 { grid-column: span 5; } .c4 { grid-column: span 4; }
+@media (max-width: 1000px) { .c8, .c7, .c6, .c5, .c4 { grid-column: span 12; } }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 3px 8px 3px 0; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { color: var(--text-2); font-weight: 600; font-size: 12px; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.scroll { overflow: auto; max-height: 330px; }
+.muted { color: var(--text-2); } .small { font-size: 12px; }
+.tag { display: inline-block; border-radius: 4px; padding: 0 6px; font-size: 11px; font-weight: 600; border: 1px solid currentColor; }
+.tag.crit { color: var(--crit); } .tag.warn { color: var(--warn); } .tag.ok { color: var(--ok); } .tag.info { color: var(--text-2); }
+.alert { border-left: 4px solid var(--warn); padding: 6px 10px; margin: 0 0 8px; background: var(--bg); border-radius: 0 6px 6px 0; }
+.alert.critical { border-left-color: var(--crit); } .alert.info { border-left-color: var(--text-2); }
+.alert .t { font-weight: 600; } .alert .m { color: var(--text-2); font-size: 12px; }
+.alert .caveat { font-size: 12px; margin-top: 4px; border-top: 1px dashed var(--line); padding-top: 4px; }
+.tabs button, .ctl select { font: inherit; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.claims { background: var(--bg); border-radius: 8px; padding: 8px 12px; font-size: 12.5px; margin-top: 10px; }
+.claims b { font-weight: 600; } .claims .no { color: var(--text-2); }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-2); margin: 4px 0 0; }
+.legend i { display: inline-block; width: 18px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 5px; }
+svg text { fill: var(--text); font-size: 11px; }
+svg .mut { fill: var(--text-2); }
+.dt-box { stroke: var(--line); stroke-width: 1.2; cursor: pointer; }
+.dt-box.sel { stroke: var(--text); stroke-width: 2.2; }
+#tip { position: fixed; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; font-size: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.18); display: none; z-index: 5; max-width: 320px; }
+.status { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-2); }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; background: var(--text-2); }
+.dot.ok { background: var(--ok); } .dot.bad { background: var(--crit); }
+.empty { color: var(--text-2); padding: 10px 0; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="banner"><span>STUB</span><small id="banner">bare-bones, replaceable placeholder for the real Layer 4</small>
+  <span class="pill" id="hdr-listener">listener: …</span><span class="pill" id="hdr-stream">stream: –</span><span class="pill" id="hdr-clock"></span></div>
+
+<main>
+  <section class="c7" aria-labelledby="h-feeder">
+    <h2 id="h-feeder">Feeder one-line <span class="sub">13-node feeder; 14 polled meters; box colour = DT loading (I / I<sub>rated</sub>, a display scale, not an alarm)</span></h2>
+    <svg id="oneline" viewBox="0 0 760 330" width="100%" role="img" aria-label="One-line diagram of the 13-node feeder with the 14 polled meters"></svg>
+    <div class="legend"><span><i style="border-color:var(--load-lo)"></i>low</span><span><i style="border-color:var(--load-mid)"></i>medium</span><span><i style="border-color:var(--load-hi)"></i>high</span>
+      <span><i style="border-color:var(--crit)"></i>fault zone (latest fault alert)</span><span><i style="border-color:var(--warn)"></i>LV outage at this DT</span></div>
+    <div class="status" id="statusline"></div>
+  </section>
+
+  <section class="c5" aria-labelledby="h-live">
+    <h2 id="h-live">Live readings <span class="sub">listener REST, 14 physical meters</span></h2>
+    <div id="readings-box" style="overflow-x:auto"><table id="readings"><thead><tr><th>meter</th><th>load point</th><th class="n">V pu (a / b / c)</th><th class="n">I (A) a / b / c</th><th class="n">kW</th><th>t_sim</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="c6" aria-labelledby="h-alerts">
+    <h2 id="h-alerts">Alerts <span class="sub">fault engine, LV outage engine, hot-spot (alert JSONL, one entry per event)</span></h2>
+    <div id="alerts" class="scroll" style="max-height:520px"></div>
+  </section>
+
+  <section class="c6" aria-labelledby="h-cons">
+    <h2 id="h-cons">Consumer meters per DT <span class="sub">head-end path (5,824 meters)</span></h2>
+    <div class="scroll" style="max-height:520px"><table id="cons"><thead><tr><th>DT</th><th class="n">meters</th><th class="n">reporting</th><th class="n">unreachable</th><th class="n">Last Gasp pushes</th><th class="n">First Breath pushes</th></tr></thead><tbody></tbody></table></div>
+    <div class="small muted" id="cons-note"></div>
+  </section>
+
+  <section class="c12" aria-labelledby="h-theft">
+    <h2 id="h-theft">Theft <span class="sub">ranked suspects; each list names its method and its tested metrics</span></h2>
+    <div class="ctl" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+      <span class="tabs"><button id="t-c1" aria-pressed="true">C1 (energy-reducing attacks h1–h4)</button> <button id="t-s5" aria-pressed="false">Stage 5 detector (tariff-shift h5/h6)</button></span>
+      <label class="muted">month <select id="t-month"></select></label>
+      <label class="muted">DT <select id="t-dt"></select></label>
+    </div>
+    <div class="small muted" id="t-method"></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px;margin-top:8px">
+      <div><b>Top suspects at the selected DT</b><div class="scroll"><table id="t-dtlist"></table></div></div>
+      <div><b>1 % monthly inspection list</b> <span class="muted small" id="t-listmeta"></span><div class="scroll"><table id="t-list"></table></div></div>
+      <div><b>DT-balance theft estimate</b> <span class="muted small">kWh per month, LV loss assumed 0 %</span><div class="scroll"><table id="t-bal"></table></div></div>
+    </div>
+    <div class="claims" id="t-claims"></div>
+  </section>
+
+  <section class="c12" aria-labelledby="h-th">
+    <h2 id="h-th">DT hot-spot <span class="sub">IS 2026-7 thermal engine: live trajectory, reference and day-ahead forecast</span></h2>
+    <div class="ctl" style="display:flex;gap:10px;align-items:center;margin-bottom:6px"><label class="muted">DT <select id="th-dt"></select></label><span class="small muted" id="th-note"></span></div>
+    <svg id="thchart" viewBox="0 0 900 260" width="100%" role="img" aria-label="Hot-spot temperature of the selected transformer over the day"></svg>
+    <div class="legend" id="th-legend"></div>
+    <div class="claims" id="th-claims"></div>
+  </section>
+
+  <section class="c12" aria-labelledby="h-claims">
+    <h2 id="h-claims">What each engine can and cannot claim <span class="sub">tested figures with their sources (claims.json)</span></h2>
+    <div id="claims" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:12px"></div>
+  </section>
+</main>
+<div id="tip"></div>
+
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const el = (tag, attrs = {}, html) => { const e = document.createElementNS(tag === "svg" || attrs._svg ? "http://www.w3.org/2000/svg" : "http://www.w3.org/1999/xhtml", tag); for (const [k, v] of Object.entries(attrs)) if (k !== "_svg") e.setAttribute(k, v); if (html != null) e.innerHTML = html; return e; };
+const svgEl = (tag, attrs = {}, text) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text != null) e.textContent = text; return e; };
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = (x, d = 2) => (x == null || Number.isNaN(x) ? "–" : Number(x).toFixed(d));
+const get = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(u + " " + r.status); return r.json(); };
+const tip = $("#tip");
+function showTip(ev, html) { tip.innerHTML = html; tip.style.display = "block"; const x = Math.min(ev.clientX + 14, innerWidth - 330); tip.style.left = x + "px"; tip.style.top = (ev.clientY + 14) + "px"; }
+function hideTip() { tip.style.display = "none"; }
+
+let FEEDER = null, READINGS = {}, ALERTS = [], CLAIMS = null, THERMAL = null;
+
+/* ---- bus layout of the one-line (display only) ---------------------------------- */
+const POS = { "650": [50, 165], "632": [165, 165], "633": [265, 75], "634": [385, 75], "645": [265, 255], "646": [385, 255],
+  "670": [290, 165], "671": [420, 165], "680": [500, 105], "692": [520, 165], "675": [650, 165], "684": [520, 245], "611": [650, 290], "652": [650, 225] };
+const DT_OFFSETS = { 1: [[0, -48]], 2: [[-18, -48], [18, -48]], 3: [[-36, -48], [0, -48], [36, -48]] };
+
+function loadColor(l) { if (l == null) return "var(--surface)"; return l < 0.5 ? "var(--load-lo)" : l < 0.8 ? "var(--load-mid)" : "var(--load-hi)"; }
+
+function drawOneLine() {
+  const svg = $("#oneline"); svg.innerHTML = "";
+  if (!FEEDER) return;
+  const hotBuses = new Set(), outageDts = new Set();
+  const fa = ALERTS.find((a) => a.kind === "fault");
+  if (fa && fa.latest.detail.zone) { const z = FEEDER.zones.find((z) => z.id === fa.latest.detail.zone); (z ? z.buses : []).forEach((b) => hotBuses.add(b)); if (z && z.id === "A") hotBuses.add("650"); }
+  ALERTS.filter((a) => a.kind === "lv_outage").slice(0, 6).forEach((a) => (a.latest.detail.dts || []).forEach((d) => outageDts.add(d)));
+  for (const [b, p] of Object.entries(FEEDER.tree)) {
+    const [x1, y1] = POS[p], [x2, y2] = POS[b];
+    svg.append(svgEl("path", { d: `M${x1},${y1} L${(x1 + x2) / 2},${y1} L${(x1 + x2) / 2},${y2} L${x2},${y2}`, fill: "none", stroke: hotBuses.has(b) && hotBuses.has(p) ? "var(--crit)" : "var(--text-2)", "stroke-width": hotBuses.has(b) && hotBuses.has(p) ? 3 : 1.6 }));
+  }
+  for (const [b, [x, y]] of Object.entries(POS)) {
+    svg.append(svgEl("circle", { cx: x, cy: y, r: 5, fill: hotBuses.has(b) ? "var(--crit)" : "var(--text)" }));
+    svg.append(svgEl("text", { x: x + 7, y: y + 15, class: "mut" }, b));
+  }
+  const byBus = {};
+  FEEDER.meters.forEach((m) => (byBus[m.bus] = byBus[m.bus] || []).push(m));
+  for (const [bus, ms] of Object.entries(byBus)) {
+    const [bx, by] = POS[bus];
+    ms.forEach((m, i) => {
+      const off = bus === "650" ? [0, -48] : (DT_OFFSETS[ms.length] || DT_OFFSETS[1])[i];
+      const x = bx + off[0], y = by + (bus === "611" || bus === "646" || bus === "652" ? 22 : off[1]) ;
+      const r = READINGS[m.meter_id];
+      const w = 30, h = 22;
+      svg.append(svgEl("line", { x1: bx, y1: by, x2: x, y2: y + (y < by ? h : 0), stroke: "var(--text-2)", "stroke-width": 1 }));
+      const g = svgEl("g", {});
+      const rect = svgEl("rect", { x: x - w / 2, y: y - (y < by ? 0 : 0), width: w, height: h, rx: 3, class: "dt-box" + (outageDts.has(m.load_id) ? "" : ""), fill: m.role === "feeder_head" ? "var(--surface)" : loadColor(r && r.loading_pu), stroke: outageDts.has(m.load_id) ? "var(--warn)" : hotBuses.has(bus) ? "var(--crit)" : "var(--line)", "stroke-width": outageDts.has(m.load_id) || hotBuses.has(bus) ? 3 : 1.2 });
+      g.append(rect, svgEl("text", { x, y: y + 15, "text-anchor": "middle", "font-size": 10 }, m.meter_id));
+      g.addEventListener("mousemove", (ev) => showTip(ev, tipFor(m)));
+      g.addEventListener("mouseleave", hideTip);
+      svg.append(g);
+    });
+  }
+}
+function tipFor(m) {
+  const r = READINGS[m.meter_id]; let h = `<b>${m.meter_id}</b> ${esc(m.load_id)} <span class="muted">(${m.role})</span>`;
+  if (r && r.t_sim) h += `<br>t_sim ${esc(r.t_sim)}<br>V pu ${["a", "b", "c"].map((p) => fmt(r.voltage_pu && r.voltage_pu[p], 3)).join(" / ")}<br>I (A) ${["a", "b", "c"].map((p) => fmt(r.current_a && r.current_a[p], 1)).join(" / ")}` + (r.loading_pu != null ? `<br>loading ${fmt(r.loading_pu, 2)} pu` : "");
+  else h += "<br>no data yet";
+  return h;
+}
+
+/* ---- live readings ----------------------------------------------------------------- */
+async function refreshLive() {
+  try {
+    const d = await get("/api/stub/live/readings");
+    $("#hdr-listener").textContent = "listener: " + d.listener;
+    READINGS = {}; d.meters.forEach((m) => (READINGS[m.meter_id] = m));
+    const tb = $("#readings tbody"); tb.innerHTML = "";
+    d.meters.sort((a, b) => a.meter_id.localeCompare(b.meter_id)).forEach((m) => {
+      const tr = el("tr", {}, `<td>${m.meter_id}</td><td>${esc(m.load_id)}</td><td class="n">${m.voltage_pu ? ["a", "b", "c"].map((p) => fmt(m.voltage_pu[p], 3)).join(" / ") : "–"}</td><td class="n">${m.current_a ? ["a", "b", "c"].map((p) => fmt(m.current_a[p], 0)).join(" / ") : "–"}</td><td class="n">${fmt(m.active_power_kw, 0)}</td><td>${esc((m.t_sim || "").replace("T", " ").slice(0, 16))}</td>`);
+      tb.append(tr);
+    });
+    document.body.dataset.readingsRows = String(tb.querySelectorAll("tr").length);
+    const box = $("#readings-box"); document.body.dataset.readingsClipped = String(box.scrollHeight > box.clientHeight + 1);
+    if (!d.meters.length) tb.innerHTML = `<tr><td colspan="6" class="empty">${d.listener === "ok" ? "no data yet" : "listener not reachable"}</td></tr>`;
+  } catch (e) { $("#hdr-listener").textContent = "listener: error"; }
+  try {
+    const s = await get("/api/stub/live/stats");
+    $("#statusline").innerHTML = s.listener === "ok"
+      ? `<span><span class="dot ok"></span>telemetry accepted ${s.accepted} (rejected ${s.rejected})</span><span>latency p50 ${fmt(s.latency_ms_total.p50, 0)} ms, p95 ${fmt(s.latency_ms_total.p95, 0)} ms</span>${s.ami ? `<span>consumer path: ${s.ami.received} messages, ${s.ami.profile_blocks ?? 0} profile blocks</span>` : ""}`
+      : `<span><span class="dot bad"></span>listener not reachable</span>`;
+  } catch (e) { /* keep the last line */ }
+  drawOneLine(); drawThermal();
+}
+
+/* ---- alerts -------------------------------------------------------------------------- */
+const SEV = { critical: "crit", warning: "warn", info: "info" };
+function alertHtml(a) {
+  const L = a.latest, d = L.detail; let body = "";
+  if (a.kind === "fault") body = d.ftype !== undefined ? `type <b>${esc(d.ftype || "undetermined")}</b>, zone <b>${esc(d.zone || "unlocated")}</b>, residual voltage ${fmt(d.residual_pct, 1)} %, ${d.n_meters} meters, cleared after ${fmt(d.duration_ms, 0)} ms` : `first seen at ${esc(d.first_meter)}, ${fmt(d.latency_ms, 0)} ms after the poll; classifying…`;
+  else if (a.kind === "lv_outage") body = `${esc(d.level)} <b>${esc(d.device)}</b>${d.partial ? " (one phase)" : ""}: ${d.n_dark_meters} dark meters, coverage ${fmt(d.coverage, 2)}, ${d.n_last_gasp} Last Gasp pushes; decided ${esc((d.t_decision || "").slice(11, 19))} (window ${d.time_to_locate_s} s)`;
+  else body = `${esc(d.dt)} hot-spot above ${d.threshold_c} °C (max ${d.theta_h_max_c} °C)`;
+  return `<div class="alert ${L.severity}"><div class="t"><span class="tag ${SEV[L.severity]}">${esc(a.kind.replace("_", " "))}</span> ${esc(L.title)}</div><div>${body}</div><div class="m">sim time ${esc((L.t_sim || "").replace("T", " ").slice(0, 19))} · stages: ${a.stages.map((s) => s.stage).join(" → ")} · ${esc(L.engine.name || "")}</div>${L.caveat ? `<div class="caveat">${esc(L.caveat)}</div>` : ""}</div>`;
+}
+async function refreshAlerts() {
+  try { const d = await get("/api/stub/alerts?limit=60"); ALERTS = d.alerts; $("#alerts").innerHTML = ALERTS.length ? ALERTS.map(alertHtml).join("") : `<div class="empty">no alerts yet</div>`; drawOneLine(); } catch (e) { /* keep */ }
+}
+
+/* ---- consumers ------------------------------------------------------------------------- */
+async function refreshConsumers() {
+  try {
+    const d = await get("/api/stub/consumers"); const tb = $("#cons tbody"); tb.innerHTML = "";
+    d.dts.forEach((r) => tb.append(el("tr", {}, `<td>${esc(r.dt)}</td><td class="n">${r.meters}</td><td class="n">${r.reporting ?? "–"}</td><td class="n">${r.unreachable ?? "–"}</td><td class="n">${r.last_gasp_pushes}</td><td class="n">${r.first_breath_pushes}</td>`)));
+    $("#cons-note").textContent = d.note + (d.live_state_available ? "" : " (the live runner has not written its state yet)");
+  } catch (e) { /* keep */ }
+}
+
+/* ---- theft ------------------------------------------------------------------------------ */
+let TMETHOD = "c1", TDATA = null, BAL = null;
+function claimBlock(key, target) {
+  if (!CLAIMS) return; const c = CLAIMS[key];
+  target.innerHTML = `<b>${esc(c.engine)}</b><br><span class="muted">tested on: ${esc(c.tested_on)}</span><ul style="margin:4px 0 4px 18px;padding:0">${c.metrics.map((m) => `<li><b>${esc(m.name)}:</b> ${esc(m.value)}${m.note ? ` <span class="muted">(${esc(m.note)})</span>` : ""}</li>`).join("")}</ul><span class="no"><b>Cannot claim:</b> ${esc(c.cannot_claim)}</span>`;
+}
+function table(el_, head, rows) { el_.innerHTML = `<thead><tr>${head.map((h) => `<th class="${h[1] ? "n" : ""}">${h[0]}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody>`; }
+function renderTheft() {
+  if (!TDATA) return;
+  const dt = $("#t-dt").value;
+  $("#t-method").innerHTML = `<b>Method:</b> ${esc(TDATA.method)}. <span class="muted">Data: dataset v2 development draw (demonstration; real thieves are unknown to this page).</span>`;
+  const c1 = TMETHOD === "c1";
+  const cols = c1 ? [["#", 1], ["meter"], ["DT"], ["t score", 1], ["step day"], ["drop kWh/day", 1]] : [["#", 1], ["meter"], ["DT"], ["days flagged", 1], ["mean day score", 1]];
+  const row = (e) => c1 ? `<tr><td class="n">${e.rank}</td><td>${e.meter_id}</td><td>${e.dt}</td><td class="n">${fmt(e.score_t, 1)}</td><td>${e.step_day || "–"}</td><td class="n">${fmt(e.drop_kwh_per_day, 2)}</td></tr>` : `<tr><td class="n">${e.rank}</td><td>${e.meter_id}</td><td>${e.dt}</td><td class="n">${fmt(e.flag_share * 100, 0)} %</td><td class="n">${fmt(e.mean_day_score, 2)}</td></tr>`;
+  table($("#t-dtlist"), [["DT rank", 1], ...cols.slice(1)].map((h, i) => i === 0 ? ["DT rank", 1] : h), (TDATA.per_dt[dt] || []).map((e) => row(e).replace(`<td class="n">${e.rank}</td>`, `<td class="n">${e.rank} <span class="muted">(#${e.overall_rank})</span></td>`)));
+  table($("#t-list"), cols, TDATA.list_1pct.map(row));
+  $("#t-listmeta").textContent = `top ${TDATA.list_size} of ${TDATA.n_eligible} households online that month` + (c1 ? " · the same households tend to return every month (repeated-inspection caveat)" : " · the Stage 5 flag marks about 38 % of honest days: read the ranking, not the flag");
+  claimBlock(TDATA.claims_key, $("#t-claims"));
+}
+async function loadTheft() {
+  const m = await get(`/api/stub/theft/months?method=${TMETHOD}`);
+  const sel = $("#t-month"); const keep = sel.value; sel.innerHTML = m.months.map((x) => `<option>${x}</option>`).join(""); sel.value = m.months.includes(keep) ? keep : m.months[m.months.length - 1];
+  TDATA = await get(`/api/stub/theft?method=${TMETHOD}&month=${sel.value}`);
+  const dsel = $("#t-dt"); const kd = dsel.value; dsel.innerHTML = Object.keys(TDATA.per_dt).map((x) => `<option>${x}</option>`).join(""); if (kd && TDATA.per_dt[kd]) dsel.value = kd;
+  renderTheft();
+}
+async function loadBalance() {
+  try {
+    BAL = await get("/api/stub/theft/balance");
+    const dts = Object.keys(BAL.per_dt);
+    table($("#t-bal"), [["month"], ...dts.map((d) => [d.replace("dt_", ""), 1]), ["feeder", 1]], BAL.months.map((mo, i) => `<tr><td>${mo}</td>${dts.map((d) => `<td class="n">${fmt(BAL.per_dt[d][i], 0)}</td>`).join("")}<td class="n"><b>${fmt(BAL.feeder_corrected[i], 0)}</b></td></tr>`));
+  } catch (e) { $("#t-bal").innerHTML = `<tr><td class="empty">feed file not built</td></tr>`; }
+}
+
+/* ---- thermal ------------------------------------------------------------------------------ */
+const STEP0 = 0;
+function drawThermal() {
+  if (!THERMAL) return;
+  const svg = $("#thchart"); svg.innerHTML = "";
+  const names = (THERMAL.feed && THERMAL.feed.dts) || (THERMAL.live && THERMAL.live.dts) || [];
+  const sel = $("#th-dt"); if (!sel.options.length && names.length) { sel.innerHTML = names.map((n, i) => `<option value="${i}">${n}</option>`).join(""); sel.value = "5"; }
+  const j = Number(sel.value || 0);
+  const day = THERMAL.feed ? Object.values(THERMAL.feed.days)[0] : null, dayKey = THERMAL.feed ? Object.keys(THERMAL.feed.days)[0] : null;
+  const col = (arr) => arr ? arr.map((r) => r[j]) : null;
+  const series = [];
+  if (day) { series.push({ k: "ref", name: "reference (from metered currents)", c: "var(--s1)", d: "", v: col(day.reference_theta_h) }); if (day.forecast_lstm_theta_h) series.push({ k: "lstm", name: "day-ahead forecast, LSTM", c: "var(--s2)", d: "6 4", v: col(day.forecast_lstm_theta_h) }); if (day.forecast_persistence_theta_h) series.push({ k: "per", name: "day-ahead forecast, persistence", c: "var(--text-2)", d: "2 3", v: col(day.forecast_persistence_theta_h) }); }
+  let live = null;
+  if (THERMAL.live && THERMAL.live.history) {
+    live = new Array(96).fill(null);
+    THERMAL.live.history.forEach((h) => { const t = h.t_sim; if (dayKey && t.slice(0, 10) === dayKey) { const k = Number(t.slice(11, 13)) * 4 + Math.round(Number(t.slice(14, 16)) / 15) - 1; if (k >= 0 && k < 96) live[k] = h.theta_h[j]; } });
+    series.push({ k: "live", name: "live (this run, from the stream)", c: "var(--s3)", d: "", v: live, w: 3 });
+  }
+  const W = 900, H = 260, L = 46, R = 70, T = 12, B = 30;
+  const all = series.flatMap((s) => (s.v || []).filter((x) => x != null)); if (!all.length) { svg.append(svgEl("text", { x: 20, y: 40 }, "no thermal data yet")); return; }
+  const lo = Math.floor(Math.min(...all) - 2), hi = Math.ceil(Math.max(...all) + 2);
+  const X = (i) => L + (i / 95) * (W - L - R), Y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  for (let v = Math.ceil(lo / 5) * 5; v <= hi; v += 5) { svg.append(svgEl("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: "var(--grid)" })); svg.append(svgEl("text", { x: L - 6, y: Y(v) + 4, "text-anchor": "end", class: "mut" }, v)); }
+  [0, 24, 48, 72, 95].forEach((i) => svg.append(svgEl("text", { x: X(i), y: H - 10, "text-anchor": "middle", class: "mut" }, String(Math.floor(i / 4)).padStart(2, "0") + ":00")));
+  svg.append(svgEl("text", { x: 6, y: 12, class: "mut" }, "θh °C"));
+  const hover = svgEl("line", { y1: T, y2: H - B, stroke: "var(--text-2)", "stroke-dasharray": "3 3", visibility: "hidden" });
+  series.forEach((s) => { const pts = s.v.map((v, i) => v == null ? null : [X(i), Y(v)]).filter(Boolean); if (!pts.length) return; svg.append(svgEl("polyline", { points: pts.map((p) => p.join(",")).join(" "), fill: "none", stroke: s.c, "stroke-width": s.w || 2, "stroke-dasharray": s.d, "stroke-linejoin": "round" })); const last = pts[pts.length - 1]; svg.append(svgEl("circle", { cx: last[0], cy: last[1], r: 3.5, fill: s.c, stroke: "var(--surface)", "stroke-width": 2 })); });
+  svg.append(hover);
+  const hit = svgEl("rect", { x: L, y: T, width: W - L - R, height: H - T - B, fill: "transparent" });
+  hit.addEventListener("mousemove", (ev) => { const r = svg.getBoundingClientRect(); const i = Math.max(0, Math.min(95, Math.round(((ev.clientX - r.left) / r.width * W - L) / (W - L - R) * 95))); hover.setAttribute("x1", X(i)); hover.setAttribute("x2", X(i)); hover.setAttribute("visibility", "visible"); showTip(ev, `<b>${String(Math.floor(i / 4)).padStart(2, "0")}:${String((i % 4) * 15 + 15).padStart(2, "0")}</b> ${dayKey || ""} (end of step)<br>` + series.map((s) => `<span style="color:${s.c}">■</span> ${s.name}: ${s.v[i] == null ? "–" : fmt(s.v[i], 1) + " °C"}`).join("<br>")); });
+  hit.addEventListener("mouseleave", () => { hide(); hover.setAttribute("visibility", "hidden"); });
+  function hide() { hideTip(); }
+  svg.append(hit);
+  $("#th-legend").innerHTML = series.map((s) => `<span><i style="border-color:${s.c};border-top-style:${s.d ? "dashed" : "solid"}"></i>${s.name}</span>`).join("");
+  $("#th-note").textContent = `${names[j] || ""} on ${dayKey || "–"} · no DT reaches a hot-spot limit on dataset v2 (0 events), so no hot-spot alert is expected. The live line starts from steady state at the first step it receives, so it differs from the reference until the oil temperature settles.`;
+}
+async function refreshThermal() { try { THERMAL = await get("/api/stub/thermal"); drawThermal(); } catch (e) { /* keep */ } }
+
+/* ---- claims ------------------------------------------------------------------------------------ */
+function renderClaims() {
+  const names = { fault: "Fault engine", lv_outage: "LV outage location (consumer meters)", theft_c1: "Theft: C1 ranking", theft_stage5: "Theft: Stage 5 detector", theft_balance: "Theft: DT balance", thermal: "Thermal engine" };
+  $("#claims").innerHTML = Object.keys(names).map((k) => { const d = el("div", { class: "claims" }); d.innerHTML = `<h3 style="margin:0 0 4px;font-size:13px">${names[k]}</h3>`; const inner = el("div"); claimBlock(k, inner); d.append(inner); return d.outerHTML; }).join("");
+  claimBlock("thermal", $("#th-claims"));
+}
+
+/* ---- live stream (GET /api/stub/live/stream -> listener GET /api/v1/stream) --------------------------------- */
+let streamState = "connecting", streamN = 0;
+const lastRun = { live: 0, alerts: 0, cons: 0 }, timers = {};
+function setStream(state) {
+  streamState = state; document.body.dataset.stream = state;
+  const pill = $("#hdr-stream");
+  pill.textContent = state === "connected" ? `stream: live · ${streamN} events` : state === "connecting" ? "stream: connecting…" : state === "disabled" ? "stream: disabled (?nostream)" : "stream: down, polling";
+}
+/* while the stream is connected, refreshes are driven by its events and polling is only a 10 s safety net;
+   when it is down, polling runs every 2-3 s */
+function poll(key, fn, every) { const gap = streamState === "connected" ? 10000 : every; if (Date.now() - lastRun[key] >= gap) { lastRun[key] = Date.now(); fn(); } }
+function onStream(key, fn) { if (timers[key]) return; timers[key] = setTimeout(() => { timers[key] = null; lastRun[key] = Date.now(); fn(); }, 400); }
+function startStream() {
+  if (location.search.includes("nostream")) { setStream("disabled"); return; }
+  if (streamState !== "down") setStream("connecting");    // a retry keeps saying "down" until the connection opens
+  const es = new EventSource("/api/stub/live/stream");
+  es.onopen = () => setStream("connected");
+  es.onerror = () => {                                       // EventSource reconnects by itself unless the server refused (non-200)
+    setStream("down");
+    if (es.readyState === EventSource.CLOSED) { es.close(); setTimeout(startStream, 3000); }
+  };
+  es.addEventListener("stub_error", () => setStream("down"));
+  const count = () => { streamN++; document.body.dataset.streamEvents = String(streamN); if (streamState === "connected") setStream("connected"); };
+  es.addEventListener("telemetry", () => { count(); onStream("live", refreshLive); });
+  es.addEventListener("event", () => { count(); onStream("alerts", refreshAlerts); });
+  es.addEventListener("ami_event", () => { count(); onStream("alerts", refreshAlerts); onStream("cons", refreshConsumers); });
+}
+
+/* ---- boot ----------------------------------------------------------------------------------------- */
+async function boot() {
+  try { const m = await get("/api/stub/meta"); $("#banner").textContent = m.banner; } catch (e) {}
+  FEEDER = await get("/api/stub/feeder"); CLAIMS = await get("/api/stub/claims"); renderClaims();
+  $("#t-c1").onclick = () => { TMETHOD = "c1"; $("#t-c1").setAttribute("aria-pressed", "true"); $("#t-s5").setAttribute("aria-pressed", "false"); loadTheft(); };
+  $("#t-s5").onclick = () => { TMETHOD = "stage5"; $("#t-s5").setAttribute("aria-pressed", "true"); $("#t-c1").setAttribute("aria-pressed", "false"); loadTheft(); };
+  $("#t-month").onchange = async () => { TDATA = await get(`/api/stub/theft?method=${TMETHOD}&month=${$("#t-month").value}`); renderTheft(); };
+  $("#t-dt").onchange = renderTheft; $("#th-dt").onchange = drawThermal;
+  if (location.search.includes("theft=stage5")) { TMETHOD = "stage5"; $("#t-s5").setAttribute("aria-pressed", "true"); $("#t-c1").setAttribute("aria-pressed", "false"); }
+  startStream();                                            // first: the connection does not wait for the data loads
+  await Promise.allSettled([refreshLive(), refreshAlerts(), refreshConsumers(), loadTheft(), loadBalance(), refreshThermal()]);
+  setInterval(() => poll("live", refreshLive, 2000), 1000); setInterval(() => poll("alerts", refreshAlerts, 2000), 1000);
+  setInterval(() => poll("cons", refreshConsumers, 3000), 1000); setInterval(refreshThermal, 3000);
+  setInterval(() => ($("#hdr-clock").textContent = new Date().toLocaleTimeString()), 1000);
+}
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+# Holiday calendars for dataset v2 (Stage 5 run sheet 2.1; docs/Layer3_plan.md section 8 item 4).
+#
+# User decision 2026-11-19: holidays are FOLDED INTO THE WEEKEND DAY TYPE on both sides
+# (Delhi 2024 for the simulated days; Maharashtra 2018-2020 for the eMARC source days);
+# the LSTM holiday flag is dropped.
+# Source pool decided 2026-11-19 (Pune city + 14 Pune households): ONLY delhi_2024 and
+# maharashtra_2018/2019/2020 are used.  The UP lists stay in this file for the record,
+# marked `used: false` (the UP regions Gonda and Kanpur rural are not in the pool).
+#
+# Transcribed 2026-11-19 from the scans in docs/References/Holidays/ (local only, never
+# committed).  Every date was read twice independently (see each source's reading_1 /
+# reading_2) and checked against the weekday printed beside it
+# (tests/test_dataset_v2.py::test_holiday_weekdays).  Only compulsory / public holidays
+# are listed; restricted, optional, bank-only and district-local holidays are not
+# transcribed.  page = PDF page.
+#
+# Caveats (References README, "Holiday calendars for dataset v2"):
+# 1. Delhi: the Government of India list for central government offices in Delhi/New Delhi
+#    (DoPT), not the GNCTD list.  The O.M. (para 5.1) allows later moon-sighting changes to
+#    Id-ul-Fitr, Id-ul-Zuha, Muharram and Milad-un-Nabi; the printed dates are used.
+# 2. UP: Kanpur Nagar district copies of the state notification, not the state gazette.
+#    Only the state-wide public-holiday table (section 01, Negotiable Instruments Act) is
+#    used; the Kanpur Nagar local holidays are not transcribed.  The eMARC UP regions are
+#    Gonda and Kanpur rural.
+# 3. Scans / legacy font: transcription disagreements and printing anomalies are listed in
+#    `anomalies` below and in the report, never resolved silently.
+#
+# Categories: public = used as a holiday; executive_order = UP holidays under executive
+# orders (state-wide, not NI Act public holidays, not restricted, not local) -- NOT used
+# pending the user's decision (see anomalies).
+
+regions:
+  # eMARC region -> calendar (Aurangabad, Gonda and Kanpur rural are not in the source pool;
+  # their entries serve the descriptive step-A audit of all 116 households only)
+  Pune city: maharashtra
+  Pune: maharashtra
+  Aurangabad: maharashtra
+  Gonda: uttar_pradesh
+  Kanpur rural: uttar_pradesh
+simulated: delhi
+
+sources:
+  delhi_2024:
+    used: true
+    file: "DoPT OM 12-2-2023-JCA - Holidays 2024, Central Govt offices.pdf"
+    document: "DoPT O.M. F.No.12/2/2023-JCA, 3 July 2023, Annexure I (central government offices at Delhi/New Delhi)"
+    reading_1: "PDF p. 4 rendered at 110 dpi"
+    reading_2: "PDF p. 4 rendered at 170 dpi"
+    readings_agree: true
+  maharashtra_2018:
+    used: true
+    file: "Maharashtra Gazette GAD - Public Holidays 2018 (9 Nov 2017).pdf"
+    document: "Maharashtra Government Gazette extraordinary, GAD notification No. PHD-1117/C.R.137/Desk-29, 9 Nov 2017; table (A) public holidays and (C) holidays falling on Sunday"
+    reading_1: "Marathi table, PDF pp. 1-2 (170 dpi)"
+    reading_2: "English table in the same gazette, PDF pp. 5-6 (110 dpi)"
+    readings_agree: true
+  maharashtra_2019:
+    used: true
+    file: "Maharashtra Gazette GAD - Public Holidays 2019 (3 Dec 2018).pdf"
+    document: "Maharashtra Government Gazette extraordinary, GAD notification No. PHD-1118/C.R.191/Desk-29, 3 Dec 2018; tables (A) and (C)"
+    reading_1: "Marathi table, PDF pp. 1-2 (170 dpi)"
+    reading_2: "English table in the same gazette, PDF pp. 5-6 (110 dpi)"
+    readings_agree: true
+  maharashtra_2020:
+    used: true
+    file: "Maharashtra Gazette GAD - Public Holidays 2020 (7 Dec 2019).pdf"
+    document: "Maharashtra Government Gazette extraordinary, GAD notification No. PHD-1119/C.R.69/Desk-29, 7 Dec 2019; tables (A) and (C)"
+    reading_1: "Marathi table, PDF pp. 1-2 (170 dpi)"
+    reading_2: "English table in the same gazette, PDF pp. 5-6 (110 dpi); cross-check: 'Maharashtra GAD - Holiday list 2020, English.pdf' PDF p. 3, table (A) identical"
+    readings_agree: true
+  uttar_pradesh_2019:
+    used: false   # source pool decided 2026-11-19: no UP households
+    file: "UP Kanpur Nagar district - Holiday list 2019.pdf"
+    document: "Office of the District Magistrate, Kanpur Nagar: public holidays 2019 (Negotiable Instruments Act) per UP shasanadesh no. 846/3-2018-39(2)/2016, Lucknow, 27 Nov 2018; section 01 (public), section 04 (executive orders)"
+    reading_1: "PDF p. 1, crops of the full table width at 400 dpi (rows 1-11, 11-23; sections 03-05)"
+    reading_2: "PDF p. 1, crops at 330 dpi with different row bands (rows 1-11, 12-23)"
+    readings_agree: true
+  uttar_pradesh_2020:
+    used: false   # source pool decided 2026-11-19: no UP households
+    file: "UP Kanpur Nagar district - Holiday list 2020.pdf"
+    document: "Office of the District Magistrate, Kanpur Nagar: public holidays 2020 (Negotiable Instruments Act 1881) per UP shasanadesh no. 680/3-2019-39(2)/2020, Lucknow, 4 Nov 2019; public-holiday list and executive-order list"
+    reading_1: "PDF p. 1, crops at 400 dpi (rows 1-12, 13-24; executive-order section)"
+    reading_2: "PDF p. 1, crops at 330 dpi with different bounds"
+    readings_agree: true
+
+anomalies:
+  - source: uttar_pradesh_2019
+    entry: 12
+    issue: "Date printed as '15 अगस्त 2018' (15 August 2018) in the 2019 list, in both readings. The printed weekday (Thursday), the Vikram date (Shravan shukla 15, 2076) and the list year all point to 15 August 2019 (a Thursday; 15 Aug 2018 was a Wednesday). Transcribed as 2019-08-15; reported, not resolved silently."
+  - source: uttar_pradesh_2020
+    entry: executive_order 1
+    issue: "Guru Gobind Singh Jayanti, 2 January 2020 (Thursday), is listed under 'holidays under executive orders', not in the public-holiday table. It is the only weekday holiday of that kind inside the eMARC window (2019's two executive-order holidays fall on Sundays). Moot: the UP lists are unused since the source-pool decision of 2026-11-19."
+
+holidays:
+  delhi_2024:   # page 4, Annexure I
+    - {n: 1, date: 2024-01-26, name: "Republic Day", weekday: Friday, page: 4, category: public}
+    - {n: 2, date: 2024-03-25, name: "Holi", weekday: Monday, page: 4, category: public}
+    - {n: 3, date: 2024-03-29, name: "Good Friday", weekday: Friday, page: 4, category: public}
+    - {n: 4, date: 2024-04-11, name: "Id-ul-Fitr", weekday: Thursday, page: 4, category: public}
+    - {n: 5, date: 2024-04-17, name: "Ram Navami", weekday: Wednesday, page: 4, category: public}
+    - {n: 6, date: 2024-04-21, name: "Mahavir Jayanti", weekday: Sunday, page: 4, category: public}
+    - {n: 7, date: 2024-05-23, name: "Budha Purnima", weekday: Thursday, page: 4, category: public}
+    - {n: 8, date: 2024-06-17, name: "Id-ul-Zuha (Bakrid)", weekday: Monday, page: 4, category: public}
+    - {n: 9, date: 2024-07-17, name: "Muharram", weekday: Wednesday, page: 4, category: public}
+    - {n: 10, date: 2024-08-15, name: "Independence Day", weekday: Thursday, page: 4, category: public}
+    - {n: 11, date: 2024-08-26, name: "Janmashtami (Vaishnva)", weekday: Monday, page: 4, category: public}
+    - {n: 12, date: 2024-09-16, name: "Milad-un-Nabi or Id-e-Milad", weekday: Monday, page: 4, category: public}
+    - {n: 13, date: 2024-10-02, name: "Mahatma Gandhi's Birthday", weekday: Wednesday, page: 4, category: public}
+    - {n: 14, date: 2024-10-12, name: "Dussehra", weekday: Saturday, page: 4, category: public}
+    - {n: 15, date: 2024-10-31, name: "Diwali (Deepavali)", weekday: Thursday, page: 4, category: public}
+    - {n: 16, date: 2024-11-15, name: "Guru Nanak's Birthday", weekday: Friday, page: 4, category: public}
+    - {n: 17, date: 2024-12-25, name: "Christmas Day", weekday: Wednesday, page: 4, category: public}
+
+  maharashtra_2018:   # (A) pp. 1-2 / 5; (C) p. 2 / 6
+    - {n: A1, date: 2018-01-26, name: "Republic Day", weekday: Friday, page: 1, category: public}
+    - {n: A2, date: 2018-02-13, name: "Mahashivratri", weekday: Tuesday, page: 1, category: public}
+    - {n: A3, date: 2018-02-19, name: "Chhatrapati Shivaji Maharaj Jayanti", weekday: Monday, page: 1, category: public}
+    - {n: A4, date: 2018-03-02, name: "Holi (Second Day)", weekday: Friday, page: 1, category: public}
+    - {n: A5, date: 2018-03-29, name: "Mahavir Jayanti", weekday: Thursday, page: 1, category: public}
+    - {n: A6, date: 2018-03-30, name: "Good Friday", weekday: Friday, page: 1, category: public}
+    - {n: A7, date: 2018-04-14, name: "Dr. Babasaheb Ambedkar Jayanti", weekday: Saturday, page: 1, category: public}
+    - {n: A8, date: 2018-04-30, name: "Buddha Pournima", weekday: Monday, page: 1, category: public}
+    - {n: A9, date: 2018-05-01, name: "Maharashtra Din", weekday: Tuesday, page: 1, category: public}
+    - {n: A10, date: 2018-06-16, name: "Ramzan Id (Id-Ul-Fitr)", weekday: Saturday, page: 1, category: public}
+    - {n: A11, date: 2018-08-15, name: "Independence Day", weekday: Wednesday, page: 1, category: public}
+    - {n: A12, date: 2018-08-17, name: "Parsi New Year (Shahenshahi)", weekday: Friday, page: 1, category: public}
+    - {n: A13, date: 2018-08-22, name: "Bakri Id (Id-Ul-Zuha)", weekday: Wednesday, page: 1, category: public}
+    - {n: A14, date: 2018-09-13, name: "Ganesh Chaturthi", weekday: Thursday, page: 1, category: public}
+    - {n: A15, date: 2018-09-20, name: "Moharum", weekday: Thursday, page: 2, category: public}
+    - {n: A16, date: 2018-10-02, name: "Mahatma Gandhi Jayanti", weekday: Tuesday, page: 2, category: public}
+    - {n: A17, date: 2018-10-18, name: "Dasara", weekday: Thursday, page: 2, category: public}
+    - {n: A18, date: 2018-11-07, name: "Diwali Amavasaya (Laxmi Pujan)", weekday: Wednesday, page: 2, category: public}
+    - {n: A19, date: 2018-11-08, name: "Diwali (Balipratipada)", weekday: Thursday, page: 2, category: public}
+    - {n: A20, date: 2018-11-21, name: "Id-E-Milad", weekday: Wednesday, page: 2, category: public}
+    - {n: A21, date: 2018-11-23, name: "Guru Nanak Jayanti", weekday: Friday, page: 2, category: public}
+    - {n: A22, date: 2018-12-25, name: "Christmas", weekday: Tuesday, page: 2, category: public}
+    - {n: C1, date: 2018-03-18, name: "Gudhi Padwa", weekday: Sunday, page: 2, category: public}
+    - {n: C2, date: 2018-03-25, name: "Ram Navami", weekday: Sunday, page: 2, category: public}
+
+  maharashtra_2019:   # (A) pp. 1-2 / 5; (C) p. 2 / 6
+    - {n: A1, date: 2019-01-26, name: "Republic Day", weekday: Saturday, page: 1, category: public}
+    - {n: A2, date: 2019-02-19, name: "Chhatrapati Shivaji Maharaj Jayanti", weekday: Tuesday, page: 1, category: public}
+    - {n: A3, date: 2019-03-04, name: "Mahashivratri", weekday: Monday, page: 1, category: public}
+    - {n: A4, date: 2019-03-21, name: "Holi (Second Day)", weekday: Thursday, page: 1, category: public}
+    - {n: A5, date: 2019-04-06, name: "Gudhi Padwa", weekday: Saturday, page: 1, category: public}
+    - {n: A6, date: 2019-04-13, name: "Ram Navmi", weekday: Saturday, page: 1, category: public}
+    - {n: A7, date: 2019-04-17, name: "Mahavir Jayanti", weekday: Wednesday, page: 1, category: public}
+    - {n: A8, date: 2019-04-19, name: "Good Friday", weekday: Friday, page: 1, category: public}
+    - {n: A9, date: 2019-05-01, name: "Maharashtra Din", weekday: Wednesday, page: 1, category: public}
+    - {n: A10, date: 2019-05-18, name: "Buddha Pournima", weekday: Saturday, page: 1, category: public}
+    - {n: A11, date: 2019-06-05, name: "Ramzan-Id (Id-Ul-Fitr)", weekday: Wednesday, page: 1, category: public}
+    - {n: A12, date: 2019-08-12, name: "Bakri ID (Id-Uz-Zuha)", weekday: Monday, page: 2, category: public}
+    - {n: A13, date: 2019-08-15, name: "Independence Day", weekday: Thursday, page: 2, category: public}
+    - {n: A14, date: 2019-08-17, name: "Parsi New Year (Shahenshahi)", weekday: Saturday, page: 2, category: public}
+    - {n: A15, date: 2019-09-02, name: "Ganesh Chaturthi", weekday: Monday, page: 2, category: public}
+    - {n: A16, date: 2019-09-10, name: "Moharum", weekday: Tuesday, page: 2, category: public}
+    - {n: A17, date: 2019-10-02, name: "Mahatma Gandhi Jayanti", weekday: Wednesday, page: 2, category: public}
+    - {n: A18, date: 2019-10-08, name: "Dasara", weekday: Tuesday, page: 2, category: public}
+    - {n: A19, date: 2019-10-28, name: "Diwali (Bali Pratipada)", weekday: Monday, page: 2, category: public}
+    - {n: A20, date: 2019-11-12, name: "Guru Nanak Jayanti", weekday: Tuesday, page: 2, category: public}
+    - {n: A21, date: 2019-12-25, name: "Christmas", weekday: Wednesday, page: 2, category: public}
+    - {n: C1, date: 2019-04-14, name: "Dr. Babasaheb Ambedkar Jayanti", weekday: Sunday, page: 2, category: public}
+    - {n: C2, date: 2019-10-27, name: "Diwali Amavasaya (Laxmi Pujan)", weekday: Sunday, page: 2, category: public}
+    - {n: C3, date: 2019-11-10, name: "Id-E-Milad", weekday: Sunday, page: 2, category: public}
+
+  maharashtra_2020:   # (A) pp. 1-2 / 5; (C) p. 2 / 6
+    - {n: A1, date: 2020-02-19, name: "Chhatrapati Shivaji Maharaj Jayanti", weekday: Wednesday, page: 1, category: public}
+    - {n: A2, date: 2020-02-21, name: "Mahashivratri", weekday: Friday, page: 1, category: public}
+    - {n: A3, date: 2020-03-10, name: "Holi (Second Day)", weekday: Tuesday, page: 1, category: public}
+    - {n: A4, date: 2020-03-25, name: "Gudhi Padwa", weekday: Wednesday, page: 1, category: public}
+    - {n: A5, date: 2020-04-02, name: "Ram Navmi", weekday: Thursday, page: 1, category: public}
+    - {n: A6, date: 2020-04-06, name: "Mahavir Jayanti", weekday: Monday, page: 1, category: public}
+    - {n: A7, date: 2020-04-10, name: "Good Friday", weekday: Friday, page: 1, category: public}
+    - {n: A8, date: 2020-04-14, name: "Dr. Babasaheb Ambedkar Jayanti", weekday: Tuesday, page: 1, category: public}
+    - {n: A9, date: 2020-05-01, name: "Maharashtra Din", weekday: Friday, page: 1, category: public}
+    - {n: A10, date: 2020-05-07, name: "Buddha Pournima", weekday: Thursday, page: 1, category: public}
+    - {n: A11, date: 2020-05-25, name: "Ramzan-Id (Id-Ul-Fitr)", weekday: Monday, page: 1, category: public}
+    - {n: A12, date: 2020-08-01, name: "Bakri Id (Id-Uz-Zuha)", weekday: Saturday, page: 2, category: public}
+    - {n: A13, date: 2020-08-15, name: "Independence Day", weekday: Saturday, page: 2, category: public}
+    - {n: A14, date: 2020-08-22, name: "Ganesh Chaturthi", weekday: Saturday, page: 2, category: public}
+    - {n: A15, date: 2020-10-02, name: "Mahatma Gandhi Jayanti", weekday: Friday, page: 2, category: public}
+    - {n: A16, date: 2020-10-30, name: "Id-E-Milad", weekday: Friday, page: 2, category: public}
+    - {n: A17, date: 2020-11-14, name: "Diwali Amavasaya (Laxmi Pujan)", weekday: Saturday, page: 2, category: public}
+    - {n: A18, date: 2020-11-16, name: "Diwali (Bali Pratipada)", weekday: Monday, page: 2, category: public}
+    - {n: A19, date: 2020-11-30, name: "Guru Nanak Jayanti", weekday: Monday, page: 2, category: public}
+    - {n: A20, date: 2020-12-25, name: "Christmas", weekday: Friday, page: 2, category: public}
+    - {n: C1, date: 2020-01-26, name: "Republic Day", weekday: Sunday, page: 2, category: public}
+    - {n: C2, date: 2020-08-16, name: "Parsi New Year (Shahenshahi)", weekday: Sunday, page: 2, category: public}
+    - {n: C3, date: 2020-08-30, name: "Moharum", weekday: Sunday, page: 2, category: public}
+    - {n: C4, date: 2020-10-25, name: "Dasara", weekday: Sunday, page: 2, category: public}
+
+  uttar_pradesh_2019:   # page 1, section 01 (public) and 04 (executive orders)
+    - {n: 1, date: 2019-01-26, name: "Ganatantra Diwas (Republic Day)", weekday: Saturday, page: 1, category: public}
+    - {n: 2, date: 2019-03-04, name: "Mahashivratri", weekday: Monday, page: 1, category: public}
+    - {n: 3, date: 2019-03-20, name: "Holika Dahan", weekday: Wednesday, page: 1, category: public}
+    - {n: 4, date: 2019-03-21, name: "Holi / Hazrat Ali birthday", weekday: Thursday, page: 1, category: public}
+    - {n: 5, date: 2019-04-13, name: "Ram Navami", weekday: Saturday, page: 1, category: public}
+    - {n: 6, date: 2019-04-14, name: "Dr. Bhimrao Ambedkar birthday", weekday: Sunday, page: 1, category: public}
+    - {n: 7, date: 2019-04-17, name: "Mahavir Jayanti", weekday: Wednesday, page: 1, category: public}
+    - {n: 8, date: 2019-04-19, name: "Good Friday", weekday: Friday, page: 1, category: public}
+    - {n: 9, date: 2019-05-18, name: "Buddha Purnima", weekday: Saturday, page: 1, category: public}
+    - {n: 10, date: 2019-06-05, name: "Id-ul-Fitr", weekday: Wednesday, page: 1, category: public}
+    - {n: 11, date: 2019-08-12, name: "Iduzzuha (Bakrid)", weekday: Monday, page: 1, category: public}
+    - {n: 12, date: 2019-08-15, name: "Independence Day / Raksha Bandhan", weekday: Thursday, page: 1, category: public, printed_date: "15 अगस्त 2018 (see anomalies)"}
+    - {n: 13, date: 2019-08-23, name: "Janmashtami", weekday: Friday, page: 1, category: public}
+    - {n: 14, date: 2019-09-10, name: "Moharram", weekday: Tuesday, page: 1, category: public}
+    - {n: 15, date: 2019-10-02, name: "Mahatma Gandhi Jayanti", weekday: Wednesday, page: 1, category: public}
+    - {n: 16, date: 2019-10-07, name: "Dussehra (Mahanavami)", weekday: Monday, page: 1, category: public}
+    - {n: 17, date: 2019-10-08, name: "Dussehra (Vijayadashami)", weekday: Tuesday, page: 1, category: public}
+    - {n: 18, date: 2019-10-27, name: "Deepawali", weekday: Sunday, page: 1, category: public}
+    - {n: 19, date: 2019-10-28, name: "Govardhan Puja", weekday: Monday, page: 1, category: public}
+    - {n: 20, date: 2019-10-29, name: "Bhaiyadooj / Chitragupt Jayanti", weekday: Tuesday, page: 1, category: public}
+    - {n: 21, date: 2019-11-10, name: "Id-e-Milad / Barawafat", weekday: Sunday, page: 1, category: public}
+    - {n: 22, date: 2019-11-12, name: "Guru Nanak Jayanti / Kartik Purnima", weekday: Tuesday, page: 1, category: public}
+    - {n: 23, date: 2019-12-25, name: "Christmas Day", weekday: Wednesday, page: 1, category: public}
+    - {n: E1, date: 2019-01-13, name: "Guru Gobind Singh Jayanti", weekday: Sunday, page: 1, category: executive_order}
+    - {n: E2, date: 2019-11-24, name: "Guru Tegh Bahadur Shahid Diwas", weekday: Sunday, page: 1, category: executive_order}
+
+  uttar_pradesh_2020:   # page 1, public-holiday list and executive-order list
+    - {n: 1, date: 2020-01-26, name: "Ganatantra Diwas (Republic Day)", weekday: Sunday, page: 1, category: public}
+    - {n: 2, date: 2020-02-21, name: "Mahashivratri", weekday: Friday, page: 1, category: public}
+    - {n: 3, date: 2020-03-09, name: "Holika Dahan / Hazrat Ali birthday", weekday: Monday, page: 1, category: public}
+    - {n: 4, date: 2020-03-10, name: "Holi", weekday: Tuesday, page: 1, category: public}
+    - {n: 5, date: 2020-04-02, name: "Ram Navami", weekday: Thursday, page: 1, category: public}
+    - {n: 6, date: 2020-04-06, name: "Mahavir Jayanti", weekday: Monday, page: 1, category: public}
+    - {n: 7, date: 2020-04-10, name: "Good Friday", weekday: Friday, page: 1, category: public}
+    - {n: 8, date: 2020-04-14, name: "Dr. Bhimrao Ambedkar birthday", weekday: Tuesday, page: 1, category: public}
+    - {n: 9, date: 2020-05-07, name: "Buddha Purnima", weekday: Thursday, page: 1, category: public}
+    - {n: 10, date: 2020-05-25, name: "Id-ul-Fitr", weekday: Monday, page: 1, category: public}
+    - {n: 11, date: 2020-08-01, name: "Iduzzuha (Bakrid)", weekday: Saturday, page: 1, category: public}
+    - {n: 12, date: 2020-08-03, name: "Raksha Bandhan", weekday: Monday, page: 1, category: public}
+    - {n: 13, date: 2020-08-12, name: "Janmashtami", weekday: Wednesday, page: 1, category: public}
+    - {n: 14, date: 2020-08-15, name: "Independence Day", weekday: Saturday, page: 1, category: public}
+    - {n: 15, date: 2020-08-30, name: "Moharram", weekday: Sunday, page: 1, category: public}
+    - {n: 16, date: 2020-10-02, name: "Mahatma Gandhi Jayanti", weekday: Friday, page: 1, category: public}
+    - {n: 17, date: 2020-10-24, name: "Dussehra (Mahanavami)", weekday: Saturday, page: 1, category: public}
+    - {n: 18, date: 2020-10-25, name: "Dussehra (Vijayadashami)", weekday: Sunday, page: 1, category: public}
+    - {n: 19, date: 2020-10-30, name: "Id-e-Milad / Barawafat", weekday: Friday, page: 1, category: public}
+    - {n: 20, date: 2020-11-14, name: "Deepawali", weekday: Saturday, page: 1, category: public}
+    - {n: 21, date: 2020-11-15, name: "Govardhan Puja", weekday: Sunday, page: 1, category: public}
+    - {n: 22, date: 2020-11-16, name: "Bhaiyadooj / Chitragupt Jayanti", weekday: Monday, page: 1, category: public}
+    - {n: 23, date: 2020-11-30, name: "Guru Nanak Jayanti / Kartik Purnima", weekday: Monday, page: 1, category: public}
+    - {n: 24, date: 2020-12-25, name: "Christmas Day", weekday: Friday, page: 1, category: public}
+    - {n: E1, date: 2020-01-02, name: "Guru Gobind Singh Jayanti", weekday: Thursday, page: 1, category: executive_order}
+    - {n: E2, date: 2020-12-19, name: "Guru Tegh Bahadur Shahid Diwas", weekday: Saturday, page: 1, category: executive_order}

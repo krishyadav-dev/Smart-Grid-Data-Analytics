@@ -1,0 +1,268 @@
+{
+  "stage": "Stage 5 (dataset v2), branch feat/dataset-v2 from main at a04b6d6",
+  "updated": "2026-11-20",
+  "commits": {
+    "A": "1d3f821 feat(dataset-v2-A): sources, holidays, ERA5 Pune, audit and validation bands",
+    "B": "fe56de6 feat(dataset-v2-B): day-selection generator with seasonal calibration",
+    "C0": "aa2d7a0 feat(dataset-v2-C0): freeze the data model (rule Z10) before generation",
+    "C1": "00e75cb feat(dataset-v2-C1): diversity-aware household counts after the DT 652 stop",
+    "C": "feat(dataset-v2-C): Checkpoint V; data model frozen; V3 and V6 failed (this commit)"
+  },
+  "decisions": {
+    "2026-11-19 shortfall": "checks 1a-1c run on all 114 eligible sources before any choice",
+    "2026-11-19 holidays": "folded into the weekend type on both sides; LSTM holiday flag dropped",
+    "2026-11-19 source pool (approved deviation)": {
+      "pool": "56 sources: Pune city 42 + the 14 Pune households with no shortfall",
+      "excluded_gonda_kanpur_rural": "supply-cut signature (checks 1b/1c): 27.4 % / 30.4 % of readings exactly 0; more than half of households at 0 simultaneously on 256 of 298 dates (86 %, Gonda) and 261 of 328 (80 %, Kanpur rural), mostly 07-17 h; 92.4 % / 90.5 % of complete days affected",
+      "excluded_aurangabad_and_11_pune": "no pre-monsoon coverage (check 1a): April-May fills from February or June-July, 5th-nearest median 48 days (Aurangabad), 45 (Pune)",
+      "feeder": "stays Delhi: Delhi ERA5, Delhi 2024 calendar, Delhi SLDC for V6",
+      "cleaning": "amended 2026-11-20: a block is flagged if every reporting household reads exactly 0 with >= 3 reporting [our choice], counted EITHER over all the region's mainline households OR over the region's pool households alone; the date is then incomplete for every household of that region",
+      "era5": "Pune point only (GeoNames 1259229), one job at a time; check 2 dropped",
+      "holidays_used": "Delhi 2024 and Maharashtra 2018-2020; UP kept in the file, used: false"
+    },
+    "2026-11-20 stopping points": "stop after items 5 (truncation) and 6 (SLDC inventory); commit nothing before the user replies; then bands, commit A, step B, commit B, stop",
+    "2026-11-20 V6 fallback (recorded, NOT implemented)": "if V6 fails at Checkpoint V, the only permitted data-model change is a seasonal calibration from Delhi 2023-24 monthly energy (SLDC Annual Report 2024-25, Section 8): a daily multiplicative factor, interpolated smoothly between mid-month points (no month-boundary steps), so that feeder monthly energy shares match Delhi 2023-24's; validated on the 2024-25 load-duration curve as V6. Stated assumption: SLDC energy is system-wide, not residential only",
+    "2026-11-20 accepted": "state report, ERA5 handling, items 1, 4, 6, and the Kanpur correction (Gonda 86 %, Kanpur rural 80 %)",
+    "2026-11-20 selection rule (approved deviation)": "standardised-anomaly matching [our choice]: z_D(d) = (T_Delhi(d) - mean over d +/- 30 days) / SD over the same window, 2024; z_P(c) the same on Pune ERA5 in c's own source year over c +/- 30 days; candidates ranked by |z_D(d) - z_P(c)|; window, day types, k and continuation unchanged until the dry run. Implementation choices [ours]: windows stop at the calendar-year edges (one-sided, no wrap); sample SD (ddof 1); the day itself in its window (dataset_v2.temperature_z)",
+    "2026-11-20 V5 amended (before any band committed)": "Pearson r between a household's daily energy anomaly and its temperature anomaly, each minus its mean over the +/- 30-day window; eMARC Pune ERA5, simulated Delhi ERA5; bootstrap and pass rule as before; the raw-temperature r reported for both sides without a pass rule. Implementation choice [ours]: both anomalies use the household's own complete days in the window (same days), the window stops at the edges of the household's data (validation_v2.v5_anomaly_corr)",
+    "2026-11-20 seasonal calibration": "measured only (item 3), not adopted; decision after item 3",
+    "2026-11-19 V2 as the mean (approved deviation)": "V2 = mean over households of each household's share of zero-energy complete days (not the median); same household bootstrap (2,000, rng 20261118, 2.5-97.5 %); simulated side: mean within each source's copies, then mean over sources. Reason: as a median V2 is 0 on the eMARC side and tests nothing",
+    "2026-11-20 V5 amended again (before the bands were committed)": "days whose +/-30-day window is cut off by a series edge excluded, both sides [our choice]; eMARC year-swap null (Pune temperature of the same calendar date in another year: 2018->2019, 2019->2018, Jan-Feb 2020->2019; 2020-02-29->2019-02-28 [our choice]); rule fixed: V5 keeps its pass rule only if the real and null eMARC bands do not overlap, otherwise reported without a pass rule",
+    "2026-11-20 seasonal calibration ADOPTED (approved deviation)": "replaces the recorded V6 fallback (no longer applies): r_m = Delhi 2023-24 share / pool share (seasonal_shares_56); f(d) piecewise-linear between mid-month points, circular Dec-Jan [our choice]; normalised so the calibrated pool's annual mean daily energy equals the uncalibrated value; applied to all 96 blocks of each simulated household's selected source day after selection; V-a counts recomputed from the calibrated expected series (provisional until the dry run); V6 unchanged (FY 2024-25 LDC), reported as partly calibrated; assumptions: SLDC energy is system-wide, intraday shapes remain Pune's",
+    "2026-11-20 V6 fallback": "superseded by the adopted seasonal calibration",
+    "2026-11-20 commits A, B and choices 1-4 accepted": "blind variant, calibration normalisation basis, expected-series definition, 2020-02-29 null mapping",
+    "2026-11-20 rule Z10 (approved deviation)": "standardised-anomaly matching with k = 10, continuation first, chosen on dry-run items a-g only, before any V1-V6 or SLDC 2024-25 comparison; candidate_options change accepted (keep up to k within +/-30 days; stop below K = 5)",
+    "2026-11-20 V6 pass rule (approved deviation, before any v2 result)": "v2 passes if its mean absolute difference in % time above each level (load-duration curve vs SLDC 2024-25, v1 shape_validation computation unchanged) is no larger than v1's recorded 3.3515 points (3.35151 in results/year_2024/acceptance.json); reported without a pass rule: maximum difference (v1 11.30), min/peak (v1 0.282, SLDC 0.168), monthly peak time; V6 partly calibrated (seasonal calibration fitted on SLDC 2023-24 monthly energy); a fail is a stop",
+    "2026-11-20 fault events (approved deviation)": "v1 relay settings from config/relay.yaml (run sheet: relay unchanged); before the event set, the run_faults network checks on the v2 year with those settings: pickup margin (Is above the v2 maximum head load current, asserted), remote 3PH I/Is >= 1.5, earth-fault security (max |3I0| < 0.5 x EF pickup); v2 maximum head current reported next to v1's (218.29 A) and the pickup; any asserted failure is a stop, relay not re-set",
+    "2026-11-20 step E note": "ntl_inputs.py (theft-engine input builder) and scripts/reinject_theft.py rebuild the v1 population; not touched now; listed in the Checkpoint V report for Stage 5.2"
+  },
+  "items_source_pool_decision": {
+    "1_pool": "done: 56 sources (results/layer3_v2/source_checks.json pool_56). Re-assignment at the eligible-SGCC level: 10,717 of 20,872 eligible consumers have a v1 source outside the pool (Aurangabad 4,884, Gonda 2,123, Pune short 1,918, Kanpur rural 1,792); feeder-level count at step C (depends on V-a)",
+    "2_cleaning": "amended rule applied: Pune 2019-03-19 00:00-14:45 (59 blocks, all-households count, 3 reporting); Pune 2019-09-26 10:45-11:00 and 11:30-11:45 (2 blocks, pool count only, 14 reporting); Pune 2019-10-04 15:15-15:30 (1 block, both counts, 25 / 14 reporting); Pune city none; 29 pool complete days removed (1 + 14 + 14); 33,980 complete days left; min candidates 6 (>= K = 5)",
+    "3_era5": "done: Pune 2017-12-31, 2018, 2019, 2020-01-02 downloaded and converted (grid point 18.50N 73.75E, 11.32 km from GeoNames 1259229; 790 IST days 2018-01-01..2020-02-29, no gaps or NaN)",
+    "4_holidays": "done: config/holidays_v2.yaml UP sources used: false; dataset_v2.load_holidays drops unused calendars by default",
+    "5_truncation": "done (source_checks.json truncation_56): 20,496 source-days; Delhi outside the candidate temperature range on 73.7 % (above 48.2 %, below 25.4 %); by month outside: Jan 100, Feb 57, Mar 29, Apr 16, May 91, Jun 100, Jul 88, Aug 100, Sep 95, Oct 88, Nov 29, Dec 90 %; outside for all 56 sources on 258 of 366 days. Reported, awaiting reply",
+    "6_sldc_inventory": "done (reported)",
+    "7_bands_commits": "not started (after the user's reply)",
+    "sldc_monthly_transcription": "data/delhi_sldc_monthly_2023_25.csv (uncommitted, unused): 72 values, max/min demand p. 12, energy p. 14, FY 2023-24 and 2024-25; 23 labels overprinted (13 quantity-months; corrected 2026-11-20, earlier report said 24) (visual reading not confident, value from the text layer); energy legend says 2023-24 for both series, years assigned from the p. 21 annual totals; 2024-25 max demand Nov and Feb disagree with the p. 67 table"
+  },
+  "files_uncommitted": [
+    "config/holidays_v2.yaml",
+    "scripts/download_era5.py",
+    "scripts/dataset_v2_sources.py",
+    "src/data_source/dataset_v2.py",
+    "src/data_source/validation_v2.py",
+    "tests/test_dataset_v2.py",
+    "tests/test_validation_v2.py",
+    "results/layer3_v2/*"
+  ],
+  "tests": "tests/test_dataset_v2.py 12, tests/test_validation_v2.py 17, tests/test_generator_v2.py 15 passed; full suite 568 passed before commit B",
+  "next": "Stage 5.1-5.3 in progress (engines on dataset v2)",
+  "items_2026_11_20_followup": {
+    "1_zmatch": "done (source_checks.json zmatch_56): k-th (5th) nearest |z_D - z_P| over 20,496 source-days median 0.125, p90 0.395, p99 0.979, max 1.687; worst months March (p90 0.76) and September (p90 0.69); z_D outside the candidates z range on 2.1 % of source-days (absolute matching: 73.7 %)",
+    "2_v5": "done: validation_v2.v5_anomaly_corr + tests; eMARC preview (source_checks.json v5_emarc_preview, NOT the bands file): anomaly r median 0.147, band [0.100, 0.203]; raw r 0.469, band [0.369, 0.607]",
+    "3_seasonal": "done (source_checks.json seasonal_shares_56): ratio Delhi 2023-24 daily-mean share / pool share 0.67 (Apr) .. 1.56 (Aug)",
+    "4_sldc_labels": "23 overprinted labels, 13 quantity-months; reading_2 == overprinted and the flag column agree row for row (23 = 23)"
+  },
+  "bands": {
+    "file": "results/layer3_v2/validation_bands.json",
+    "V1": "0.512 [0.485, 0.537]",
+    "V2 (mean)": "0.0276 [0.0131, 0.0452]",
+    "V3": "0.805 [0.770, 0.847]",
+    "V4": "1.019 [1.008, 1.038]",
+    "V5 (anomaly, edges excluded)": "0.154 [0.098, 0.213]",
+    "V5 null (year swap)": "0.024 [0.006, 0.050]",
+    "V5 rule": "pass rule kept: real and null bands do not overlap",
+    "V5 raw r (no pass rule)": "0.469 [0.369, 0.607]",
+    "V5 days": "30,741 used, 3,239 edge days excluded"
+  },
+  "step_b": {
+    "module": "src/data_source/generator_v2.py (selection with temperature_matching on/off, seasonal calibration on/off; source assignment; expected series and V-a counts; HouseholdSet builder with no SGCC energy); households.place_households split out of build_households (output identical for the pinned 8,020)",
+    "blind_variant": "temperature_matching=False keeps every same-type candidate within +/-30 days, then continuation / uniform pick as before [our choice of the blind variant, pending the dry-run specification]",
+    "seasonal_factor": "f in [0.669, 1.557]; max day-to-day step 0.015; Dec 31 -> Jan 1 step 0.006; normalisation exact; calibrated monthly shares within 0.6 points of Delhi 2023-24 (Sep 10.3 vs 10.7 %, May 9.3 vs 8.8 %)",
+    "assignment": "20,872 eligible SGCC consumers; 10,717 re-assigned (Aurangabad 4,884, Gonda 2,123, Pune short 1,918, Kanpur rural 1,792); 56 sources, 329-425 consumers each",
+    "v_a_provisional": "primary (temperature matching + calibration): 6,762 households (h_bar 0.202 kW, peak 0.513 kW at 2024-09-05 07:45, s_design 2.54); uncalibrated 8,352; blind calibrated 7,602; blind uncalibrated 9,932; pinned v1 8,020",
+    "tests": "tests/test_generator_v2.py 15 passed",
+    "data": "data/delhi_sldc_monthly_2023_25.csv now versioned (.gitignore exception), header updated: used by the calibration"
+  },
+  "dry_run": {
+    "spec": "2026-11-20: selection only, all 2024 days, calibration ON, own provisional counts, normal placement; variants Z5, Z10, Z20 (anomaly matching, k = 5/10/20) and BL (blind); no V1-V6, no SLDC 2024-25 comparison",
+    "outputs": "results/layer3_v2/dry_run/{Z5,Z10,Z20,BL}.json, summary.json (uncommitted)",
+    "code_uncommitted": "scripts/dataset_v2_dry_run.py; generator_v2.candidate_options: stop stays at K = 5 candidates, k > candidates keeps every candidate (needed for Z10/Z20; was a stop at k); test added",
+    "households": {
+      "Z5": 6762,
+      "Z10": 6928,
+      "Z20": 7080,
+      "BL": 7602
+    },
+    "summary": "within-DT twin share Z5 85 %, Z10 67 %, Z20 49 %, BL 44 %; household-days in lockstep runs >= 7 days Z5 8.8 %, Z10 4.9 %, Z20 10.0 %, BL 58.9 %; |dz| median Z5 0.06, Z10 0.12, Z20 0.24, BL 0.73; feeder realised/expected peak per household Z5 1.015, Z10 1.006, Z20 1.050, BL 1.079"
+  },
+  "frozen": {
+    "file": "config/dataset_v2.yaml",
+    "counts": {
+      "611": 340,
+      "634": 799,
+      "645": 340,
+      "646": 460,
+      "652": 256,
+      "670": 400,
+      "671": 2308,
+      "675": 1685,
+      "692": 340
+    },
+    "total": 6928
+  },
+  "step_c_stop": {
+    "status": "STOPPED at Layer 1 acceptance (dt_loading_limit failed); nothing adjusted, faults and Checkpoint V not run, nothing committed",
+    "run": "scripts/run_year_v2.py, full 2024, finished 2026-11-20 09:11 IST, exit 1 (V2 YEAR ACCEPTANCE FAILED)",
+    "failed": "DT phase loading limit 1.5 pu (IEC 60076-7 Table 4): dt_652_1_a 1.604 pu (1 step, 2024-08-23 07:30), dt_652_1_c 1.702 pu (4 steps over 3 days: 2024-07-30 08:45, 2024-08-13 08:15 and 09:00, 2024-09-12 08:45); v1 maxima 1.327 / 1.072, no v1 step above 1.4 pu",
+    "passed": "IS 17036 band (11 kV 0.973-1.061 pu, 0 steps out); DT loss check (all 13 within 5 %); energy identity (residual -0.18 kWh, tol 1.66 kWh); VUF within limit",
+    "dt_652": "160 kVA, 256 households (v1 296), phases a/b/c 86/85/85; peak days have factor f about 1.53-1.54; 75-80 distinct (source, source day) pairs per phase, largest identical group 3",
+    "outputs": "results/year_2024_v2/ (full cache incl. acceptance.json with energy_identity, selection_v2.parquet)",
+    "diagnosis": {
+      "spec": "2026-11-20: items 1-5, no power flow, nothing changed, commit nothing",
+      "script": "scripts/dataset_v2_dt_diagnosis.py (uncommitted)",
+      "output": "results/layer3_v2/dt_diagnosis.json (uncommitted)",
+      "stream": "diagnosis.admd/v2 [our choice], 1,000 draws per n without replacement from the 6,928 generated households [our choice of reading 'simulated households']",
+      "headline": "dt_652_1_c realised peak/hh 1.685x expected (highest of 39); ADMD n=85 median 1.30x, p95 1.56x; f = 1 peaks est. 0.98 / 1.13 pu; 08-13 09:00 phase C: 6 of 85 households are H004 (largest-energy source), 34% of the phase load; v2 DT peaks all morning, v1 mostly evening"
+    }
+  },
+  "c1": {
+    "decisions_2026_11_20": [
+      "diversity-aware counts: per DT phase n x ADMD_median(n) = design load; stream diagnosis.admd/v2, 1,000 draws; linear in 1/n, anchored at the expected-series peak (V-a recovered for large n) [our choice of interpolation]; bus N = round(sum of phase n) [our choice]; grid extended below 25 and between points [our choice]",
+      "calibration rule from SLDC FY 2023-24 max demand only: peak month Aug 2023 (7438 MW, label not overprinted) -> calibration ON; overprinted labels among the 12: Apr, Sep, Nov, Jan, Mar; Jul-Sep / May-Jun mean = 1.029",
+      "prediction rule: any DT phase >= 1.5 pu stop, >= 1.4 flag"
+    ],
+    "prediction": {
+      "file": "results/layer3_v2/counts_prediction.json",
+      "a_calibration_on": "5,824 households (611 262, 634 702, 645 262, 646 374, 652 185, 670 324, 671 2018, 675 1435, 692 262); max predicted 1.057 pu (dt_634_1_a); none >= 1.4; feeder peak 2024-08-23 07:45; DT top-5 steps morning, Jul-Sep",
+      "b_calibration_off": "8,021 households; max 1.117 pu; none >= 1.4; feeder peak 2024-05-28 23:15; DT top-5 mostly night/late evening May-Jun (not chosen)",
+      "pu_conversion_bias": "median pu per kW underpredicts the stopped run's phase maxima by 1.3-8.4 % (all 39 negative); worst-case factor 1.084 applied to (a) gives 1.146 pu"
+    },
+    "config": "config/dataset_v2.yaml counts.rule_id diversity_aware, per_bus 5,824, ADMD curve frozen; V-a counts kept as per_bus_va; calibration decision_rule recorded",
+    "stopped_run_record": "results/layer3_v2/stopped_run_va_counts/{acceptance.json, run_info.json}",
+    "status": "committed 00e75cb (suite 589 passed; smoke 2024-08-22..23 passed, max DT 1.078 pu); full v2 year rerun started 2026-11-20 ~10:20 IST"
+  },
+  "step_c_rerun": {
+    "year": "results/year_2024_v2 (5,824 households, diversity-aware counts, calibration ON), finished 2026-11-20",
+    "layer1": "PASSED: band 0.984-1.053 pu (0 steps out); DT max 1.081 pu (none > 1.5); DT losses max |rel| 0.0039; energy identity residual -0.195 kWh (tol 1.448)",
+    "v6_preview_from_acceptance": "mean |diff % time| 11.87 (v1 3.35), max 28.06 (v1 11.30), min/peak 0.147 (SLDC 0.168, v1 0.282) -- formal V6 evaluation at Checkpoint V",
+    "faults": "PASSED: all asserted network checks with the v1 relay (config/relay.yaml, Is 261.95 A, EF 65.49 A): 632 hand check rel err ~0; Is < 730 A; remote 3PH at 652 0.943 kA, I/Is 3.60; EF residual ~0 (model-symmetry caveat as v1); pickup / v2 max head load current 261.95 / 177.28 A = 1.48 (v1 max head 218.29 A). 200 faults + 200 quiet windows in results/faults_2024_v2/; 200/200 cleared, classification matches simulated",
+    "checkpoint_v": {
+      "file": "results/layer3_v2/checkpoint_v.json",
+      "V1": "0.4895 in [0.4852, 0.5371] PASS",
+      "V2 (mean)": "0.0264 in [0.0131, 0.0452] PASS",
+      "V3": "0.6326 vs [0.7698, 0.8466] (eMARC 0.8053) FAIL",
+      "V4": "1.0266 in [1.0081, 1.0380] PASS",
+      "V5 (anomaly)": "0.1481 in [0.0980, 0.2133] PASS (null 0.0244 [0.0059, 0.0502])",
+      "V5 raw r (no rule)": "0.4634 (eMARC 0.4695 [0.3688, 0.6069])",
+      "V6": "mean |diff % time| 11.87 > v1 3.3515 FAIL (partly calibrated); max 28.06 (v1 11.30); min/peak 0.147 (SLDC 0.168, v1 0.282)"
+    }
+  },
+  "stop": {
+    "status": "STOPPED at Checkpoint V: V3 and V6 fail (rule 6: no commit, report)",
+    "committed": "A, B, C0, C1 (00e75cb); commit C NOT made",
+    "uncommitted": "results/layer3_v2/checkpoint_v.json, progress.json; caches results/year_2024_v2/, results/faults_2024_v2/ (git-ignored)",
+    "nothing_adjusted": true
+  },
+  "checkpoint_v_decisions_after_results": {
+    "label": "user decisions 2026-11-20, recorded AFTER the Checkpoint V results were seen",
+    "V6": "recorded FAILED under the pre-set rule (11.87 vs v1 3.3515); reclassified as descriptive from here on (SLDC reference is system-level, not residential; the v1 bar reflects v1's averaged monthly shapes); data model and rule not changed",
+    "V3": "recorded FAILED (0.633 vs [0.770, 0.847]); data model not changed; reported as the measured cost of the dry-run choice Z10 (continuation 0.20 vs lockstep 4.9 %, items d-e)",
+    "posthoc_dt_lag1": "descriptive, no pass rule: lag-1 autocorrelation of each DT's daily kWh (sum of households' true daily kWh); median over DTs v1 0.946, v2 0.981; feeder v1 0.950, v2 0.984; v2 above v1 at every DT",
+    "flat_honest_days_v2": "0 (v1 1,363; eMARC 0), run sheet section 3 item, added to checkpoint_v.json",
+    "commit_c": "frozen data model (config/dataset_v2.yaml header records the Checkpoint V status), checkpoint_v.json, results/layer3_v2/checkpoint_v_report.md, scripts/dataset_v2_checkpoint.py, progress.json",
+    "step_e_switches": "src/data_source/ntl_inputs.py:73 and scripts/reinject_theft.py:57 rebuild the v1 population; listed in the report for Stage 5.2; not touched",
+    "feeder_reassigned": "3,016 of 5,824 feeder households re-assigned from an excluded source (Aurangabad 1,363, Gonda 616, short Pune 541, Kanpur rural 496)"
+  },
+  "stage5_engines": {
+    "spec": "user 2026-11-20 (Checkpoint V approved): run sheet \u00a75 as amended by \u00a79; order 5.1 fault (D1, D2), 5.2 theft (E1-E3), 5.3 thermal (F1-F3); full suite before each commit; Checkpoint 5 report then stop",
+    "5_1_fault": {
+      "event_records": "scripts/build_event_records.py --dataset v2: 400 events, 9,200 bursts from results/year_2024_v2 pre-fault states with the v1 relay (config/relay.yaml); consistency with results/faults_2024_v2: 0 sample-count mismatches, 0 element mismatches, max clearing-time difference 1.9e-9 s; trigger moved for event 385 (as v1)",
+      "docs": "run_layer3_fault.py --dataset v2 docs --bursts-only: 5,600 validated burst documents (14 physical meters x 400)",
+      "tuning": "tuning half only (faults_tune + quiet_tune, 2,800 documents), same grids, objectives and tie-breaks: rho* 2.00 (v1 1.70), coincidence 1 sample (v1 1), balance tolerance 0.10 (v1 0.10), delta 1.75 pp (v1 1.75); rho target faults 11, found 11; 0 faults split",
+      "params_file": "config/layer3_params_v2.yaml (v1 config/layer3_params.yaml untouched)",
+      "p2_scenarios": "regenerated on v2 [our choice]: week 2024-10-14..20 (median-energy rule; v1 2024-09-02..08); baseline check passed (taps equal, all values within half a quantum); feeder head exceeds 2 % in 1 of 30 scenarios (v1 5)",
+      "status": "D1 8298b96; D2 committed (this commit), full suite 596 passed; live replay not re-run (latency does not depend on load shape, run sheet \u00a75.1)",
+      "test_half": "run once (results/layer3_v2/fault/summary.json, test_half_opened.json): recall 100/100, precision 100/100, 0/100 quiet windows alarm (v1 same); type 90/100 (v1 91), merged 100/100; LLG 15/25 (v1 17/25); zone 91/100 [0.838, 0.952] (v1 85/100), baseline 67/100 (v1 70); errors 9 upstream (v1 9 up, 5 down, 1 wrong branch); bus 58/74 (v1 56/74); 2024 stream 0 dip alarms, 0 unbalance alarms (v1 12 at the 675 DTs); IDMT phase element within 10 ms as v1",
+      "addendum_g": "engine 100/100 before the breaker clears, flat 92/100; no-dip 11/11 vs flat 3/11 (as v1); rho margin: min head rho of the 11 no-dip test faults 2.327 (event 152) vs rho* 2.00, margin 0.327 (v1 1.768 vs 1.70, 0.068); quiet max 1.000"
+    },
+    "5_2_theft": {
+      "switch": "ntl_inputs.build(dataset='v2') and reinject_theft.py --dataset v2 build from config/dataset_v2.yaml (simulation_v2.build_population_v2)",
+      "reproduction": "population hash (household, source, DT, LV phase, thief, attack, onset) 4c56ead7...daefcd equal to the generated year; theft files (households, household_daily, labels, 12 AMI months) byte-identical; ntl_inputs: real gains reproduce the metered frame and household daily exactly",
+      "injection_report": "results/layer3_v2/ntl/summary.json key injection: 497 thieves (h1 85, h2 79, h3 97, h4 82, h5 73, h6 81)",
+      "offline_sweep_inputs": "rates 0.7/2/5 %: realised 0.710/1.998/5.041 %, mean episode 3.01/2.98/3.02 days; SGCC mask (0.653 %) reproduces household_daily exactly",
+      "ltech": "v2 real 196.58 MWh (lines 102.73, DTs 93.85; true 196.51); ideal 196.51 MWh (v1 346.02)",
+      "balance": "scored once (results/layer3_v2/ntl/summary.json key balance): A - L^_tech -38.46 MWh (0.37 % of head; v1 -58.09); annual bottom-up 171.90 MWh vs true h1-h4 169.78 (v1 inj2 283.04 vs 275.74); Jul-Dec feeder-day bias/MAE +5.21/9.20 kWh (v1 +21.38/23.96); DT-day +0.40/7.89 (v1 +1.64/11.86); E^_offline 67.55 vs 67.85 MWh (v1 95.45 vs 99.29); g^ 1.00368",
+      "offline_sweep": "balances done (results/layer3_v2/ntl/offline_sweep/summary.json): E^_offline year 2 % 201.96 vs 201.70 MWh, 5 % 509.91 vs 510.17 MWh",
+      "jokar_grid": "tuning sample 341 households, sources H091, H043, H016 (none skipped); January-June only; grids 24 (static, update) 12,195 s, 96 static 5,641 s, 96 update 9,467 s (v1 inj2 ran 96 static and update in one call; here in two, same content). Correction: an earlier note said v1 chose 24 samples/day; v1 inj2 also froze 96. A first jokar-tune call exited before writing anything because the 96 update grid was missing",
+      "status": "E1 a0022bf, E2 3d477f3, E3 committed (this commit; full suite passed)",
+      "jokar_tune": "frozen config/layer3_ntl_params_v2.yaml: 96 samples/day (B9b averages 24: 0.844, 96: 0.855); q update h1 0.918, h2 0.559, h3 0.902, h4 0.904, h5 0.492, h6 0.639 (v1 inj2 0.311, 0.656, 0.611, 0.393, 0.557, 0.574); gate open on 97.98 % of May-June DT-days (primary therefore ungated, > 95 %); validation run 1,269 s",
+      "jokar_test": "July-December scored once (results/layer3_v2/ntl/summary.json key jokar; 8,649 s): update ungated (primary; gate open 99.8 %) macro h1-h4 P 0.471 R 0.156 F1 0.248 AP 0.254 (v1 inj2 0.022 / 0.633 / 0.042 / 0.021); h5-h6 F1 0.344 (v1 0.037); all six 0.286 (v1 0.041); static h1-h4 F1 0.211 (v1 0.041); precision at 1 % budget 0.299 (v1 0.013, prevalence 0.012); honest-day flag rate Jul-Dec update 0.382, static 0.414 (pooled LOO folds); drift: honest flag share Jan-Apr 0.04-0.07 (training days), May-Dec 0.34-0.51; absorption 0.315 (v1 0.251); faithful gated rule adds 3,328 days in August only (v1 0)",
+      "addendum_j": "v2 (pre-specified): J1 honest within-month shape corr median 0.489 (raw eMARC 0.510; v1 0.9999, 82 % of household-months >= 0.999; v2 0 %); across consecutive months 0.846 (eMARC 0.826, v1 0.886); 26 constant-profile honest AMI days (v1 1,363); J2 h1 median corr 1.000, energy inside own p5-p95 for 19.5 % of h1 days (v1 24.5 %); J3 honest flags by energy decile 0.585 (lowest) to 0.312-0.362, all 0.382 (v1 0.687 .. 0.275, all 0.449)"
+    },
+    "decisions_2026_11_21": {
+      "label": "user decisions 2026-11-21, approved before the persistence anchor or any thermal step runs",
+      "1_anchor_A_prime": "definition A' replaces A/B/C: per consecutive-day pair, the households complete on both days; each household's daily energy and 96-block profile divided by its own mean over its complete days; averaged over those households per day of the pair; (i) Pearson r of the paired daily means across pairs, (ii) mean correlation of the paired average profiles; households per pair (min, median) and number of pairs; identical computation on the 56 simulated households (lowest household id per source); descriptive, no pass rule; computed and committed before the LSTM selection; resolves the anticipated 5.3 stop",
+      "2_accepted": "P2 regenerated on the v2 year (same generator and stream; its representative week differs from v1's by its own median rule); sweep episodes replace the SGCC mask in the sweep only; the primary 5.2 run uses the SGCC masks (results/year_2024_v2/household_daily.parquet, offline share 0.653 %)",
+      "3_source_group_draw": "the >= 30 online January-April day eligibility is v1's tuning-sample rule (scripts/run_layer3_ntl.py:259-261, Stage 2; N.MIN_TRAIN_DAYS = 30 at src/analytics/ntl_engine.py:410, itself [our choice] in v1); skipping a whole source when any of its households falls below it, and taking whole groups until at least 300 households (342 drawn), are [our choice] (listed as deviations)",
+      "4_temperature_input": "standardised by the mean and SD of each training round's own training samples (training data only), replacing (T - 25) / 10; test updated"
+    },
+    "5_3_thermal": {
+      "persistence_anchor": "A' computed (results/layer3_v2/thermal/persistence_anchor.json): real eMARC 56 sources lag-1 r of paired daily means 0.968, mean consecutive-day profile corr 0.673, 787 pairs, households per pair min 2 median 42; simulated (lowest id per source) 0.965 and 0.689, 365 pairs, 56 households each; DT level (checkpoint_v) median 0.981, feeder 0.984; household V3 0.633 (eMARC 0.805). To be committed in F1 before the LSTM selection",
+      "temperature_input": "standardised per training round on its own training samples (forecast.temperature_stats), user decision 2026-11-21",
+      "reference": "results/layer3_v2/thermal/summary.json: Annex E acceptance passes; reference events at 98/120/140 degC: main 0/0/0, table_e1 0/0/0 (v1 0 and 47 at 98); peak theta_h main 78.35 degC, table_e1 86.06 degC (dt_634_1, 2024-06-17 21:45); peak rise main 45.29 K (dt_634_1, 2024-08-16 07:45); true-current check max |diff| 0.297 K; load-temperature correlation 0.561 (v1 0.098)",
+      "status": "F2 f1b9b4e (frozen, decision D1); F3 committed (this commit): test run once, evaluate, addendum I, Checkpoint 5 report; full suite passed",
+      "lstm_selection_stop": {
+        "rule": "Stage 3 run sheet stop (docs/Layer3_prompt.md, Stage 3 \u00a76, amended 28 Oct): a seed has diverged if its best validation loss is NaN or its April explained variance (EV) of K_p is <= 0; implemented in run_layer3_thermal.py select (STOP: diverged seeds)",
+        "fired_on": "16 of 18 direct-variant seeds (direct 1x128 seed 20261030 EV 0.026 and direct 2x128 seed 20261030 EV 0.121 are the only direct seeds above 0); no NaN validation loss; every residual seed EV 0.44-0.47",
+        "candidates_mean_hot_spot_rmse_k": {
+          "residual 2x64": 0.7785,
+          "residual 2x128": 0.7804,
+          "residual 2x32": 0.7818,
+          "residual 1x32": 0.782,
+          "residual 1x64": 0.7828,
+          "residual 1x128": 0.7861,
+          "direct 2x128": 1.105,
+          "direct 1x128": 1.213,
+          "direct 2x64": 1.3014,
+          "direct 1x64": 1.4143,
+          "direct 2x32": 1.5243,
+          "direct 1x32": 1.9514
+        },
+        "baselines_april": {
+          "persistence": [
+            0.8058,
+            "EV 0.460"
+          ],
+          "seasonal_naive": [
+            0.8148,
+            "EV 0.448"
+          ]
+        },
+        "context": "v2 training-mean K_p MSE 0.00219 vs v1 0.00872 (v2 April K_p varies less about its mean); v1 direct seeds had EV 0.41-0.63, residual 0.958-0.960; temperature stats of the selection round mean 15.07 degC, SD 5.38 K",
+        "observation": "the lowest-RMSE candidate overall (residual 2x64, 0.7785 K) is not diverged; excluding the diverged direct candidates would not change the choice",
+        "outputs": "results/layer3_v2/thermal/summary.json key lstm_selection (written by the stopped run, uncommitted); config/layer3_thermal_params_v2.yaml NOT written",
+        "awaiting": "user decision (RESOLVED 2026-11-30, see f2_decision)"
+      },
+      "f2_decision": {
+        "decided": "2026-11-30, by the project owner at Checkpoint P0 (decision D1), recorded here BEFORE the freeze step ran and before any May-December forecast exists (forecasts_test.npz absent)",
+        "rule": "a candidate any of whose seeds failed the Stage 3 divergence check is not selectable; among the rest the frozen criterion applies unchanged: lowest mean hot-spot RMSE over the 13 DTs (seed-mean forecast, main parameter set), tie-break fewer parameters",
+        "applied_to": "the stored selection in results/layer3_v2/thermal/summary.json lstm_selection, without retraining",
+        "implementation": "scripts/run_layer3_thermal.py --dataset v2 decide (decide_lstm), unit-tested in tests/analytics/test_stage5_thermal.py"
+      },
+      "f2_frozen": "residual 2x64 (63,584 parameters, April mean hot-spot RMSE 0.7785 K), config/layer3_thermal_params_v2.yaml; all six direct candidates excluded (16 of 18 seeds diverged), exclusion did not change the pick",
+      "f3_test": "May-December 2024 origins run once (244 origins, 8 monthly retrains, 3 seeds, 1,045 s, no NaN; forecasts_test.npz sha256 04c5561e4b92...; results/layer3_v2/thermal/summary.json keys test_run, metrics, addendum_i): all-96-step hot-spot RMSE main persistence 1.531, seasonal naive 2.205, LSTM(temp) 1.430, LSTM(no temp) 1.425 K (v1 persistence 1.538, LSTM 1.561); paired bootstrap persistence - LSTM +0.101 [0.073, 0.133] K (v1 -0.023 [-0.112, 0.065]); seasonal naive - LSTM +0.774 [0.511, 1.037]; LSTM(no temp) - LSTM(temp) -0.005 [-0.015, 0.004] (temperature adds nothing); table_e1 +0.119 [0.086, 0.158], +0.961, -0.007; LoL error differences contain zero; reference events 0/0/0 on both parameter sets for every model, so counts only; addendum I empty"
+    },
+    "f4_interval_addenda": {
+      "label": "added after results, descriptive (owner decision 2026-12-01); stored outputs only, no re-run, no point estimate changed (each reproduced from the stored arrays before bootstrapping)",
+      "file": "results/layer3_v2/interval_addenda.json; script scripts/layer3_interval_addenda.py; helpers in src/analytics/evaluate.py; tests tests/analytics/test_stage5_intervals.py",
+      "method": "2,000 resamples, named streams addenda.f4.detector / .balance / .fault_zone (master seed 42); detector: cluster bootstrap over 56 eMARC source groups; balances: moving-block bootstrap over days, 7-day blocks [our choice]; fault zone: paired bootstrap over 100 faults + exact McNemar",
+      "detector_update_ungated_h1_h4": "macro P 0.471 [0.350, 0.802], R 0.156 [0.118, 0.197], F1 0.248 [0.178, 0.335], AP 0.254 [0.202, 0.343]; pooled P 0.333 [0.190, 0.746], R 0.152 [0.112, 0.198], F1 0.208, AP 0.196 [0.137, 0.290] (pooled F1/AP new); precision at 1 % 0.299 [0.265, 0.363]",
+      "balances": "Jul-Dec feeder-day bottom-up bias +5.21 [3.37, 7.32] kWh, MAE 9.20 [7.40, 11.40]; DT-day netted lambda 0 all DT-days bias +0.40 [0.25, 0.56], MAE 7.89 [7.16, 8.72]",
+      "fault_zone": "engine - deepest-DT baseline +0.24 [0.14, 0.34] (91 vs 67); McNemar b 29, c 5, p 3.9e-5",
+      "leakage": "selection_v2.parquet added to src/analytics/leakage.py LABEL_FILES (evaluator only)"
+    }
+  },
+  "checkpoint_5_report": "results/layer3_v2/checkpoint_5_report.md"
+}

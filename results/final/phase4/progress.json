@@ -1,0 +1,217 @@
+{
+  "phase_4a": {
+    "hes_archive": {
+      "step": "done",
+      "months_done": [
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12"
+      ],
+      "record": "results\\layer3_v2\\ntl\\hes_archive\\archive.json"
+    },
+    "status": "complete 2026-12-02: equality passed (D6); full suite 700 passed, 1158.9 s; committed (see git log 'Phase 4a')",
+    "equality": "results/final/phase4/phase4a_equality.json: input hashes equal (ami 96 and 24, household daily, consumer index); 12/12 AMI files byte-identical; balance 861 leaves, 0 differences; feeder_day, dt_day, dt_ntl_lambda0 equal",
+    "archive_run_s": 2948.3,
+    "documents": {
+      "profile": 114192,
+      "daily": 4758
+    }
+  },
+  "next": "Phase 5 in a new session",
+  "injection_3": {
+    "status": "drawn and sealed 2026-12-02T00:44:30, before any 4b development; labels not read",
+    "record": "results/layer3_v2/ntl_inj3/sealed.json",
+    "streams": [
+      "theft.pick/v2_inj3",
+      "theft.attack/v2_inj3"
+    ],
+    "console_output": "results/layer3_v2/ntl_inj3/draw.log (not opened; untracked *.log)",
+    "commit": "see git log 'Phase 4b: injection 3 drawn and sealed'; full suite 701 passed, 1119.7 s"
+  },
+  "phase_4b": {
+    "status": "Checkpoint 4 approved 2026-12-02; addendum and h2 trace done; stopped; Phase 5 in a new session",
+    "design": "results/final/phase4/phase4b_design.md",
+    "source_groups": {
+      "file": "results/layer3_v2/ntl/source_groups_v2.parquet (git-ignored, regenerable)",
+      "record": "results/layer3_v2/ntl/source_groups_v2.json",
+      "script": "scripts/build_source_groups_v2.py",
+      "guard": "tests/analytics/test_leakage.py::test_source_groups_reader_is_exclusion_mask_only"
+    },
+    "dev_scores": {
+      "done": "2026-12-02T03:19:52",
+      "file": "results\\layer3_v2\\ntl_4b\\dev_scores.npz",
+      "sha256": "b16348d83c0423a062d8fdec0140ab2db75a2e8bd397b4949582b1fe1b0a0a87",
+      "elapsed_s": 70.0
+    },
+    "selection": {
+      "done": "2026-12-02T03:43:19",
+      "file": "results\\final\\phase4\\phase4b_development.json",
+      "selected": "C1__t__whole",
+      "nested_macro_ap": 0.4384436299425809
+    },
+    "frozen": {
+      "file": "config/layer3_ntl_4b_frozen.yaml",
+      "configuration": "C1__t__whole",
+      "preregistration": "results/final/phase4/phase4b_preregistration.md",
+      "nested_macro_ap": "0.438 [0.349, 0.681] (16/16 picks C1__t__whole)",
+      "dev_c0_macro_ap": 0.254
+    },
+    "source_groups_commit": "e15f1f2 (full suite 707 passed)",
+    "rehearsal": "test report code run once on development data (results/layer3_v2/ntl_4b/rehearsal.json); not a result",
+    "inj3_hes_archive": {
+      "step": "done",
+      "months_done": [
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12"
+      ],
+      "record": "results\\layer3_v2\\ntl_inj3\\hes_archive\\archive.json",
+      "check": "12/12 AMI files byte-identical to results/year_2024_v2_inj3/ami; daily energies equal (2,131,584 rows); every block and day delivered once; 1,435 s; leakage guards 57 passed"
+    },
+    "freeze_commit": "56edd6f (full suite 718 passed, 1 skipped)",
+    "inj3_baseline": {
+      "file": "results\\layer3_v2\\ntl_inj3\\jokar_test.npz",
+      "sha256": "eba8f1f934ff95a945f6a6cdbbce0081704fb15c8152c432cc4aded5f3993ad3",
+      "params_sha256": "78b1b7371d73185da16f98cb584d0dd885346104e33f66101a76c51e4be80d35",
+      "samples_per_day": 96,
+      "households": 5824,
+      "skipped_fewer_than_min_train_days": 0,
+      "elapsed_s": 8079.7,
+      "ami": "results\\layer3_v2\\ntl_inj3\\hes_archive\\ami",
+      "check": "households 5,824 = the roster, 0 skipped (fewer than the minimum training days), as in Stage 5: consistent, no stop"
+    },
+    "inj3_method": {
+      "file": "results\\layer3_v2\\ntl_inj3\\method_scores.npz",
+      "sha256": "13e2a4003cfe5a43f0126dfa0609a8d01c92a6b4cf7967114cb1100107e244f9",
+      "kinds": [
+        "C1",
+        "C1twin"
+      ],
+      "lambdas_true_pct": [
+        0
+      ],
+      "elapsed_s": 7.6,
+      "check": "the frozen method does not read the DT balance, so lambda_true 0 only (by construction)"
+    },
+    "pre_open_amendment": {
+      "date": "2026-12-02",
+      "what": "scripts/run_phase4b.py blind_test_report gains the baseline's honest-day rate definition (b) (_c0_day_flag_rate_b), an item pre-registration \u00a74 promised but the report code did not compute; on development it had come from Stage 5's stored summary, which injection 3 does not have",
+      "when": "after the method scores and the baseline were computed, before the labels were opened (labels not read)",
+      "not_changed": "the frozen method, its file, src/analytics/ntl_step.py, src/analytics/evaluate.py, the pre-registration, the primary and every other secondary",
+      "regression_proof": "on development data it equals Stage 5's stored honest_day_flag_rate.update exactly (k 2,229,985, n 5,840,004, p 0.38185); the rehearsal re-run differs from the committed one only by the added key (and elapsed_s); unit test test_c0_day_flag_rate_b_counts_honest_online_days_over_six_folds",
+      "committed": true,
+      "suite": "720 passed, 0 failed, 0 skipped (699 s, machine idle)"
+    },
+    "inj3_opened": {
+      "opened_at": "2026-12-02T06:51:30",
+      "head_commit": "bf478ba",
+      "frozen_sha256": "bc8999357e1c3e7b14bac0cc634015106b91763b145a5e81601efcd16305da87",
+      "method_scores_sha256": "13e2a4003cfe5a43f0126dfa0609a8d01c92a6b4cf7967114cb1100107e244f9",
+      "baseline_sha256": "eba8f1f934ff95a945f6a6cdbbce0081704fb15c8152c432cc4aded5f3993ad3",
+      "results": "results\\final\\phase4\\test_results.json",
+      "results_sha256": "2783d9529eb2ecac02df7ffdabf187b8b336c61686158154cedbd49d8f513e82",
+      "stop_rules": {
+        "archive_months_complete": "12 of 12 (inj3_hes_archive)",
+        "baseline_households_and_skips": "5,824 households, 0 skipped: consistent with the roster",
+        "labels_household_set_equals_scored": true,
+        "files_committed_as_they_are": "checked by _frozen_committed at bf478ba",
+        "fired": false
+      }
+    },
+    "test_result": {
+      "configuration": "C1__t__whole",
+      "primary_macro_ap": {
+        "method": 0.4076,
+        "method_ci95": [
+          0.3282,
+          0.6401
+        ],
+        "baseline": 0.2419,
+        "baseline_ci95": [
+          0.2018,
+          0.3151
+        ],
+        "difference": 0.1657,
+        "difference_ci95": [
+          0.0617,
+          0.3835
+        ]
+      },
+      "lambda_true_2_and_4": "identical to lambda_true 0 by construction (no DT balance read)",
+      "nested_development_estimate": {
+        "macro_ap": 0.4384,
+        "ci95": [
+          0.3489,
+          0.681
+        ]
+      },
+      "precision_at_1pct_macro": {
+        "method": 0.2994,
+        "baseline": 0.3017,
+        "difference": -0.0023,
+        "difference_ci95": [
+          -0.071,
+          0.2359
+        ]
+      },
+      "false_inspections_at_1pct": {
+        "method": 908,
+        "baseline": 905,
+        "of": 1296
+      },
+      "distinct_thieves_found_at_1pct": {
+        "method": 105,
+        "baseline": 210
+      },
+      "source": "results/final/phase4/test_results.json"
+    },
+    "report": "results/final/checkpoint_4_report.md",
+    "deviation_pooled_intervals": "pooled AP and pooled recall at precision 0.5 have point values only (as in development); intervals would need a second read of injection 3's labels: owner decision (report \u00a79 item 3)",
+    "inj3_addendum_pooled": {
+      "opened_at": "2026-12-02T11:51:26",
+      "head_commit": "297f3b6",
+      "reason": "owner decision 3 at Checkpoint 4 (2026-12-02): intervals for the pooled AP and recall at precision 0.5, descriptive, no other change",
+      "method_scores_sha256": "13e2a4003cfe5a43f0126dfa0609a8d01c92a6b4cf7967114cb1100107e244f9",
+      "baseline_sha256": "eba8f1f934ff95a945f6a6cdbbce0081704fb15c8152c432cc4aded5f3993ad3",
+      "results": "results\\final\\phase4\\test_addendum_pooled.json",
+      "code_commit": "297f3b6 (full suite 721 passed before it touched injection 3)",
+      "results_sha256": "71a7f696995a5be1f41c23798397e0082b59cc997af744eff369366997766d3f",
+      "label": "added after results, descriptive (owner decision 3 at Checkpoint 4)"
+    },
+    "h2_trace": {
+      "date": "2026-12-02",
+      "decision": "owner decision 5 at Checkpoint 4: development data only, one hour, descriptive, no method change",
+      "script": "scripts/diag_h2_dev.py",
+      "results": "results/final/phase4/h2_trace_dev.json",
+      "results_sha256": "872003fc1bf646bf2ef1d5c2275e0a6ea49295b4bf95765805e333252bcc4983",
+      "injection_3_used": false
+    }
+  },
+  "owner_decisions_4b_2026_12_02": {
+    "date": "2026-12-02",
+    "label": "owner decisions on results/final/phase4/phase4b_design.md section 8 (approved with changes)",
+    "1_shortlist": "C0-C3 approved, plus C2-lin: b_j,d = c_j + k_j E_DT,j,d + sum_i s_i 1[d >= tau_i] + e_d, |k_j| <= 0.1 [our choice]; reason: fixed DT-meter gain error (class 0.5S) and I2R-shaped lambda_true make the non-theft part of b_j scale with load and season (order 10 kWh/day per DT for 0.5 % gain vs order 2.6 kWh/day per thief); trade-off: theft present all year is partly absorbed by k_j; C2-lin added to the configurations (score x W, and C3 member sets) so the out-of-sample selection decides; report the new configuration count",
+    "2_twin_rule": "approved as in design sections 3 and 4 (C1 excludes same-source peers; C2's balance keeps every household; two-column D3 file, exclusion mask only)",
+    "3_preregistration": "approved with changes: the frozen method's primary and paired difference on injection 3 reported at lambda_true = 0, 2 % and 4 % in the same main results table (not descriptive); headline sentence states that dataset v2's DT balance has no technical LV loss at lambda_true = 0 and the claim holds only as far as the 2 % and 4 % results hold; the nested out-of-sample estimate of the selection procedure is reported next to the test primary",
+    "4_head_end_path": "injection 3 through the head-end path approved",
+    "order": "section 7: source-group file and guard (commit) -> development and nested selection -> freeze and commit with the pre-registration (full suite first) -> injection 3 archive -> baseline and method on injection 3 -> open the labels once -> Checkpoint 4 report; stop if any stop rule fires"
+  }
+}

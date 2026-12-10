@@ -1,0 +1,102 @@
+{
+  "_note": "Tested figures shown next to each engine. Written by hand from result files (never read at run time); tests/dashboard_stub/test_claims.py re-checks every entry that has a 'check' against its result file. Intervals are 95 %.",
+  "fault": {
+    "engine": "Fault engine (IS 17036 rule-based), frozen config/layer3_params_v2.yaml",
+    "tested_on": "dataset v2, test half opened once: 100 faults and 100 quiet windows",
+    "metrics": [
+      {"name": "faults detected", "value": "100/100, Wilson [0.963, 1.000]; 0/100 quiet windows alarmed; one alert per fault",
+       "note": "saturated: one relay at the feeder head clears every fault, so every DT is interrupted",
+       "source": "results/layer3_v2/fault/summary.json detection",
+       "check": {"file": "results/layer3_v2/fault/summary.json", "path": "detection/recall/p", "value": 1.0}},
+      {"name": "fault type (4 classes)", "value": "90/100, [0.826, 0.945]",
+       "source": "results/layer3_v2/fault/summary.json type/accuracy_4class",
+       "check": {"file": "results/layer3_v2/fault/summary.json", "path": "type/accuracy_4class/p", "value": 0.9}},
+      {"name": "zone", "value": "91/100, [0.838, 0.952] against the deepest-DT baseline 67/100 [0.573, 0.754]",
+       "source": "results/layer3_v2/fault/summary.json zone/accuracy, zone/baseline_deepest_dt_accuracy",
+       "check": {"file": "results/layer3_v2/fault/summary.json", "path": "zone/accuracy/p", "value": 0.91}}
+    ],
+    "cannot_claim": "detection skill beyond a saturated task; zone behaviour with sectionalising devices; any consumer-meter contribution to fault typing; location deeper than bus level"
+  },
+  "lv_outage": {
+    "engine": "LV outage location from consumer Last Gasp pushes (Phase 3), frozen config/lv_outage_params_v2.yaml",
+    "tested_on": "LV-overlay event set, test half opened once, nominal sweep member (a demonstration setting, not a claim about a real network)",
+    "metrics": [
+      {"name": "primary: operated device named correctly (circuit, with the phase group for single-phase operations)",
+       "value": "0.933 [0.915, 0.948] (811/869 LV-protection outages)",
+       "note": "always quoted with the operation precision below",
+       "source": "results/final/phase3/test_results.json members/nominal/engine/primary_accuracy",
+       "check": {"file": "results/final/phase3/test_results.json", "path": "members/nominal/engine/primary_accuracy/p", "value": 0.9333, "tol": 0.0005}},
+      {"name": "operation precision (owner decision 4 at Checkpoint 3)",
+       "value": "0.887: 1,137 predicted operations, 128 false at the nominal sweep member (more at higher GIS error, push loss and retries)",
+       "source": "results/final/phase3/test_results.json members/nominal/predicted_ops, false_incident_ops",
+       "check": {"file": "results/final/phase3/test_results.json", "path": "members/nominal/predicted_ops", "value": 1137},
+       "check2": {"file": "results/final/phase3/test_results.json", "path": "members/nominal/false_incident_ops", "value": 128}},
+      {"name": "feeder-wide outages recognised (not located by this engine: the fault engine handles the fault)",
+       "value": "100/100, Wilson [0.963, 1.000]; shown on feeder-wide alerts instead of the 0.933",
+       "source": "results/final/phase3/test_results.json members/nominal/engine/feeder_accuracy",
+       "check": {"file": "results/final/phase3/test_results.json", "path": "members/nominal/engine/feeder_accuracy/k", "value": 100},
+       "check2": {"file": "results/final/phase3/test_results.json", "path": "members/nominal/engine/feeder_accuracy/n", "value": 100}},
+      {"name": "DT outages named (given DT failures; no protection model)",
+       "value": "50/50, Wilson [0.929, 1.000]; a three-phase incomer operation at a one-incomer DT is also named a DT outage (0 of 5 told apart)",
+       "source": "results/final/phase3/test_results.json members/nominal/engine/dt_accuracy",
+       "check": {"file": "results/final/phase3/test_results.json", "path": "members/nominal/engine/dt_accuracy/k", "value": 50}},
+      {"name": "against customer calls", "value": "calls name the device in 0.079 of outages (paired circuit-level difference +0.413 [+0.377, +0.448]); engine time to locate 36 s against about 900 s from the first call",
+       "note": "the call model is unsourced (a sweep) and time to locate has no jitter at the nominal member",
+       "source": "results/final/phase3/test_results.json members/nominal/call_baseline, engine_vs_calls_accuracy_circuit, time_vs_calls_circuit",
+       "check": {"file": "results/final/phase3/test_results.json", "path": "members/nominal/call_baseline/primary_accuracy/p", "value": 0.0794, "tol": 0.0005}}
+    ],
+    "cannot_claim": "outage duration; fault position within a circuit; behaviour on a real network (outages are given, not simulated in the energy data; GIS error, push loss and offline share are swept, not measured)"
+  },
+  "theft_c1": {
+    "engine": "Phase 4b method C1 (step in a household's energy against its DT peers, twins excluded), frozen config/layer3_ntl_4b_frozen.yaml",
+    "tested_on": "injection 3 (blind test, opened once), h1-h4 energy-reducing attacks, leave-one-attack-out; macro over h1-h4",
+    "metrics": [
+      {"name": "ranking (macro average precision)", "value": "0.408 [0.328, 0.640] against 0.242 [0.202, 0.315] for the Stage 5 detector; paired +0.166 [+0.062, +0.383]",
+       "source": "results/final/phase4/test_results.json main_table_by_lambda_true_pct/0",
+       "check": {"file": "results/final/phase4/test_results.json", "path": "main_table_by_lambda_true_pct/0/method/average_precision", "value": 0.4076, "tol": 0.0005}},
+      {"name": "1 % monthly list", "value": "precision 0.299 against 0.302 (no gain); distinct thieves found 105 against 210; 12.3 inspections per thief against 6.2",
+       "note": "each month's list is recomputed, so the same households return month after month (repeated-inspection caveat); a rule that skips households already inspected was not tested",
+       "source": "results/final/phase4/test_results.json main_table_by_lambda_true_pct/0/method/pooled, baseline/pooled",
+       "check": {"file": "results/final/phase4/test_results.json", "path": "main_table_by_lambda_true_pct/0/method/precision_at_1pct", "value": 0.2994, "tol": 0.0005},
+       "check2": {"file": "results/final/phase4/test_results.json", "path": "main_table_by_lambda_true_pct/0/method/pooled/thieves_found", "value": 105}},
+      {"name": "false alarms at the 1 % list", "value": "908 of 1,296 inspections fall on honest households; honest-day rate 0.711 %",
+       "source": "results/final/phase4/test_results.json main_table_by_lambda_true_pct/0/method/pooled",
+       "check": {"file": "results/final/phase4/test_results.json", "path": "main_table_by_lambda_true_pct/0/method/pooled/inspections", "value": 1296}}
+    ],
+    "cannot_claim": "tariff-shift attacks h5 and h6 (C1 average precision 0.019 and 0.019: use the Stage 5 list); h2 (meter switched off part of the day: 0.214 against 0.372 for Stage 5); any gain from the DT balance (the balance-based candidates lost in development; C1 does not read it); real-world performance"
+  },
+  "theft_stage5": {
+    "engine": "Stage 5 detector (Jokar SVM, 'update', ungated), frozen config/layer3_ntl_params_v2.yaml",
+    "tested_on": "injection 3 (blind test), leave-one-attack-out",
+    "metrics": [
+      {"name": "tariff-shift attacks h5 and h6 (average precision)", "value": "0.314 and 0.404 against 0.019 and 0.019 for C1",
+       "source": "results/final/phase4/test_results.json descriptive/tariff_shift_h5_h6_ap",
+       "check": {"file": "results/final/phase4/test_results.json", "path": "descriptive/tariff_shift_h5_h6_ap/baseline/h5", "value": 0.3139, "tol": 0.0005},
+       "check2": {"file": "results/final/phase4/test_results.json", "path": "descriptive/tariff_shift_h5_h6_ap/baseline/h6", "value": 0.4039, "tol": 0.0005}},
+      {"name": "honest days flagged", "value": "38 % of honest household-days carry a day flag: use the ranking, not the flag",
+       "source": "results/final/phase4/test_results.json baseline/honest_day_flag_rate_definition_b",
+       "check": {"file": "results/final/phase4/test_results.json", "path": "baseline/honest_day_flag_rate_definition_b/p", "value": 0.3819, "tol": 0.0005}}
+    ],
+    "cannot_claim": "a usable fixed operating point; drift immunity; real-world performance"
+  },
+  "theft_balance": {
+    "engine": "DT balance (consumer meters against the DT meter), LV technical loss swept and 0 % here",
+    "tested_on": "dataset v2 year 2024",
+    "metrics": [
+      {"name": "year's theft energy", "value": "171.9 MWh estimated against 169.8 MWh true (1.2 % high); a tuned LV loss is not claimed",
+       "source": "results/layer3_v2/checkpoint_5_report.md section 1 (balance.annual_mwh.year.bottom_up_primary)"}
+    ],
+    "cannot_claim": "per-DT, per-day theft (DT-day MAE 7.9 kWh); a tuned LV loss; theft on real feeders"
+  },
+  "thermal": {
+    "engine": "Thermal engine (IS 2026-7 hot-spot) with an LSTM day-ahead forecast, frozen config/layer3_thermal_params_v2.yaml",
+    "tested_on": "dataset v2, May-December origins, test opened once",
+    "metrics": [
+      {"name": "forecast error against persistence", "value": "hot-spot RMSE 0.101 K lower [0.073, 0.133] (about 1.5 K); 0 hot-spot events on dataset v2",
+       "note": "a small gain that changes no operational decision; the temperature ablation shows the gain does not come from temperature",
+       "source": "results/layer3_v2/thermal/summary.json metrics/main/bootstrap/rmse_persistence_minus_lstm_k",
+       "check": {"file": "results/layer3_v2/thermal/summary.json", "path": "metrics/main/bootstrap/rmse_persistence_minus_lstm_k/point", "value": 0.1007, "tol": 0.0005}}
+    ],
+    "cannot_claim": "any hot-spot event detection or lead time (none occurs on v2); an operational benefit; a benefit from temperature"
+  }
+}

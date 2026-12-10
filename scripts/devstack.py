@@ -3,6 +3,10 @@
 Starts the real chain as separate processes — Mosquitto, the Layer 1 meter
 server (real ``run_timeseries`` output), the gateway and the listener — on
 free localhost ports, plus an in-process MQTT recorder.
+
+Phase 2 adds the consumer-meter chain: the Layer 1 AMI field process
+(``scripts/run_ami_field.py``) and the Layer 2 head-end system (``python -m src.ingestion.hes``);
+the listener serves them when ``SG_AMI_ROSTER_FILE`` is set (``start_listener(ami=True)``).
 """
 
 from __future__ import annotations
@@ -175,6 +179,9 @@ class Stack:
     mqtt_port: int = field(default_factory=free_port)
     modbus_port: int = field(default_factory=free_port)
     http_port: int = field(default_factory=free_port)
+    ami_port: int = field(default_factory=free_port)
+    ami_field: Optional[subprocess.Popen] = None
+    hes: Optional[subprocess.Popen] = None
     broker: Optional[subprocess.Popen] = None
     meter: Optional[subprocess.Popen] = None
     gateway: Optional[subprocess.Popen] = None
@@ -246,11 +253,13 @@ class Stack:
 
     # -- listener -------------------------------------------------------------
     def start_listener(self, persistent: bool = True, client_id: str = "sg-listener-test",
-                       extra_env: Optional[dict] = None) -> None:
+                       extra_env: Optional[dict] = None, ami: bool = False) -> None:
         env = dict(os.environ)
         env.update({"SG_MQTT_PORT": str(self.mqtt_port), "SG_MQTT_CLIENT_ID": client_id,
                     "SG_MQTT_PERSISTENT_SESSION": str(persistent).lower(),
                     "SG_BACKOFF_INITIAL_S": "0.1", "SG_BACKOFF_MAX_S": "0.5"})
+        if ami:
+            env["SG_AMI_ROSTER_FILE"] = str(ROOT / "config" / "consumer_roster_v2.csv")
         env.update(extra_env or {})
         self.listener = subprocess.Popen(
             [PY, "-m", "src.ingestion.listener", "--port", str(self.http_port),
@@ -259,12 +268,35 @@ class Stack:
         wait_port(self.http_port, 30)
         wait_for(lambda: self.http("/health").get("broker_connected"), 15, what="listener broker")
 
+    # -- consumer meters (Phase 2) ---------------------------------------------------------------------
+    def start_ami_field(self, start: str, end: str, speed: float, start_delay: float = 0.0,
+                        outage_duration: Optional[float] = None, extra_args: Optional[list] = None,
+                        timeout: float = 240.0) -> None:
+        args = [PY, str(ROOT / "scripts" / "run_ami_field.py"), "--start", start, "--end", end,
+                "--port", str(self.ami_port), "--speed", str(speed), "--start-delay", str(start_delay)]
+        if outage_duration is not None:
+            args += ["--outage-duration", str(outage_duration)]
+        args += [str(a) for a in (extra_args or [])]
+        self.ami_field = subprocess.Popen(args, cwd=ROOT, stdout=self._log("ami_field"), stderr=subprocess.STDOUT)
+        wait_port(self.ami_port, timeout)
+
+    def start_hes(self, profile_read_blocks: int = 4) -> None:
+        cfg = yaml.safe_load((ROOT / "config" / "hes.yaml").read_text(encoding="utf-8"))
+        cfg["field"]["port"] = self.ami_port
+        cfg["mqtt"]["port"] = self.mqtt_port
+        cfg["profile_read_blocks"] = profile_read_blocks
+        cfg["backoff"] = {"initial_s": 0.1, "max_s": 0.5, "jitter": 0.2}
+        path = self.workdir / "hes.yaml"
+        path.write_text(yaml.safe_dump(cfg), encoding="utf-8")
+        self.hes = subprocess.Popen([PY, "-m", "src.ingestion.hes", "--config", str(path)], cwd=ROOT,
+                                    stdout=self._log("hes"), stderr=subprocess.STDOUT)
+
     def http(self, path: str) -> dict:
         import httpx
         return httpx.get(f"http://127.0.0.1:{self.http_port}{path}", timeout=5).json()
 
     def close(self) -> None:
-        for p in (self.gateway, self.listener, self.meter, self.broker):
+        for p in (self.hes, self.ami_field, self.gateway, self.listener, self.meter, self.broker):
             stop(p)
 
 

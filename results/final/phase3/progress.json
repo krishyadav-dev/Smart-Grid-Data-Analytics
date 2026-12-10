@@ -1,0 +1,78 @@
+{
+ "stages": {
+  "topology": {
+   "done": "2026-12-01 18:08:33",
+   "circuits": 102,
+   "incomers": 25,
+   "households": 5824,
+   "households_per_circuit": {
+    "min": 18,
+    "median": 48.0,
+    "max": 118
+   },
+   "sha256": {
+    "truth": "366ea3018b75597f7249427e3b808d12d247ae936678f1b5425524feb4e29662",
+    "devices": "af83018ab3c45de50118b0eba417c57b3d6aa155a77ff9491380d1ce9193c408",
+    "gis_nominal": "5376c595db5f03993d2f59690d150407de43401d77aeb1715c7b0bd410ebeeee"
+   }
+  },
+  "events": {
+   "done": "2026-12-01 18:08:46",
+   "n_events": 2100,
+   "by_class": {
+    "lv": 1800,
+    "feeder": 200,
+    "dt": 100
+   },
+   "n_tune": 1050,
+   "n_test": 1050,
+   "sha256": {
+    "events": "3289f58df4b67af0215899610c0362ed8fb58010b7aa19315550d67d9d242636",
+    "split": "f1c426b8dadb13e3e6e49ac6c117ff952eec776373b83c5e4f1f249ea7d16fba"
+   }
+  },
+  "tune": {
+   "done": "2026-12-01 18:58:23",
+   "best": {
+    "window_s": 30.0,
+    "theta_full": 0.9,
+    "theta_part": 0.05,
+    "n_min": 1,
+    "use_groups": true,
+    "primary_tune": 0.9425556858147714
+   },
+   "seconds": 1431,
+   "sha256": {
+    "params": "e6243a91b544981fcbfc85f1c2b52d05ef4336a03eeaa8452553dde8c201ff3e",
+    "groups": "0b1035e20ed8dfbfe07e71a7e30160282d38d51e5382d1059ac0b5867e06e596"
+   }
+  },
+  "test_started": {
+   "at": "2026-12-01 19:49:29",
+   "after_commit": "83c29cc",
+   "note": "test half opened once; if interrupted, results.partial.json holds finished members"
+  },
+  "test": {
+   "done": "2026-12-01 21:02:51",
+   "members": 49,
+   "seconds": 4381,
+   "sha256": {
+    "results": "a49ec1010509565fae1b2e9fbc857ddc4e140addd74ca54cdee4ceeb1093c63e"
+   }
+  },
+  "checkpoint_3": {
+   "report": "results/final/checkpoint_3_report.md",
+   "primary_test_nominal": {
+    "k": 811,
+    "n": 869,
+    "p": 0.9333,
+    "wilson95": [
+     0.9147,
+     0.948
+    ]
+   },
+   "note": "test half opened once; no setting changed after the test"
+  }
+ },
+ "updated": "2026-12-01"
+}

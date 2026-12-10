@@ -27,6 +27,17 @@ phases).  Inputs are the metered DT currents only (via
   K_p(D, k)) and ``residual`` (the LSTM is trained on K_p(D, k) - K_p(D - 1, k);
   forecast = K_p(D - 1, k) + output, clipped at 0 after adding).  Same inputs,
   sizes, seeds and training settings; the variant is chosen with the size.
+- Temperature input (Stage 5.3, dataset v2; §8 item 6, decision V-c): two extra per-step
+  channels from the ERA5 Delhi 2 m temperature series the thermal engine uses
+  (:func:`src.analytics.thermal.read_ambient`): the temperature at the step (history) and
+  the temperature 96 steps (one day) later, so the last 96 lookback steps carry day D's
+  actual temperature at the same time of day (V-c: a perfect day-ahead weather forecast,
+  stated as an idealisation) [our choice of encoding].  Standardised by the mean and SD of
+  the temperature over each training round's own training samples (every step any training
+  sample's input window covers, history and day-D channels; :func:`temperature_stats`),
+  training data only (user decision 2026-11-21).  ``temp=None`` gives the v1 features
+  unchanged; the ablation (LSTM without temperature) uses them.  No holiday flag (the
+  holiday branch was not taken, run sheet §9).
 """
 
 from __future__ import annotations
@@ -91,18 +102,48 @@ def seasonal_naive(kd: np.ndarray, origins: np.ndarray) -> np.ndarray:
 # LSTM
 # --------------------------------------------------------------------------
 
-def features(kd: np.ndarray, days: pd.DatetimeIndex, n_dt: int, n_ph: int = 3) -> np.ndarray:
+def temperature_stats(temp: np.ndarray, days: pd.DatetimeIndex, train_range: tuple) -> tuple[float, float]:
+    """(mean, SD) of the temperature over a training round's training samples: every step
+    of the days from (first training target day - 7) to the last training target day, i.e.
+    the steps the samples' input windows cover (history up to D - 1 and day D's values)."""
+    d = samples(train_range, days, 1)[:, 1]
+    lo, hi = int(d.min()) - LOOKBACK // STEPS_PER_DAY, int(d.max())
+    t = np.asarray(temp, float)[lo * STEPS_PER_DAY:(hi + 1) * STEPS_PER_DAY]
+    return float(t.mean()), float(t.std(ddof=1))
+
+
+def temperature_channels(temp: np.ndarray, stats: tuple[float, float]) -> np.ndarray:
+    """[T, 2]: standardised temperature at each step and one day (96 steps) later; the last
+    day's 'one day later' values repeat that day (never inside a lookback window of an
+    origin in the year: the latest origin's window ends the day before it)."""
+    mean, sd = stats
+    if not sd > 0:
+        raise ValueError(f"temperature SD {sd}")
+    t = (np.asarray(temp, float) - mean) / sd
+    nxt = np.concatenate([t[STEPS_PER_DAY:], t[-STEPS_PER_DAY:]])
+    return np.stack([t, nxt], axis=1)
+
+
+def features(kd: np.ndarray, days: pd.DatetimeIndex, n_dt: int, n_ph: int = 3,
+             temp: np.ndarray | None = None, temp_stats: tuple[float, float] | None = None) -> np.ndarray:
     """Per-step input features [series, T, F]: K_p, sin/cos of the step of day,
-    weekday one-hot (7), DT one-hot, phase one-hot."""
+    weekday one-hot (7), [temperature now and one day later, if ``temp``, standardised with
+    ``temp_stats`` (the training round's, :func:`temperature_stats`)], DT one-hot, phase one-hot."""
     n_days, _, n_s = kd.shape
     T_ = n_days * STEPS_PER_DAY
     step = np.tile(np.arange(STEPS_PER_DAY), n_days)
     ang = 2 * np.pi * step / STEPS_PER_DAY
     wd = np.repeat(np.eye(7)[np.asarray(days.weekday)], STEPS_PER_DAY, axis=0)          # [T, 7]
     common = np.concatenate([np.sin(ang)[:, None], np.cos(ang)[:, None], wd], axis=1)     # [T, 9]
+    if temp is not None:
+        if len(temp) != T_:
+            raise ValueError(f"temperature has {len(temp)} steps, expected {T_}")
+        if temp_stats is None:
+            raise ValueError("temperature features need the training round's statistics (temp_stats)")
+        common = np.concatenate([common, temperature_channels(temp, temp_stats)], axis=1)   # [T, 11]
     ident = np.concatenate([np.repeat(np.eye(n_dt), n_ph, axis=0), np.tile(np.eye(n_ph), (n_dt, 1))], axis=1)
     load = kd.reshape(T_, n_s).T[:, :, None]                                               # [S, T, 1]
-    return np.concatenate([load, np.broadcast_to(common, (n_s, T_, 9)),
+    return np.concatenate([load, np.broadcast_to(common, (n_s, T_, common.shape[1])),
                            np.broadcast_to(ident[:, None, :], (n_s, T_, ident.shape[1]))],
                           axis=2).astype(np.float32)
 

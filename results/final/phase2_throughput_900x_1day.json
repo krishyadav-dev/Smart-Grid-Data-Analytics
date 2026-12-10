@@ -1,0 +1,244 @@
+{
+  "window": [
+    "2024-01-01",
+    "2024-01-01"
+  ],
+  "speed": 900.0,
+  "meters": 5824,
+  "wall_s": 167.6,
+  "outage_duration_s": 1800.0,
+  "outages_in_window": 1,
+  "profile_read_blocks": 4,
+  "loss_prob": 0.0,
+  "per_kind": {
+    "profile": {
+      "raw_messages": 312,
+      "validated_messages": 312,
+      "raw_bytes": 12577253,
+      "mean_raw_bytes": 40311.708333333336
+    },
+    "daily": {
+      "raw_messages": 13,
+      "validated_messages": 13,
+      "raw_bytes": 313464,
+      "mean_raw_bytes": 24112.615384615383
+    },
+    "event": {
+      "raw_messages": 11554,
+      "validated_messages": 11554,
+      "raw_bytes": 4794910,
+      "mean_raw_bytes": 415.0
+    },
+    "eventlog": {
+      "raw_messages": 5777,
+      "validated_messages": 5777,
+      "raw_bytes": 2293469,
+      "mean_raw_bytes": 397.0
+    }
+  },
+  "messages_per_second_out_of_listener": {
+    "peak": 774,
+    "peak_second_after_start": 154,
+    "mean_over_run": 105.32
+  },
+  "hop_latency": {
+    "daily: HES publish -> listener receive (ms)": {
+      "n": 13,
+      "p50_ms": 21986.037969589233,
+      "p95_ms": 22008.60300064087,
+      "p99_ms": 22008.78541946411,
+      "max_ms": 22008.831024169922
+    },
+    "daily: HES receive -> HES publish (ms)": {
+      "n": 13,
+      "p50_ms": 13692.353010177612,
+      "p95_ms": 13704.445123672485,
+      "p99_ms": 13705.630731582642,
+      "max_ms": 13705.92713356018
+    },
+    "daily: listener receive -> recorder (ms)": {
+      "n": 13,
+      "p50_ms": 20501.82843208313,
+      "p95_ms": 20561.837339401245,
+      "p99_ms": 20569.95394706726,
+      "max_ms": 20571.983098983765
+    },
+    "daily: total HES receive -> recorder (ms)": {
+      "n": 13,
+      "p50_ms": 56181.03647232056,
+      "p95_ms": 56238.39054107666,
+      "p99_ms": 56242.171783447266,
+      "max_ms": 56243.11709403992
+    },
+    "event: HES publish -> listener receive (ms)": {
+      "n": 11554,
+      "p50_ms": 11026.34048461914,
+      "p95_ms": 22081.41179084778,
+      "p99_ms": 22173.50668668747,
+      "max_ms": 22215.95001220703
+    },
+    "event: HES receive -> HES publish (ms)": {
+      "n": 11554,
+      "p50_ms": 11130.18810749054,
+      "p95_ms": 15245.430505275726,
+      "p99_ms": 15976.279127597807,
+      "max_ms": 16151.896953582764
+    },
+    "event: listener receive -> recorder (ms)": {
+      "n": 11554,
+      "p50_ms": 29600.654363632202,
+      "p95_ms": 39974.75574016571,
+      "p99_ms": 40619.59158420562,
+      "max_ms": 41664.91103172302
+    },
+    "event: meter push -> HES (ms)": {
+      "n": 11554,
+      "p50_ms": 719.4855213165283,
+      "p95_ms": 11837.531101703644,
+      "p99_ms": 11913.40353012085,
+      "max_ms": 11957.818984985352
+    },
+    "event: total HES receive -> recorder (ms)": {
+      "n": 11554,
+      "p50_ms": 57109.26079750061,
+      "p95_ms": 61053.921127319336,
+      "p99_ms": 61658.71361732483,
+      "max_ms": 61758.66937637329
+    },
+    "event: total meter push -> recorder (ms)": {
+      "n": 11554,
+      "p50_ms": 61563.87209892273,
+      "p95_ms": 66945.4889535904,
+      "p99_ms": 67788.0183672905,
+      "max_ms": 67860.9049320221
+    },
+    "eventlog: HES publish -> listener receive (ms)": {
+      "n": 5777,
+      "p50_ms": 22525.634050369263,
+      "p95_ms": 23570.1265335083,
+      "p99_ms": 23648.84711265564,
+      "max_ms": 23671.55909538269
+    },
+    "eventlog: HES receive -> HES publish (ms)": {
+      "n": 5777,
+      "p50_ms": 13741.990089416504,
+      "p95_ms": 14704.985237121582,
+      "p99_ms": 15080.490684509277,
+      "max_ms": 15256.891012191772
+    },
+    "eventlog: listener receive -> recorder (ms)": {
+      "n": 5777,
+      "p50_ms": 18023.685932159424,
+      "p95_ms": 20342.523527145386,
+      "p99_ms": 20450.375089645386,
+      "max_ms": 20458.526372909546
+    },
+    "eventlog: total HES receive -> recorder (ms)": {
+      "n": 5777,
+      "p50_ms": 54192.2664642334,
+      "p95_ms": 56226.18508338928,
+      "p99_ms": 56535.62812805176,
+      "max_ms": 56634.75251197815
+    },
+    "profile: HES publish -> listener receive (ms)": {
+      "n": 312,
+      "p50_ms": 152.62794494628906,
+      "p95_ms": 22040.993762016296,
+      "p99_ms": 22070.758457183838,
+      "max_ms": 22078.325986862183
+    },
+    "profile: HES receive -> HES publish (ms)": {
+      "n": 312,
+      "p50_ms": 258.89503955841064,
+      "p95_ms": 15985.44991016388,
+      "p99_ms": 16079.276580810547,
+      "max_ms": 16152.94599533081
+    },
+    "profile: listener receive -> recorder (ms)": {
+      "n": 312,
+      "p50_ms": 87.23902702331543,
+      "p95_ms": 40007.19335079193,
+      "p99_ms": 41497.02613592148,
+      "max_ms": 41624.8517036438
+    },
+    "profile: total HES receive -> recorder (ms)": {
+      "n": 312,
+      "p50_ms": 467.16606616973877,
+      "p95_ms": 59974.01521205902,
+      "p99_ms": 60155.70784330368,
+      "max_ms": 60731.47916793823
+    }
+  },
+  "completeness": {
+    "blocks_equal_source": true,
+    "daily_equal_source": true,
+    "pushes_scheduled": 11554,
+    "pushes_received": 11554,
+    "profile_batches": 312,
+    "daily_batches": 13
+  },
+  "listener": {
+    "ami": {
+      "received": 17656,
+      "accepted": {
+        "profile": 312,
+        "daily": 13,
+        "event": 11554,
+        "eventlog": 5777
+      },
+      "rejected": {
+        "MALFORMED_JSON": 0,
+        "SCHEMA_INVALID": 0,
+        "UNSUPPORTED_SCHEMA_VERSION": 0,
+        "UNKNOWN_METER": 0,
+        "DUPLICATE": 0,
+        "OUT_OF_ORDER": 0
+      },
+      "dlq_published": 0,
+      "flags": {
+        "SUSPECT_RANGE": 0,
+        "PARTIAL_READ": 0
+      },
+      "profile_blocks": 1248,
+      "profile_meter_blocks": 559104,
+      "log_and_push_event_ids": {
+        "101": 11554,
+        "102": 11554
+      },
+      "latency_ms": {
+        "poll_to_pub": {
+          "n": 10000,
+          "p50": 13583.529,
+          "p95": 15256.891,
+          "p99": 16014.567,
+          "max": 16152.946
+        },
+        "pub_to_recv": {
+          "n": 10000,
+          "p50": 21888.348,
+          "p95": 23543.414,
+          "p99": 23644.027,
+          "max": 23671.559
+        },
+        "total": {
+          "n": 10000,
+          "p50": 35583.248,
+          "p95": 37423.675,
+          "p99": 38005.855,
+          "max": 38125.219
+        }
+      }
+    },
+    "hub": {
+      "published": 17656,
+      "subscribers": []
+    },
+    "dlq_total": 0,
+    "legacy_counters_untouched": [
+      0,
+      0,
+      0
+    ]
+  },
+  "hes_stopped_line": null
+}

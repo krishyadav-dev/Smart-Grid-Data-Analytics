@@ -1,0 +1,18 @@
+1796205610: New connection from 127.0.0.1:50650 on port 50645.
+1796205610: Client 127.0.0.1 [127.0.0.1:50650] disconnected: connection closed by client.
+1796205610: New connection from 127.0.0.1:50655 on port 50645.
+1796205610: New client connected from 127.0.0.1:50655 as e2e-tap-1796205610504546500 (p4, c1, k15).
+1796205611: New connection from 127.0.0.1:50662 on port 50645.
+1796205611: New client connected from 127.0.0.1:50662 as sg-listener-week (p4, c0, k10).
+1796205617: New connection from 127.0.0.1:50672 on port 50645.
+1796205617: New client connected from 127.0.0.1:50672 as layer3-alerts-2225449043008 (p4, c1, k30).
+1796205617: New connection from 127.0.0.1:50675 on port 50645.
+1796205617: New client connected from 127.0.0.1:50675 as layer3-live-1796205617606770300 (p4, c1, k15).
+1796205641: New connection from 127.0.0.1:56288 on port 50645.
+1796205641: New client connected from 127.0.0.1:56288 as sg-gateway-a575d8b3 (p4, c1, k10).
+1796205642: New connection from 127.0.0.1:56292 on port 50645.
+1796205642: New client connected from 127.0.0.1:56292 as sg-hes-99a3287a (p4, c1, k10).
+1796205777: Client layer3-live-1796205617606770300 [127.0.0.1:50675] disconnected.
+1796205778: Client layer3-alerts-2225449043008 [127.0.0.1:50672] disconnected.
+1796205778: Client e2e-tap-1796205610504546500 [127.0.0.1:50655] disconnected.
+1796205779: Client sg-hes-99a3287a [127.0.0.1:56292] disconnected: connection closed by client.

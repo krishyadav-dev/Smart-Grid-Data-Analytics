@@ -22,6 +22,12 @@ LABEL_FILES = (
     "states.parquet",                   # results/unbalance_scenarios: power-flow states (P2)
     "reinject_info.json",               # results/year_2024_inj2: thieves per attack (Stage 4, D1)
     "run_info.json",                    # results/year_2024*: thieves per attack, meter gains
+    "selection_v2.parquet",             # results/year_2024_v2: each household's eMARC source (F4: evaluator only, as the cluster-bootstrap unit)
+    "lv_topology_truth.parquet",        # results/final/phase3: household -> circuit and LV phase (Phase 3 truth)
+    "lv_events.parquet",                # results/final/phase3: LV-overlay event draws (Phase 3 truth)
+    "lv_outages_test_nominal.parquet",  # results/final/phase3: realised true outages (Phase 3 truth)
+    "test_scores_nominal_engine.parquet",  # results/final/phase3: scored predictions (contain the truth)
+    "test_scores_nominal_calls.parquet",
 )
 
 # Label columns (by column name)
@@ -45,7 +51,12 @@ LABEL_COLUMNS = (
 # Layer 1 modules that read the true frame or rebuild the labelled population
 # (Stage 2 run sheet §0: scenario generators live in Layer 1 and write
 # metered-format inputs).  Engines read their outputs, never import them.
-LABEL_MODULES = ("simulation", "metering", "ntl_inputs", "households", "theft_reinjection")
+LABEL_MODULES = ("simulation", "metering", "ntl_inputs", "households", "theft_reinjection",
+                 "simulation_v2", "offline_sweep",        # Stage 5: the v2 population and the V-b sweep inputs
+                 "consumer_meters", "ami_field",          # Phase 2: the consumer-meter fleet reads households.parquet
+                                                          # (placement) and the fault table (outages); engines read only
+                                                          # what the head-end publishes (schema 2.1)
+                 "lv_overlay")                            # Phase 3: the LV-overlay truth (topology, events, calls)
 
 # Stage 4 run sheet §0: the input directories added for injection 2.  Every
 # Parquet file an engine reads there must carry no label column; the label
@@ -60,6 +71,31 @@ STAGE4_ENGINE_FILES = {
     "results/year_2024_inj2/household_daily.parquet": ("household", "date", "metered_kwh"),
     "results/layer3/ntl_inj2/ideal_meter/household_daily.parquet": ("household", "date", "metered_kwh"),
 }
+
+# Phase 4a: the consumer data the theft engine reads from the Phase 2 head-end path
+# (scripts/build_hes_archive.py).  Only engine columns; the AMI files are timestamps x household ids.
+PHASE4A_INPUT_DIR = "results/layer3_v2/ntl/hes_archive"
+PHASE4A_ENGINE_FILES = {
+    "results/layer3_v2/ntl/hes_archive/household_daily.parquet": ("household", "date", "metered_kwh"),
+}
+
+# Phase 4b blind test: injection 3 (scripts/reinject_theft.py --dataset v2 --tag v2_inj3).  Its label files
+# are in the sealed directory; only the evaluator reads them, and only after the improved method is frozen.
+INJ3_DIR = "results/year_2024_v2_inj3"
+INJ3_SEALED_DIR = "results/year_2024_v2_inj3/sealed"
+INJ3_RECORD = "results/layer3_v2/ntl_inj3/sealed.json"
+INJ3_ENGINE_FILES = {
+    "results/year_2024_v2_inj3/household_daily.parquet": ("household", "date", "metered_kwh"),
+}
+# Phase 4b: injection 3 through the Phase 2 head-end path (scripts/build_hes_archive.py --injection inj3), the
+# blind test's consumer data; engine columns only, as the Phase 4a archive.
+INJ3_ARCHIVE_DIR = "results/layer3_v2/ntl_inj3/hes_archive"
+
+# Phase 4b, owner decision D3 (twin rule): household -> integer source group, construction metadata.  Engines may
+# read it only in SOURCE_GROUPS_READER, which returns a boolean same-source exclusion mask and nothing else.
+SOURCE_GROUPS_FILE = "results/layer3_v2/ntl/source_groups_v2.parquet"
+SOURCE_GROUPS_COLUMNS = ("household", "source_group")
+SOURCE_GROUPS_READER = ("ntl_step.py", "same_source_mask")
 
 # The consumer index the theft engine reads (step A; user decision 27 Oct:
 # consumer-to-DT indexing only, no LV phase)

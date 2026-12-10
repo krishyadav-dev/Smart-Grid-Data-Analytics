@@ -1,0 +1,47 @@
+2026-12-02 15:30:20,883 INFO run_meter_server: Serving 6624 rows, 96 timestamps on 127.0.0.1:50646 at 900.0x
+2026-12-02 15:30:20,964 INFO run_meter_server: Loaded 276 burst(s) at 12 trigger step(s)
+2026-12-02 15:30:23,495 INFO pandapower.plotting.plotly.draw_layers: Failed to import plotly - interactive plotting will not be available
+2026-12-02 15:30:25,491 INFO src.data_source.stage_b: Stage B B1: 14 buses 4.16 -> 11.0 kV; XFM-1 11.0/0.48 kV; shunts rated at 11.0 kV
+2026-12-02 15:30:25,491 INFO src.data_source.stage_b: Stage B B2: line lengths x 6.992
+2026-12-02 15:30:25,492 INFO src.data_source.stage_b: Stage B B3: f_hz 50.0; line X and B x 0.8333
+2026-12-02 15:30:25,502 INFO src.data_source.stage_b: Stage B B4: 66 kV sourcebus (S_sc 2880.7 MVA) -> Sub_XFMR 5000 kVA Dyn vk 8.062 % -> 650; regulator stand-in vk 0.5 %
+2026-12-02 15:30:25,505 INFO src.data_source.stage_b: Stage B B5: laterals three-phase, three-wire (stated deviation); 605 -> Z1 0.6976+j0.4600 ohm/km from its Zs and 603/604 Zm (1 line); 607 keeps Z1 = Z0 = Zii
+2026-12-02 15:30:25,510 INFO src.data_source.stage_b: Stage B B6: 611: 100 kvar three-phase (33.3 per phase); 675 unchanged
+2026-12-02 15:30:33,027 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-02 15:30:33,443 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-02 15:30:33,834 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-02 15:30:34,233 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-02 15:30:34,597 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-02 15:30:34,974 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-02 15:30:35,337 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-02 15:30:35,672 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-02 15:30:35,674 INFO src.data_source.stage_b: Stage B B7: regulator stand-in -> closed switch; Sub_XFMR OLTC controlled (LDC 0.5993+1.4983j ohm); settled at tap +7 (7 moves), V_relay 1.0119 pu
+2026-12-02 15:30:35,904 INFO src.data_source.stage_b: Stage B B8: 13 DTs 11/0.433 kV Dyn11 (IS 1180), S_max 630 kVA: 634: S 494 kVA, 3 x S_phase,max 582 kVA -> 1 x 500 kVA; 645: S 211 kVA, 3 x S_phase,max 211 kVA -> 1 x 250 kVA; 646: S 265 kVA, 3 x S_phase,max 265 kVA -> 1 x 315 kVA; 652: S 154 kVA, 3 x S_phase,max 154 kVA -> 1 x 160 kVA; 671: S 1330 kVA, 3 x S_phase,max 1330 kVA -> 3 x 500 kVA; 675: S 961 kVA, 3 x S_phase,max 1563 kVA -> 3 x 630 kVA; 692: S 227 kVA, 3 x S_phase,max 227 kVA -> 1 x 250 kVA; 611: S 188 kVA, 3 x S_phase,max 188 kVA -> 1 x 200 kVA; 670: S 231 kVA, 3 x S_phase,max 406 kVA -> 1 x 500 kVA
+2026-12-02 15:30:36,210 INFO src.data_source.stage_b: Stage B B9: all loads constant-PQ; OLTC re-settled at tap +8 (1 moves), V_relay 1.0205 pu
+2026-12-02 15:30:36,216 INFO src.data_source.feeder_model: Stage B network built: 28 buses, 11 lines, 3.466 MW total load
+2026-12-02 15:30:40,102 INFO pymodbus.logging: Server listening.
+2026-12-02 15:31:00,112 INFO run_meter_server: starting playback
+2026-12-02 15:32:22,042 INFO src.data_source.meter_server: event 97 written to dt_634_1 (201 samples)
+2026-12-02 15:32:22,044 INFO src.data_source.meter_server: event 97 written to dt_645_1 (201 samples)
+2026-12-02 15:32:22,045 INFO src.data_source.meter_server: event 97 written to dt_646_1 (201 samples)
+2026-12-02 15:32:22,046 INFO src.data_source.meter_server: event 97 written to dt_652_1 (201 samples)
+2026-12-02 15:32:22,047 INFO src.data_source.meter_server: event 97 written to dt_671_1 (201 samples)
+2026-12-02 15:32:22,048 INFO src.data_source.meter_server: event 97 written to dt_671_2 (201 samples)
+2026-12-02 15:32:22,049 INFO src.data_source.meter_server: event 97 written to dt_671_3 (201 samples)
+2026-12-02 15:32:22,050 INFO src.data_source.meter_server: event 97 written to dt_675_1 (201 samples)
+2026-12-02 15:32:22,052 INFO src.data_source.meter_server: event 97 written to dt_675_2 (201 samples)
+2026-12-02 15:32:22,053 INFO src.data_source.meter_server: event 97 written to dt_675_3 (201 samples)
+2026-12-02 15:32:22,054 INFO src.data_source.meter_server: event 97 written to dt_692_1 (201 samples)
+2026-12-02 15:32:22,055 INFO src.data_source.meter_server: event 97 written to dt_611_1 (201 samples)
+2026-12-02 15:32:22,056 INFO src.data_source.meter_server: event 97 written to dt_670_1 (201 samples)
+2026-12-02 15:32:22,058 INFO src.data_source.meter_server: event 97 written to feeder_head_650 (201 samples)
+2026-12-02 15:32:22,059 INFO src.data_source.meter_server: event 97 written to load_634_abc (201 samples)
+2026-12-02 15:32:22,060 INFO src.data_source.meter_server: event 97 written to load_645_b (201 samples)
+2026-12-02 15:32:22,061 INFO src.data_source.meter_server: event 97 written to load_646_b (201 samples)
+2026-12-02 15:32:22,061 INFO src.data_source.meter_server: event 97 written to load_652_a (201 samples)
+2026-12-02 15:32:22,062 INFO src.data_source.meter_server: event 97 written to load_671_abc (201 samples)
+2026-12-02 15:32:22,063 INFO src.data_source.meter_server: event 97 written to load_675_abc (201 samples)
+2026-12-02 15:32:22,064 INFO src.data_source.meter_server: event 97 written to load_692_c (201 samples)
+2026-12-02 15:32:22,065 INFO src.data_source.meter_server: event 97 written to load_611_c (201 samples)
+2026-12-02 15:32:22,066 INFO src.data_source.meter_server: event 97 written to load_670_abc (201 samples)
+2026-12-02 15:32:38,457 INFO run_meter_server: playback finished

@@ -1,0 +1,58 @@
+# Phase 3 LV overlay: topology, event set and sweeps (LV protection and outage mapping ONLY).
+#
+# Design approved at the Phase 3 gate (results/final/phase3_design_gate.md sections 2, 6-10, 13-14; owner decisions
+# 2026-12-01).  Dataset v2's power flow, loads, AMI export, the 200 HV fault events, the relay and every frozen file
+# are untouched: the overlay exists only in the event stream.  Every value is a sweep member or [our choice] unless a
+# source is named.  The nominal member of a sweep is a demonstration setting and carries no claim.
+
+pillars:                       # BSES GN101-03-SP-17-01 Cl. 4, PDF p. 4 (A-1 two sections, link open: Cl. 5.21, PDF p. 5)
+  A-1: {sections: [{incomer_a: 400, outgoing_a: [250, 250, 250]}, {incomer_a: 400, outgoing_a: [250, 250, 250]}]}
+  B-1: {sections: [{incomer_a: 400, outgoing_a: [250, 250, 250, 250]}]}
+  C-1: {sections: [{incomer_a: 250, outgoing_a: [100, 100, 100, 100, 100, 250]}]}
+dt_lv_kv: 0.433                # IS 1180 no-load LV (stage_b.DT_LV_KV)
+mapping_rule: "smallest single pillar type with total incomer rating >= kVA / (sqrt(3) x 0.433 kV); if none, the combination with the smallest total incomer rating (ties: fewer pillars, then fewer circuits) (owner rule; gate report section 2)"
+assignment_rule: "[our choice] each household keeps its dataset-v2 LV phase; per DT and phase, the households are shuffled (stream topology) and dealt to the DT's outgoing circuits in proportion to the circuits' fuse ratings (largest remainder)"
+
+streams:
+  topology: lv_overlay.topology/v2
+  gis: lv_overlay.gis/v2
+  events: lv_overlay.events/v2
+  split: lv_overlay.split/v2
+  link: lv_overlay.link/v2       # consumer pushes (consumer_meters.build_events)
+  dt_link: lv_overlay.dtlink/v2  # DT-meter Last Gasp pushes
+  calls: lv_overlay.calls/v2     # customer-call baseline
+  offline: meters.offline_sweep  # reused: offline_sweep.episode_mask, rates of config/dataset_v2.yaml
+
+events:
+  year: 2024
+  n_lv: 1800                     # LV protection event draws (circuit or busbar) [our choice]
+  n_dt_failure: 100              # given DT failures [our choice]
+  feeder: "the 200 cleared HV faults of results/faults_2024_v2/fault_events.parquet; outage starts at fault_time + t_clear_s; halves as config/fault_split.yaml"
+  overlap_offset_max_s: 120.0    # a partner outage starts 0-120 s after its parent [our choice]
+  split: "by event, 50/50, stratified by event class x DT of the nominal location (stream split); feeder events keep config/fault_split.yaml"
+
+sweeps:                          # one-at-a-time around the nominal member
+  p_busbar: {grid: [0.05, 0.1, 0.2], nominal: 0.1, anchor: "none [our choice]"}
+  fault_mix:                     # shares of (line-neutral, line-line, three-phase); no LV fault statistics in docs/References
+    grid: [[0.7, 0.2, 0.1], [0.333333, 0.333333, 0.333334], [1.0, 0.0, 0.0], [0.5, 0.5, 0.0]]
+    nominal: [0.7, 0.2, 0.1]
+    anchor: "none [our choice]"
+  p_no_operation: {grid: [0.0, 0.05, 0.1, 0.2], nominal: 0.05, anchor: "NPAG 9.20.2, PDF p. 157: low-level earth faults may not blow a fuse (no rate given)"}
+  p_upstream:                    # incomer operates instead of the outgoing link (unequal ratings)
+    grid: [0.0, 0.05, 0.1, 0.25, 0.5]
+    nominal: {"100/250": {v230: 0.0, v400: 0.0}, "250/400": {v230: 0.0, v400: 0.1}}
+    anchor: "nominal 0 where selectivity is proven by I2t (gate addendum section 13: Siemens 3NA, manual 2012 pp. 59, 61; curves India catalogue pp. 9-10); 0.1 [our choice] where not proven (250/400 at 400 V)"
+  p_upstream_equal: {grid: [0.25, 0.5, 0.75], nominal: 0.5, anchor: "C-1 250/250: equal ratings, not selective; 0.5 [our choice]: nothing favours either link"}
+  p_partial: {grid: [0.0, 0.5, 1.0], nominal: 0.0, anchor: "owner decision 2026-12-01 item 5: one fewer link operates in a line-line or three-phase fault (links in series)"}
+  p_overlap: {grid: [0.0, 0.05, 0.1, 0.25], nominal: 0.0, anchor: "none [our choice]"}
+  gis_error: {grid: [0.0, 0.02, 0.05, 0.1, 0.2], nominal: 0.05, anchor: "none [our choice]; a misplaced meter goes to a wrong circuit of the same DT"}
+  dt_last_gasp_loss: {grid: [0.0, 0.1, 0.5, 1.0], nominal: 0.0, anchor: "none; DT-meter Last Gasp is mandatory (IS 16444 (Part 2):2017 Cl. 10.2, PDF p. 9)"}
+  offline: {grid: ["real", 0.007, 0.02, 0.05], nominal: "real", anchor: "real = the V-b masks of dataset v2 (the AMI export's nulls); rates: config/dataset_v2.yaml offline_sweep"}
+  # meter and link sweeps reuse config/ami_events.yaml: power_fail_detection_s, link.delay_s, link.loss_prob, link.attempts
+  restoration: "outage_duration_s nominal of config/ami_events.yaml (1800 s), capped per class at DERC 2017 Sch. I item 14(a) (PDF p. 112): 6 h (<= 100 consumers), 4 h (> 100), 6 h (DT replacement); not swept (location does not use restoration)"
+
+calls:                           # customer-call baseline [our choice; no source]
+  p_call: {grid: [0.01, 0.05, 0.1, 0.2], nominal: 0.05}
+  mean_delay_s: {grid: [300.0, 900.0, 1800.0, 3600.0], nominal: 900.0}
+  window_s: {grid: [0.0, 600.0, 1800.0], nominal: 600.0}
+  anchor: "time counts from the first call: DERC 2017 Sch. I item 14(a), PDF p. 112 ('from the time 1st consumer has made the complaint')"

@@ -1,0 +1,155 @@
+label: 'Stage 5.2 (dataset v2, commit E2): the Stage 4 engine and protocol on the
+  v2 theft draw; v1 files untouched'
+tuned_on:
+  data: dataset v2 (results/year_2024_v2), January-June 2024 only
+  inner_split: 'initial training January-April, validation May-June; update variant:
+    B1 at the start of June with May''s benign-classified days'
+  svm_params: "341 households in whole source groups (run sheet \xA79), rng 20261027;\
+    \ mean per-household day-level ROC AUC, May-June days vs synthetic attacked versions\
+    \ (fold's attacks)"
+  threshold: 'household-level F1 on May-June; positives: thieves of the fold''s training
+    attacks active on >= 1 May-June day; negatives: honest households; ties: lowest
+    q'
+samples_per_day: 96
+resolution_choice_b9b:
+  rule: average over the six leave-one-attack-out folds of each fold's best mean AUC
+    (static objective); 96 only if higher, ties keep 24
+  average_over_folds:
+    24: 0.8443114835603746
+    96: 0.8545820920710341
+variants:
+  primary: update
+  ablation: static
+folds:
+  static:
+    h1:
+      C: 1.0
+      gamma: 0.125
+      mean_auc: 0.8418859755694134
+      q: 0.9152542372881356
+      q_gated: 0.9152542372881356
+    h2:
+      C: 16.0
+      gamma: 0.125
+      mean_auc: 0.8565545829917831
+      q: 0.8688524590163934
+      q_gated: 0.8688524590163934
+    h3:
+      C: 16.0
+      gamma: 0.125
+      mean_auc: 0.8507259043762969
+      q: 0.9038461538461539
+      q_gated: 0.9038461538461539
+    h4:
+      C: 16.0
+      gamma: 0.125
+      mean_auc: 0.8320819694741317
+      q: 0.9180327868852459
+      q_gated: 0.9180327868852459
+    h5:
+      C: 0.25
+      gamma: 0.001953125
+      mean_auc: 0.8751235331524119
+      q: 0.6065573770491803
+      q_gated: 0.6065573770491803
+    h6:
+      C: 16.0
+      gamma: 0.00048828125
+      mean_auc: 0.8711205868621669
+      q: 0.6557377049180327
+      q_gated: 0.5932203389830508
+    circular:
+      C: 4.0
+      gamma: 0.125
+      mean_auc: 0.8458044823579468
+      q: 0.9180327868852459
+      q_gated: 0.9180327868852459
+  update:
+    h1:
+      C: 4.0
+      gamma: 0.125
+      mean_auc: 0.8246909399759355
+      q: 0.9180327868852459
+      q_gated: 0.9180327868852459
+    h2:
+      C: 16.0
+      gamma: 0.03125
+      mean_auc: 0.8556709138230535
+      q: 0.559322033898305
+      q_gated: 0.559322033898305
+    h3:
+      C: 64.0
+      gamma: 0.125
+      mean_auc: 0.8342238044213561
+      q: 0.9016393442622951
+      q_gated: 0.9180327868852459
+    h4:
+      C: 16.0
+      gamma: 0.125
+      mean_auc: 0.8178408895335905
+      q: 0.9038461538461539
+      q_gated: 0.9016393442622951
+    h5:
+      C: 256.0
+      gamma: 0.0001220703125
+      mean_auc: 0.878784418791271
+      q: 0.4918032786885246
+      q_gated: 0.3898305084745763
+    h6:
+      C: 16.0
+      gamma: 0.00048828125
+      mean_auc: 0.8582109968143338
+      q: 0.639344262295082
+      q_gated: 0.639344262295082
+    circular:
+      C: 256.0
+      gamma: 0.0001220703125
+      mean_auc: 0.8329764716673536
+      q: 0.5409836065573771
+      q_gated: 0.5409836065573771
+b1_rule: 'update: at the start of each scored month M, the online days of M - 1 the
+  current model classified benign join the benign set; their attack patterns (fold''s
+  training attacks, child stream 20 + month of rng 20261027) join the attack set;
+  scaling, k-means rule and SVC (frozen C, gamma) refitted [our choice: Jokar step
+  4 without its DT condition]'
+day_score: SVC decision_function (ovr), malicious class column
+household_score: share of online scored days flagged (predicted class = malicious)
+flag_rule: household flagged if score >= q
+kmeans:
+  k_range:
+  - 2
+  - 3
+  - 4
+  rule: 'argmax mean silhouette; ties: smaller k'
+  min_cluster_share: 0.05
+  random_state: 20261027
+min_train_days: 30
+seed: 20261027
+grid:
+  C:
+  - 0.015625
+  - 0.0625
+  - 0.25
+  - 1.0
+  - 4.0
+  - 16.0
+  - 64.0
+  - 256.0
+  - 1024.0
+  - 4096.0
+  gamma:
+  - 7.62939453125e-06
+  - 3.0517578125e-05
+  - 0.0001220703125
+  - 0.00048828125
+  - 0.001953125
+  - 0.0078125
+  - 0.03125
+  - 0.125
+  - 0.5
+  - 2.0
+  - 8.0
+  rule: B9a; edge picks reported, not extended
+gate: transformer gate = engine NTL^_B (lambda_assumed = 0, A3 offline estimate) >
+  0; gated uses q_gated
+primary: ungated (q) unless the gate is open on 95 % of DT-days or fewer

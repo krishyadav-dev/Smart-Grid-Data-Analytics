@@ -20,6 +20,13 @@ PowerShell::
     python scripts/run_layer3_fault.py docs
     python scripts/run_layer3_fault.py tune
     python scripts/run_layer3_fault.py test
+
+``--dataset v2`` (Stage 5.1, before the subcommand): the same code and split on dataset v2.
+Inputs ``results/faults_2024_v2/event_records.npz``, ``results/year_2024_v2/``, the P2
+scenarios regenerated on v2 (``results/layer3_v2/unbalance_scenarios/``); labels
+``results/faults_2024_v2/fault_events.parquet``; frozen parameters
+``config/layer3_params_v2.yaml`` (commit D1; v1's ``config/layer3_params.yaml`` untouched);
+outputs ``results/layer3_v2/fault/``.
 """
 
 from __future__ import annotations
@@ -49,6 +56,33 @@ RECORDS = ROOT / "results" / "faults_2024" / "event_records.npz"
 P2_DIR = ROOT / "results" / "unbalance_scenarios"
 PARAMS = ROOT / "config" / "layer3_params.yaml"
 TEST_MARKER = OUT / "test_half_opened.json"
+YEAR_DIR = ROOT / "results" / "year_2024"
+LABELS = ROOT / "results" / "faults_2024" / "fault_events.parquet"
+DATASET = "v1"
+
+
+def set_dataset(ds: str) -> None:
+    """Point every path at dataset ``ds`` (v1 defaults above; v2 for Stage 5.1)."""
+    global OUT, BATCH, RECORDS, P2_DIR, PARAMS, TEST_MARKER, YEAR_DIR, LABELS, DATASET
+    if ds not in ("v1", "v2"):
+        raise ValueError(ds)
+    DATASET = ds
+    if ds == "v2":
+        OUT = ROOT / "results" / "layer3_v2" / "fault"
+        RECORDS = ROOT / "results" / "faults_2024_v2" / "event_records.npz"
+        P2_DIR = ROOT / "results" / "layer3_v2" / "unbalance_scenarios"
+        PARAMS = ROOT / "config" / "layer3_params_v2.yaml"
+        YEAR_DIR = ROOT / "results" / "year_2024_v2"
+        LABELS = ROOT / "results" / "faults_2024_v2" / "fault_events.parquet"
+    else:
+        OUT = ROOT / "results" / "layer3" / "fault"
+        RECORDS = ROOT / "results" / "faults_2024" / "event_records.npz"
+        P2_DIR = ROOT / "results" / "unbalance_scenarios"
+        PARAMS = ROOT / "config" / "layer3_params.yaml"
+        YEAR_DIR = ROOT / "results" / "year_2024"
+        LABELS = ROOT / "results" / "faults_2024" / "fault_events.parquet"
+    BATCH = OUT / "batch"
+    TEST_MARKER = OUT / "test_half_opened.json"
 
 
 def _json(o):
@@ -90,7 +124,7 @@ def cmd_docs(args) -> int:
     if not args.bursts_only:
         t1 = time.perf_counter()
         ids = [m.load_id for m in phys]
-        frame = pd.read_parquet(ROOT / "results" / "year_2024" / "meter_frame_metered.parquet",
+        frame = pd.read_parquet(YEAR_DIR / "meter_frame_metered.parquet",
                                 filters=[("load_id", "in", ids)])
         rows = []
         run_stream(frame, None, phys, run_name="layer3-batch-year", on_telemetry=lambda d: rows.append(flatten_doc(d)))
@@ -122,7 +156,7 @@ def cmd_tune(args) -> int:
         print("the test half has been opened: re-tuning is not allowed", file=sys.stderr)
         return 1
     split = V.load_split()
-    labels = V.load_labels()
+    labels = V.load_labels(LABELS)
     docs = V.select_docs(V.read_docs(BATCH / "bursts.jsonl.gz"), split["faults_tune"] + split["quiet_tune"])
     t0 = time.perf_counter()
     res = V.tune(docs, labels, split)
@@ -138,8 +172,9 @@ def cmd_tune(args) -> int:
         "tuned_on": {"faults": "faults_tune (100 events) of config/fault_split.yaml",
                      "quiet": "quiet_tune (100 events) of config/fault_split.yaml",
                      "documents": res["tuning_docs"],
-                     "source": "results/layer3/fault/batch/bursts.jsonl.gz (validated burst documents, "
-                               "Layer 1/2 code paths without the broker)"},
+                     "dataset": DATASET,
+                     "source": f"{(BATCH / 'bursts.jsonl.gz').relative_to(ROOT).as_posix()} (validated burst "
+                               "documents, Layer 1/2 code paths without the broker)"},
         "order": ["rho_star", "coincidence_samples", "balance_tol", "delta_pp"],
         "grids": {"rho_star": "1.05 to 3.00, step 0.05", "coincidence_samples": "1 to 10 samples (10 ms)",
                   "balance_tol": "0.05 to 0.50, step 0.05", "delta_pp": "0.25 to 3.00 percentage points, step 0.25"},
@@ -166,11 +201,17 @@ def cmd_tune(args) -> int:
                                          if c["window_samples"] == fz["coincidence_samples"]),
                     "tol_plateau": res["tol_plateau"], "delta_plateau": res["delta_plateau"],
                     "strict_onset_faults_split_tuning": res["strict_onset_faults_split_tuning"]},
-        "curves": "results/layer3/fault/tuning.json",
+        "curves": (OUT / "tuning.json").relative_to(ROOT).as_posix(),
     }
-    header = ("# Layer 3 fault engine: frozen parameters (run sheet Step D).  Tuned once on the\n"
-              "# tuning half only; written before any test-half run and committed (commit D).\n"
-              "# Never re-tuned after the test half is opened.\n")
+    if DATASET == "v2":
+        header = ("# Layer 3 fault engine on dataset v2: frozen parameters (Stage 5.1, commit D1).  Same code,\n"
+                  "# split, grids, objectives and tie-breaks as Stage 1 (config/layer3_params.yaml, v1,\n"
+                  "# untouched); re-tuned once on the tuning half of the v2 bursts only, written before\n"
+                  "# any test-half run.  Never re-tuned after the test half is opened.\n")
+    else:
+        header = ("# Layer 3 fault engine: frozen parameters (run sheet Step D).  Tuned once on the\n"
+                  "# tuning half only; written before any test-half run and committed (commit D).\n"
+                  "# Never re-tuned after the test half is opened.\n")
     PARAMS.write_text(header + yaml.safe_dump(doc, sort_keys=False, width=100), encoding="utf-8")
     print(json.dumps({k: v for k, v in res.items() if k.endswith("curve") is False}, indent=2, default=_json))
     return 0
@@ -178,6 +219,7 @@ def cmd_tune(args) -> int:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--dataset", choices=["v1", "v2"], default="v1")
     sub = ap.add_subparsers(dest="cmd", required=True)
     d = sub.add_parser("docs")
     d.add_argument("--bursts-only", action="store_true")
@@ -186,6 +228,7 @@ def main(argv=None) -> int:
     t.add_argument("--dry-run-tuning-half", action="store_true",
                    help="same code on the tuning half (no marker, no git check); for checking the runner")
     args = ap.parse_args(argv)
+    set_dataset(args.dataset)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     for name in ("src.data_source", "pandapower", "sg"):
         logging.getLogger(name).setLevel(logging.WARNING)
@@ -221,7 +264,7 @@ def cmd_test(args) -> int:
     except subprocess.CalledProcessError:
         dirty = True
     if dirty:
-        print("config/layer3_params.yaml is not committed unchanged: commit D first", file=sys.stderr)
+        print(f"{rel} is not committed unchanged: commit D first", file=sys.stderr)
         return 1
     commit_d = _git("log", "-1", "--format=%H", "--", rel)
     write_json(TEST_MARKER, {"opened_utc": pd.Timestamp.now(tz="UTC").isoformat(), "params_commit": commit_d,
@@ -233,8 +276,8 @@ def _evaluate_half(args, f_key: str, q_key: str, out_path: Path, commit_d) -> in
     from src.analytics import evaluate as V
     from src.analytics import fault_engine as E
     t0 = time.perf_counter()
-    params, relay = E.load_params(), E.load_relay()
-    split, labels = V.load_split(), V.load_labels()
+    params, relay = E.load_params(PARAMS), E.load_relay()
+    split, labels = V.load_split(), V.load_labels(LABELS)
     ft, qt = split[f_key], split[q_key]
     docs = V.select_docs(V.read_docs(BATCH / "bursts.jsonl.gz"), ft + qt)
     events, an = E.run_batch(docs, params, relay)
@@ -254,7 +297,7 @@ def _evaluate_half(args, f_key: str, q_key: str, out_path: Path, commit_d) -> in
     steps = stream.t_sim.nunique()
     hours = steps * 0.25
     head_id = next(m for m in stream.meter_id.unique() if m == "m10")
-    truth = V.head_weekly_truth()
+    truth = V.head_weekly_truth(YEAR_DIR)
     hw = weekly[weekly.meter_id == head_id].merge(truth, on="week", how="outer", suffixes=("_engine", "_truth"))
     # P2 scenarios ---------------------------------------------------------------
     p2 = {}
@@ -273,6 +316,7 @@ def _evaluate_half(args, f_key: str, q_key: str, out_path: Path, commit_d) -> in
     gaps_ms = lw.win_start_ms.to_numpy()[1:] - lw.win_end_ms.to_numpy()[:-1]
     per_strict = ev_strict[ev_strict.matched.isin(set(ft))].matched.value_counts()
     summary = {
+        "dataset": DATASET, "params_file": PARAMS.relative_to(ROOT).as_posix(),
         "params": params.__dict__, "params_commit": commit_d, "relay": relay.__dict__,
         "half": {"faults": f_key, "quiet": q_key, "n_faults": len(ft), "n_quiet_windows": len(qt),
                  "documents": len(docs)},

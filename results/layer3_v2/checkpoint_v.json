@@ -1,0 +1,750 @@
+{
+  "created": "2026-11-20 13:29",
+  "bands_file": "results/layer3_v2/validation_bands.json (commit A)",
+  "simulated_side": "honest households (not thieves), true load (x f if calibrated), all 366 days; median (V2 mean) within source, then over sources",
+  "honest_households": 5327,
+  "households": 5824,
+  "V": {
+    "V1": {
+      "simulated": 0.4895,
+      "stat": "median",
+      "sources": 56,
+      "households": 5327,
+      "emarc_statistic": 0.512,
+      "band": [
+        0.4852,
+        0.5371
+      ],
+      "pass_rule": true,
+      "passed": true,
+      "inside_band": true
+    },
+    "V2": {
+      "simulated": 0.0264,
+      "stat": "mean",
+      "sources": 56,
+      "households": 5327,
+      "emarc_statistic": 0.0276,
+      "band": [
+        0.0131,
+        0.0452
+      ],
+      "pass_rule": true,
+      "passed": true,
+      "inside_band": true
+    },
+    "V3": {
+      "simulated": 0.6326,
+      "stat": "median",
+      "sources": 56,
+      "households": 5327,
+      "emarc_statistic": 0.8053,
+      "band": [
+        0.7698,
+        0.8466
+      ],
+      "pass_rule": true,
+      "passed": false,
+      "inside_band": false
+    },
+    "V4": {
+      "simulated": 1.0266,
+      "stat": "median",
+      "sources": 56,
+      "households": 5327,
+      "emarc_statistic": 1.0191,
+      "band": [
+        1.0081,
+        1.038
+      ],
+      "pass_rule": true,
+      "passed": true,
+      "inside_band": true
+    },
+    "V5": {
+      "simulated": 0.1481,
+      "stat": "median",
+      "sources": 56,
+      "households": 5327,
+      "emarc_statistic": 0.154,
+      "band": [
+        0.098,
+        0.2133
+      ],
+      "pass_rule": true,
+      "passed": true,
+      "inside_band": true,
+      "edge_days_excluded_per_household": 60
+    },
+    "V5_raw_r": {
+      "simulated": 0.4634,
+      "stat": "median",
+      "sources": 56,
+      "households": 5327,
+      "emarc_statistic": 0.4695,
+      "band": [
+        0.3688,
+        0.6069
+      ],
+      "pass_rule": false,
+      "passed": null,
+      "inside_band": true
+    },
+    "V5_null_year_swap_emarc": {
+      "emarc_statistic": 0.0244,
+      "band": [
+        0.0059,
+        0.0502
+      ],
+      "pass_rule": false
+    }
+  },
+  "V6": {
+    "rule": "v1 shape_validation (normalised feeder load-duration curve vs SLDC 2024-25, pp. 79-81), unchanged",
+    "calibration_enabled": true,
+    "partly_calibrated": "yes: seasonal calibration from Delhi FY 2023-24 monthly energy (SLDC Section 8)",
+    "max_abs_diff_pct_time": 28.058306010928952,
+    "mean_abs_diff_pct_time": 11.871657808718217,
+    "feeder_min_over_peak": 0.1468934372225814,
+    "sldc_min_over_peak": 0.16751386321626618,
+    "pct_time_above": [
+      {
+        "level_over_peak": 0.9935,
+        "sldc_pct": 0.0,
+        "feeder_pct": 0.0
+      },
+      {
+        "level_over_peak": 0.9242,
+        "sldc_pct": 0.2,
+        "feeder_pct": 0.03
+      },
+      {
+        "level_over_peak": 0.8549,
+        "sldc_pct": 1.78,
+        "feeder_pct": 0.3
+      },
+      {
+        "level_over_peak": 0.7856,
+        "sldc_pct": 5.06,
+        "feeder_pct": 1.16
+      },
+      {
+        "level_over_peak": 0.7163,
+        "sldc_pct": 11.26,
+        "feeder_pct": 3.21
+      },
+      {
+        "level_over_peak": 0.647,
+        "sldc_pct": 20.94,
+        "feeder_pct": 7.89
+      },
+      {
+        "level_over_peak": 0.5776,
+        "sldc_pct": 32.4,
+        "feeder_pct": 14.43
+      },
+      {
+        "level_over_peak": 0.5083,
+        "sldc_pct": 45.84,
+        "feeder_pct": 22.17
+      },
+      {
+        "level_over_peak": 0.439,
+        "sldc_pct": 61.7,
+        "feeder_pct": 34.3
+      },
+      {
+        "level_over_peak": 0.3697,
+        "sldc_pct": 80.82,
+        "feeder_pct": 54.32
+      },
+      {
+        "level_over_peak": 0.3004,
+        "sldc_pct": 88.88,
+        "feeder_pct": 73.92
+      },
+      {
+        "level_over_peak": 0.2311,
+        "sldc_pct": 94.86,
+        "feeder_pct": 88.73
+      },
+      {
+        "level_over_peak": 0.1617,
+        "sldc_pct": 100.0,
+        "feeder_pct": 99.77
+      }
+    ],
+    "v1_for_reference": {
+      "max_abs_diff_pct_time": 11.30027777777778,
+      "mean_abs_diff_pct_time": 3.3515094692716523,
+      "feeder_min_over_peak": 0.28228716206424
+    },
+    "pass_rule": "mean absolute difference in % time above each level (v1 shape_validation computation unchanged) no larger than v1's recorded value (results/year_2024/acceptance.json)",
+    "threshold_v1_mean_abs_diff_pct_time": 3.3515094692716523,
+    "passed": false,
+    "reported_without_pass_rule": [
+      "max_abs_diff_pct_time",
+      "feeder_min_over_peak (SLDC 0.168)",
+      "monthly peak time (item iii)"
+    ]
+  },
+  "monthly_peak_time_vs_sldc_p67": {
+    "no_pass_rule": true,
+    "label": "Delhi system-level reference, not residential",
+    "months": [
+      {
+        "month": 4,
+        "feeder_peak_time": "23:15",
+        "feeder_peak_date": "2024-04-18",
+        "sldc_peak_time": "15:20"
+      },
+      {
+        "month": 5,
+        "feeder_peak_time": "00:00",
+        "feeder_peak_date": "2024-05-31",
+        "sldc_peak_time": "15:36"
+      },
+      {
+        "month": 6,
+        "feeder_peak_time": "23:15",
+        "feeder_peak_date": "2024-06-18",
+        "sldc_peak_time": "15:05"
+      },
+      {
+        "month": 7,
+        "feeder_peak_time": "08:30",
+        "feeder_peak_date": "2024-07-30",
+        "sldc_peak_time": "15:17"
+      },
+      {
+        "month": 8,
+        "feeder_peak_time": "07:45",
+        "feeder_peak_date": "2024-08-23",
+        "sldc_peak_time": "15:22"
+      },
+      {
+        "month": 9,
+        "feeder_peak_time": "07:45",
+        "feeder_peak_date": "2024-09-05",
+        "sldc_peak_time": "15:22"
+      },
+      {
+        "month": 10,
+        "feeder_peak_time": "06:45",
+        "feeder_peak_date": "2024-10-01",
+        "sldc_peak_time": "15:30"
+      },
+      {
+        "month": 11,
+        "feeder_peak_time": "06:45",
+        "feeder_peak_date": "2024-11-01",
+        "sldc_peak_time": "18:03"
+      },
+      {
+        "month": 12,
+        "feeder_peak_time": "08:45",
+        "feeder_peak_date": "2024-12-23",
+        "sldc_peak_time": "10:50"
+      },
+      {
+        "month": 1,
+        "feeder_peak_time": "09:00",
+        "feeder_peak_date": "2024-01-18",
+        "sldc_peak_time": "11:44"
+      },
+      {
+        "month": 2,
+        "feeder_peak_time": "08:45",
+        "feeder_peak_date": "2024-02-03",
+        "sldc_peak_time": "10:00"
+      },
+      {
+        "month": 3,
+        "feeder_peak_time": "07:45",
+        "feeder_peak_date": "2024-03-06",
+        "sldc_peak_time": "19:05"
+      }
+    ],
+    "v1_feeder": [
+      "20:30",
+      "21:45",
+      "20:45",
+      "21:00",
+      "21:00",
+      "20:45",
+      "20:15",
+      "20:00",
+      "19:30",
+      "20:00",
+      "20:00",
+      "20:00"
+    ]
+  },
+  "dt_peak_loading_vs_v1": [
+    {
+      "dt": "dt_634_1",
+      "bus": "634",
+      "flagged_bus": false,
+      "v2_max_a_pu": 1.081,
+      "v2_max_b_pu": 0.933,
+      "v2_max_c_pu": 0.919,
+      "v1_max_a_pu": 1.247,
+      "v1_max_b_pu": 0.915,
+      "v1_max_c_pu": 0.89,
+      "v2_hours_over_1pu_a": 1.0,
+      "v2_hours_over_1pu_b": 0.0,
+      "v2_hours_over_1pu_c": 0.0,
+      "v1_hours_over_1pu_a": 139.75,
+      "v1_hours_over_1pu_b": 0.0,
+      "v1_hours_over_1pu_c": 0.0
+    },
+    {
+      "dt": "dt_645_1",
+      "bus": "645",
+      "flagged_bus": true,
+      "v2_max_a_pu": 0.923,
+      "v2_max_b_pu": 0.778,
+      "v2_max_c_pu": 0.922,
+      "v1_max_a_pu": 1.11,
+      "v1_max_b_pu": 0.897,
+      "v1_max_c_pu": 0.943,
+      "v2_hours_over_1pu_a": 0.0,
+      "v2_hours_over_1pu_b": 0.0,
+      "v2_hours_over_1pu_c": 0.0,
+      "v1_hours_over_1pu_a": 5.25,
+      "v1_hours_over_1pu_b": 0.0,
+      "v1_hours_over_1pu_c": 0.0
+    },
+    {
+      "dt": "dt_646_1",
+      "bus": "646",
+      "flagged_bus": false,
+      "v2_max_a_pu": 0.85,
+      "v2_max_b_pu": 0.823,
+      "v2_max_c_pu": 0.787,
+      "v1_max_a_pu": 0.802,
+      "v1_max_b_pu": 0.845,
+      "v1_max_c_pu": 1.044,
+      "v2_hours_over_1pu_a": 0.0,
+      "v2_hours_over_1pu_b": 0.0,
+      "v2_hours_over_1pu_c": 0.0,
+      "v1_hours_over_1pu_a": 0.0,
+      "v1_hours_over_1pu_b": 0.0,
+      "v1_hours_over_1pu_c": 2.75
+    },
+    {
+      "dt": "dt_652_1",
+      "bus": "652",
+      "flagged_bus": true,
+      "v2_max_a_pu": 0.997,
+      "v2_max_b_pu": 0.951,
+      "v2_max_c_pu": 0.924,
+      "v1_max_a_pu": 1.327,
+      "v1_max_b_pu": 1.099,
+      "v1_max_c_pu": 1.072,
+      "v2_hours_over_1pu_a": 0.0,
+      "v2_hours_over_1pu_b": 0.0,
+      "v2_hours_over_1pu_c": 0.0,
+      "v1_hours_over_1pu_a": 78.25,
+      "v1_hours_over_1pu_b": 13.5,
+      "v1_hours_over_1pu_c": 1.75
+    },
+    {
+      "dt": "dt_671_1",
+      "bus": "671",
+      "flagged_bus": false,
+      "v2_max_a_pu": 0.855,
+      "v2_max_b_pu": 0.898,
+      "v2_max_c_pu": 0.899,
+      "v1_max_a_pu": 0.965,
+      "v1_max_b_pu": 1.017,
+      "v1_max_c_pu": 1.003,
+      "v2_hours_over_1pu_a": 0.0,
+      "v2_hours_over_1pu_b": 0.0,
+      "v2_hours_over_1pu_c": 0.0,
+      "v1_hours_over_1pu_a": 0.0,
+      "v1_hours_over_1pu_b": 1.0,
+      "v1_hours_over_1pu_c": 0.25
+    },
+    {
+      "dt": "dt_671_2",
+      "bus": "671",
+      "flagged_bus": false,
+      "v2_max_a_pu": 0.845,
+      "v2_max_b_pu": 0.935,
+      "v2_max_c_pu": 0.89,
+      "v1_max_a_pu": 0.89,
+      "v1_max_b_pu": 0.88,
+      "v1_max_c_pu": 0.938,
+      "v2_hours_over_1pu_a": 0.0,
+      "v2_hours_over_1pu_b": 0.0,
+      "v2_hours_over_1pu_c": 0.0,
+      "v1_hours_over_1pu_a": 0.0,
+      "v1_hours_over_1pu_b": 0.0,
+      "v1_hours_over_1pu_c": 0.0
+    },
+    {
+      "dt": "dt_671_3",
+      "bus": "671",
+      "flagged_bus": false,
+      "v2_max_a_pu": 0.941,
+      "v2_max_b_pu": 0.832,
+      "v2_max_c_pu": 0.932,
+      "v1_max_a_pu": 1.037,
+      "v1_max_b_pu": 0.939,
+      "v1_max_c_pu": 0.941,
+      "v2_hours_over_1pu_a": 0.0,
+      "v2_hours_over_1pu_b": 0.0,
+      "v2_hours_over_1pu_c": 0.0,
+      "v1_hours_over_1pu_a": 3.5,
+      "v1_hours_over_1pu_b": 0.0,
+      "v1_hours_over_1pu_c": 0.0
+    },
+    {
+      "dt": "dt_675_1",
+      "bus": "675",
+      "flagged_bus": false,
+      "v2_max_a_pu": 0.731,
+      "v2_max_b_pu": 0.191,
+      "v2_max_c_pu": 0.628,
+      "v1_max_a_pu": 0.877,
+      "v1_max_b_pu": 0.14,
+      "v1_max_c_pu": 0.603,
+      "v2_hours_over_1pu_a": 0.0,
+      "v2_hours_over_1pu_b": 0.0,
+      "v2_hours_over_1pu_c": 0.0,
+      "v1_hours_over_1pu_a": 0.0,
+      "v1_hours_over_1pu_b": 0.0,
+      "v1_hours_over_1pu_c": 0.0
+    },
+    {
+      "dt": "dt_675_2",
+      "bus": "675",
+      "flagged_bus": false,
+      "v2_max_a_pu": 0.744,
+      "v2_max_b_pu": 0.207,
+      "v2_max_c_pu": 0.58,
+      "v1_max_a_pu": 0.918,
+      "v1_max_b_pu": 0.142,
+      "v1_max_c_pu": 0.634,
+      "v2_hours_over_1pu_a": 0.0,
+      "v2_hours_over_1pu_b": 0.0,
+      "v2_hours_over_1pu_c": 0.0,
+      "v1_hours_over_1pu_a": 0.0,
+      "v1_hours_over_1pu_b": 0.0,
+      "v1_hours_over_1pu_c": 0.0
+    },
+    {
+      "dt": "dt_675_3",
+      "bus": "675",
+      "flagged_bus": false,
+      "v2_max_a_pu": 0.811,
+      "v2_max_b_pu": 0.225,
+      "v2_max_c_pu": 0.632,
+      "v1_max_a_pu": 0.884,
+      "v1_max_b_pu": 0.148,
+      "v1_max_c_pu": 0.72,
+      "v2_hours_over_1pu_a": 0.0,
+      "v2_hours_over_1pu_b": 0.0,
+      "v2_hours_over_1pu_c": 0.0,
+      "v1_hours_over_1pu_a": 0.0,
+      "v1_hours_over_1pu_b": 0.0,
+      "v1_hours_over_1pu_c": 0.0
+    },
+    {
+      "dt": "dt_692_1",
+      "bus": "692",
+      "flagged_bus": false,
+      "v2_max_a_pu": 0.959,
+      "v2_max_b_pu": 0.742,
+      "v2_max_c_pu": 1.005,
+      "v1_max_a_pu": 1.003,
+      "v1_max_b_pu": 0.994,
+      "v1_max_c_pu": 1.141,
+      "v2_hours_over_1pu_a": 0.0,
+      "v2_hours_over_1pu_b": 0.0,
+      "v2_hours_over_1pu_c": 0.25,
+      "v1_hours_over_1pu_a": 0.25,
+      "v1_hours_over_1pu_b": 0.0,
+      "v1_hours_over_1pu_c": 1.75
+    },
+    {
+      "dt": "dt_611_1",
+      "bus": "611",
+      "flagged_bus": true,
+      "v2_max_a_pu": 1.054,
+      "v2_max_b_pu": 0.836,
+      "v2_max_c_pu": 1.078,
+      "v1_max_a_pu": 1.085,
+      "v1_max_b_pu": 1.008,
+      "v1_max_c_pu": 1.066,
+      "v2_hours_over_1pu_a": 0.75,
+      "v2_hours_over_1pu_b": 0.0,
+      "v2_hours_over_1pu_c": 0.75,
+      "v1_hours_over_1pu_a": 21.75,
+      "v1_hours_over_1pu_b": 0.5,
+      "v1_hours_over_1pu_c": 0.75
+    },
+    {
+      "dt": "dt_670_1",
+      "bus": "670",
+      "flagged_bus": false,
+      "v2_max_a_pu": 0.165,
+      "v2_max_b_pu": 0.46,
+      "v2_max_c_pu": 0.781,
+      "v1_max_a_pu": 0.112,
+      "v1_max_b_pu": 0.552,
+      "v1_max_c_pu": 0.94,
+      "v2_hours_over_1pu_a": 0.0,
+      "v2_hours_over_1pu_b": 0.0,
+      "v2_hours_over_1pu_c": 0.0,
+      "v1_hours_over_1pu_a": 0.0,
+      "v1_hours_over_1pu_b": 0.0,
+      "v1_hours_over_1pu_c": 0.0
+    }
+  ],
+  "flagged_buses": [
+    "652",
+    "611",
+    "645"
+  ],
+  "twins": {
+    "share_household_days_with_twin_feeder": 0.9996,
+    "share_household_days_with_twin_same_dt": 0.6187,
+    "share_nonzero_household_days_with_twin_same_dt": 0.6083,
+    "largest_group_feeder_nonzero": 78,
+    "largest_group_same_dt_nonzero": 16,
+    "largest_group_per_dt": {
+      "dt_611_1": 20,
+      "dt_634_1": 55,
+      "dt_645_1": 30,
+      "dt_646_1": 31,
+      "dt_652_1": 18,
+      "dt_670_1": 20,
+      "dt_671_1": 55,
+      "dt_671_2": 40,
+      "dt_671_3": 52,
+      "dt_675_1": 38,
+      "dt_675_2": 30,
+      "dt_675_3": 32,
+      "dt_692_1": 20
+    }
+  },
+  "lockstep": {
+    "pair_runs": 12995736,
+    "run_length_median": 1,
+    "run_length_p90": 2,
+    "run_length_max": 27,
+    "pair_runs_ge_7": 29854,
+    "share_household_days_in_runs_ge_7": 0.045423497267759565,
+    "twin_pair_days": 18073712
+  },
+  "continuation_share": 0.1997,
+  "continuation_share_days_2_366": 0.2002,
+  "truncation_z_by_month": {
+    "definition": "z_D outside the range of z_P over the source's same-type candidates within +/-30 days, per pool source and 2024 day (standardised-anomaly basis); the absolute-temperature truncation is results/layer3_v2/source_checks.json truncation_56",
+    "all": 0.0207,
+    "by_month": {
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.0294,
+      "4": 0.0,
+      "5": 0.0115,
+      "6": 0.1304,
+      "7": 0.0449,
+      "8": 0.0029,
+      "9": 0.031,
+      "10": 0.0,
+      "11": 0.0,
+      "12": 0.0
+    }
+  },
+  "counts_per_bus": {
+    "611": 262,
+    "634": 702,
+    "645": 262,
+    "646": 374,
+    "652": 185,
+    "670": 324,
+    "671": 2018,
+    "675": 1435,
+    "692": 262
+  },
+  "households_total": 5824,
+  "population": {
+    "rule": "diversity-aware counts (config/dataset_v2.yaml counts.rule_id diversity_aware)",
+    "households": 5824,
+    "honest": 5327,
+    "thieves": 497,
+    "thieves_per_attack": {
+      "h1": 85,
+      "h2": 79,
+      "h3": 97,
+      "h4": 82,
+      "h5": 73,
+      "h6": 81
+    },
+    "per_bus": {
+      "611": 262,
+      "634": 702,
+      "645": 262,
+      "646": 374,
+      "652": 185,
+      "670": 324,
+      "671": 2018,
+      "675": 1435,
+      "692": 262
+    },
+    "per_bus_va_rule": {
+      "634": 799,
+      "645": 340,
+      "646": 460,
+      "652": 256,
+      "671": 2308,
+      "675": 1685,
+      "692": 340,
+      "611": 340,
+      "670": 400
+    },
+    "va_total": 6928,
+    "v1": {
+      "households": 8020,
+      "thieves": 684,
+      "per_bus": {
+        "634": 926,
+        "645": 393,
+        "646": 532,
+        "652": 296,
+        "671": 2673,
+        "675": 1951,
+        "692": 393,
+        "611": 393,
+        "670": 463
+      }
+    }
+  },
+  "feeder_head": {
+    "max_head_load_current_a": {
+      "v2": 177.28,
+      "v1": 218.29
+    },
+    "relay_is_a": 261.95,
+    "is_over_v2_max_load": 1.478,
+    "is_over_v1_max_load": 1.2,
+    "relay_source": "config/relay.yaml",
+    "max_p_head": {
+      "v1": {
+        "max_p_head_kw": 3635.0,
+        "at": "2024-02-14 20:00:00"
+      },
+      "v2": {
+        "max_p_head_kw": 2994.1,
+        "at": "2024-08-23 07:45:00"
+      }
+    },
+    "fault_checks_asserted": {
+      "hand_3ph_632_within_2pct": true,
+      "is_below_730a": true,
+      "remote_margin_ge_1_5": true,
+      "ef_security_residual_lt_half_pickup": true,
+      "pickup_above_max_load_current": true,
+      "classification_matches_simulated": true,
+      "no_3ph_ll_no_trip": true
+    },
+    "fault_checks_passed": true
+  },
+  "flat_honest_days": {
+    "definition": "honest household-days with positive energy and a constant 96-block profile (max == min), in household-months with >= 15 such days (addendum J1 rule)",
+    "v2_flat_days": 0,
+    "v2_positive_days_in_qualifying_months": 1892508,
+    "v2_flat_days_all_months": 0,
+    "pool_flat_complete_days": 0,
+    "pool_complete_days": 33980,
+    "v1_flat_days": 1363,
+    "v1_source": "results/layer3/ntl_inj2/summary.json addendum_j.j1_shape_similarity (injection 2, online days)",
+    "emarc_raw_reference": 0
+  },
+  "posthoc_dt_lag1_daily_energy": {
+    "label": "post-hoc, after the Checkpoint V results were seen (user decision 2026-11-20), descriptive, no pass rule",
+    "definition": "per DT: lag-1 Pearson of its daily kWh over consecutive 2024 days (validation_v2.v3_lag1); daily kWh = sum of its households' true daily kWh (household_daily.parquet)",
+    "per_dt": [
+      {
+        "dt": "dt_611_1",
+        "v1": 0.9434,
+        "v2": 0.9807
+      },
+      {
+        "dt": "dt_634_1",
+        "v1": 0.9488,
+        "v2": 0.9838
+      },
+      {
+        "dt": "dt_645_1",
+        "v1": 0.9438,
+        "v2": 0.9741
+      },
+      {
+        "dt": "dt_646_1",
+        "v1": 0.9467,
+        "v2": 0.9784
+      },
+      {
+        "dt": "dt_652_1",
+        "v1": 0.9402,
+        "v2": 0.9763
+      },
+      {
+        "dt": "dt_670_1",
+        "v1": 0.9374,
+        "v2": 0.9815
+      },
+      {
+        "dt": "dt_671_1",
+        "v1": 0.946,
+        "v2": 0.9845
+      },
+      {
+        "dt": "dt_671_2",
+        "v1": 0.9506,
+        "v2": 0.9807
+      },
+      {
+        "dt": "dt_671_3",
+        "v1": 0.9469,
+        "v2": 0.9813
+      },
+      {
+        "dt": "dt_675_1",
+        "v1": 0.9341,
+        "v2": 0.9801
+      },
+      {
+        "dt": "dt_675_2",
+        "v1": 0.9486,
+        "v2": 0.981
+      },
+      {
+        "dt": "dt_675_3",
+        "v1": 0.9475,
+        "v2": 0.9809
+      },
+      {
+        "dt": "dt_692_1",
+        "v1": 0.9221,
+        "v2": 0.9726
+      }
+    ],
+    "median_over_dts": {
+      "v1": 0.946,
+      "v2": 0.9807
+    },
+    "feeder": {
+      "v1": 0.9504,
+      "v2": 0.9836
+    },
+    "household_level_v3_v2_simulated": 0.6326,
+    "household_level_v3_emarc": 0.8053
+  },
+  "seconds": 41.0,
+  "all_V_passed": false
+}

@@ -1,0 +1,160 @@
+# Dataset v2 data model -- FROZEN 2026-11-20 (Stage 5; docs/Layer3_prompt.md "Stage 5 run sheet",
+# docs/Layer3_plan.md section 8).  Every element below was decided by the user before generation.
+# The day-selection rule (Z10) was chosen from the selection-only dry run, items a-g
+# (results/layer3_v2/dry_run/), before any V1-V6 value or SLDC 2024-25 comparison existed.
+# Change only with the user's approval and only in response to the Checkpoint V data targets.
+# Amended 2026-11-20 (commit C1, approved deviations after the step C stop on DT 652 > 1.5 pu): household
+# counts made diversity-aware (counts.rule_id), calibration kept ON by the pre-set peak-month rule.
+# Checkpoint V (commit C, 2026-11-20): V3 and V6 FAILED under their pre-set rules (results/layer3_v2/
+# checkpoint_v.json, checkpoint_v_report.md).  User decision after the results were seen: the data
+# model is NOT changed; V6 is reclassified as descriptive from here on; V3 is reported as the
+# measured cost of the Z10 choice.  This file is the data model frozen for Stage 5.1-5.3.
+# Code: src/data_source/dataset_v2.py, generator_v2.py, validation_v2.py.  [our choice] marks
+# values not in a cited source.
+
+frozen: "2026-11-20"
+commit_before_generation: "C0"
+
+sources:
+  emarc:
+    citation: "Prayas (Energy Group) eMARC, Harvard Dataverse doi:10.7910/DVN/YJ5SP1, CC0 1.0"
+    deployments: mainline
+    window: ["2018-01-01", "2020-02-29"]
+    lockdown_excluded: ["2020-03-01", "2020-06-30"]
+    complete_day_blocks: 96
+    zero_energy_days: kept           # real (section 8 item 8)
+  mostly_zero_rule:                  # section 8 item 8, sgcc.MOSTLY_ZERO_FRACTION
+    share_of_zero_complete_days_above: 0.5
+    excluded_households: [H100, H111]
+  pool:                              # user decision 2026-11-19 (approved deviation)
+    regions: ["Pune city", "Pune"]
+    rule: "eligible (not mostly zero); at least K = 5 same-type complete days within +/-30 days on every 2024 day (uncleaned days)"
+    excluded:
+      gonda_kanpur_rural: "supply-cut signature (source checks 1b/1c)"
+      aurangabad: "no pre-monsoon coverage (check 1a)"
+      pune_short: [H074, H077, H079, H081, H087, H089, H092, H093, H094, H097, H098]
+    by_region: {"Pune city": 42, "Pune": 14}
+    households: [H001, H002, H003, H004, H005, H006, H007, H008, H009, H010, H011, H012, H013, H014,
+                 H015, H016, H017, H018, H019, H020, H021, H022, H023, H024, H025, H026, H027, H028,
+                 H029, H030, H031, H032, H033, H034, H036, H037, H038, H040, H041, H042, H043, H044,
+                 H070, H071, H072, H073, H075, H078, H080, H082, H084, H085, H086, H090, H091, H096]
+  cleaning:                          # user decision 2026-11-19, amended 2026-11-20
+    rule: "a 15-min block is flagged if every reporting household reads exactly 0 kW with at least 3 reporting [our choice], counted EITHER over all the region's mainline households OR over the region's pool households alone; a flagged block makes its date incomplete for every household of that region"
+    min_reporting: 3
+    flagged_dates: {"Pune": ["2019-03-19", "2019-09-26", "2019-10-04"], "Pune city": []}
+    complete_days_after_cleaning: 33980
+    min_candidates_after_cleaning: 6
+
+holidays:                            # user decision 2026-11-19
+  file: config/holidays_v2.yaml
+  category: public
+  calendars_used: {simulated: delhi_2024, sources: [maharashtra_2018, maharashtra_2019, maharashtra_2020]}
+  day_types: [weekday, weekend]
+  holidays_folded_into: weekend      # both sides; holiday branch not taken
+  lstm_holiday_flag: dropped
+
+temperature:
+  dataset: "ERA5 reanalysis-era5-single-levels, 2 m temperature (Hersbach et al. 2020, doi:10.1002/qj.3803)"
+  daily_mean: "mean of the 24 hourly values whose IST time (UTC + 5:30) falls on the IST day"
+  pune: {geonames_id: 1259229, grid_point: [18.50, 73.75], period: ["2018-01-01", "2020-02-29"]}
+  delhi: {grid_point: [28.50, 77.25], period: ["2024-01-01", "2024-12-31"]}
+  standardised_anomaly:              # user decision 2026-11-20 (approved deviation) [our choice]
+    window_days: 30
+    window_within: own calendar year (Delhi 2024; Pune the candidate's source year), one-sided at year edges, no wrap
+    sd_ddof: 1
+    day_included: true
+
+selection:                           # Z10, user decision 2026-11-20 (approved deviation; dry run items a-g)
+  rule: Z10
+  candidates: "the source household's cleaned complete days of the same day type within +/-30 calendar days of the 2024 day's day of year (circular, 2024 calendar), any source year"
+  window_days: 30
+  matching: standardised_anomaly     # rank by |z_D(d) - z_P(c)|; ties: earlier date
+  k: 10                              # keep the 10 nearest; every candidate if fewer than 10
+  stop_below_candidates: 5           # run-sheet stop (K = 5)
+  continuation_first: true           # calendar-next day of the previous chosen day, if kept
+  pick: "uniform over the kept candidates, one uniform per household and day drawn up front as an (n_households, 366) array"
+  stream: households.v2_day
+  load: "the source day's own 96 blocks x f(d); no SGCC energy"
+
+calibration:                         # user decision 2026-11-20 (approved deviation; replaces the V6 fallback)
+  enabled: true
+  decision_rule: "amendment C1 (pre-set by the user before any result): FY 2023-24 monthly maximum demand (chart i, p. 12) peak month in Apr-Jun -> OFF, Jul-Sep -> ON, else stop; peak = Aug 2023, 7438 MW (label not overprinted) -> ON"
+  source: data/delhi_sldc_monthly_2023_25.csv   # SLDC Annual Report 2024-25, Section 8, chart v, p. 14
+  fy: "2023-24"
+  ratio: "r_m = Delhi share of mean daily energy (MU / days in month) / pool share of mean daily energy"
+  r_m: {1: 1.12780, 2: 0.91125, 3: 0.67251, 4: 0.67106, 5: 0.71845, 6: 1.12455,
+        7: 1.38107, 8: 1.56292, 9: 1.45432, 10: 0.98141, 11: 0.82761, 12: 0.93747}
+  pool_mean_daily_kwh: {1: 3.92505, 2: 4.11361, 3: 5.32238, 4: 6.41986, 5: 7.09240, 6: 5.49007,
+                        7: 4.59377, 8: 4.24926, 9: 4.28830, 10: 4.66362, 11: 4.24837, 12: 3.84435}
+  interpolation: "piecewise linear between mid-month points (midpoint of each month's first and last day on the 2024 calendar), circular across December-January [our choice]"
+  normalisation: "sum over 2024 of f(d) x E_m(d) = sum of E_m(d), E_m = the pool's mean daily kWh of d's month [our choice]"
+  applied: "to all 96 blocks of each simulated household's selected source day, after selection"
+  assumptions: ["SLDC energy is system-wide, not residential only", "intraday shapes remain Pune's"]
+
+assignment:
+  v1_draw: "simulation.assign_shapes over the eligible SGCC consumers, stream households.shape"
+  reassignment: "consumers whose v1 source is outside the pool: uniform over the sorted pool ids, continuing the same generator, in consumer order"
+  eligible_sgcc_consumers: 20872
+  reassigned: 10717
+
+counts:                              # diversity-aware (approved deviation 2026-11-20, after the DT 652 stop; our choice of form)
+  rule_id: diversity_aware
+  rule: "per DT phase, real n solves n x ADMD(n) = the DT phase's design load (bus LV phase P x the DT's share of the bus DT rating); bus N = round(sum of its DT phases' n) [our choice: rounding at bus level]"
+  admd:
+    definition: "ADMD(n) = median over draws of the max over 2024 of the mean 15-min load of n households drawn without replacement from the base population; linear in 1/n between computed n [our choice], anchored at 1/n = 0 on the expected-series peak per household (the V-a rule recovered for large n)"
+    base_population: "the V-a-count population (6,928 households; per_bus_va below; Z10, streams as frozen) = the stopped step C run"
+    stream: diagnosis.admd/v2
+    draws: 1000
+    grid_note: "the first six n are the diagnosis item 2 grid (drawn first); the rest extend it [our choice]"
+    ns: [25, 50, 85, 150, 300, 1000, 5, 10, 15, 20, 35, 65, 110, 200, 450, 700, 2000, 4000]
+    calibrated: [0.8712067008018494, 0.7219685912132263, 0.6526444852352142, 0.6005712747573853, 0.5577819347381592, 0.5166341066360474, 1.5833338499069214, 1.180316150188446, 1.0278698205947876, 0.9400381147861481, 0.7936844229698181, 0.6854221224784851, 0.6251181960105896, 0.5794674754142761, 0.5381962060928345, 0.5231460928916931, 0.5071872770786285, 0.5038569867610931]
+    uncalibrated: [0.6554029881954193, 0.5390363335609436, 0.48834091424942017, 0.4484754353761673, 0.4203740209341049, 0.3983401656150818, 1.2322877645492554, 0.9113263189792633, 0.7712746262550354, 0.7037102580070496, 0.5978338718414307, 0.5100463628768921, 0.4656415283679962, 0.43390780687332153, 0.41076935827732086, 0.40230533480644226, 0.3952024281024933, 0.3939744681119919]
+    a_inf_calibrated: 0.5004434012510677
+    a_inf_uncalibrated: 0.3933695358859285
+  expected_series: "per source and 2024 day the mean of its kept candidates' blocks x f(d); sources weighted by the eligible SGCC consumers assigned to them [our choice]"
+  h_bar_kw: 0.201845
+  pool_avg_peak_kw: 0.500443
+  s_design: 2.479345
+  peak_at: "2024-08-23 07:30"
+  per_bus: {"611": 262, "634": 702, "645": 262, "646": 374, "652": 185, "670": 324, "671": 2018, "675": 1435, "692": 262}
+  total: 5824
+  per_bus_va: {"611": 340, "634": 799, "645": 340, "646": 460, "652": 256, "670": 400, "671": 2308, "675": 1685, "692": 340}   # superseded V-a counts (total 6928); step C stopped on DT 652 > 1.5 pu
+  total_va: 6928
+
+offline:                             # V-b
+  primary: "SGCC missingness masks as in v1: the feeder-pool consumers' NaN days (sgcc.feeder_preprocess, simulation window)"
+  feeder_pool_stream: sgcc.feeder_pool
+  detector_split_stream: sgcc.detector_split
+  sweep: "balances only, 0.7, 2 and 5 % of household-days; episode parameters fixed here before the sweep runs (step E)"
+  sweep_parameters:                  # fixed 2026-11-20 before the sweep runs (Stage 5.2; run sheet §5.2) [our choice]
+    module: src/data_source/offline_sweep.py
+    episode_model: "per household and day, while online, an episode starts with probability p; length geometric on {1, 2, ...} with mean 3 days; an episode running past 2024-12-31 is cut there"
+    mean_episode_days: 3
+    start_probability_rule: "p = r / (3 (1 - r)): stationary offline share r"
+    replaces_sgcc_mask: true          # the synthetic mask replaces the primary SGCC mask [our choice]
+    stream: meters.offline_sweep      # re-created per rate (same draws at every rate) [our choice]
+    rates:
+      - {rate: 0.007, start_probability: 0.0023497818059751594}
+      - {rate: 0.02, start_probability: 0.006802721088435375}
+      - {rate: 0.05, start_probability: 0.01754385964912281}
+
+households:
+  placement: "households.place_households (v1 rule), stream households.placement"
+  mostly_zero_flag: false            # section 8 item 8 applies to the sources; no pool source is mostly zero
+
+theft:
+  prevalence: "SGCC p (unchanged)"
+  attacks: [h1, h2, h3, h4, h5, h6]
+  streams: {pick: theft.pick/v2, attack: theft.attack/v2}   # [our choice]
+
+meters: "gains as v1 (streams meters.household, meters.dt, meters.feeder_head)"
+
+streams: [households.shape, households.v2_day, households.placement, sgcc.feeder_pool,
+          sgcc.detector_split, theft.pick/v2, theft.attack/v2, meters.household, meters.dt,
+          meters.feeder_head]
+
+validation:
+  bands: results/layer3_v2/validation_bands.json   # commit A (1d3f821), before any v2 data
+  v2_statistic: mean
+  v5: "anomaly r, edge days excluded; pass rule kept (real and year-swap null bands do not overlap)"
+  v6: "v1 shape_validation (normalised feeder load-duration curve vs SLDC 2024-25); partly calibrated"

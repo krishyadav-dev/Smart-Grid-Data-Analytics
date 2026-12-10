@@ -1,0 +1,41 @@
+{
+  "label": "injection 3 on dataset v2: Phase 4b blind test, drawn before any 4b development",
+  "drawn": "2026-12-02T00:44:30",
+  "streams": [
+    "theft.pick/v2_inj3",
+    "theft.attack/v2_inj3"
+  ],
+  "code": "theft_reinjection.redraw + write (prevalence and h1-h6 unchanged), population check: simulation_v2.check_reproduction equal",
+  "out": "results/year_2024_v2_inj3",
+  "sealed_files": [
+    "sealed/households.parquet",
+    "sealed/household_daily.parquet",
+    "sealed/household_daily_labels.parquet",
+    "sealed/reinject_info.json"
+  ],
+  "engine_files": [
+    "ami/ami_2024-MM.parquet",
+    "household_daily.parquet (household, date, metered_kwh)"
+  ],
+  "sha256": {
+    "ami/ami_2024-01.parquet": "0a35c4055ddd6778c16fb5ef42a0e2c7fce3e3fccf521c15be71c17fe677306d",
+    "ami/ami_2024-02.parquet": "3b195f56d4438ec13e6fd68cdcf8fd5d7f4013e4900e7eaa5637a0b5d09d1cfb",
+    "ami/ami_2024-03.parquet": "76f9c0c4dd7d2a0ccd99f73b1666dabb7c08e28d377e95714e399e59fa8d50eb",
+    "ami/ami_2024-04.parquet": "2b36d4eb5c17e5c1d85dc5367a7fa76b6209d53b087d335c9c756d32eff1cb05",
+    "ami/ami_2024-05.parquet": "213e00106d227daf45fbf60d58ec2b357f82d5914190ebe0ddf7cd52b09d535b",
+    "ami/ami_2024-06.parquet": "639f1041d16a815750d33701f5436f07a2a8157befc25cf4c45d291344e0aed1",
+    "ami/ami_2024-07.parquet": "1c9b915670778c4bcd59863906b8ef038119cf5ed18c2b24567693e6280985b1",
+    "ami/ami_2024-08.parquet": "157dd80b6d167f0acc3c127e886bd9f10540b6fbe65305d87f49b880db54d806",
+    "ami/ami_2024-09.parquet": "664d341fdcc1b2995092aeaf4f14d6205055db2193f41e5bcc68b1cf91417802",
+    "ami/ami_2024-10.parquet": "f34a596a308a2c7a665a8b7303eb4fc8f5f004b7375bff827152aea7347f756b",
+    "ami/ami_2024-11.parquet": "a110347f07aa0243439a8f2a80b0bda06976996926b8f40afc25c8d4f3855046",
+    "ami/ami_2024-12.parquet": "dc984e2b190fce071fb24223720a829609cecccc1ec8d46e8c1b3504afd12c39",
+    "household_daily.parquet": "6fc1a0d1cfa7ecd1d4d7bec7cc6c8c80c10cba7b2016d0eec6ced0d6e25c64a0",
+    "sealed/household_daily.parquet": "da62173de651794a117ab64b809bf22999febd55420bcd123e435f000f9395e4",
+    "sealed/household_daily_labels.parquet": "8bf97da2dff88c65fb3782cb616a2d6f1b3faf8f90443b64c01c4d5792aa6cdb",
+    "sealed/households.parquet": "26ebbc16c553203daaa41924f1323b046b89514245f92b282ad4cbba90ea550e",
+    "sealed/reinject_info.json": "ffb16995eb0a0ad8e3fb42f18ef74f004b7132e0e56456aa5fe22a4275ab12f5"
+  },
+  "rule": "labels are not read until the improved method is frozen and committed (owner brief Phase 4b)",
+  "elapsed_s": 95.8
+}

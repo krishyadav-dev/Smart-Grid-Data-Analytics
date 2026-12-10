@@ -1,0 +1,81 @@
+# AMI (consumer smart-meter) data model, schema 2.1 -- Phase 2 of the completion programme (2026-12-01).
+# Data-model alignment with IS 15959 (Part 2):2016, NOT a DLMS/COSEM wire implementation (decision recorded
+# at project start).  Page numbers are PDF pages of docs/References/IS 15959 Part 2.pdf (printed page = PDF - 2),
+# read from the page images on 2026-12-01.  [our choice] marks values with no cited source.
+#
+# Transport (owner decision D5, 2026-11-30): Layer 1 AMI field process --TCP frames--> Layer 2 head-end system
+# (HES) --MQTT--> listener.  Profiles are bulk reads by the HES (batch envelope); events are pushed by the
+# meter one at a time.  Frame layout: src/ingestion/ami_wire.py.  The 5,824 consumer meters cannot be Modbus
+# units (unit ids stop at 247, meter_server docstring), hence the separate field protocol.
+
+schema_version: "2.1"
+interval_minutes: 15          # IS 15959-2 Cl. 12 (PDF p. 11): capture period set through 1.0.0.8.4.255, default
+                              # 1800 s.  15 min is the project's step (the AMI export); the programmable
+                              # period is the Amd. No. 1 change, read as inferred (README, 2026-11-30).
+id_prefix: "c"                # consumer meter id = "c" + the household number (hh_00001 -> c00001)
+
+# ---- objects (OBIS codes as in the standard) ------------------------------------------------------------------
+objects:
+  block_load_profile: {obis: "1.0.99.1.0.255", ic: 7, ref: "Cl. 12, Table A2, PDF p. 11"}
+  average_voltage:    {obis: "1.0.12.27.0.255", ic: 3, unit: V, scaler: -2, ref: "Table A2 (ii); Note 2: averaged over the integration period, stored at the end of that block"}
+  block_energy_kwh_import: {obis: "1.0.1.29.0.255", ic: 3, unit: Wh, scaler: 0, ref: "Table A2 (iii); Note 3: the actual energy consumed in the block"}
+  daily_load_profile: {obis: "1.0.99.2.0.255", ic: 7, ref: "Cl. 13, Table A3, PDF p. 11: logged at midnight (00 h)"}
+  cumulative_energy_kwh_import: {obis: "1.0.1.8.0.255", ic: 3, ref: "Table A3 (iv)"}
+  event_push_setup:   {obis: "0.4.25.9.0.255", ic: 40, ref: "Cl. 6.1.5 as replaced by Amendment No. 1 (April 2017), PDF p. 24 (the original 0.0.25.9.5.255 is superseded)"}
+  device_id:          {obis: "0.0.96.1.2.255", ref: "Table 8 (i), PDF p. 7"}
+  real_time_clock:    {obis: "0.0.1.0.0.255", ic: 8, ref: "Table 8 (iii)"}
+  event_status_word:  {obis: "0.0.94.91.18.255", ic: 1, bits: 128, ref: "Table 8 (iv), Table 9, PDF p. 7"}
+  event_log:          {obis: "0.0.99.98.e.255", ic: 7, ref: "Cl. 15 and 21, PDF pp. 12 and 18"}
+  event_code:         {obis: "0.0.96.11.e.255", ic: 1, ref: "Cl. 21"}
+
+# ---- encoding on the wire -------------------------------------------------------------------------------------
+encoding:
+  energy_wh:   {type: u16, scale: 1.0, unit: Wh, missing: 65535, note: "the AMI export is uint16 Wh and refuses >= 65535 (simulation.write_ami_export), so 0xFFFF is free as the 'no data' sentinel"}
+  voltage_v:   {type: u16, scale: 0.01, unit: V, missing: 65535, note: "V x 100, the register-map quantum of the 14 physical meters (config/register_map.yaml)"}
+  daily_energy_kwh: {type: f32, unit: kWh, missing: NaN, note: "[our choice] the day's energy as the float32 of the metered value, so the head-end decodes household_daily.metered_kwh exactly (Phase 4a equality, owner decision D6). Table A3 carries a cumulative register at midnight; the head-end differences it. The simulation holds no cumulative register, and one at register resolution would not reproduce the float32 values."}
+event_time_resolution_minutes: 1  # Table A25 Note 4, PDF p. 19: for event capture the RTC time format is HH:MM. A push carries the meter clock (Table 8 iii) with seconds.
+
+# ---- Event Status Word, Table 10 (PDF p. 7).  Bits not applicable to a meter type are always 0 (Note 2) ----------
+esw_bits:
+  three_phase_only:       # Table 10: "Three phase meter"
+    0: {event_ids: [1, 2], text: "R phase voltage missing (occurrence/restoration)"}
+    1: {event_ids: [3, 4], text: "Y phase voltage missing"}
+    2: {event_ids: [5, 6], text: "B phase voltage missing"}
+    3: {event_ids: [7, 8], text: "Over voltage in any phase"}
+    4: {event_ids: [9, 10], text: "Low voltage in any phase"}
+    5: {event_ids: [11, 12], text: "Voltage unbalance"}
+    11: {event_ids: [67, 68], text: "Over current in any phase"}
+  single_phase_only:      # Table 10: "Single phase meter"
+    51: {event_ids: [69, 70], text: "Earth loading"}
+  common:                 # "Common to 3 phase and single phase meter"
+    81: {event_ids: [201, 202], text: "Influence of permanent magnet or ac/dc electromagnet"}
+    82: {event_ids: [203, 204], text: "Neutral disturbance - HF, dc or alternate method"}
+    83: {event_ids: [251], text: "Meter cover opening"}
+    84: {event_ids: [301, 302], text: "Meter load disconnected / connected"}
+    85: {event_ids: [101], text: "Last Gasp - occurrence (power failure)"}
+    86: {event_ids: [102], text: "First Breath - restoration (power on)"}
+    87: {event_ids: [], text: "Increment in billing counter"}
+# Consumer meters here are single phase (every household sits on one LV phase), so the voltage bits 0-5 are
+# never set: over- and low-voltage are logged (Table A18 ids 7-10, "generally recorded in consumer meters") and
+# read from the event log, not pushed.  The utility chooses which bits push (Table 10 Note 1; the ESWF filter,
+# Amendment No. 1 p. 25).  [our choice]: Last Gasp and First Breath only, the two events the simulation can
+# produce on a pushed path.
+esw_push_bits: [85, 86]
+esw_bit_last_gasp: 85
+esw_bit_first_breath: 86
+
+# ---- event log, Cl. 15 (PDF p. 12) and Tables A18, A20 (PDF p. 18) -------------------------------------------------
+event_log:
+  capacity_power_on_off: 20      # "20 for power ON/OFF events and not more than 50 for all other events"
+  capacity_other: 50
+  events:
+    101: {text: "Power failure - occurrence", table: A20, class: power, captures: [time, event_id]}   # A20 note 3: date/time and event id only
+    102: {text: "Power failure - restoration", table: A20, class: power, captures: [time, event_id]}
+    7:   {text: "Over voltage in any phase - occurrence", table: A18, class: other, captures: [time, event_id, voltage]}
+    8:   {text: "Over voltage in any phase - restoration", table: A18, class: other, captures: [time, event_id, voltage]}
+    9:   {text: "Low voltage in any phase - occurrence", table: A18, class: other, captures: [time, event_id, voltage]}
+    10:  {text: "Low voltage in any phase - restoration", table: A18, class: other, captures: [time, event_id, voltage]}
+  # Table A25 lists 13 capture parameters; the utility selects them.  [our choice]: time, event code and the
+  # phase voltage.  The simulation holds no per-household current or power factor, and the cumulative energy
+  # would need the would-have-reported values (an evaluation label) on offline days.
+  capture_voltage_scale: 0.01

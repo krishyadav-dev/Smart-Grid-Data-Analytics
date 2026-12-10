@@ -1,0 +1,71 @@
+{
+  "dataset": "v2",
+  "population_reproduction": {
+    "columns": [
+      "household",
+      "source",
+      "dt",
+      "lv_phase",
+      "thief",
+      "attack",
+      "onset"
+    ],
+    "rebuilt": {
+      "sha256": "4c56ead7b9a7a6a7f86b8ae2be194149d6680f0b4a8d50aca3651ec0eddaefcd",
+      "households": 5824,
+      "thieves": 497
+    },
+    "generated_year": {
+      "sha256": "4c56ead7b9a7a6a7f86b8ae2be194149d6680f0b4a8d50aca3651ec0eddaefcd",
+      "households": 5824,
+      "thieves": 497
+    },
+    "equal": true
+  },
+  "lambda_true": {
+    "0.00": {
+      "dt_energy_mwh": 10295.244240805132,
+      "lv_loss_share_of_true_dt_energy": 0.0
+    },
+    "zero_matches_metered_frame_max_abs_kwh": 1.4210854715202004e-14,
+    "0.02": {
+      "dt_energy_mwh": 10501.149125621236,
+      "lv_loss_share_of_true_dt_energy": 0.020000000000000018
+    },
+    "0.04": {
+      "dt_energy_mwh": 10707.054010437338,
+      "lv_loss_share_of_true_dt_energy": 0.040000000000000036
+    }
+  },
+  "ideal_meter": {
+    "real_gains_reproduce_meter_frame_metered_exactly": true,
+    "real_gains_reproduce_household_daily_exactly": true,
+    "head_energy_mwh": 10489.748300696481,
+    "head_energy_mwh_real_gain": 10453.36981206934,
+    "feeder_head_gain": 0.9965319960418189
+  },
+  "consumer_index": {
+    "households": 5824,
+    "columns": [
+      "household",
+      "dt",
+      "bus"
+    ],
+    "per_dt": {
+      "dt_611_1": 262,
+      "dt_634_1": 702,
+      "dt_645_1": 262,
+      "dt_646_1": 374,
+      "dt_652_1": 185,
+      "dt_670_1": 324,
+      "dt_671_1": 673,
+      "dt_671_2": 673,
+      "dt_671_3": 672,
+      "dt_675_1": 479,
+      "dt_675_2": 478,
+      "dt_675_3": 478,
+      "dt_692_1": 262
+    }
+  },
+  "elapsed_s": 78.5
+}

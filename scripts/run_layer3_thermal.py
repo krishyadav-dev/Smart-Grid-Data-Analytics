@@ -5,11 +5,20 @@ Commands (PowerShell)::
     python scripts/run_layer3_thermal.py annex-e        # step A: acceptance test + step-size table
     python scripts/run_layer3_thermal.py reference      # step B: reference trajectories, counts, correlation
     python scripts/run_layer3_thermal.py select         # step C: LSTM size on April origins -> freeze
+    python scripts/run_layer3_thermal.py --dataset v2 decide   # v2 F2: owner's rule on the stored selection -> freeze
     python scripts/run_layer3_thermal.py test           # step D: walk-forward test run, once
     python scripts/run_layer3_thermal.py evaluate       # step E: metrics and paired bootstrap
 
 Outputs under ``results/layer3/thermal/`` (``summary.json``).
 Labels are read through :mod:`src.analytics.evaluate` only.
+
+``--dataset v2`` (Stage 5.3, before the subcommand): the same steps on dataset v2
+(``results/year_2024_v2/``), outputs ``results/layer3_v2/thermal/``, frozen size in
+``config/layer3_thermal_params_v2.yaml`` (v1's file untouched).  The LSTM takes the ERA5
+Delhi temperature (history and day D, V-c; :func:`forecast.features`); no holiday flag (run
+sheet §9).  ``select`` trains all 12 candidates (direct and residual, the Stage 3 grid) with
+temperature; ``test`` also trains the ablation, the frozen architecture without temperature
+(``lstm_no_temp``), identically; ``evaluate`` adds it to the paired bootstrap.
 """
 
 from __future__ import annotations
@@ -38,6 +47,27 @@ PARAMS = ROOT / "config" / "layer3_thermal_params.yaml"
 FRAME = YEAR_CACHE_DIR / "meter_frame_metered.parquet"
 DTS = YEAR_CACHE_DIR / "dts.parquet"
 SUMMARY = OUT / "summary.json"
+YEAR_DIR = YEAR_CACHE_DIR
+DATASET = "v1"
+
+
+def set_dataset(ds: str) -> None:
+    """Point every path at dataset ``ds`` (v2: Stage 5.3)."""
+    global OUT, PARAMS, FRAME, DTS, SUMMARY, YEAR_DIR, DATASET, FORECASTS_TEST
+    if ds not in ("v1", "v2"):
+        raise ValueError(ds)
+    DATASET = ds
+    YEAR_DIR = YEAR_CACHE_DIR if ds == "v1" else ROOT / "results" / "year_2024_v2"
+    OUT = ROOT / "results" / ("layer3" if ds == "v1" else "layer3_v2") / "thermal"
+    PARAMS = ROOT / "config" / ("layer3_thermal_params.yaml" if ds == "v1" else "layer3_thermal_params_v2.yaml")
+    FRAME = YEAR_DIR / "meter_frame_metered.parquet"
+    DTS = YEAR_DIR / "dts.parquet"
+    SUMMARY = OUT / "summary.json"
+    FORECASTS_TEST = OUT / "forecasts_test.npz"
+
+
+def use_temperature() -> bool:
+    return DATASET == "v2"
 ANNEX_E_DT_TABLE = (1.0, 0.5, 0.25, 0.1, 0.01)     # the step-size table of the 28 Oct stop
 
 
@@ -180,7 +210,8 @@ def cmd_reference(args) -> int:
         save_reference(ps, r, inp["days"])
         out[ps] = reference_report(r, inp)
         if ps == "main":
-            out["true_current_check"] = V.thermal_true_current_check(r["theta_h_end"], r["theta_h_max"], inp["ta"])
+            out["true_current_check"] = V.thermal_true_current_check(r["theta_h_end"], r["theta_h_max"], inp["ta"],
+                                                                     cache=YEAR_DIR)
         print(ps, json.dumps({"peak": out[ps]["peak_theta_h"], "rise": out[ps]["peak_rise"],
                               "events": out[ps]["event_dt_days_total"]}))
     out["load_temperature_correlation"] = load_temperature_correlation(inp)
@@ -201,10 +232,19 @@ def _device():
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
-def forecast_inputs(inp: dict) -> dict:
+def forecast_inputs(inp: dict, temp: bool = False, rnd: tuple | None = None) -> dict:
+    """``temp``: add the ERA5 temperature channels (Stage 5.3, V-c), standardised with the mean
+    and SD over the training samples of round ``rnd`` (user decision 2026-11-21)."""
     kd = F.daily_series(inp["k"])
-    return {"kd": kd, "n_dt": len(inp["names"]), "n_series": kd.shape[2],
-            "feats": F.features(kd, inp["days"], len(inp["names"]))}
+    stats = None
+    if temp:
+        if rnd is None:
+            raise ValueError("temperature features need the training round")
+        stats = F.temperature_stats(inp["ta"], inp["days"], rnd[0])
+    return {"kd": kd, "n_dt": len(inp["names"]), "n_series": kd.shape[2], "temperature": temp,
+            "temp_stats": None if stats is None else {"mean_c": stats[0], "sd_k": stats[1]},
+            "feats": F.features(kd, inp["days"], len(inp["names"]), temp=inp["ta"] if temp else None,
+                                temp_stats=stats)}
 
 
 def origin_days(inp: dict, window: tuple) -> np.ndarray:
@@ -277,8 +317,8 @@ def cmd_select(args) -> int:
         return 1
     t0 = time.perf_counter()
     inp = load_inputs()
-    fi = forecast_inputs(inp)
     rnd = F.training_round(F.SELECTION_ORIGINS[0])
+    fi = forecast_inputs(inp, temp=use_temperature(), rnd=rnd)
     assert rnd == (F.SELECTION_TRAIN, F.SELECTION_VAL), rnd
     origins = origin_days(inp, F.SELECTION_ORIGINS)
     ref = load_reference("main")
@@ -297,14 +337,21 @@ def cmd_select(args) -> int:
         baselines[name] = {"mean_hot_spot_rmse_k": float(r.mean()), "k_mse": k_mse,
                            "explained_variance": _explained_variance(k_mse, mse_train_mean),
                            "per_dt_hot_spot_rmse_k": dict(zip(inp["names"], r.round(4).tolist()))}
-    prev = json.loads(SUMMARY.read_text(encoding="utf-8")).get("lstm_selection", {}) if SUMMARY.exists() else {}
-    cands = _reused_direct(prev, mse_train_mean)
-    if len(cands) != len(F.GRID_LAYERS) * len(F.GRID_UNITS):
-        raise SystemExit(f"expected the 6 direct candidates of the first run, found {len(cands)}")
-    win = F.Windows(fi["feats"], fi["kd"], _device(), variant="residual")
-    for layers in F.GRID_LAYERS:
-        for units in F.GRID_UNITS:
-            tag = f"residual {layers}x{units}"
+    if DATASET == "v1":
+        prev = json.loads(SUMMARY.read_text(encoding="utf-8")).get("lstm_selection", {}) if SUMMARY.exists() else {}
+        cands = _reused_direct(prev, mse_train_mean)
+        if len(cands) != len(F.GRID_LAYERS) * len(F.GRID_UNITS):
+            raise SystemExit(f"expected the 6 direct candidates of the first run, found {len(cands)}")
+        todo = [("residual", layers, units) for layers in F.GRID_LAYERS for units in F.GRID_UNITS]
+    else:                       # v2: all 12 candidates trained here, with temperature
+        cands = {}
+        todo = [(v, layers, units) for v in F.VARIANTS for layers in F.GRID_LAYERS for units in F.GRID_UNITS]
+    wins = {}
+    for variant, layers, units in todo:
+            if variant not in wins:
+                wins[variant] = F.Windows(fi["feats"], fi["kd"], _device(), variant=variant)
+            win = wins[variant]
+            tag = f"{variant} {layers}x{units}"
             fcs, logs = train_seeds(win, fi, inp, rnd, layers, units, origins, tag)
             seeds = {}
             for seed, fc in fcs.items():
@@ -320,7 +367,7 @@ def cmd_select(args) -> int:
             th = thermal_from_forecast(mean_fc, origins, inp, ref, "main")["theta_h_end"]
             r = hot_spot_rmse_per_dt(th, ref_th)
             k_mse = float(((mean_fc - actual) ** 2).mean())
-            cands[tag] = {"variant": "residual", "layers": layers, "units": units,
+            cands[tag] = {"variant": variant, "layers": layers, "units": units,
                           "n_parameters": F.n_parameters(F.build_model(fi["feats"].shape[2], layers, units)),
                           "mean_hot_spot_rmse_k": float(r.mean()),
                           "per_dt_hot_spot_rmse_k": dict(zip(inp["names"], r.round(4).tolist())),
@@ -329,7 +376,8 @@ def cmd_select(args) -> int:
                           "seeds": seeds}
             print(f"{tag}: mean hot-spot RMSE {r.mean():.4f} K", flush=True)
     diverged = [f"{t} seed {s}" for t, c in cands.items() for s, v in c["seeds"].items() if v["diverged"]]
-    out = {"criterion": "lowest mean over the 13 DTs of the hot-spot RMSE over all April origins x 96 steps "
+    out = {"dataset": DATASET, "temperature_input": fi["temperature"], "temperature_stats": fi["temp_stats"],
+           "criterion": "lowest mean over the 13 DTs of the hot-spot RMSE over all April origins x 96 steps "
                         "(seed-mean forecast, main parameter set) across the 12 candidates "
                         "(6 direct + 6 residual); tie-break fewer parameters",
            "divergence_check": "a seed has diverged if its best validation loss is NaN or its April explained "
@@ -343,8 +391,9 @@ def cmd_select(args) -> int:
            "origins": [str(F.SELECTION_ORIGINS[0].date()), str(F.SELECTION_ORIGINS[1].date())],
            "mse_training_mean_forecast": mse_train_mean,
            "device": str(win.device), "candidates": cands, "baselines_april": baselines, "diverged": diverged,
-           "first_run_stop": "first run (direct only) stopped on the run sheet's check: every seed's K_p MSE "
-                             "above persistence on all 30 April origins; check redefined by the user 28 Oct"}
+           "first_run_stop": ("first run (direct only) stopped on the run sheet's check: every seed's K_p MSE "
+                              "above persistence on all 30 April origins; check redefined by the user 28 Oct")
+           if DATASET == "v1" else "v2: all 12 candidates trained in this run (direct and residual)"}
     if diverged:
         out["elapsed_s"] = round(time.perf_counter() - t0, 1)
         _write_summary("lstm_selection", out)
@@ -356,6 +405,65 @@ def cmd_select(args) -> int:
     _write_summary("lstm_selection", out)
     freeze(cands[best], out)
     print(f"chosen {best}; frozen in {PARAMS.relative_to(ROOT)}; {out['elapsed_s']} s")
+    return 0
+
+
+DECISION_F2_V2 = {
+    "decided": "2026-11-30, by the project owner at Checkpoint P0, before any May-December forecast existed",
+    "rule": "a candidate any of whose seeds failed the Stage 3 divergence check (best validation loss NaN or April "
+            "explained variance of K_p <= 0) is not selectable; among the rest the frozen criterion applies "
+            "unchanged: lowest mean hot-spot RMSE over the 13 DTs (seed-mean forecast, main parameter set), "
+            "tie-break fewer parameters",
+    "applied_to": "the stored selection (lstm_selection.candidates of this file, written by the stopped run of "
+                  "2026-11-21), without retraining: GPU training is not bit-reproducible and the stored run is the "
+                  "one the decision was taken on",
+}
+
+
+def decide_lstm(cands: dict) -> dict:
+    """The F2 decision rule (:data:`DECISION_F2_V2`) applied to a stored candidate table.
+
+    Pure function of the table (no data, no labels).  Returns the pick, the candidates excluded
+    for a diverged seed with the seeds that failed, and the lowest-RMSE candidate over all twelve
+    (to show whether the exclusion changed the choice).
+    """
+    key = lambda t: (round(cands[t]["mean_hot_spot_rmse_k"], 12), cands[t]["n_parameters"])    # noqa: E731
+    failed = {t: sorted(s for s, v in c["seeds"].items() if v["diverged"]) for t, c in cands.items()}
+    excluded = {t: s for t, s in failed.items() if s}
+    selectable = [t for t in cands if not failed[t]]
+    if not selectable:
+        raise SystemExit("STOP: every candidate has a diverged seed; nothing is selectable")
+    chosen = min(selectable, key=key)
+    unconstrained = min(cands, key=key)
+    return {"chosen": chosen, "excluded_for_diverged_seed": excluded, "selectable": selectable,
+            "lowest_rmse_over_all_candidates": unconstrained,
+            "exclusion_changed_the_choice": chosen != unconstrained}
+
+
+def cmd_decide(args) -> int:
+    """F2 (v2): apply the owner's decision to the stored selection and freeze the size, no retraining."""
+    if DATASET != "v2":
+        print("STOP: decide is the v2 F2 step")
+        return 1
+    if PARAMS.exists():
+        print(f"STOP: {PARAMS.name} exists; the LSTM size is frozen (tune once)")
+        return 1
+    if FORECASTS_TEST.exists():
+        print(f"STOP: {FORECASTS_TEST.name} exists; a test forecast must not precede the freeze")
+        return 1
+    s = json.loads(SUMMARY.read_text(encoding="utf-8"))
+    sel = s["lstm_selection"]
+    if "chosen" in sel:
+        print("STOP: the stored selection already carries a decision")
+        return 1
+    res = decide_lstm(sel["candidates"])
+    sel["decision"] = {**DECISION_F2_V2, **res}
+    sel["chosen"] = res["chosen"]
+    s["lstm_selection"] = sel
+    SUMMARY.write_text(json.dumps(s, indent=2, default=str), encoding="utf-8")
+    freeze(sel["candidates"][res["chosen"]], sel)
+    print(json.dumps(sel["decision"], indent=1))
+    print(f"chosen {res['chosen']}; frozen in {PARAMS.relative_to(ROOT)}")
     return 0
 
 
@@ -378,8 +486,23 @@ def freeze(size: dict, sel: dict) -> None:
          "walk_forward": {"retrain": "monthly, at the first origin of each month",
                           "test_origins": f"{F.TEST_ORIGINS[0].date()}..{F.TEST_ORIGINS[1].date()}"},
          "thermal": {"dt_min": T.DT_MIN, "substeps": T.SUBSTEPS, "param_sets": list(T.PARAM_SETS)}}
-    PARAMS.write_text("# Stage 3 step C: frozen before any May-December forecast (run sheet §4)\n"
-                      + yaml.safe_dump(d, sort_keys=False), encoding="utf-8", newline="\n")
+    if "decision" in sel:
+        dec = sel["decision"]
+        d["tuned_on"]["decision"] = {"decided": dec["decided"], "rule": dec["rule"],
+                                     "excluded_for_diverged_seed": sorted(dec["excluded_for_diverged_seed"]),
+                                     "exclusion_changed_the_choice": dec["exclusion_changed_the_choice"]}
+    head = "# Stage 3 step C: frozen before any May-December forecast (run sheet §4)\n"
+    if DATASET == "v2":
+        d["dataset"] = "v2 (results/year_2024_v2)"
+        d["inputs"] = {"temperature": "ERA5 Delhi 2 m temperature, history and day D (V-c) [our choice of encoding], "
+                                      "standardised by the mean and SD over each training round's own training "
+                                      "samples (user decision 2026-11-21)",
+                       "selection_round_temperature_stats": sel.get("temperature_stats"),
+                       "holiday_flag": "none (holiday branch not taken, run sheet §9)",
+                       "ablation": "the same architecture without the temperature channels, trained identically"}
+        head = ("# Stage 5.3 (dataset v2, commit F2): LSTM with temperature, size frozen on April origins "
+                "before any May-December forecast\n")
+    PARAMS.write_text(head + yaml.safe_dump(d, sort_keys=False), encoding="utf-8", newline="\n")
 
 
 # --------------------------------------------------------------------------
@@ -404,28 +527,39 @@ def cmd_test(args) -> int:
     t0 = time.perf_counter()
     cfg = frozen()["lstm"]
     inp = load_inputs()
-    fi = forecast_inputs(inp)
-    win = F.Windows(fi["feats"], fi["kd"], _device(), variant=cfg["variant"])
+    lstm_models = {"lstm": use_temperature()}            # model name -> temperature input
+    if DATASET == "v2":
+        lstm_models["lstm_no_temp"] = False               # ablation: same architecture, no temperature
     origins = origin_days(inp, F.TEST_ORIGINS)
     o_days = inp["days"][origins]
-    lstm = {s: np.full((len(origins), F.HORIZON, fi["n_series"]), np.nan) for s in F.SEEDS}
-    rounds = {}
-    for month in sorted(set(o_days.month)):
-        sel = np.flatnonzero(o_days.month == month)
-        first = o_days[sel[0]]
-        rnd = F.training_round(first)
-        fcs, logs = train_seeds(win, fi, inp, rnd, cfg["layers"], cfg["units"], origins[sel],
-                                f"{first:%Y-%m} {cfg['variant']} {cfg['layers']}x{cfg['units']}")
-        for s in F.SEEDS:
-            lstm[s][sel] = fcs[s]
-        rounds[f"{first:%Y-%m}"] = {"first_origin": str(first.date()), "last_origin": str(o_days[sel[-1]].date()),
-                                    "origins": int(len(sel)),
-                                    "train_target_days": [str(rnd[0][0].date()), str(rnd[0][1].date())],
-                                    "early_stopping_days": [str(rnd[1][0].date()), str(rnd[1][1].date())],
-                                    "seeds": {str(s): {k: logs[s][k] for k in SEED_KEYS} for s in F.SEEDS}}
+    fc, rounds = {}, {}
+    for name, temp in lstm_models.items():
+        if not temp:
+            fi = forecast_inputs(inp)
+            win = F.Windows(fi["feats"], fi["kd"], _device(), variant=cfg["variant"])
+        lstm = {s: np.full((len(origins), F.HORIZON, F.daily_series(inp["k"]).shape[2]), np.nan) for s in F.SEEDS}
+        for month in sorted(set(o_days.month)):
+            sel = np.flatnonzero(o_days.month == month)
+            first = o_days[sel[0]]
+            rnd = F.training_round(first)
+            if temp:                    # temperature standardised on this round's training samples
+                fi = forecast_inputs(inp, temp=True, rnd=rnd)
+                win = F.Windows(fi["feats"], fi["kd"], _device(), variant=cfg["variant"])
+            fcs, logs = train_seeds(win, fi, inp, rnd, cfg["layers"], cfg["units"], origins[sel],
+                                    f"{name} {first:%Y-%m} {cfg['variant']} {cfg['layers']}x{cfg['units']}")
+            for s in F.SEEDS:
+                lstm[s][sel] = fcs[s]
+            key = f"{first:%Y-%m}" if name == "lstm" else f"{name} {first:%Y-%m}"
+            rounds[key] = {"first_origin": str(first.date()), "last_origin": str(o_days[sel[-1]].date()),
+                           "origins": int(len(sel)), "temperature_input": temp, "temperature_stats": fi["temp_stats"],
+                           "train_target_days": [str(rnd[0][0].date()), str(rnd[0][1].date())],
+                           "early_stopping_days": [str(rnd[1][0].date()), str(rnd[1][1].date())],
+                           "seeds": {str(s): {k: logs[s][k] for k in SEED_KEYS} for s in F.SEEDS}}
+        fc[name] = np.mean([lstm[s] for s in F.SEEDS], axis=0)
+        fc.update({f"{name}_seed_{s}": lstm[s] for s in F.SEEDS})
+        del win
     fc = {"persistence": F.persistence(fi["kd"], origins), "seasonal_naive": F.seasonal_naive(fi["kd"], origins),
-          "lstm": np.mean([lstm[s] for s in F.SEEDS], axis=0),
-          **{f"lstm_seed_{s}": lstm[s] for s in F.SEEDS}}
+          **fc}
     bad = [m for m, v in fc.items() if np.isnan(v).any()]
     if bad:
         print(f"STOP: NaN forecasts {bad}")
@@ -445,10 +579,12 @@ def cmd_test(args) -> int:
             print(f"STOP: NaN forecast trajectories {bad[:5]}")
             return 1
         np.savez_compressed(trajectories_path(ps), origins=origins, **arrays)
-    out = {"frozen": cfg, "origins": [str(o_days[0].date()), str(o_days[-1].date())], "n_origins": int(len(origins)),
-           "rounds": rounds, "device": str(win.device),
-           "clipped_lstm_values": {str(s): int(sum(r["seeds"][str(s)]["clipped"] for r in rounds.values()))
-                                   for s in F.SEEDS},
+    out = {"dataset": DATASET, "lstm_models": {k: {"temperature_input": v} for k, v in lstm_models.items()},
+           "frozen": cfg, "origins": [str(o_days[0].date()), str(o_days[-1].date())], "n_origins": int(len(origins)),
+           "rounds": rounds, "device": str(_device()),
+           "clipped_lstm_values": {f"{m} {s}": int(sum(r["seeds"][str(s)]["clipped"] for k, r in rounds.items()
+                                                        if (k.startswith(m + " ") if m != "lstm" else " " not in k)))
+                                   for m in lstm_models for s in F.SEEDS},
            "elapsed_s": round(time.perf_counter() - t0, 1)}
     _write_summary("test_run", out)
     print(f"test run done: {len(origins)} origins, {out['elapsed_s']} s")
@@ -482,6 +618,11 @@ def cmd_evaluate(args) -> int:
     names = inp["names"]
     seeds = [f"lstm_seed_{s}" for s in F.SEEDS]
     models = list(F.MODELS)
+    extra = ()
+    if DATASET == "v2":
+        models.append("lstm_no_temp")
+        seeds += [f"lstm_no_temp_seed_{s}" for s in F.SEEDS]
+        extra = ("lstm_no_temp",)
     actual = fi["kd"][origins]
     out = {"definitions": {
         "origins": f"{inp['days'][origins[0]].date()}..{inp['days'][origins[-1]].date()} ({len(origins)} days)",
@@ -511,18 +652,19 @@ def cmd_evaluate(args) -> int:
                                                                 ref_day["first_cross_min"][thr][origins])
                                  for thr in T.THRESHOLDS_C}}
             th_by[m], lol_by[m] = th, ds["lol_h"]
-        spread = {h: _spread([res[s]["hot_spot"]["pooled"][h]["rmse"] for s in seeds])
+        temp_seeds = [f"lstm_seed_{s}" for s in F.SEEDS]
+        spread = {h: _spread([res[s]["hot_spot"]["pooled"][h]["rmse"] for s in temp_seeds])
                   for h in ("1h", "6h", "24h", "all_96")}
-        spread["lol_error_mean_h"] = _spread([res[s]["loss_of_life"]["mean_h"] for s in seeds])
+        spread["lol_error_mean_h"] = _spread([res[s]["loss_of_life"]["mean_h"] for s in temp_seeds])
         out[ps] = {"models": {m: res[m] for m in models}, "seeds": {s: res[s] for s in seeds},
                    "seed_spread_hot_spot_rmse_k": spread,
                    "bootstrap": V.paired_bootstrap({m: th_by[m] for m in models}, ref_th,
-                                                   {m: lol_by[m] for m in models}, lol_ref)}
-        out[ps]["seed_spread_load_rmse"] = _spread([out["load_k_p"][s]["pooled"]["rmse"] for s in seeds])
+                                                   {m: lol_by[m] for m in models}, lol_ref, extra=extra)}
+        out[ps]["seed_spread_load_rmse"] = _spread([out["load_k_p"][s]["pooled"]["rmse"] for s in temp_seeds])
     ref_s = json.loads(SUMMARY.read_text(encoding="utf-8"))["reference"]
     out["peak_rise_recompute"] = {
-        "plan_estimate": "about 69 K (dt_652_1, 2024-08-01 08:45) and 66 K (dt_634_1, 2024-06-25 21:45), "
-                         "quasi-steady 3-h mean, plan §3",
+        "plan_estimate": ("about 69 K (dt_652_1, 2024-08-01 08:45) and 66 K (dt_634_1, 2024-06-25 21:45), "
+                          "quasi-steady 3-h mean, plan §3 (v1)") if DATASET == "v1" else None,
         "reference_main_max": ref_s["main"]["peak_rise"],
         "reference_main_dt_652_1": {"value_k": ref_s["main"]["per_dt"]["dt_652_1"]["peak_rise_k"],
                                     "at_step": ref_s["main"]["per_dt"]["dt_652_1"]["peak_rise_at_step"]},
@@ -540,13 +682,16 @@ def cmd_evaluate(args) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--dataset", choices=["v1", "v2"], default="v1")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("annex-e").set_defaults(fn=cmd_annex_e)
     sub.add_parser("reference").set_defaults(fn=cmd_reference)
     sub.add_parser("select").set_defaults(fn=cmd_select)
+    sub.add_parser("decide").set_defaults(fn=cmd_decide)
     sub.add_parser("test").set_defaults(fn=cmd_test)
     sub.add_parser("evaluate").set_defaults(fn=cmd_evaluate)
     args = ap.parse_args()
+    set_dataset(args.dataset)
     OUT.mkdir(parents=True, exist_ok=True)
     return args.fn(args)
 

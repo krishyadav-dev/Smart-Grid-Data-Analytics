@@ -156,5 +156,55 @@ class ListenerSettings(BaseSettings):
     latency_sample_size: int = Field(10000, ge=100)
     rate_window_s: float = 60.0
 
+    # Consumer-meter (AMI) path, schema 2.1: set the roster to enable it (default: off, the 14-meter path alone)
+    ami_roster_file: Optional[str] = None
+    ami_map_file: str = str(CONFIG_DIR / "ami_map.yaml")
+
     # Deliberately unset: the project owner sets it from benchmark numbers.
     LATENCY_BUDGET_MS: Optional[float] = None
+
+
+# --------------------------------------------------------------------------
+# hes.yaml (head-end system for the consumer meters, schema 2.1)
+# --------------------------------------------------------------------------
+
+DEFAULT_HES_CONFIG = CONFIG_DIR / "hes.yaml"
+
+
+class FieldSettings(BaseModel):
+    host: str = "127.0.0.1"
+    port: int = 5030
+    connect_timeout_s: float = 5.0
+
+
+class HesConfig(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    feeder_id: str = "ieee13_11kv"
+    roster_file: str = str(CONFIG_DIR / "consumer_roster_v2.csv")
+    ami_map_file: str = str(CONFIG_DIR / "ami_map.yaml")
+    field: FieldSettings = Field(default_factory=FieldSettings)
+    mqtt: MqttSettings = Field(default_factory=lambda: MqttSettings(client_id_prefix="sg-hes"))
+    backoff: BackoffSettings = Field(default_factory=BackoffSettings)
+    # Scheduled bulk reads, in 15-min blocks.  [our choice]: hourly profile reads, daily energy after midnight,
+    # event-log catch-up once a day.  Real head-end schedules are utility settings (no source).
+    profile_read_blocks: int = Field(4, ge=1)
+    daily_read: bool = True
+    log_read_blocks: int = Field(96, ge=0)           # 0 = no scheduled event-log reads
+    start_block: int = Field(0, ge=0)
+    tick_s: float = Field(0.05, gt=0)
+    read_margin_s: float = Field(0.3, ge=0)           # wall seconds a block must be complete before it is read
+    buffer_max_messages: int = Field(200_000, ge=1)
+
+
+def load_hes_config(path: str | Path = DEFAULT_HES_CONFIG, **overrides) -> HesConfig:
+    data = load_yaml(path)
+    for key, value in overrides.items():
+        if value is None:
+            continue
+        node = data
+        parts = key.split("__")
+        for p in parts[:-1]:
+            node = node.setdefault(p, {})
+        node[parts[-1]] = value
+    return HesConfig.model_validate(data)

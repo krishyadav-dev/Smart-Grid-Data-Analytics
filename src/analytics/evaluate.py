@@ -665,9 +665,14 @@ def injection_summary(cache: Path = INJ2_CACHE) -> dict:
     d["energy_theft_active"] = d.attack_active & d.household.map(h.attack).isin(ENERGY_THEFT).to_numpy()
     g = d.groupby(["dt", "date"]).energy_theft_active.any()
     dates = pd.DatetimeIndex(g.index.get_level_values("date"))
-    info = json.loads((cache / "reinject_info.json").read_text(encoding="utf-8"))
+    if (cache / "reinject_info.json").exists():
+        streams = json.loads((cache / "reinject_info.json").read_text(encoding="utf-8"))["streams"]
+    else:                       # dataset v2: the theft draw is the generated year's own (run_info.json)
+        streams = json.loads((cache / "run_info.json").read_text(encoding="utf-8"))["streams"]
+        streams = [s for s in (streams.values() if isinstance(streams, dict) else streams)
+                   if str(s).startswith("theft")] or streams
     return {
-        "streams": info["streams"], "households": int(len(h)), "thieves": int(len(th)),
+        "streams": streams, "households": int(len(h)), "thieves": int(len(th)),
         "thieves_per_attack": {k: int(v) for k, v in th.attack.value_counts().sort_index().items()},
         "energy_theft_h1_h4": int(th.attack.isin(ENERGY_THEFT).sum()),
         "tariff_shift_h5_h6": int(th.attack.isin(TARIFF_SHIFT).sum()),
@@ -1114,11 +1119,15 @@ def event_metrics(fc_first: np.ndarray, ref_first: np.ndarray) -> dict:
 
 
 def paired_bootstrap(th: dict, ref_th: np.ndarray, lol: dict, lol_ref: np.ndarray,
-                     n: int = THERMAL_BOOT_N, seed: int = THERMAL_BOOT_SEED) -> dict:
+                     n: int = THERMAL_BOOT_N, seed: int = THERMAL_BOOT_SEED, extra: tuple = ()) -> dict:
     """Plan §4 / run sheet §5: resample test days with replacement (a day carries all 13 DTs);
     RMSE(persistence) - RMSE(LSTM), RMSE(seasonal naive) - RMSE(LSTM) over all 96 steps, and the
     mean daily loss-of-life error difference (persistence - LSTM).  2.5th-97.5th percentiles; the
-    LSTM is better only if the whole interval is above zero."""
+    LSTM is better only if the whole interval is above zero.
+
+    ``extra`` (Stage 5.3): further models m in ``th`` / ``lol`` compared on the same resamples,
+    RMSE(m) - RMSE(LSTM) and the loss-of-life error difference (m - LSTM), e.g. the LSTM
+    without temperature against the LSTM with temperature."""
     sse = {m: ((v - ref_th) ** 2).sum(axis=(1, 2)) for m, v in th.items()}        # per day
     cnt = ref_th.shape[1] * ref_th.shape[2]
     lae = {m: np.abs(v - lol_ref).sum(axis=1) for m, v in lol.items()}             # per day
@@ -1138,10 +1147,351 @@ def paired_bootstrap(th: dict, ref_th: np.ndarray, lol: dict, lol_ref: np.ndarra
         lo, hi = np.percentile(boot, [2.5, 97.5])
         return {"point": float(point), "ci95": [float(lo), float(hi)], "lstm_better": bool(lo > 0)}
 
-    return {"resamples": n, "seed": seed, "days": days,
-            "rmse_persistence_minus_lstm_k": stat(rmse("persistence") - rmse("lstm"),
-                                                  rmse("persistence", idx) - rmse("lstm", idx)),
-            "rmse_seasonal_naive_minus_lstm_k": stat(rmse("seasonal_naive") - rmse("lstm"),
-                                                     rmse("seasonal_naive", idx) - rmse("lstm", idx)),
-            "lol_error_persistence_minus_lstm_h": stat(lol_mean("persistence") - lol_mean("lstm"),
-                                                       lol_mean("persistence", idx) - lol_mean("lstm", idx))}
+    out = {"resamples": n, "seed": seed, "days": days,
+           "rmse_persistence_minus_lstm_k": stat(rmse("persistence") - rmse("lstm"),
+                                                 rmse("persistence", idx) - rmse("lstm", idx)),
+           "rmse_seasonal_naive_minus_lstm_k": stat(rmse("seasonal_naive") - rmse("lstm"),
+                                                    rmse("seasonal_naive", idx) - rmse("lstm", idx)),
+           "lol_error_persistence_minus_lstm_h": stat(lol_mean("persistence") - lol_mean("lstm"),
+                                                      lol_mean("persistence", idx) - lol_mean("lstm", idx))}
+    for m in extra:
+        out[f"rmse_{m}_minus_lstm_k"] = stat(rmse(m) - rmse("lstm"), rmse(m, idx) - rmse("lstm", idx))
+        out[f"lol_error_{m}_minus_lstm_h"] = stat(lol_mean(m) - lol_mean("lstm"), lol_mean(m, idx) - lol_mean("lstm", idx))
+    return out
+
+
+# --------------------------------------------------------------------------
+# F4: interval addenda (added after results, descriptive; owner decision 2026-12-01)
+# --------------------------------------------------------------------------
+# Resampling helpers for intervals on stored outputs.  Nothing here changes a point estimate.
+
+F4_RESAMPLES = 2000
+F4_BLOCK_DAYS = 7                  # [our choice: weekly autocorrelation of daily energy]
+
+
+def load_source_groups(cache: Path) -> pd.Series:
+    """household -> eMARC source group (construction metadata, ``selection_v2.parquet``).
+
+    Used only as the resampling unit of a cluster bootstrap (twins: households that copy one
+    source are not independent; decision D3).  Evaluator only."""
+    sel = pd.read_parquet(Path(cache) / "selection_v2.parquet", columns=["household", "source"])
+    sel = sel.drop_duplicates("household").set_index("household").source
+    if sel.isna().any():
+        raise ValueError("a household has no source")
+    return sel
+
+
+def cluster_counts(group_of: np.ndarray, n_groups: int, rng) -> np.ndarray:
+    """One cluster-bootstrap draw: ``n_groups`` groups drawn with replacement; returns how often
+    each unit is taken (the multiplicity of its group).  ``group_of`` holds integer group codes
+    0..n_groups-1 per unit."""
+    draw = rng.integers(0, n_groups, n_groups)
+    per_group = np.bincount(draw, minlength=n_groups)
+    return per_group[group_of]
+
+
+def block_counts(n: int, block: int, rng) -> np.ndarray:
+    """One moving-block bootstrap draw over ``n`` consecutive days: ceil(n / block) overlapping
+    blocks of ``block`` days with uniform random starts in 0..n-block, concatenated and cut to
+    ``n`` days; returns how often each day is taken."""
+    block = min(block, n)
+    k = -(-n // block)
+    starts = rng.integers(0, n - block + 1, k)
+    idx = (starts[:, None] + np.arange(block)[None, :]).ravel()[:n]
+    return np.bincount(idx, minlength=n)
+
+
+def percentile_ci(x, lo: float = 2.5, hi: float = 97.5) -> Optional[list]:
+    """2.5th-97.5th percentiles of the finite bootstrap values (None if there are none)."""
+    x = np.asarray([v for v in x if v is not None and np.isfinite(v)], float)
+    if x.size == 0:
+        return None
+    a, b = np.percentile(x, [lo, hi])
+    return [float(a), float(b)]
+
+
+def mcnemar_exact(b: int, c: int) -> dict:
+    """Exact two-sided McNemar test: b and c are the two kinds of discordant pair; under the null
+    each discordant pair is either kind with probability 1/2 (binomial)."""
+    n = b + c
+    if n == 0:
+        return {"b": b, "c": c, "discordant": 0, "p_two_sided": 1.0}
+    k = min(b, c)
+    tail = sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n
+    return {"b": int(b), "c": int(c), "discordant": int(n), "p_two_sided": float(min(1.0, 2 * tail))}
+
+
+def paired_accuracy_bootstrap(a_ok: np.ndarray, b_ok: np.ndarray, rng, n: int = F4_RESAMPLES) -> dict:
+    """Paired bootstrap of accuracy(a) - accuracy(b) over the items (resample items with
+    replacement; both methods are scored on the same resample), plus the exact McNemar test."""
+    a_ok, b_ok = np.asarray(a_ok, bool), np.asarray(b_ok, bool)
+    m = len(a_ok)
+    idx = rng.integers(0, m, (n, m))
+    boot = a_ok[idx].mean(axis=1) - b_ok[idx].mean(axis=1)
+    return {"n_items": int(m), "resamples": n, "point": float(a_ok.mean() - b_ok.mean()),
+            "ci95": percentile_ci(boot), "a_correct": int(a_ok.sum()), "b_correct": int(b_ok.sum()),
+            "mcnemar": mcnemar_exact(int((a_ok & ~b_ok).sum()), int((~a_ok & b_ok).sum()))}
+
+
+# --------------------------------------------------------------------------
+# Phase 3: LV outage location (LV overlay).  Definitions fixed in the
+# pre-registration (results/final/phase3/preregistration.md) before the test half.
+# --------------------------------------------------------------------------
+
+LV_LEVELS = ("dt", "incomer", "circuit", "device", "phase")
+LV_MAX_LAG = pd.Timedelta(days=1)
+
+
+def _lv_true_sets(outages: pd.DataFrame, topo) -> list:
+    from src.data_source import lv_overlay as LV
+    return [LV.dark_rows(topo, r.kind, r.device, r.phases) for r in outages.itertuples()]
+
+
+def _lv_phases_present(topo, kind: str, device: str, rows: np.ndarray) -> frozenset:
+    return frozenset(topo.truth.phase.to_numpy()[rows])
+
+
+def lv_predicted_phases(topo, kind: str, device: str, op) -> frozenset:
+    """Phases a prediction names: a full operation names every phase present on the device (true membership); a
+    partial one names each phase whose true members on that device are at least half in its dark subset."""
+    t = topo.truth
+    if kind == "circuit":
+        sel = (t.circuit == device).to_numpy()
+    elif kind == "incomer":
+        sel = (t.incomer == device).to_numpy()
+    else:
+        return frozenset("abc")
+    rows, ph = t.row.to_numpy()[sel], t.phase.to_numpy()[sel]
+    if not op.partial:
+        return frozenset(ph)
+    dark = np.zeros(len(t), bool)
+    dark[op.dark] = True
+    return frozenset(p for p in set(ph) if dark[rows[ph == p]].mean() >= 0.5)
+
+
+def lv_match(outages: pd.DataFrame, topo, incs: list, which: str = "push") -> pd.DataFrame:
+    """One row per true outage that operated: the matched predicted operation (greedy one-to-one by the Jaccard of
+    the dark sets, decision at or after the operation and within a day) and its scores.
+
+    Correctness: ``device`` = same device (kind and id); ``phase`` (the primary) = ``device`` and, for LV devices,
+    the phases named (:func:`lv_predicted_phases`) equal the phases of the true dark set; ``dt`` / ``incomer`` /
+    ``circuit`` = the hierarchical levels (the prediction is at that level or finer and agrees there)."""
+    dev = topo.devices.set_index("device")
+    op_rows = []
+    for k, inc in enumerate(incs):
+        ops, t = (inc.ops, inc.t_decision) if which == "push" else (inc.ops_log, inc.t_log)
+        for j, op in enumerate(ops or []):
+            op_rows.append((k, j, t, op))
+    out_ok = outages[outages.operated].reset_index(drop=True)
+    truth = _lv_true_sets(out_ok, topo)
+    cand = []
+    times = np.array([o[2] for o in op_rows], dtype="datetime64[ns]") if op_rows else np.array([], "datetime64[ns]")
+    order = np.argsort(times, kind="stable")
+    ts = times[order]
+    for a, r in enumerate(out_ok.itertuples()):
+        T = truth[a]
+        if not len(T):
+            continue
+        lo = np.searchsorted(ts, np.datetime64(r.t_op), side="left")
+        hi = np.searchsorted(ts, np.datetime64(r.t_op + LV_MAX_LAG), side="right")
+        for b in order[lo:hi]:
+            op = op_rows[b][3]
+            inter = len(np.intersect1d(T, op.dark, assume_unique=True))
+            if inter:
+                cand.append((inter / (len(T) + len(op.dark) - inter), a, int(b)))
+    cand.sort(key=lambda x: (-x[0], x[1], x[2]))
+    used_a, used_b, match = set(), set(), {}
+    for jac, a, b in cand:
+        if a in used_a or b in used_b:
+            continue
+        used_a.add(a), used_b.add(b)
+        match[a] = (b, jac)
+    rows = []
+    for a, r in enumerate(out_ok.itertuples()):
+        T = truth[a]
+        rec = {"lv_event": r.lv_event, "part": r.part, "cls": r.cls, "kind": r.kind, "device": r.device,
+               "phases": "".join(sorted(_lv_phases_present(topo, r.kind, r.device, T))) if len(T) else "",
+               "n_dark": len(T), "matched": a in match, "jaccard": 0.0, "t_to_locate_s": np.nan,
+               **{f"ok_{lv}": False for lv in LV_LEVELS}, "pred_level": None, "pred_device": None, "pred_partial": None}
+        if a in match:
+            b, jac = match[a]
+            _, _, t, op = op_rows[b]
+            rec.update(jaccard=jac, t_to_locate_s=(t - r.t_op).total_seconds(), pred_level=op.level,
+                       pred_device=op.device, pred_partial=op.partial)
+            lvl = {"circuit": "circuit", "incomer": "incomer", "dt": "dt", "feeder": "feeder"}
+            same = lvl.get(r.kind) == op.level and op.device == r.device
+            rec["ok_device"] = bool(same)
+            if r.kind in ("circuit", "incomer"):
+                p_dt = dev.dt.get(op.device) if op.level in ("circuit", "incomer") else (op.device if op.level == "dt" else None)
+                t_inc = dev.incomer.get(r.device)
+                p_inc = dev.incomer.get(op.device) if op.level in ("circuit", "incomer") else None
+                rec["ok_dt"] = p_dt == dev.dt.get(r.device)
+                rec["ok_incomer"] = p_inc is not None and p_inc == t_inc
+                rec["ok_circuit"] = bool(same) if r.kind == "incomer" else (op.level == "circuit" and op.device == r.device)
+                rec["ok_phase"] = bool(same) and lv_predicted_phases(topo, op.level, op.device, op) == frozenset(rec["phases"])
+            else:
+                rec["ok_dt"] = rec["ok_incomer"] = rec["ok_circuit"] = rec["ok_phase"] = bool(same)
+        rows.append(rec)
+    df = pd.DataFrame(rows)
+    df.attrs["n_predicted_ops"] = len(op_rows)
+    df.attrs["n_unmatched_ops"] = len(op_rows) - len(used_b)
+    return df
+
+
+def lv_dt_baseline(outages: pd.DataFrame, topo) -> pd.DataFrame:
+    """The generous DT-meter baseline: it knows the DT and the phase of every LV operation and every DT / feeder
+    outage at the operation time, and never names a circuit or a pillar.  Scored like :func:`lv_match`."""
+    out_ok = outages[outages.operated].reset_index(drop=True)
+    truth = _lv_true_sets(out_ok, topo)
+    rows = []
+    for a, r in enumerate(out_ok.itertuples()):
+        lv = r.kind in ("circuit", "incomer")
+        rows.append({"lv_event": r.lv_event, "part": r.part, "cls": r.cls, "kind": r.kind, "n_dark": len(truth[a]),
+                     "matched": len(truth[a]) > 0, "t_to_locate_s": 0.0,
+                     "ok_dt": True, "ok_dt_phase": True, "ok_incomer": not lv, "ok_circuit": not lv,
+                     "ok_device": not lv, "ok_phase": not lv})
+    return pd.DataFrame(rows)
+
+
+def lv_summary(df: pd.DataFrame, lv_events: Iterable[int], rng=None, n_boot: int = 2000) -> dict:
+    """Primary and secondary metrics on the outages of the given events.  LV-protection outages = kind circuit or
+    incomer of class lv.  Wilson intervals for proportions; bootstrap interval for the mean Jaccard."""
+    ids = set(int(i) for i in lv_events)
+    d = df[df.lv_event.isin(ids)]
+    lvp = d[(d.cls == "lv") & d.kind.isin(["circuit", "incomer"])]
+    out = {"n_outages": int(len(d)), "n_lv_protection": int(len(lvp))}
+    if len(lvp):
+        out["primary_accuracy"] = wilson(int(lvp.ok_phase.sum()), len(lvp))
+        out["hierarchical"] = {lv: wilson(int(lvp[f"ok_{lv}"].sum()), len(lvp)) for lv in LV_LEVELS}
+        single = lvp[lvp.phases.str.len() < 3] if "phases" in lvp else lvp.iloc[0:0]
+        if len(single):
+            out["primary_on_one_or_two_phase_ops"] = wilson(int(single.ok_phase.sum()), len(single))
+        full = lvp[lvp.phases.str.len() == 3] if "phases" in lvp else lvp.iloc[0:0]
+        if len(full):
+            out["primary_on_three_phase_ops"] = wilson(int(full.ok_phase.sum()), len(full))
+        for k in ("circuit", "incomer"):
+            s = lvp[lvp.kind == k]
+            if len(s):
+                out[f"primary_on_{k}_ops"] = wilson(int(s.ok_phase.sum()), len(s))
+        if "jaccard" in lvp:
+            j = lvp.jaccard.to_numpy(float)
+            rng = rng if rng is not None else np.random.default_rng(0)
+            boot = j[rng.integers(0, len(j), (n_boot, len(j)))].mean(axis=1)
+            out["extent_jaccard_mean"] = {"point": float(j.mean()), "ci95": percentile_ci(boot)}
+        tt = lvp.t_to_locate_s[lvp.ok_phase].to_numpy(float)
+        if len(tt):
+            out["time_to_locate_s_correct"] = {"n": int(len(tt)), "median": float(np.median(tt)),
+                                               "p95": float(np.percentile(tt, 95))}
+    for cls in ("dt", "feeder"):
+        s = d[d.kind == cls]
+        if len(s):
+            out[f"{cls}_accuracy"] = wilson(int(s.ok_device.sum()), len(s))
+    return out
+
+
+def lv_paired_time(a: pd.DataFrame, b: pd.DataFrame, lv_events: Iterable[int], rng, level: str = "ok_circuit",
+                   n_boot: int = 2000) -> dict:
+    """Paired comparison of time-to-locate (engine ``a`` against baseline ``b``) on the LV-protection outages both
+    locate correctly at ``level``: medians, p95 and a paired bootstrap of the median difference (a - b)."""
+    ids = set(int(i) for i in lv_events)
+    key = ["lv_event", "part"]
+    m = a.merge(b, on=key, suffixes=("_a", "_b"))
+    m = m[m.lv_event.isin(ids) & (m.cls_a == "lv") & m.kind_a.isin(["circuit", "incomer"])
+          & m[f"{level}_a"] & m[f"{level}_b"]]
+    if not len(m):
+        return {"n": 0}
+    ta, tb = m.t_to_locate_s_a.to_numpy(float), m.t_to_locate_s_b.to_numpy(float)
+    idx = rng.integers(0, len(m), (n_boot, len(m)))
+    boot = np.median(ta[idx], axis=1) - np.median(tb[idx], axis=1)
+    return {"n": int(len(m)), "level": level, "median_a_s": float(np.median(ta)), "median_b_s": float(np.median(tb)),
+            "p95_a_s": float(np.percentile(ta, 95)), "p95_b_s": float(np.percentile(tb, 95)),
+            "median_diff_s": float(np.median(ta) - np.median(tb)), "median_diff_ci95": percentile_ci(boot),
+            "resamples": n_boot}
+
+
+# ==========================================================================
+# Phase 4b (results/final/phase4/phase4b_design.md; owner approval 2026-12-02)
+# ==========================================================================
+# Ranking metrics with resampling weights, monthly inspection lists with their false alarms, and the injection 3
+# labels (read only after the method is frozen and committed, once: scripts/run_phase4b.py inj3-open).
+P4B_BUDGET = 0.01
+P4B_PRECISION_FOR_RECALL = 0.5
+
+
+def load_inj3_household_labels() -> pd.DataFrame:
+    """Injection 3's household labels (household -> dt, thief, attack, onset) from the sealed directory."""
+    from . import leakage as L
+    return load_household_labels(PROJECT_ROOT / L.INJ3_SEALED_DIR)
+
+
+def weighted_pr(y, s, w, p_min: float = P4B_PRECISION_FOR_RECALL) -> tuple[np.ndarray, np.ndarray]:
+    """Average precision and the recall at precision >= ``p_min`` of scores ``s`` against targets ``y`` (0/1), for
+    every row of the weights ``w`` (resampling multiplicities; one row or many).  AP = sum over the distinct
+    thresholds (descending) of (R_n - R_n-1) P_n, as scikit-learn's ``average_precision_score``; the recall at
+    precision is the largest recall at a threshold whose precision is at least ``p_min`` (0 if none).  NaN where a
+    row has no positive weight on a positive."""
+    y, s = np.asarray(y, float), np.asarray(s, float)
+    w = np.atleast_2d(np.asarray(w, float))
+    order = np.argsort(-s, kind="stable")
+    ys, ss, ws = y[order], s[order], w[:, order]
+    last = np.r_[np.flatnonzero(np.diff(ss) != 0), len(ss) - 1]
+    tp = np.cumsum(ws * ys, axis=1)[:, last]
+    n = np.cumsum(ws, axis=1)[:, last]
+    pos = tp[:, -1:]
+    with np.errstate(invalid="ignore", divide="ignore"):
+        prec = np.where(n > 0, tp / np.where(n > 0, n, 1.0), 0.0)
+        rec = np.where(pos > 0, tp / np.where(pos > 0, pos, 1.0), 0.0)
+    drec = np.diff(np.hstack([np.zeros((len(w), 1)), rec]), axis=1)
+    ap = (drec * prec).sum(axis=1)
+    r_at = np.where(prec >= p_min, rec, 0.0).max(axis=1)
+    bad = pos[:, 0] <= 0
+    ap[bad], r_at[bad] = np.nan, np.nan
+    return ap, r_at
+
+
+def inspection_lists(months: list[dict]) -> list[tuple]:
+    """Each month's ranked inspection candidates as in :func:`precision_at_budgets`: households eligible that month
+    with a defined target, ranked by ``primary`` (descending), ties by ``tie`` (descending), then household order.
+    ``months``: per month {"primary", "tie", "eligible", "online_days", "y"} arrays over households (y: 1 = active
+    thief of the fold, 0 = honest, NaN = excluded).  Returns [(order, y, online_days)]."""
+    out = []
+    for m in months:
+        y = np.asarray(m["y"], float)
+        ok = np.asarray(m["eligible"], bool) & ~np.isnan(y)
+        idx = np.flatnonzero(ok)
+        order = idx[np.lexsort((np.arange(len(idx)), -np.asarray(m["tie"], float)[idx],
+                                -np.asarray(m["primary"], float)[idx]))]
+        out.append((order, y, np.asarray(m["online_days"], float)))
+    return out
+
+
+def budget_metrics(lists: list[tuple], c: Optional[np.ndarray] = None, budget: float = P4B_BUDGET) -> dict:
+    """Monthly inspection at ``budget`` (top round(budget x eligible) each month, :func:`budget_k`), pooled over the
+    months, on a resample with household multiplicities ``c`` (None: each household once; a resampled copy is a
+    separate household).  False alarms beside the precision (design section 5):
+
+    - ``honest_day_rate``: honest household-days spent on a list (the inspected honest households' online days of
+      that month) over all honest households' online household-days, definition (a);
+    - ``inspections_per_thief``: households inspected over the distinct thieves found at least once; also
+      ``inspections_per_true_positive`` (= 1 / precision)."""
+    n = len(lists[0][1])
+    c = np.ones(n, int) if c is None else np.asarray(c, int)
+    tp = ins = 0
+    hd_num = hd_den = 0.0
+    caught = np.zeros(n, int)
+    for order, y, od in lists:
+        exp = np.repeat(order, c[order])
+        k = budget_k(budget, int(exp.size))
+        top = exp[:k]
+        tp += int((y[top] == 1).sum())
+        ins += k
+        hd_num += float(od[top][y[top] == 0].sum())
+        hd_den += float((c * np.where(y == 0, od, 0.0)).sum())
+        cnt = np.bincount(top, minlength=n)
+        caught = np.maximum(caught, np.where(y == 1, cnt, 0))
+    found = int(caught.sum())
+    return {"tp": tp, "inspected": ins, "precision": tp / ins if ins else None,
+            "honest_days_inspected": hd_num, "honest_online_days": hd_den,
+            "honest_day_rate": hd_num / hd_den if hd_den else None, "thieves_found": found,
+            "inspections_per_thief": ins / found if found else None,
+            "inspections_per_true_positive": ins / tp if tp else None}

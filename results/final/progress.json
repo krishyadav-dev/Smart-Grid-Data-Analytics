@@ -1,0 +1,286 @@
+{
+  "programme": "completion of the platform (owner brief 2026-11-30): Phases 0-6 with checkpoints",
+  "branch": "feat/dataset-v2",
+  "head_at_start": "e779ace",
+  "updated": "2026-12-10",
+  "phase_0": {
+    "status": "Checkpoint P0 APPROVED by the owner 2026-11-30; decisions recorded below and in results/final/p0_plan.md section 9",
+    "report": "results/final/p0_plan.md",
+    "verification": "git state and every headline number in the brief match the result files (report section 2)",
+    "tests": "597 passed, 0 skipped (live tests ran), 771.6 s, 2026-11-30",
+    "feasibility": "Phase 3 gate not met on paper: no fuse time-current curves in docs/References (NPAG gives grading rules and a typical HRC rating table only); meter thresholds/persistence are utility settings by IS 15959-2 Cl. 15/21.1; 692-675 lateral fails NPAG's 3x relay-fuse rule with the existing relay; DT meters' own Last Gasp gives the same location resolution as consumer meters on this network",
+    "uncommitted_at_start": [
+      "README.md (one line, not ours, left unstaged)",
+      "results/layer3_v2/progress.json",
+      "results/layer3_v2/thermal/summary.json"
+    ],
+    "committed": "nothing"
+  },
+  "owner_decisions_2026_11_30": {
+    "label": "owner decisions at Checkpoint P0, 2026-11-30, recorded before Phase 1 starts",
+    "phase_3": "decision deferred to Checkpoint 2: fallback, or GO via an LV network; Phases 1 and 2 do not depend on it",
+    "D1": "approved: the F2 rule (candidates with any seed failing the Stage 3 divergence check are not selectable; lowest mean hot-spot RMSE among the rest, tie-break fewer parameters) is applied to the stored selection in results/layer3_v2/thermal/summary.json lstm_selection, without retraining; recorded as decided 2026-11-30, before any test",
+    "D2": "approved: Phase 4 development on the v2 theft draw (theft.pick/v2, theft.attack/v2), both halves; the July-December window is not a test set",
+    "D3": "approved: a construction-metadata file (household -> eMARC source group) that engines may read only to exclude same-source households; the leakage guard enforces this by test; the report must state that the exclusion only removes a simulation artefact (identical twins), not information a utility would have",
+    "D4": "approved: no unsourced values; consumer-meter thresholds, persistence times, power-fail detection, comms delay and restoration time are sweeps only; document 3 (smart-meter functional specification) may follow; do not wait for it",
+    "D5": "approved with one change: block-load profiles move as scheduled bulk reads by the HES in a batch envelope (the realistic HES pattern); events (Last Gasp, First Breath, ESW) are pushed individually; throughput measured for both; transport Layer 1 AMI field process -> TCP frames -> Layer 2 HES -> MQTT; schema 2.1, additive",
+    "D6": "approved: Phase 4a equality shown by input-array hashes plus a balance re-run compared key by key; no detector re-run",
+    "D7": "approved: read-only SSE stream endpoint on the listener and an analytics alert topic plus JSONL file, both tested",
+    "D8": "decided at Checkpoint 2 together with Phase 3",
+    "obis_event_push": "use 0.4.25.9.0.255 (IS 15959 Part 2, Amendment No. 1, April 2017, PDF p. 24, replacing 0.0.25.9.5.255 of Cl. 6.1.5); cite the amendment",
+    "readme": "README.md stays unstaged and is never committed"
+  },
+  "next": "final checkpoint: owner review of the final report and the Part C proposals",
+  "phase_1": {
+    "status": "complete; Checkpoint 1 APPROVED by the owner 2026-11-30; F4 interval addenda done 2026-12-01",
+    "commits": {
+      "F2": "f1b9b4e",
+      "F3": "9510c52",
+      "F4": "see git log (commit 'F4: interval addenda (descriptive, after results)')"
+    },
+    "f2": "decision D1 applied to the stored selection: residual 2x64 (config/layer3_thermal_params_v2.yaml); tests 600 passed",
+    "f3": "test run once; LSTM beats persistence by 0.101 K [0.073, 0.133]; temperature ablation negative (-0.005 K, interval contains 0); 0 hot-spot events on v2",
+    "report": "results/layer3_v2/checkpoint_5_report.md",
+    "f4": "interval addenda on stored outputs, descriptive, after results: results/layer3_v2/interval_addenda.json; zone engine-baseline +0.24 [0.14, 0.34], McNemar p 3.9e-5; detector macro and pooled P/R with source-group cluster intervals; balance bias/MAE with 7-day moving-block intervals"
+  },
+  "standing_instructions_from_owner_2026_12_01": {
+    "theft_headline": "do not replace the pre-registered metric; in the Checkpoint 5 report and the final report show macro P/R (pre-registered) and pooled P/R side by side with one sentence on the fold imbalance (h1-h4 flagged 1/125/15/15); neither is dropped",
+    "thermal_claim": "state that the LSTM gain over persistence (0.101 K on about 1.5 K) is small and changes no operational decision (0 events), and that the temperature ablation shows the gain does not come from the temperature input; limit 'can claim' accordingly",
+    "interval_addenda": "every F4 addendum is labelled 'added after results, descriptive'"
+  },
+  "phase_2": {
+    "status": "complete and APPROVED by the owner at Checkpoint 2 (2026-12-01); item 6 (voltage base 230 V) done in its own commit",
+    "report": "results/final/checkpoint_2_report.md",
+    "regression_baseline": "results/final/phase2_regression_baseline.json, written BEFORE any Phase 2 code change; scripts/phase2_regression.py recomputes it: IDENTICAL after the change",
+    "throughput": "results/final/phase2_throughput_900x_1day.json (2024-01-01, one outage, 5,824 meters, 900x)",
+    "commit": "424a8c4",
+    "tests": "659 passed (661 after the voltage-base change), 0 failed, 1187 s (second full run; the first runs under heavy host load had timing-sensitive old live tests fail (test_live_day, test_c4_meter_server_restart) which pass in isolation and in the final run)",
+    "owner_decisions_needed": [
+      "Phase 3: fallback or GO via LV overlay (and D8 order)",
+      "offline meters record nothing on an offline day",
+      "single-phase consumer meters push only Last Gasp and First Breath",
+      "event-storm latency: leave, or approve a batch envelope for event pushes and concurrent publishing",
+      "read schedule defaults"
+    ]
+  },
+  "owner_decisions_checkpoint_2": {
+    "label": "owner decisions at Checkpoint 2, 2026-12-01; Phase 2 approved",
+    "1_phase_3": "GO via an LV overlay: LV topology used only for protection and outage mapping; dataset v2 power flow, loads, AMI export, the 200 HV events and the relay stay untouched. The full Phase 3 specification is given at the start of the Phase 3 session; Phase 3 is NOT started in the Phase 2 session",
+    "2_offline_meters": "confirmed: an offline meter records nothing on an offline day (no blocks, no events, no push). State it as a limitation",
+    "3_single_phase_push": "accepted: single-phase meters push only Last Gasp and First Breath (IS 15959-2 Table 10)",
+    "4_event_storm_latency": "no redesign; report as measured. Phase 3 timing uses meter timestamps plus the link model, not live-pipeline wall time",
+    "5_read_schedule": "keep the defaults, as [our choice]",
+    "6_voltage_base": "consumer declared voltage 230 V (DERC 2017 Reg. 4(2)(i)(a), PDF p. 9), not 250 V; config/ami_events.yaml changed; voltage-event count re-run on dataset v2 at the nominal thresholds (results/final/phase2_voltage_event_count.json); the over-voltage events are an artefact (consumers see the DT terminal voltage, no LV drop) and voltage events stay out of every claim; own commit after the full suite",
+    "7_phase_rule": "in this model every consumer reports exactly its DT phase voltage, so voltage values reveal phases perfectly. No engine (Phase 3 location, Phase 4 theft) may infer a consumer's phase from voltage values",
+    "8_doc_changes": "the doc changes proposed in checkpoint_2_report.md section 8 are approved; the owner applies them; docs/ is not edited"
+  },
+  "phase_3": {
+    "status": "Checkpoint 3 approved 2026-12-01 (owner_decisions_checkpoint_3). Primary 0.933 [0.915, 0.948] (811/869; 1,137 predicted operations, 128 false at nominal). Phase 3 closed; Phase 4 in a new session",
+    "report": "results/final/checkpoint_3_report.md",
+    "gate_computation": "scripts/lv_overlay_gate.py -> results/final/phase3_gate.json (reuses faults.simulate_fault, relay_operate, step_from_cache, config/relay.yaml unchanged); fuse values config/lv_fuses_is13703.yaml (IS 13703-1:1993 Tables II, III, VI, PDF pp. 20, 21, 28, page images)",
+    "stop_reason": null,
+    "findings": [
+      "DT ratings match acceptance.json nominal_dt_table",
+      "BSES Cl. 5.21 (PDF p. 5): the A-1 busbar has a removable middle link for two incomers from separate sources",
+      "250 A behind 400 A: no selectivity window in the gates at any current (0.1 s gates touch at 4500 A; 5 s/10 s gates overlap 1650 > 1420); C-1 250/250 not selective; C-1 100/250 not provable at the modelled currents; operating I2t of gG links not in the folder (Part 1 Cl. 3.9/7.7/7.8, Part 2/Sec 1 Cl. 7.7)",
+      "EF element sees no LV fault (3I0 < 1e-12 A, Dyn11); max LV fault 13.6 kA < 50 kA breaking capacity",
+      "mapping (owner rule, single type first): 160 C-1; 200, 250 B-1; 315, 500 A-1; 630 B-1 + 2 C-1 (900 A); 102 circuits, 25 incomer devices"
+    ],
+    "uncommitted": null,
+    "owner_decisions_gate_2026_12_01": {
+      "1": "option (a): Siemens 3NA gG (manual 2012 pp. 59, 61; India catalogue pp. 3, 8-11) as representative IS 13703 links [our choice]; redo coordination and I2t selectivity per pair and fault voltage; if the relay check still fails at a DT apply (c) there, never (b)",
+      "2": "A-1 two sections, link open (BSES Cl. 5.21)",
+      "3": "630 kVA: B-1 + 2 C-1",
+      "4": "100 A circuits keep the p_upstream sweep; nominal follows item 1",
+      "5": "add p_partial: grid 0, 0.5, 1; nominal 0",
+      "6": "design sections 6-10 approved; pre-registration adds: test accuracy and time-to-locate at every W as a descriptive curve; ablation with phase-group learning off; DT-meter baseline scores 0 on the primary by construction"
+    },
+    "gate_addendum": {
+      "report": "results/final/phase3_design_gate.md sections 13-14",
+      "data": "results/final/phase3_gate_addendum.json; results/final/phase3/fuse_curve_readings.json; config/lv_fuses_siemens.yaml",
+      "coordination": "pass at all 13 DTs (261 cases: 235 pass, 26 relay does not pick up); tightest Eq. 9.4 spare 0.441 s (dt_611_1, 400 A), fixed-margin spare 0.415 s (dt_675_x, 400 A); option (c) not needed",
+      "selectivity": "proven (p_upstream nominal 0): 100/250 at 230 and 400 V; 250/400 at 230 V. Not proven (sweep): 250/400 at 400 V (nominal 0.1), 250/250 (nominal 0.5)"
+    },
+    "commits": {
+      "gate": "f92da9d",
+      "split": "2fbb904",
+      "preregistration": "83c29cc",
+      "checkpoint_3": "ca103c6"
+    },
+    "gate_report": "results/final/phase3_design_gate.md",
+    "results": "results/final/phase3/test_results.json",
+    "test_findings": [
+      "primary 0.933 [0.915, 0.948]; circuit level 0.977; DT class 50/50; feeder 100/100; time to locate 36 s",
+      "calls (p 0.05, 900 s, 600 s): primary 0.079, circuit 0.564; paired circuit-level diff +0.413 [+0.377, +0.448]; median time diff -906 s [-949, -838]",
+      "DT-meter baseline: 0 on the primary by construction; DT level 1.000 vs engine 0.988",
+      "ablation: phase groups off 0.965 [0.951, 0.976]; groups on - off = -0.032 [-0.045, -0.021], McNemar 0/28 (groups learned and scored in-sample at tuning)",
+      "all 10 misses: one phase-b meter per dt_675 P3 circuit, coverage below theta_part 0.05 (dataset v2 phase imbalance at dt_675)",
+      "false operations 128 at nominal, 4 at GIS 0 %, 601 at GIS 20 %; up to 4,937 with retries (30 s window)",
+      "5 three-phase incomer operations at single-incomer DTs named as DT failures (0/5)",
+      "push loss 0.5 with 1 attempt: 0.690 by pushes, 0.911 log-confirmed"
+    ]
+  },
+  "owner_decisions_checkpoint_3": {
+    "date": "2026-12-01",
+    "1": "frozen engine (groups on, 0.933 [0.915, 0.948]) is the result of record and leads in every report; groups-off 0.965 is a descriptive ablation only, with the in-sample tuning cause stated; the final report recommends dropping group learning and names out-of-sample tuning of learned components as future work",
+    "2": "absence of DT-meter Last Gasp for single-incomer DTs: future work; no new event set or test",
+    "3": "doc text of checkpoint_3_report.md section 7 approved; the owner applies it; docs/ is not edited",
+    "4": "wherever the 0.933 primary is quoted (Checkpoint 3, final report, Phase 5 stub) give operation precision next to it (1,137 predicted, 128 false at nominal, plus the retry members) and state that the call-baseline time advantage rests on an unsourced call model and that time-to-locate has no jitter at nominal",
+    "next": "Phase 4 in a new session"
+  },
+  "phase_4": {
+    "status": "Checkpoint 4 approved 2026-12-02; owner decisions recorded; pooled-interval addendum and h2 trace done; Phase 5 in a new session",
+    "progress": "results/final/phase4/progress.json",
+    "design": "results/final/phase4/phase4b_design.md",
+    "owner_decisions_4b": "results/final/phase4/progress.json owner_decisions_4b_2026_12_02",
+    "report": "results/final/checkpoint_4_report.md",
+    "test_results": "results/final/phase4/test_results.json"
+  },
+  "owner_decisions_checkpoint_4": {
+    "date": "2026-12-02",
+    "1": "result of record: every report leads with both in one sentence - ranking improved (macro AP +0.166 [+0.062, +0.383]) but no gain at the 1 % monthly operating point (precision 0.299 vs 0.302) and half as many distinct thieves found (105 vs 210); state plainly that the balance-based candidates (C2, C2-lin) lost in development and why it matters; a deployed system is described as running both detectors (C1 for h1-h4, Stage 5 for h5-h6) as a design, with no combined score claimed",
+    "2": "skip-already-inspected list rule: future work; no new draw",
+    "3": "pooled AP and pooled recall at precision 0.5: cluster-bootstrap intervals as a descriptive addendum after results, code committed first, no other change, marked 'added after results, descriptive' (as F4). DONE: code 297f3b6, results/final/phase4/test_addendum_pooled.json",
+    "4": "section 8 doc text of checkpoint_4_report.md approved; the owner applies it; docs/ is not edited",
+    "5": "h2: trace on development data only, one hour, descriptive, no method change, report the finding. DONE: results/final/phase4/h2_trace_dev.json. lambda_true oddity: report only (no tracing)",
+    "next": "Phase 5 in a new session"
+  },
+  "standing_instructions_from_owner_2026_12_02": {
+    "full_suite_exception": "commits that change only report or progress files under results/final/ need no suite run; say so in the commit message. Every other commit: full suite first, machine idle",
+    "report_lead_sentence": "see owner_decisions_checkpoint_4 item 1 (both results in one sentence)"
+  },
+  "phase_5": {
+    "status": "complete; Checkpoint 5 (stub) APPROVED by the owner 2026-12-02 with three fixes, which are done",
+    "report": "results/final/checkpoint_5_stub_report.md",
+    "code_commit": "8981c60",
+    "tests": "845 passed (full suite before d3373e9); 835 before the fixes",
+    "interface": "src/dashboard_stub/INTERFACE.md",
+    "demo_command": "venv\\Scripts\\python scripts\\run_demo.py",
+    "screenshots": "results/final/phase5/ (re-taken after the fixes with scripts/screenshot_stub.py over a DevTools client; Playwright not installed)",
+    "findings": [
+      "one-phase LV outage came with one false extra operation (GIS error), shown with the operation-precision caveat",
+      "fault alarm latency 0.15-14.7 s in one non-idle demo run; Phase 6 measures",
+      "live runner: no log-confirmed re-location, no DT-meter Last Gasp",
+      "theft lists computed offline from the v2 development draw archive"
+    ],
+    "next": "Phase 6 (end-to-end week and final report) in a new session",
+    "fix_commit": "d3373e9"
+  },
+  "owner_decisions_checkpoint_5_stub": {
+    "date": "2026-12-02",
+    "label": "owner decisions at Checkpoint 5 (stub): approved with three fixes",
+    "1_readings_table": "show all 14 meters (m10-m23); the table showed m10-m21 only. DONE: the cause was a 330 px scroll box; a page test reads the rendered page",
+    "2_stream": "confirm the page receives live updates through GET /api/v1/stream (not only polling) and that the indicator reflects the connection; fix with a test. DONE: before the fix the stream was opened but only counted, updates came from polling, and the screenshot's '-' came from ?nostream in the URL; the page is now stream-driven with a connection pill",
+    "3_caveats": "the 0.933 note appears only on LV-protection alerts (circuit / incomer / phase); feeder-wide alerts quote the feeder class result (recognised 100/100 on the Phase 3 test half) and state that the fault engine handles the fault. DONE; DT alerts quote the DT class result (50/50), my addition, flagged in the report",
+    "screenshots": "the three screenshots re-taken after the fixes (plus a mid-replay header showing the stream live)",
+    "full_suite": "845 passed before the code commit d3373e9",
+    "live_log_confirmed_relocation": "not needed; stated as a limitation of the live path (INTERFACE.md section 7); the batch Phase 3 results stand",
+    "phase_6": "go, in a new session",
+    "record": "decisions recorded here and in results/final/checkpoint_5_stub_report.md appendix; then stop"
+  },
+  "phase_6": {
+    "status": "Parts A, B, C done; stopped at the final checkpoint for the owner",
+    "week_choice": {
+      "week": [
+        "2024-03-11",
+        "2024-03-17"
+      ],
+      "rule": "the ISO week (Monday-Sunday) of 2024 with the most dataset-v2 HV fault events, ties earliest (scripts/build_week_scenario.py most_faults_week) [our choice]",
+      "reason": "the most faults gives the most fault alerts to time and to match; the LV-overlay outages are placed by the scenario script in any week",
+      "contents": "11 HV faults (2024-03-11 to 03-14 and 03-17), 1 quiet window (2024-03-16), 276 burst records; 21 LV-overlay outages, 3 per day: 7 pillar incomers, 7 whole circuits, 7 one-phase circuit operations (results/final/phase6/week/scenario_2024-03-11.json)",
+      "stream": "phase6.week (new) [our choice]; the scenario truth is read only by scripts/phase6_analyse.py, never by the engines or the stub",
+      "recorded": "2026-12-10, before the measured run"
+    },
+    "smoke_run": {
+      "day": "2024-03-11 (first day of the week, same scenario files)",
+      "results": "results/final/phase6_smoke_results.json; files results/final/phase6/live/",
+      "outcome": "134.8 s wall at 900x; 1 fault, 3 LV outages alerted with the device named correctly, 1 extra circuit operation (GIS error); every telemetry, burst and AMI message accounted for, DLQ 0; 6 runner errors (PermissionError on live_state.json while the stub read it), fixed in src/analytics/live_alerts.py",
+      "not_the_measurement": "idle baseline before the run 36.4 % mean CPU: the host was not idle"
+    },
+    "run_code_changes_2026_12_10": [
+      "scripts/run_week_phase6.py: --out-dir (the week goes to results/final/phase6/live_week, keeping the smoke files) and --max-idle-cpu (default 10 %: abort before starting anything if the 10 s idle baseline is above it)"
+    ],
+    "measured_run": {
+      "out_dir": "results/final/phase6/live_week",
+      "status": "done 2026-12-10: exit 0, 744.6 s wall, no timeout",
+      "stop_2026_12_10": "host not idle: 29.8 % mean CPU (10 s typeperf sample, 2026-12-10), 22.8 % in the script's own baseline; Windows Search indexer and SmartConnect and an Antigravity installer running; owner asked to close other applications. The full suite before the code commit also waits for an idle host",
+      "attempts_2026_12_10": [
+        {
+          "baseline_mean_cpu_pct": 14.0,
+          "max": 34.6,
+          "result": "aborted, nothing started (log results/final/phase6/live_week/run_week_abort1.out)",
+          "load": "Windows Search (SearchIndexer + SearchProtocolHost ~14 %) after the suite"
+        },
+        {
+          "baseline_mean_cpu_pct": 17.4,
+          "max": 38.6,
+          "result": "aborted, nothing started (log results/final/phase6/live_week/run_week.out)",
+          "load": "Windows Search in bursts, Antigravity IDE ~4-5 %, System; 30 s means between waits 8.2-27.6 %"
+        }
+      ],
+      "owner_choice_2026_12_10": "wait and retry (after the first abort); the retry aborted",
+      "stop_reason": "host does not stay below 10 % mean CPU; owner asked how to free it (rule: do not measure on a busy host)",
+      "owner_actions_2026_12_10": "Windows Search stopped, D:\\Projects\\SmartGrid excluded from Defender scanning, best-performance power plan, Antigravity IDE closed",
+      "owner_rule_2026_12_10": {
+        "set": "by the owner before any result of the measured run",
+        "rule": "re-sample up to 3 times, 2 minutes apart. If a baseline is <= 10 %, start the run. If none is, but one is <= 15 % and the remaining load is only Windows/System background, start the run anyway, record that baseline here and print it beside every latency in the final report as 'measured with a <X> % background load'. If all three are above 15 %, stop and tell the owner",
+        "implementation [our choice, before any result]": "each sample: typeperf 10 s at 1 s (the script's method) plus a per-process breakdown; the run is started with --max-idle-cpu 15 so its own baseline cannot abort a run the rule allows; both the gating sample and the run's own baseline are recorded, and if the run's own baseline is above 10 % it is the value used in the label"
+      },
+      "gating_samples": [
+        {
+          "t_local": "2026-12-10 14:35:05",
+          "mean_cpu_pct": 21.1,
+          "max": 32.4,
+          "load": "Antigravity IDE remnants ~1.9 %, WmiPrvSE, System; Windows Search stopped"
+        },
+        {
+          "t_local": "2026-12-10 14:37:27",
+          "mean_cpu_pct": 5.7,
+          "max": 14.0,
+          "note": "<= 10 %: run started under the owner rule"
+        }
+      ],
+      "run_own_baseline": {
+        "mean_cpu_pct": 7.8,
+        "max": 35.5,
+        "label_needed": false
+      },
+      "files": {
+        "raw": "results/final/phase6/live_week/ (run.json, alerts.jsonl, cpu.csv, logs/, live_state.json)",
+        "results": "results/final/phase6/week_results.json (regenerated 2026-12-10 for the live=batch fix; the first output had sha256 a91a9d8d886f6f75f7e81befcb3d91ffe69208e7d5fa93ef686e0c1f086f1999)",
+        "not_committed": "superseded by owner decision 4 at the final checkpoint: the tap files and the logs are committed (sha256 values kept in 'sha256')",
+        "sha256": {
+          "results/final/phase6/live_week/tap.jsonl.gz": "43b5633869d6e735dfb1b2b10f7fdb3870981704d8cb2191fec22278e1a1973c",
+          "results/final/phase6/live/tap.jsonl.gz": "e2ddef7db3fe8b20e3a25c6005cc0c801b14b645156bd235b75170df8126274e"
+        }
+      },
+      "findings": [
+        "completeness: telemetry 15,456/15,456, bursts 276/276, pushes 130,886 generated = delivered = validated, profile 2,184/2,184, daily 91/91; 0 rejected, DLQ 0, gateway buffer_dropped 0; event-log documents 40,385 against 40,340 expected meter-days (no duplicates; likely day-split reads, not verified)",
+        "faults 11/11 alerted (detected + classified), 0 false, 0 in the quiet window; live = batch 11/11 (stored 10/11 is an onset-key artefact; batch on event 39 gives SLG/A as live)",
+        "LV: 21/21 alerted, 18/21 device right (2 single-incomer DTs named DT outage, the Checkpoint 3 structural case; dt_645_1 C2 named partial: 2 offline meters + GIS, coverage 0.882 < theta_full 0.9); 7 extra partial operations (GIS); 11/11 storms matched to faults",
+        "fault poll->alert median 855 / p95 2,230 / max 2,275 ms: Evaluation Plan p99 <= 1 s at 900x NOT met; cause measured: 704-3,438 pushes in flight for the 9 slow faults, 0 for the 2 at 10 ms; engine ~1 ms",
+        "LV normal first push->alert 1.66 / 4.91 / 8.13 s; storm 6.58 / 7.37 / 7.41 s; fixed wall settles 1.5 s (LV) and 3.0 s (classification) in live_alerts.py",
+        "alert -> stub 65 / 94 / 104 ms, 61/61 stages; hot-spot alerts 0; runner errors 0; broker peak 4,635 msg/s; host CPU during the run mean 26.2 %, p95 73.5 %"
+      ]
+    },
+    "commits": {
+      "run_code": "12b8d32 (full suite before it, host idle: 846 passed, 0 failed, 783 s)",
+      "results_and_reports": "d450473 (results/final only, no suite run)",
+      "note_local_raw_files": "the commit after d450473 (results/final only, no suite run); see git log"
+    },
+    "drafts": {
+      "final_report": "results/final/final_report.md",
+      "readme": "results/final/README_proposed.md",
+      "proposals": "results/final/phase6_proposals.md"
+    }
+  },
+  "owner_decisions_final_checkpoint": {
+    "date": "2026-12-10",
+    "label": "final checkpoint approved with five decisions",
+    "1_evaluation_plan_text": "approved; latency target kept and stated for both paths (fault path alone ~10 ms, engine ~1 ms; full platform with consumer meters median 855 ms, p95 2,230 ms, target missed because each HV fault's 5,824-meter Last Gasp storm queues with the burst). Future work added to the final report: prioritise fault bursts over consumer AMI events in the listener. The owner applies the docs/ text; docs/ not edited",
+    "2_readme_licences": "git restore README.md (owner's one-line edit discarded), README.md replaced by results/final/README_proposed.md with the owner's licence table; LICENSE (MIT, copyright 2026 Krish Yadav) added; final report reproducibility licences updated",
+    "3_cleanup_now": "scripts/phase6_analyse.py live=batch matching fixed and the analysis regenerated from the same run files (11/11; only live_equals_batch and the new event_onset_ms key differ); demo.py and read_meter.py git-mv'd to scripts/legacy/; deleted local git-ignored caches results/year_2024_preP3 (616 MB), results/year_2024_june (145 MB), results/faults_2024_preP3 (132 kB); stale docs listed in phase6_proposals.md C3 (docs/ untouched). Deferred: bus_virtual removal, results/superseded/ removal",
+    "4_raw_files": "the two tap.jsonl.gz files and the process logs committed (logs with git add -f)",
+    "5_git": "full suite before the code commit; report-only commits need none; no merge and no push by Claude; exact PR commands given to the owner"
+  }
+}

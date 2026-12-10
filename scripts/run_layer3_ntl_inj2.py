@@ -20,11 +20,27 @@ Commands (PowerShell)::
 
 Outputs under ``results/layer3/ntl_inj2/`` (``summary.json``).  Labels are
 read through :mod:`src.analytics.evaluate` only.
+
+``--dataset v2`` (Stage 5.2, before the subcommand): the same engine and protocol on the v2
+theft draw.  Every input is v2: the year ``results/year_2024_v2/`` (meter frames, household
+daily, AMI export), the theft-independent inputs ``results/layer3_v2/ntl/`` (L^_tech,
+lambda_true, ideal meters, consumer index; ``build_ntl_inputs.py --dataset v2``,
+``run_layer3_ntl.py --dataset v2 ltech``), the reproduction record
+``results/layer3_v2/ntl/reproduction_check.json`` (``reinject_theft.py --dataset v2``).
+Outputs ``results/layer3_v2/ntl/``; frozen detector ``config/layer3_ntl_params_v2.yaml``.
+The 300-household tuning sample is drawn by whole source groups (run sheet §9) [our choice].
+
+``--source hes`` (Phase 4a, dataset v2): the consumer meters' block-load profiles and daily energies come from the
+Phase 2 head-end path (``results/layer3_v2/ntl/hes_archive/``, ``scripts/build_hes_archive.py``) and the consumer
+index from the head-end roster.  ``phase4a-equality`` proves the switch changes nothing (owner decision D6)::
+
+    python scripts/run_layer3_ntl_inj2.py --dataset v2 phase4a-equality
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import logging
 import os
@@ -50,6 +66,44 @@ V1_NTL = ROOT / "results" / "layer3" / "ntl"              # theft-independent in
 INJ2 = ROOT / "results" / "year_2024_inj2"
 SUMMARY = OUT / "summary.json"
 PROGRESS = OUT / "progress.json"
+YEAR = YEAR_CACHE_DIR                                       # meter frames (theft-independent)
+DATASET = "v1"
+
+
+def set_dataset(ds: str) -> None:
+    """Point every path at dataset ``ds``.  v2 (Stage 5.2): the theft draw, the meter frames and
+    the theft-independent inputs are all v2's; nothing of v1 is read or written."""
+    global OUT, V1_NTL, INJ2, SUMMARY, PROGRESS, YEAR, DATASET, INPUTS, PARAMS, AMI, RECORD
+    if ds not in ("v1", "v2"):
+        raise ValueError(ds)
+    DATASET = ds
+    if ds == "v2":
+        OUT = ROOT / "results" / "layer3_v2" / "ntl"
+        V1_NTL = OUT                                        # v2's own theft-independent inputs
+        INJ2 = ROOT / "results" / "year_2024_v2"
+        YEAR = INJ2
+        PARAMS = ROOT / "config" / "layer3_ntl_params_v2.yaml"
+    else:
+        OUT = ROOT / "results" / "layer3" / "ntl_inj2"
+        V1_NTL = ROOT / "results" / "layer3" / "ntl"
+        INJ2 = ROOT / "results" / "year_2024_inj2"
+        YEAR = YEAR_CACHE_DIR
+        PARAMS = ROOT / "config" / "layer3_ntl_params_inj2.yaml"
+    SUMMARY = OUT / "summary.json"
+    PROGRESS = OUT / "progress.json"
+    AMI = INJ2 / "ami"
+    RECORD = OUT / "scores_of_record.json"
+    INPUTS = {
+        "real": {"frame": YEAR / "meter_frame_metered.parquet", "household_daily": INJ2 / "household_daily.parquet",
+                 "ltech": V1_NTL / "ltech_real.parquet"},
+        "ideal": {"frame": V1_NTL / "ideal_meter" / "meter_frame_metered.parquet",
+                  "household_daily": OUT / "ideal_meter" / "household_daily.parquet",
+                  "ltech": V1_NTL / "ltech_ideal.parquet"},
+    }
+
+
+def _label() -> str:
+    return "injection 2" if DATASET == "v1" else "the v2 theft draw (dataset v2)"
 
 
 def _write_summary(key: str, value) -> None:
@@ -62,6 +116,8 @@ def cmd_injection(args) -> int:
     """Step A report: thieves, onsets, theft-active DT-days, reproduction and
     theft-independence records, and the energy identity on injection 2."""
     t0 = time.perf_counter()
+    if DATASET == "v2":
+        return _injection_v2(t0)
     rep = json.loads((OUT / "reproduction_check.json").read_text(encoding="utf-8"))
     inp = json.loads((OUT / "inputs.json").read_text(encoding="utf-8"))
     if not rep["all_equal"] or not inp["theft_independence_checks"]["passed"]:
@@ -72,12 +128,42 @@ def cmd_injection(args) -> int:
         "reproduction_check": {k: rep[k] for k in ("all_equal", "all_sha256_equal", "streams")}
         | {"files_compared": [f["file"] for f in rep["files"]]},
         "theft_independence_checks": inp["theft_independence_checks"],
-        "energy_identity": {"jul_dec_test": V.ntl_energy_identity(V.NTL_TEST, INJ2, frame_cache=YEAR_CACHE_DIR),
-                            "year": V.ntl_energy_identity(V.NTL_YEAR, INJ2, frame_cache=YEAR_CACHE_DIR)},
+        "energy_identity": {"jul_dec_test": V.ntl_energy_identity(V.NTL_TEST, INJ2, frame_cache=YEAR),
+                            "year": V.ntl_energy_identity(V.NTL_YEAR, INJ2, frame_cache=YEAR)},
         "files_regenerated": json.loads((INJ2 / "reinject_info.json").read_text(encoding="utf-8"))["written"],
         "files_reused": json.loads((INJ2 / "reinject_info.json").read_text(encoding="utf-8"))["reused_from_v1"],
         "ideal_meter_households": inp["ideal_meter_households"],
         "elapsed_s": {"reproduction_run": rep["elapsed_s"], "injection_run": inp["elapsed_s"],
+                      "report": round(time.perf_counter() - t0, 1)},
+    }
+    _write_summary("injection", res)
+    print(json.dumps({k: res[k] for k in ("summary", "energy_identity")}, indent=2))
+    return 0
+
+
+def _injection_v2(t0: float) -> int:
+    """Stage 5.2 step A report: the v2 theft draw, the reproduction records (hash of the rebuilt
+    population and exact theft files; ntl_inputs' exact re-metering checks) and the energy identity."""
+    rep = json.loads((OUT / "reproduction_check.json").read_text(encoding="utf-8"))
+    inp = json.loads((OUT / "inputs.json").read_text(encoding="utf-8"))
+    ok = (rep.get("passed") and inp.get("population_reproduction", {}).get("equal")
+          and inp["ideal_meter"]["real_gains_reproduce_household_daily_exactly"]
+          and inp["ideal_meter"]["real_gains_reproduce_meter_frame_metered_exactly"])
+    if not ok:
+        raise SystemExit("STOP: v2 reproduction check failed (run sheet §9)")
+    res = {
+        "label": "the v2 theft draw (theft.pick/v2, theft.attack/v2) on the v2 population (5,824 households)",
+        "summary": V.injection_summary(INJ2),
+        "reproduction_check": {k: rep[k] for k in ("passed", "all_equal", "all_sha256_equal", "streams")}
+        | {"population_hash": rep["population_reproduction"]["rebuilt"]["sha256"],
+           "files_compared": [f["file"] for f in rep["files"]]},
+        "ntl_inputs_checks": {"population_reproduction_equal": inp["population_reproduction"]["equal"],
+                              **{k: v for k, v in inp["ideal_meter"].items() if k.startswith("real_gains")},
+                              "lambda_true_zero_matches_metered_frame_max_abs_kwh":
+                                  inp["lambda_true"]["zero_matches_metered_frame_max_abs_kwh"]},
+        "energy_identity": {"jul_dec_test": V.ntl_energy_identity(V.NTL_TEST, INJ2, frame_cache=YEAR),
+                            "year": V.ntl_energy_identity(V.NTL_YEAR, INJ2, frame_cache=YEAR)},
+        "elapsed_s": {"reproduction_run": rep["elapsed_s"], "inputs_run": inp.get("elapsed_s"),
                       "report": round(time.perf_counter() - t0, 1)},
     }
     _write_summary("injection", res)
@@ -100,7 +186,151 @@ V1_A_MINUS_LTECH_MWH = -58.089                     # run sheet §3 check (v1, 20
 
 
 def _consumer_index() -> pd.Series:
+    if SOURCE == "hes":
+        return N.read_roster_index(ROSTER)
     return N.read_consumer_index(V1_NTL / "consumer_index.parquet")
+
+
+# --------------------------------------------------------------------------
+# Phase 4a: consumer data from the Phase 2 head-end path (owner decision D6)
+# --------------------------------------------------------------------------
+HES_ARCHIVE = ROOT / "results" / "layer3_v2" / "ntl" / "hes_archive"   # scripts/build_hes_archive.py
+ROSTER = ROOT / "config" / "consumer_roster_v2.csv"
+SOURCE = "export"
+PHASE4 = ROOT / "results" / "final" / "phase4"
+HES_COMMANDS: set = set()          # subcommands that may run on --source hes (the equality check switches itself)
+
+
+def set_source(src: str) -> None:
+    """``export``: the Layer 1 AMI export and household table (Stage 5).  ``hes`` (Phase 4a, dataset v2 only):
+    the block-load profiles and daily energies the head-end published (``hes_archive``) and the head-end's
+    roster as the consumer index.  The meter frames of the 14 physical meters, L^_tech and the ideal-meter
+    inputs are not consumer-meter data and keep their paths."""
+    global SOURCE, AMI
+    if src not in ("export", "hes"):
+        raise ValueError(src)
+    if src == "hes" and DATASET != "v2":
+        raise SystemExit("the Phase 2 head-end path exists for dataset v2 only")
+    SOURCE = src
+    base = HES_ARCHIVE if src == "hes" else INJ2
+    AMI = base / "ami"
+    INPUTS["real"]["household_daily"] = base / "household_daily.parquet"
+
+
+def _array_hash(*arrays) -> str:
+    h = hashlib.sha256()
+    for a in arrays:
+        a = np.ascontiguousarray(a)
+        h.update(f"{a.dtype.str}{a.shape}".encode())
+        h.update(a.tobytes())
+    return h.hexdigest()
+
+
+def _input_hashes() -> dict:
+    """SHA-256 of every array the theft engine receives from the consumer meters, on the current source."""
+    out = {}
+    for samples in (96, 24):
+        ids, days, x = D.ami_vectors(AMI, samples)
+        out[f"ami_vectors_{samples}"] = {"sha256": _array_hash(np.array(ids, dtype=str), days.asi8, x),
+                                          "shape": list(x.shape), "dtype": str(x.dtype),
+                                          "missing_values": int(np.isnan(x).sum())}
+        del x
+    hh = N.read_household_daily(INPUTS["real"]["household_daily"])
+    out["household_daily_matrix"] = {"sha256": _array_hash(np.array(hh.index, dtype=str), hh.columns.asi8,
+                                                           hh.to_numpy()),
+                                     "shape": list(hh.shape), "offline_household_days": int(hh.isna().to_numpy().sum())}
+    idx = _consumer_index()
+    out["consumer_index"] = {"sha256": _array_hash(np.array(idx.index, dtype=str), np.array(idx.values, dtype=str)),
+                             "households": int(len(idx))}
+    return out
+
+
+def _json_norm(x):
+    return json.loads(json.dumps(x, default=str))
+
+
+def _diff_keys(a, b, path="") -> list:
+    """Paths where two JSON values differ (exact)."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        out = [f"{path}.{k}: missing on one side" for k in sorted(set(a) ^ set(b))]
+        for k in sorted(set(a) & set(b)):
+            out += _diff_keys(a[k], b[k], f"{path}.{k}")
+        return out
+    if isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+        return [d for i, (u, v) in enumerate(zip(a, b)) for d in _diff_keys(u, v, f"{path}[{i}]")]
+    return [] if a == b else [path]
+
+
+def _count_leaves(x) -> int:
+    if isinstance(x, dict):
+        return sum(_count_leaves(v) for v in x.values())
+    if isinstance(x, list):
+        return sum(_count_leaves(v) for v in x)
+    return 1
+
+
+def _frame_equal(a: pd.DataFrame, path: Path):
+    try:
+        pd.testing.assert_frame_equal(a, pd.read_parquet(path), check_exact=True)
+        return True
+    except AssertionError as e:
+        return str(e)[:300]
+
+
+def cmd_phase4a_equality(args) -> int:
+    """Owner decision D6: (1) the arrays the theft engine receives are hash-equal on the export and the head-end
+    path; (2) the balance engine re-run on the head-end path equals the committed ``summary.json`` ``balance``
+    key by key, and its day tables equal the stored ones.  No detector re-run.  Any difference is a stop."""
+    if DATASET != "v2":
+        raise SystemExit("Phase 4a runs on dataset v2")
+    t0 = time.perf_counter()
+    rec = {"label": "Phase 4a: theft engine on the Phase 2 head-end path; equality with Stage 5 (decision D6)",
+           "archive": _load_json(HES_ARCHIVE / "archive.json")}
+    hashes = {}
+    for src in ("export", "hes"):
+        set_source(src)
+        hashes[src] = _input_hashes()
+        logging.info("input hashes on %s done", src)
+    rec["input_hashes"] = hashes
+    rec["inputs_equal"] = {k: hashes["export"][k] == hashes["hes"][k] for k in hashes["export"]}
+    files = {}
+    for f in sorted((INJ2 / "ami").glob("ami_*.parquet")):
+        g = HES_ARCHIVE / "ami" / f.name
+        files[f.name] = g.exists() and _sha256(f) == _sha256(g)
+    rec["ami_files_byte_identical"] = files                  # stronger than needed; recorded, not required
+    rec["inputs_equal"]["ami_file_set"] = sorted(p.name for p in (HES_ARCHIVE / "ami").glob("ami_*.parquet")) == sorted(files)
+    # (2) balance re-run on the head-end path, compared with the committed record
+    set_source("hes")
+    idx = _consumer_index()
+    est = _balance_checked(idx)
+    res, frames = _balance_result(est, idx)
+    committed = json.loads(SUMMARY.read_text(encoding="utf-8"))["balance"]
+    committed = {k: v for k, v in committed.items() if k != "elapsed_s"}
+    diffs = _diff_keys(committed, _json_norm(res))
+    rec["balance"] = {"compared_with": "results/layer3_v2/ntl/summary.json key 'balance' (all keys but elapsed_s)",
+                      "leaves_compared": _count_leaves(committed), "differences": diffs[:50],
+                      "n_differences": len(diffs), "equal": not diffs}
+    tables = {name: _frame_equal(df, OUT / name) for name, df in frames.items()}
+    lam0 = N.balance_estimates(N.read_meter_frame(INPUTS["real"]["frame"]),
+                               N.read_household_daily(INPUTS["real"]["household_daily"]), idx, None,
+                               offline="neighbour")["ntl_dt"][0.0]
+    tables["dt_ntl_lambda0.parquet (detector gate input)"] = _frame_equal(lam0, OUT / "dt_ntl_lambda0.parquet")
+    rec["day_tables_equal"] = tables
+    rec["passed"] = bool(all(rec["inputs_equal"].values()) and rec["balance"]["equal"]
+                         and all(v is True for v in tables.values()))
+    rec["elapsed_s"] = round(time.perf_counter() - t0, 1)
+    PHASE4.mkdir(parents=True, exist_ok=True)
+    (PHASE4 / "phase4a_equality.json").write_text(json.dumps(rec, indent=2), encoding="utf-8")
+    print(json.dumps({k: rec[k] for k in ("inputs_equal", "day_tables_equal", "passed")}, indent=2))
+    print(json.dumps({k: rec["balance"][k] for k in ("leaves_compared", "n_differences", "equal")}))
+    if not rec["passed"]:
+        print("STOP: the head-end path does not reproduce the Stage 5 inputs or balances", file=sys.stderr)
+        return 1
+    return 0
+
+
+def _load_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
 def _estimates(name: str, idx: pd.Series, lambdas=(0.0,)) -> dict:
@@ -143,21 +373,47 @@ def _dt_ntl_lambda0(idx: pd.Series) -> pd.DataFrame:
 def cmd_balance(args) -> int:
     t0 = time.perf_counter()
     if (OUT / "balance_scored.json").exists():
-        raise SystemExit("the balance results on injection 2 were already scored (run once)")
+        raise SystemExit(f"the balance results on {_label()} were already scored (run once)")
     idx = _consumer_index()
+    est = _balance_checked(idx)
+    (OUT / "balance_scored.json").write_text(json.dumps({"opened_at": time.strftime("%Y-%m-%dT%H:%M:%S")}),
+                                             encoding="utf-8")
+    res, frames = _balance_result(est, idx)
+    for name, df in frames.items():
+        df.to_parquet(OUT / name)
+    res["elapsed_s"] = round(time.perf_counter() - t0, 1)
+    _write_summary("balance", res)
+    print(json.dumps({k: res[k] for k in ("a_minus_ltech_check_vs_v1", "annual_mwh", "feeder")}, indent=2))
+    return 0
+
+
+def _balance_checked(idx: pd.Series) -> dict:
+    """The balance estimates with the Stage 2 §6 stops (split out of :func:`cmd_balance` in Phase 4a, unchanged)."""
     est = _estimates("real", idx, LAMBDA_BAND)
     a_year = float(est["a_minus_ltech"][V._in(est["A"].index, V.NTL_YEAR)].sum() / 1e3)
-    v1 = json.loads((V1_NTL / "summary.json").read_text(encoding="utf-8"))["balance"]["a_minus_ltech"]["year"]
-    check = {"a_minus_ltech_2024_mwh": a_year, "v1_mwh": v1["residual_mwh"],
-             "difference_mwh": a_year - v1["residual_mwh"], "run_sheet_value_mwh": V1_A_MINUS_LTECH_MWH,
-             "equal": a_year == v1["residual_mwh"] and round(a_year, 3) == V1_A_MINUS_LTECH_MWH}
+    if DATASET == "v2":
+        # v2 has its own meter frames and L^_tech: no equality with v1 applies; the Stage 2 §6 stop below does
+        check = {"a_minus_ltech_2024_mwh": a_year, "v1_mwh_for_reference": V1_A_MINUS_LTECH_MWH,
+                 "share_of_head": a_year * 1e3 / float(est["head_day"].sum()), "equal": True,
+                 "note": "v2: own frames and L^_tech; the v1 equality check does not apply (only the 1 % stop)"}
+    else:
+        v1 = json.loads((V1_NTL / "summary.json").read_text(encoding="utf-8"))["balance"]["a_minus_ltech"]["year"]
+        check = {"a_minus_ltech_2024_mwh": a_year, "v1_mwh": v1["residual_mwh"],
+                 "difference_mwh": a_year - v1["residual_mwh"], "run_sheet_value_mwh": V1_A_MINUS_LTECH_MWH,
+                 "equal": a_year == v1["residual_mwh"] and round(a_year, 3) == V1_A_MINUS_LTECH_MWH}
     if not check["equal"]:
         print(json.dumps(check, indent=2))
         raise SystemExit("STOP: A - L^_tech differs from v1 (run sheet §6)")
     if abs(a_year * 1e3 / est["head_day"].sum()) > 0.01:
         raise SystemExit("STOP: balance A residual exceeds about 1 % of head energy (Stage 2 run sheet §6)")
-    (OUT / "balance_scored.json").write_text(json.dumps({"opened_at": time.strftime("%Y-%m-%dT%H:%M:%S")}),
-                                             encoding="utf-8")
+    est["_check"] = check
+    return est
+
+
+def _balance_result(est: dict, idx: pd.Series) -> tuple[dict, dict]:
+    """(summary ``balance`` record without ``elapsed_s``, the day tables written beside it); split out of
+    :func:`cmd_balance` in Phase 4a, unchanged."""
+    check = est["_check"]
     truth = V.theft_truth(INJ2)
     ideal = _estimates("ideal", idx)
     feeder = {"bottom_up_primary": est["bottom_up"], "head_netted_raw": est["ntl_feeder"],
@@ -166,14 +422,15 @@ def cmd_balance(args) -> int:
     med = est["eoff_rules"]["median"]
     est_med_dt = N.per_dt(med["household"], idx, est["dt_day"].columns).reindex(est["dt_day"].index)
     res = {
-        "label": "balance engine on injection 2 (h1-h4 truth); test window Jul-Dec, Jan-Jun alongside; "
+        "dataset": DATASET,
+        "label": f"balance engine on {_label()} (h1-h4 truth); test window Jul-Dec, Jan-Jun alongside; "
                  "primary feeder estimate = bottom-up sum_DT (B_DT - E^_offline,DT) at lambda_assumed = 0 (A2), "
                  "primary E^_offline = neighbour ratio (A3); fixed before any injection-2 result",
-        "energy_identity_test_window": V.ntl_energy_identity(V.NTL_TEST, INJ2, frame_cache=YEAR_CACHE_DIR),
+        "energy_identity_test_window": V.ntl_energy_identity(V.NTL_TEST, INJ2, frame_cache=YEAR),
         "a_minus_ltech_check_vs_v1": check,
         "a1_head_gain": {"window": list(N.GAIN_WINDOW), "window_note": "[our choice of window]",
-                         **V.head_gain_vs_true(est["g_hat"]), "a_minus_ltech_daily": _a_residual(est)},
-        "ltech_vs_true_losses": V.ltech_vs_true(est["ltech_day"]),
+                         **V.head_gain_vs_true(est["g_hat"], cache=YEAR), "a_minus_ltech_daily": _a_residual(est)},
+        "ltech_vs_true_losses": V.ltech_vs_true(est["ltech_day"], cache=YEAR),
         "feeder": V.score_feeder(feeder, truth),
         "annual_mwh": V.annual_mwh_table(feeder, truth),
         "dt": V.score_dt({"netted_lambda_0": est["ntl_dt"][0.0], "un_netted_B": est["B"],
@@ -186,7 +443,7 @@ def cmd_balance(args) -> int:
             "vs_would_have_reported": V.offline_households_vs_true(
                 {k: v["household"] for k, v in est["eoff_rules"].items()}, INJ2),
             "feeder_day": {k: V.offline_vs_true(v["day"], truth) for k, v in est["eoff_rules"].items()}},
-        "worked_example": V.worked_example(est, truth, cache=YEAR_CACHE_DIR),
+        "worked_example": V.worked_example(est, truth, cache=YEAR),
     }
     # 3 x 3 grid: lambda_true injected into the DT meters (v1 step A inputs, theft-independent)
     frame = N.read_meter_frame(INPUTS["real"]["frame"])
@@ -211,16 +468,15 @@ def cmd_balance(args) -> int:
                                         / 1e3)}
             for w, r in {"year": V.NTL_YEAR, **V.NTL_WINDOWS}.items()},
     }
-    pd.DataFrame({"A": est["A"], "C": est["C"], "billed": est["billed"], "ltech": est["ltech_day"].ltech_kw,
-                  "eoff": est["eoff_day"], "head_corrected": est["head_corrected_day"],
-                  "ntl_feeder": est["ntl_feeder"], "ntl_feeder_corrected": est["ntl_feeder_corrected"],
-                  "bottom_up": est["bottom_up"]}).to_parquet(OUT / "feeder_day.parquet")
-    pd.concat({"B": est["B"], "billed_dt": est["billed_dt"], "eoff_dt": est["eoff_dt"],
-               "ntl_dt_lambda_0": est["ntl_dt"][0.0]}, axis=1).to_parquet(OUT / "dt_day.parquet")
-    res["elapsed_s"] = round(time.perf_counter() - t0, 1)
-    _write_summary("balance", res)
-    print(json.dumps({k: res[k] for k in ("a_minus_ltech_check_vs_v1", "annual_mwh", "feeder")}, indent=2))
-    return 0
+    frames = {
+        "feeder_day.parquet": pd.DataFrame({
+            "A": est["A"], "C": est["C"], "billed": est["billed"], "ltech": est["ltech_day"].ltech_kw,
+            "eoff": est["eoff_day"], "head_corrected": est["head_corrected_day"],
+            "ntl_feeder": est["ntl_feeder"], "ntl_feeder_corrected": est["ntl_feeder_corrected"],
+            "bottom_up": est["bottom_up"]}),
+        "dt_day.parquet": pd.concat({"B": est["B"], "billed_dt": est["billed_dt"], "eoff_dt": est["eoff_dt"],
+                                     "ntl_dt_lambda_0": est["ntl_dt"][0.0]}, axis=1)}
+    return res, frames
 
 
 # --------------------------------------------------------------------------
@@ -234,10 +490,50 @@ WINDOWS = {"validation": ("2024-05-01", "2024-06-30"), "test": ("2024-07-01", "2
 
 def _tuning_sample(ids, days, X) -> list[int]:
     """The Stage 2 sample rule: 300 households with >= 30 online January-April
-    days, rng 20261027."""
+    days, rng 20261027.  Dataset v2 (run sheet §9, twin rule): drawn by whole source groups,
+    see :func:`_tuning_sample_by_source`."""
     tr = N.window_mask(days, D.PHASES["validation"][0])
     eligible = [r for r in range(len(ids)) if (~np.isnan(X[r]).any(axis=1) & tr).sum() >= N.MIN_TRAIN_DAYS]
+    if DATASET == "v2":
+        return _tuning_sample_by_source(ids, eligible)
     return sorted(np.random.default_rng(N.JOKAR_SEED).choice(eligible, N.N_TUNE_HOUSEHOLDS, replace=False).tolist())
+
+
+def source_groups(ids) -> pd.Series:
+    """household -> eMARC source of the v2 year (selection_v2.parquet; sample design only,
+    never an engine input)."""
+    sel = pd.read_parquet(INJ2 / "selection_v2.parquet", columns=["household", "source"]).drop_duplicates("household")
+    src = sel.set_index("household").source
+    return src.reindex(list(ids))
+
+
+def _tuning_sample_by_source(ids, eligible) -> list[int]:
+    """Whole source groups [our choice of draw]: the sources are shuffled with rng 20261027 and taken
+    in that order, each with all of its households, until at least 300 households are in; a source
+    with any household below 30 online January-April days is skipped (so no source has copies both
+    in the sample and in the rest)."""
+    src = source_groups(ids)
+    if src.isna().any():
+        raise SystemExit("a household has no source in selection_v2.parquet")
+    ok = set(eligible)
+    rows_of = {s: [r for r in range(len(ids)) if src.iloc[r] == s] for s in sorted(src.unique())}
+    order = np.random.default_rng(N.JOKAR_SEED).permutation(sorted(rows_of))
+    sample, used, skipped = [], [], []
+    for s in order:
+        rows = rows_of[s]
+        if not all(r in ok for r in rows):
+            skipped.append(str(s))
+            continue
+        sample += rows
+        used.append(str(s))
+        if len(sample) >= N.N_TUNE_HOUSEHOLDS:
+            break
+    TUNING_SAMPLE_INFO.update({"rule": "whole source groups, rng 20261027 order, until >= 300 households",
+                               "sources": used, "households": len(sample), "skipped_sources": skipped})
+    return sorted(sample)
+
+
+TUNING_SAMPLE_INFO: dict = {}
 
 
 def _grid_job(cid, rows, xs, days, variants):
@@ -283,6 +579,8 @@ def cmd_jokar_grid(args) -> int:
     if any(r is None for r in res):
         raise SystemExit("a tuning-sample household has fewer than 30 training days")
     arrays = {f"auc_{v}": np.array([[r[f][v] for f in D.FOLDS] for r in res]) for v in variants}
+    if TUNING_SAMPLE_INFO:
+        (OUT / f"tuning_sample_{tag}.json").write_text(json.dumps(TUNING_SAMPLE_INFO, indent=2), encoding="utf-8")
     np.savez_compressed(OUT / f"jokar_grid_auc_{tag}.npz", households=np.array([ids[r] for r in sample]),
                         folds=np.array(list(D.FOLDS)), grid=np.array(D.GRID), samples=args.samples,
                         elapsed_s=time.perf_counter() - t0, **arrays)
@@ -459,11 +757,16 @@ def cmd_jokar_tune(args) -> int:
             params[v][f]["q"] = thresholds[v][f]["ungated"]["q"]
             params[v][f]["q_gated"] = thresholds[v][f]["gated"]["q"]
     frozen = {
-        "label": "Stage 4 (theft-engine fixes), injection 2; supersedes nothing (v1: config/layer3_ntl_params.yaml)",
-        "tuned_on": {"data": "injection 2 (results/year_2024_inj2), January-June 2024 only",
+        "label": ("Stage 4 (theft-engine fixes), injection 2; supersedes nothing (v1: config/layer3_ntl_params.yaml)"
+                  if DATASET == "v1" else "Stage 5.2 (dataset v2, commit E2): the Stage 4 engine and protocol on the "
+                  "v2 theft draw; v1 files untouched"),
+        "tuned_on": {"data": ("injection 2 (results/year_2024_inj2), January-June 2024 only" if DATASET == "v1"
+                              else "dataset v2 (results/year_2024_v2), January-June 2024 only"),
                      "inner_split": "initial training January-April, validation May-June; update variant: B1 at "
                                     "the start of June with May's benign-classified days",
-                     "svm_params": f"{N.N_TUNE_HOUSEHOLDS} households, rng {N.JOKAR_SEED}; mean per-household day-level "
+                     "svm_params": (f"{N.N_TUNE_HOUSEHOLDS} households, rng {N.JOKAR_SEED}; " if DATASET == "v1" else
+                                    f"{len(sample_ids)} households in whole source groups (run sheet §9), rng "
+                                    f"{N.JOKAR_SEED}; ") + "mean per-household day-level "
                                    "ROC AUC, May-June days vs synthetic attacked versions (fold's attacks)",
                      "threshold": "household-level F1 on May-June; positives: thieves of the fold's training attacks "
                                   "active on >= 1 May-June day; negatives: honest households; ties: lowest q"},
@@ -561,7 +864,8 @@ def _jokar_results(ids, out_days, scored, arr: dict, params: dict, samples: int)
     gate_rate = V.wilson(int((d_ntl > 0).to_numpy().sum()), int(d_ntl.size))
     allsel = np.ones(len(out_days), bool)
     loo = list(D.LOO_FOLDS)
-    res = {"label": "Jokar SVM on injection 2, leave-one-attack-out; July-December scored once with the frozen "
+    res = {"dataset": DATASET,
+           "label": f"Jokar SVM on {_label()}, leave-one-attack-out; July-December scored once with the frozen "
                     "settings; update (B1) primary, static the ablation",
            "params_file": str(PARAMS.relative_to(ROOT)), "samples_per_day": samples,
            "gate_open_dt_days": gate_rate, "kmeans_test_phase": _kmeans_table(scored),
@@ -615,6 +919,19 @@ def _jokar_results(ids, out_days, scored, arr: dict, params: dict, samples: int)
     res["absorption_update"] = V.absorption({f: arr["update", f]["flag"] for f in loo},
                                             {f: arr["update", f]["added"] for f in loo}, out_days, ids, labels)
     res["primary_gate"] = "ungated" if (gate_rate["p"] or 0) > 0.95 else "gated"
+    # honest-day flag rate (run sheet §9: reported next to the V3 failure), pooled over the six LOO folds
+    honest = ~labels.reindex(ids).thief.astype(bool).to_numpy()
+    res["honest_day_flag_rate"] = {}
+    for v in D.VARIANTS:
+        k = n = 0
+        for f in loo:
+            fl = arr[v, f]["flag"][honest]
+            k += int((fl == 1).sum())
+            n += int((fl >= 0).sum())
+        res["honest_day_flag_rate"][v] = V.wilson(k, n)
+    res["honest_day_flag_rate"]["definition"] = ("honest households' scored online July-December days flagged "
+                                                 "(predicted malicious), pooled over the six leave-one-attack-out "
+                                                 "folds")
     return res
 
 
@@ -756,6 +1073,9 @@ def cmd_jokar_metrics(args) -> int:
 def main(argv=None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--dataset", choices=["v1", "v2"], default="v1")
+    ap.add_argument("--source", choices=["export", "hes"], default="export",
+                    help="consumer data: Layer 1 export (Stage 5) or the Phase 2 head-end path (Phase 4a)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("injection", help="step A: injection report").set_defaults(func=cmd_injection)
     sub.add_parser("balance", help="step C: balance results on injection 2, scored once").set_defaults(func=cmd_balance)
@@ -769,7 +1089,14 @@ def main(argv=None) -> int:
                    ).set_defaults(func=cmd_jokar_convert_dates)
     sub.add_parser("jokar-metrics", help="step E recovery: metrics from the saved test scores, once"
                    ).set_defaults(func=cmd_jokar_metrics)
+    sub.add_parser("phase4a-equality", help="Phase 4a: head-end path vs Stage 5 inputs and balances (D6)"
+                   ).set_defaults(func=cmd_phase4a_equality)
     args = ap.parse_args(argv)
+    set_dataset(args.dataset)
+    if args.source != "export":
+        if args.cmd not in HES_COMMANDS:
+            raise SystemExit(f"--source hes is allowed for {sorted(HES_COMMANDS)} only")
+        set_source(args.source)
     return args.func(args)
 
 

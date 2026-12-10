@@ -17,9 +17,11 @@ htmlcov/
 .ruff_cache/
 
 # Data & Output (exclude data files; eMARC and SGCC are never committed).
-# Only the SLDC reference transcription is versioned (brief v2 X.3.3 item 1).
+# Only the SLDC transcriptions are versioned (brief v2 X.3.3 item 1; dataset v2 calibration).
 data/*
 !data/delhi_sldc_2024_25_reference.csv
+# SLDC Delhi Section 8 monthly transcription (dataset v2 seasonal calibration, FY 2023-24 energy)
+!data/delhi_sldc_monthly_2023_25.csv
 # Simulated year cache (regenerable from the master seed: scripts/run_year.py)
 results/year_2024*/
 # Fault event set (regenerable: scripts/run_faults.py)
@@ -69,3 +71,23 @@ results/layer3/ntl_inj2/**/*.npz
 results/layer3/ntl_inj2/*_parts*/
 results/layer3/sgcc_full/**/*.npz
 results/layer3/sgcc_full/**/*.pt
+
+# Stage 5 engines on dataset v2 (results/layer3_v2/): regenerable data as for v1; JSON summaries are versioned
+results/layer3_v2/fault/batch/
+results/layer3_v2/unbalance_scenarios/*
+!results/layer3_v2/unbalance_scenarios/summary.json
+!results/layer3_v2/unbalance_scenarios/scenarios.json
+results/layer3_v2/ntl/**/*.parquet
+results/layer3_v2/ntl/**/*.npz
+results/layer3_v2/ntl/*_parts*/
+results/layer3_v2/ntl/reproduction/
+results/layer3_v2/thermal/**/*.parquet
+results/layer3_v2/thermal/**/*.npz
+results/layer3_v2/thermal/**/*.pt
+
+# Phase 4b (scripts/run_phase4b.py, build_hes_archive.py --injection inj3): regenerable data; JSON records are versioned
+results/layer3_v2/ntl_4b/**/*.npz
+results/layer3_v2/ntl_4b/**/*.parquet
+results/layer3_v2/ntl_inj3/**/*.parquet
+results/layer3_v2/ntl_inj3/**/*.npz
+results/layer3_v2/ntl_inj3/*_parts*/

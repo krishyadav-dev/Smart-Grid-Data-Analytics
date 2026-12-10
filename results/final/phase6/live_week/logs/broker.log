@@ -1,0 +1,18 @@
+1796893669: New connection from 127.0.0.1:63413 on port 63408.
+1796893669: Client 127.0.0.1 [127.0.0.1:63413] disconnected: connection closed by client.
+1796893669: New connection from 127.0.0.1:63419 on port 63408.
+1796893669: New client connected from 127.0.0.1:63419 as e2e-tap-1796893669844479800 (p4, c1, k15).
+1796893670: New connection from 127.0.0.1:63424 on port 63408.
+1796893670: New client connected from 127.0.0.1:63424 as sg-listener-week (p4, c0, k10).
+1796893673: New connection from 127.0.0.1:63430 on port 63408.
+1796893673: New client connected from 127.0.0.1:63430 as layer3-alerts-1665572701248 (p4, c1, k30).
+1796893673: New connection from 127.0.0.1:63433 on port 63408.
+1796893673: New client connected from 127.0.0.1:63433 as layer3-live-1796893673566742000 (p4, c1, k15).
+1796893686: New connection from 127.0.0.1:63558 on port 63408.
+1796893686: New client connected from 127.0.0.1:63558 as sg-gateway-baa7a6db (p4, c1, k10).
+1796893686: New connection from 127.0.0.1:63562 on port 63408.
+1796893686: New client connected from 127.0.0.1:63562 as sg-hes-2074e86e (p4, c1, k10).
+1796894432: Client layer3-live-1796893673566742000 [127.0.0.1:63433] disconnected.
+1796894432: Client layer3-alerts-1665572701248 [127.0.0.1:63430] disconnected.
+1796894433: Client e2e-tap-1796893669844479800 [127.0.0.1:63419] disconnected.
+1796894433: Client sg-hes-2074e86e [127.0.0.1:63562] disconnected: connection closed by client.

@@ -1,0 +1,2 @@
+2026-12-10 14:37:56,347 INFO src.data_source.config: random stream 'ami.link/v2' (master seed 42, key 3918757711)
+2026-12-10 14:38:03,629 INFO src.data_source.ami_field: AMI field process on 127.0.0.1:63411: 5824 meters, 672 blocks, 130886 pushes scheduled, 900x

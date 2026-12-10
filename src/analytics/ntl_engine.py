@@ -127,6 +127,13 @@ def read_consumer_index(path: str | Path) -> pd.Series:
     return idx.set_index("household").dt
 
 
+def read_roster_index(path: str | Path) -> pd.Series:
+    """household -> DT name from the head-end's meter roster (``config/consumer_roster_v2.csv``: meter id,
+    household, DT, bus; no LV phase).  Phase 4a: the consumer index of the head-end path."""
+    r = pd.read_csv(path, usecols=["household", "dt"], dtype=str)
+    return r.set_index("household").dt
+
+
 # --------------------------------------------------------------------------
 # Offline estimate (N5)
 # --------------------------------------------------------------------------

@@ -25,6 +25,11 @@ rescored.  Writes ``results/layer3/ntl_inj2/summary.json`` key ``addendum_j``.
 
     python scripts/layer3_ntl_addendum.py h    # addendum H (v1, Checkpoint 2)
     python scripts/layer3_ntl_addendum.py j    # addendum J (injection 2, Checkpoint 4)
+    python scripts/layer3_ntl_addendum.py j --dataset v2   # J1-J3 on dataset v2 (Stage 5.2, pre-specified)
+
+``--dataset v2``: the same J1-J3 on the v2 theft draw (results/layer3_v2/ntl/), pre-specified by the
+run sheet (§5.2), not post-hoc.  J3 reads the v2 phase files directly and records their sha256 (v1's
+check against scores_of_record.json belongs to the v1 step E recovery, which v2 did not need).
 """
 
 from __future__ import annotations
@@ -359,12 +364,16 @@ def flagged_honest_days(X: np.ndarray, ids: list, days: pd.DatetimeIndex, honest
     1-7 of each month against the rest.  Test: July-December; validation:
     May-June (the validation models' out-of-sample months)."""
     import run_layer3_ntl_inj2 as R2
-    rec = json.loads(R2.RECORD.read_text(encoding="utf-8"))
-    for name in R2.PHASE_FILES:
-        if R2._sha256(R2.OUT / name) != rec["converted"][name]["new_sha256"]:
-            raise SystemExit(f"{name}: sha256 differs from scores_of_record.json; stop")
+    if R2.DATASET == "v1":
+        rec = json.loads(R2.RECORD.read_text(encoding="utf-8"))
+        for name in R2.PHASE_FILES:
+            if R2._sha256(R2.OUT / name) != rec["converted"][name]["new_sha256"]:
+                raise SystemExit(f"{name}: sha256 differs from scores_of_record.json; stop")
+        sha = {n: rec["converted"][n]["new_sha256"] for n in R2.PHASE_FILES}
+    else:
+        sha = {n: R2._sha256(R2.OUT / n) for n in R2.PHASE_FILES}
     from src.analytics import ntl_detector as D
-    out = {"sha256_verified": {n: rec["converted"][n]["new_sha256"] for n in R2.PHASE_FILES},
+    out = {"sha256_verified" if R2.DATASET == "v1" else "sha256_recorded": sha,
            "folds_pooled": list(D.LOO_FOLDS),
            "note": "shares of household-days; days of one household are not independent, so the Wilson "
                    "intervals are narrower than the uncertainty"}
@@ -399,9 +408,10 @@ def flagged_honest_days(X: np.ndarray, ids: list, days: pd.DatetimeIndex, honest
     return out
 
 
-def main_j() -> int:
+def main_j(dataset: str = "v1") -> int:
     import run_layer3_ntl_inj2 as R2
     from src.analytics import ntl_detector as D
+    R2.set_dataset(dataset)
     t0 = time.perf_counter()
     ids, days, X = D.ami_vectors(R2.AMI, 96)
     labels = V.load_household_labels(R2.INJ2).reindex(ids)
@@ -417,12 +427,13 @@ def main_j() -> int:
     j3 = flagged_honest_days(X, ids, days, honest)
     t["j3"] = round(time.perf_counter() - t0 - sum(t.values()), 1)
     res = {
-        "label": LABEL_J,
+        "label": LABEL_J if dataset == "v1" else "pre-specified (run sheet §5.2), dataset v2; descriptive",
+        "dataset": dataset,
         "hypothesis": "honest days of one household-month are one intraday shape scaled by daily energy, so "
                       "(i) the honest shape changes in steps at month boundaries and (ii) h1 (alpha x) yields "
                       "days indistinguishable from honest low-energy days",
-        "data": "injection 2 (results/year_2024_inj2), honest households (attack == ''), 96 samples a day, "
-                "online days (all 96 samples) with positive energy",
+        "data": ("injection 2 (results/year_2024_inj2)" if dataset == "v1" else "dataset v2 (results/year_2024_v2)")
+                + ", honest households (attack == ''), 96 samples a day, online days (all 96 samples) with positive energy",
         "honest_households": int(honest.sum()),
         "min_days_per_household_month": MIN_MONTH_DAYS,
         "j1_shape_similarity": {"simulated_honest_2024": sim, "emarc_raw_reference": emarc,
@@ -439,7 +450,13 @@ def main_j() -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("addendum", choices=("h", "j"))
-    return {"h": main_h, "j": main_j}[ap.parse_args(argv).addendum]()
+    ap.add_argument("--dataset", choices=("v1", "v2"), default="v1", help="addendum j only")
+    a = ap.parse_args(argv)
+    if a.addendum == "h":
+        if a.dataset != "v1":
+            ap.error("addendum h is v1 only")
+        return main_h()
+    return main_j(a.dataset)
 
 
 if __name__ == "__main__":

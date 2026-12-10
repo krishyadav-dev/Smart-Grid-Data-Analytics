@@ -18,12 +18,18 @@ normal metered data (the engine never sees the true frame).
 3. **Consumer index:** household, DT and bus only, the utility's
    consumer-to-DT indexing (user decision 27 Oct: no LV phase).
    ``consumer_index.parquet``.
+
+Dataset v2 (Stage 5.2): ``build(dataset="v2")`` rebuilds the population from
+``config/dataset_v2.yaml`` (:func:`simulation_v2.build_population_v2`), checks it against the
+generated year by hash (:func:`simulation_v2.check_reproduction`; a mismatch is a stop) and
+writes ``results/layer3_v2/ntl/`` from ``results/year_2024_v2/``.
 """
 
 from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Optional
 
 import numpy as np
 import pandas as pd
@@ -33,6 +39,8 @@ from . import metering as M
 from . import simulation as S
 
 OUT_DIR = config.PROJECT_ROOT / "results" / "layer3" / "ntl"
+V2_CACHE = config.PROJECT_ROOT / "results" / "year_2024_v2"
+V2_OUT_DIR = config.PROJECT_ROOT / "results" / "layer3_v2" / "ntl"
 LAMBDA_TRUE = (0.0, 0.02, 0.04)              # N3 true-vs-assumed grid (plan §2)
 CONSUMER_INDEX_COLUMNS = ("household", "dt", "bus")
 HEAD = "feeder_head_650"
@@ -62,15 +70,27 @@ def physical_rows(frame: pd.DataFrame) -> pd.DataFrame:
     return frame[keep].reset_index(drop=True)
 
 
-def build(cache: Path = config.YEAR_CACHE_DIR, out: Path = OUT_DIR) -> dict:
+def build(cache: Optional[Path] = None, out: Optional[Path] = None, dataset: str = "v1") -> dict:
     """Write every step-A input and return the check record."""
+    if dataset not in ("v1", "v2"):
+        raise ValueError(dataset)
+    if cache is None:
+        cache = config.YEAR_CACHE_DIR if dataset == "v1" else V2_CACHE
+    if out is None:
+        out = OUT_DIR if dataset == "v1" else V2_OUT_DIR
     cache, out = Path(cache), Path(out)
     out.mkdir(parents=True, exist_ok=True)
     rec: dict = {}
     dts = pd.read_parquet(cache / "dts.parquet")
     frame_true = pd.read_parquet(cache / "meter_frame_true.parquet")
     metered = pd.read_parquet(cache / "meter_frame_metered.parquet")
-    pop = S.build_population()
+    rec["dataset"] = dataset
+    if dataset == "v2":
+        from . import simulation_v2 as S2
+        pop = S2.build_population_v2()
+        rec["population_reproduction"] = S2.check_reproduction(pop, cache)      # raises on a mismatch
+    else:
+        pop = S.build_population()
 
     # the rebuilt population is the cached one
     if not (np.array_equal(pop.gain_dt, dts.meter_gain.to_numpy())
