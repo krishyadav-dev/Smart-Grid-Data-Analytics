@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import type { Ctx } from "../App";
 import { dayLabel, fmt, monthAxis, useApi, type Json } from "../api";
 import Chart from "../components/Chart";
-import { Card, Gate, Kpi, PageHead, Pill } from "../components/ui";
+import { Card, Gate, Kpi, PageHead, Pill, Explain } from "../components/ui";
 import { BLUE_RAMP, CHROME, SERIES } from "../theme";
 
 const MODELS: [string, string][] = [["persistence", "Persistence"], ["seasonal_naive", "Seasonal naive"], ["lstm", "LSTM (3-seed mean)"]];
@@ -86,6 +86,32 @@ export default function Thermal({ mode, meta }: Ctx) {
     <>
       <PageHead title="Transformer thermal"
         sub="IS 2026-7 hot-spot and top-oil model driven by the metered DT load and ERA5 ambient air temperature, plus a day-ahead load forecast turned into a hot-spot forecast." />
+      <Explain
+        lead="A distribution transformer heats up as it carries load, and the hottest point inside its winding, the hot-spot, decides how fast its insulation ages. Nobody measures that point directly on a transformer of this size, so it is calculated from the load the meter records and the outside air temperature. This section shows that calculated temperature for all 13 transformers through 2024, how much life each one used up, and whether tomorrow's hot-spot can be forecast."
+        how={[
+          "The transformer meter gives the load every 15 minutes; weather data (ERA5) gives the air temperature for Delhi.",
+          "The thermal model of the standard IS 2026-7 (the same as IEC 60076-7) turns load and air temperature into oil temperature and hot-spot temperature, step by step through the year.",
+          "The hot-spot temperature gives the ageing rate: at 98 °C the insulation ages at its normal rate, and the rate doubles for about every 6 °C above that.",
+          "Forecast: a neural network (LSTM) predicts the next day's load; the same thermal model turns that into a hot-spot forecast.",
+          "The forecast is compared with two simple rules: “tomorrow equals today” (persistence) and “tomorrow equals the same day last week” (seasonal naive).",
+        ]}
+        tested="The thermal model is first checked against the worked example in Annex E of the standard. The forecast was then tested once on 244 forecast days for each of the 13 transformers, days that were not used to build it."
+        limits={[
+          "The hot-spot is a calculated value from a standard model with typical transformer constants. It is not a measurement.",
+          "Compare the forecast with persistence, not with zero: “tomorrow equals today” is already a strong rule, and the gain over it is the honest figure.",
+          "Days above 98 °C are rare or absent in the simulated year (see the count below), so the forecast's value for raising alarms in time is barely tested.",
+          "Ageing uses the standard's formula for ordinary insulation paper; real units differ with age, oil condition and cooling.",
+        ]}
+        terms={[
+          ["Hot-spot", "The hottest point of the transformer winding. It sets the insulation's ageing rate."],
+          ["Top-oil", "The temperature of the oil at the top of the tank, the intermediate value in the model."],
+          ["Loss of life", "Hours of insulation life used. One hour at 98 °C uses one hour; hotter uses more."],
+          ["RMSE", "Root mean square error: the typical size of the forecast error, here in kelvin (same step as °C)."],
+          ["Persistence", "The simplest forecast: tomorrow's curve is today's curve."],
+          ["LSTM", "A type of neural network suited to sequences such as load curves."],
+          ["ERA5", "A public hourly weather record from the European weather centre."],
+        ]}
+      />
       <Gate s={sum} h={84}>
         {(t) => (
           <div className="kpis">

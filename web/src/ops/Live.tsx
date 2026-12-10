@@ -151,6 +151,43 @@ export function LensCard(p: {
   );
 }
 
+// ======================================================================== replay day calendar
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+/** Month grid of 2024: days with a live recording or a batch run of the fault engine can be picked. */
+export function ReplayCalendar({ days, value, onChange }: { days: Json[]; value: string | null; onChange: (d: string) => void }) {
+  const by = new Map<string, Json>(days.map((d) => [d.date as string, d]));
+  const year = Number((value ?? days[0]?.date ?? "2024-01-01").slice(0, 4));
+  const [month, setMonth] = useState(() => Number((value ?? days[0]?.date ?? "2024-01-01").slice(5, 7)) - 1);
+  const first = (new Date(year, month, 1).getDay() + 6) % 7;            // Monday first
+  const n = new Date(year, month + 1, 0).getDate();
+  const cells: (number | null)[] = [...Array(first).fill(null), ...Array.from({ length: n }, (_, i) => i + 1)];
+  const key = (d: number) => `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+  const inMonth = (m: number) => days.filter((d) => Number(d.date.slice(5, 7)) - 1 === m).length;
+  return (
+    <div className="cal">
+      <div className="cal-h">
+        <button className="x" onClick={() => setMonth((m) => Math.max(0, m - 1))} disabled={month === 0} aria-label="Previous month">{svg(<path d="m15 6-6 6 6 6" />)}</button>
+        <b>{MONTHS[month]} {year}</b><span className="muted">{inMonth(month)} day{inMonth(month) === 1 ? "" : "s"}</span>
+        <button className="x" onClick={() => setMonth((m) => Math.min(11, m + 1))} disabled={month === 11} aria-label="Next month">{svg(<path d="m9 6 6 6-6 6" />)}</button>
+      </div>
+      <div className="cal-grid" role="grid">
+        {["M", "T", "W", "T", "F", "S", "S"].map((w, i) => <span key={i} className="cal-w">{w}</span>)}
+        {cells.map((d, i) => {
+          if (d == null) return <span key={i} />;
+          const rec = by.get(key(d));
+          return (
+            <button key={i} className={`cal-d ${rec ? rec.kind : ""} ${value === key(d) ? "on" : ""}`} disabled={!rec} onClick={() => onChange(key(d))}
+              title={rec ? `${rec.faults} fault${rec.faults === 1 ? "" : "s"}, ${rec.lv} LT outage${rec.lv === 1 ? "" : "s"} · ${rec.kind === "live" ? "live recording" : "engine batch run"}` : undefined}>
+              {d}{rec && <i />}
+            </button>
+          );
+        })}
+      </div>
+      <div className="cal-legend"><span><i className="live" />Live recording</span><span><i className="batch" />Fault engine batch run</span></div>
+    </div>
+  );
+}
+
 // ======================================================================== replay bar
 export function ReplayBar({ st, control, canControl, onScore }: {
   st: ReplayState; control: (a: string, s?: number) => Promise<Json>; canControl: boolean; onScore: () => void;
@@ -164,7 +201,7 @@ export function ReplayBar({ st, control, canControl, onScore }: {
       <div className="rb-top">
         <span className="rb-tag">Replay</span>
         <b className="rb-clock mono">{simClock(st.sim_time)}</b>
-        <span className="rb-src">{ended ? "Day complete" : playing ? "Playing the recorded live day" : "Paused"}</span>
+        <span className="rb-src">{ended ? "Day complete" : playing ? (st.kind === "batch" ? "Playing the fault engine's batch results" : "Playing the recorded live day") : "Paused"}</span>
       </div>
       <div className="rb-track" aria-label="Day progress">
         <div className="rb-fill" style={{ width: `${(st.progress * 100).toFixed(2)}%` }} />
@@ -191,6 +228,72 @@ export function ReplayBar({ st, control, canControl, onScore }: {
         </div>
       )}
     </div>
+  );
+}
+
+// ======================================================================== live pipeline panel
+export function LivePanel({ st, onClose }: { st: Json | null; onClose: () => void }) {
+  const on = !!st?.running;
+  const c = st?.counts ?? {};
+  const L = st?.listener;
+  const n = (v: unknown) => (v == null ? "–" : nf(Number(v)));
+  const steps: [string, string, [string, string][]][] = [
+    ["Meters", "Simulated meters that answer over Modbus like real ones: one at the substation, one at each transformer" + (st?.consumers ? ", and the consumer meters behind a head-end system." : "."),
+      [["Substation and transformer meters reporting", L ? `${L.meters_reporting} of ${L.meters}` : "–"], ...(st?.consumers ? [["Consumer meters answering reads", `${n(st.consumers.reporting)} of ${n(st.consumers.meters)}`] as [string, string]] : [])]],
+    ["Gateway and broker", "The gateway polls the meters and publishes every reading and fault recording to the MQTT broker.",
+      [["Broker connection", L ? (L.broker_connected ? "Connected" : "Down") : "–"], ["Messages received", n(L?.received)]]],
+    ["Validation", "The listener checks each message (format, known meter, duplicates, order, plausible values) and republishes the good ones. A value is never changed.",
+      [["Accepted", n(L?.accepted)], ["Rejected", n(L?.rejected)], ["Delay, meter poll to validated (typical / 95 %)", L?.latency_ms?.p50 != null ? `${Math.round(L.latency_ms.p50)} / ${Math.round(L.latency_ms.p95)} ms` : "–"]]],
+    ["Engines", "The analytics read only the validated stream and raise one alert per fault or outage.",
+      [["Readings processed", n(c.telemetry)], ["Fault recordings processed", n(c.bursts)], ...(st?.consumers ? [["Consumer-meter alarms processed", n(c.ami_event)] as [string, string]] : []), ["Alerts raised", n(st?.alerts_emitted)], ["Engine errors", n(st?.errors)]]],
+    ["Dashboard", "Each alert opens an incident here the moment it is written.", [["Alerts received by the dashboard", n(st?.alerts_read)]]],
+  ];
+  return (
+    <aside className="ops-side" aria-label="Live pipeline">
+      <div className="sp-head">
+        <div className="sp-head-main">
+          <div className="sp-meta"><span className={`badge ${on ? "good" : "neutral"}`}><span className="bdot" />{on ? "Running" : "Not running"}</span>{on && st?.sim_time && <span>simulated clock {simClock(st.sim_time)}</span>}</div>
+          <h2>Live pipeline</h2>
+          <p className="sp-sub">{on ? "The meters, gateway, broker, validation and engines are running now. Faults appear on the map as the engines find them." : "The dashboard is not attached to a running pipeline. What you see comes from the Demo menu."}</p>
+        </div>
+        <button className="x" onClick={onClose} aria-label="Close">{I.close}</button>
+      </div>
+      <div className="sp-body">
+        {!on && (
+          <section className="sp-sec">
+            <div className="sp-sec-h"><span className="cap">Start it</span></div>
+            <p>Run this in the project folder. It starts the meters, the gateway, the broker, the listener, the engines and this dashboard together:</p>
+            <pre className="lv-cmd">{st?.how_to_start ?? "python scripts/run_live.py"}</pre>
+            <p className="lc-note">Needs a Mosquitto broker and a simulated year of meter data. With the full (v2) data it runs every meter including the consumer meters; without it, the substation and transformer meters and the fault engine. The meters are simulated devices: no physical meter is connected.</p>
+            {st?.attached && <p className="lc-note">Last sign of a run: {st.state_age_s != null ? `${Math.round(st.state_age_s)} s ago` : "unknown"}.</p>}
+          </section>
+        )}
+        {on && (
+          <section className="sp-sec">
+            <div className="sp-sec-h"><span className="cap">From meter to incident</span></div>
+            <ol className="ev">
+              {steps.map(([title, text, facts]) => (
+                <li key={title}><b>{title}</b><p>{text}</p>
+                  <dl className="ev-facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></li>
+              ))}
+            </ol>
+            <p className="lc-note">{L ? "Counters are read from the listener and the engines every two seconds." : "The listener's address is not set, so its counters are not shown."} The meters are simulated devices; everything after them is the real software path.</p>
+          </section>
+        )}
+        {st?.recent?.length > 0 && (
+          <section className="sp-sec">
+            <div className="sp-sec-h"><span className="cap">Latest alerts from the engines</span></div>
+            <table className="sc-table">
+              <tbody>
+                {(st.recent as Json[]).map((a, i) => (
+                  <tr key={i}><td className="mono">{simClock(a.t_sim, false)}</td><td><b>{a.title}</b><small>{a.kind === "fault" ? "Fault engine" : a.kind === "lv_outage" ? "LV outage engine" : "Thermal engine"} · {a.stage}</small></td></tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+        )}
+      </div>
+    </aside>
   );
 }
 

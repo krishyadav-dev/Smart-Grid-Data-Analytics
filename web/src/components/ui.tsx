@@ -91,3 +91,39 @@ export function PageHead({ title, sub, right }: { title: string; sub?: ReactNode
     </div>
   );
 }
+
+/** Plain-language account of a results section: what it is, how it works, how it was
+ *  tested, what it does not show, and the terms used on the page. */
+export function Explain({ lead, how, tested, limits, terms }: {
+  lead: ReactNode; how: ReactNode[]; tested: ReactNode; limits: ReactNode[]; terms?: [string, ReactNode][];
+}) {
+  return (
+    <section className="card explain">
+      <div className="card-head"><div><h2>About this section</h2></div></div>
+      <p className="ex-lead">{lead}</p>
+      <div className="ex-grid">
+        <div>
+          <h3>How it works</h3>
+          <ol className="ex-steps">{how.map((x, i) => <li key={i}>{x}</li>)}</ol>
+        </div>
+        <div>
+          <h3>How it was tested</h3>
+          <p>{tested}</p>
+          <h3>What it does not show</h3>
+          <ul className="ex-limits">{limits.map((x, i) => <li key={i}>{x}</li>)}</ul>
+        </div>
+      </div>
+      {terms && terms.length > 0 && (
+        <details className="ex-terms">
+          <summary>Terms used on this page</summary>
+          <dl>{terms.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        </details>
+      )}
+    </section>
+  );
+}
+
+/** A short "how to read this" line under a chart or table. */
+export function Read({ children }: { children: ReactNode }) {
+  return <p className="ex-read"><b>How to read this.</b> {children}</p>;
+}

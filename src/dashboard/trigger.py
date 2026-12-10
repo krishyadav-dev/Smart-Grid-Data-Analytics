@@ -122,6 +122,47 @@ def _f(x) -> Optional[float]:
     return None if x is None or (isinstance(x, float) and not math.isfinite(x)) else float(x)
 
 
+def _evidence(ev0, analyses, docs, lid_of: dict, s: dict) -> dict:
+    """What the engine measured, per meter and per rule, for the incident log.  Engine side only:
+    nothing here comes from the simulation's ground truth."""
+    from src.analytics import fault_engine as E
+
+    def vec(x):
+        return [None if not math.isfinite(float(v)) else round(float(v), 2) for v in x]
+
+    zone_set = set(ev0.zone_set) if ev0 is not None else set()
+    onset = ev0.onset_ms if ev0 is not None else None
+    meters = []
+    for a in sorted(analyses, key=lambda a: (a.role != "feeder_head", -float(a.dip_pp), a.meter_id)):
+        meters.append({
+            "meter_id": a.meter_id, "load_id": lid_of.get(a.meter_id, a.meter_id), "role": a.role,
+            "detected": bool(a.detected), "by": list(a.by),
+            "onset_ms": None if (a.onset_ms is None or onset is None) else int(a.onset_ms - onset),
+            "kind": a.kind, "residual_pct": _f(a.residual_pct), "dip_pp": round(float(a.dip_pp), 2),
+            "dip_phases": a.dip_phases, "oc_phases": a.oc_phases, "rho": vec(a.rho),
+            "i_fault_max_a": vec(a.i_fault_max), "u_pre_pct": vec(a.u_pre), "u_min_pct": vec(a.u_min_fault),
+            "in_zone_set": a.meter_id in zone_set,
+        })
+    p, r = s["params"], s["engine_relay"]
+    return {
+        "meters": meters,
+        "pipeline": {"validated": len(docs), "sample_ms": E.SAMPLE_MS,
+                     "pre_trigger_ms": E.N_PRE * E.SAMPLE_MS},
+        "params": {"rho_star": p.rho_star, "delta_pp": p.delta_pp, "balance_tol": p.balance_tol,
+                   "dip_pct": E.DIP_PCT, "interruption_pct": E.INTERRUPTION_PCT},
+        "relay": {"is_a": r.is_a, "tms": r.tms, "breaker_s": r.breaker_s},
+        "event": None if ev0 is None else {
+            "type_source": ev0.type_source, "zone_node": ev0.zone_node,
+            "zone_set": [lid_of.get(m, m) for m in ev0.zone_set],
+            "baseline_zone": ev0.baseline_zone, "baseline_bus": ev0.baseline_bus,
+            "head_detected": bool(ev0.head_detected), "clearing_source": ev0.clearing_source,
+            "t_expected_clear_s": _f(ev0.t_expected_clear_s), "i_head_max_a": _f(ev0.i_head_max_a),
+            "clearing_ms": _f(ev0.clearing_ms), "residual_pct": _f(ev0.residual_pct),
+            "n_meters": len(ev0.members), "ftype": ev0.ftype, "zone": ev0.zone,
+        },
+    }
+
+
 def simulate(config_dir: Path, results_dir: Path, bus: str, ftype: str, phases: str,
              rf_ohm: Optional[float], when: str) -> dict:
     """One fault -> bursts -> validated documents -> engine.  ``rf_ohm=None`` is an
@@ -191,6 +232,7 @@ def simulate(config_dir: Path, results_dir: Path, bus: str, ftype: str, phases: 
             "type_ok": r["ftype"] == ftype, "zone_ok": r["zone"] == true_zone,
         })
     dips = {lid_of[a.meter_id]: round(float(a.dip_pp), 2) for a in analyses if a.role == "dt"}
+    evidence = _evidence(ev0, analyses, docs, lid_of, s)
 
     # what the engine saw: validated bursts, voltage per unit of the meter's declared voltage
     bursts, n = [], 0
@@ -213,6 +255,7 @@ def simulate(config_dir: Path, results_dir: Path, bus: str, ftype: str, phases: 
                   "t_clear_s": _f(out["t_clear_s"]), "cleared": bool(out["cleared"])},
         "engine": engine,
         "dips_pp": dips,
+        "evidence": evidence,
         "burst": {"t_ms": [round(k * F.SAMPLE_MS, 1) for k in range(n)], "meters": bursts},
         "note": "Truth = the simulation's own fault (ground truth).  Engine = rule-based IS 17036 engine on the "
                 "validated meter bursts only; it outputs a zone, not a point.",

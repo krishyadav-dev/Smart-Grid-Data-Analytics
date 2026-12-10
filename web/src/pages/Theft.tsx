@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import type { Ctx } from "../App";
 import { fmt, monthAxis, p, useApi, type Json } from "../api";
 import Chart from "../components/Chart";
-import { Card, Gate, Kpi, PageHead, Pill } from "../components/ui";
+import { Card, Gate, Kpi, PageHead, Pill, Explain } from "../components/ui";
 import { CHROME, SERIES } from "../theme";
 
 export default function Theft({ mode, meta }: Ctx) {
@@ -41,7 +41,7 @@ export default function Theft({ mode, meta }: Ctx) {
     if (!d?.available) return null;
     const series: Json[] = [
       { type: "line", name: "Engine estimate (netted, λ = 0)", data: d.estimate_kwh[dt], showSymbol: false, lineStyle: { width: 2 }, color: S[0],
-        markArea: { silent: true, itemStyle: { color: mode === "dark" ? "rgba(255,255,255,0.04)" : "rgba(11,11,11,0.035)" },
+        markArea: { silent: true, itemStyle: { color: "rgba(11,11,11,0.035)" },
           label: { show: true, position: "insideTopLeft", color: c.muted, fontSize: 10, formatter: "test window (scored once)" },
           data: [[{ xAxis: d.test_window[0] }, { xAxis: d.test_window[1] }]] } },
     ];
@@ -75,6 +75,32 @@ export default function Theft({ mode, meta }: Ctx) {
     <>
       <PageHead title="Energy balance and theft"
         sub={<>Engine energy balance (head → billed + technical losses + offline + theft) and the Jokar consumer detector. {s ? <span className="tag">{s.injection === "ntl_inj2" ? "theft injection 2 (Stage 4)" : "theft injection 1"}</span> : null}</>} />
+      <Explain
+        lead="Some energy that leaves the substation is never billed. Part of that is ordinary loss in wires and transformers; the rest is theft, for example a tampered or bypassed meter. This section does two separate jobs: it estimates how much energy is stolen and under which transformer, and it ranks individual households by how suspicious their meter readings look so that inspectors know where to go first."
+        how={[
+          "Energy balance: every 15 minutes, the energy measured at the substation is compared with the sum measured at the 13 transformer meters, and each transformer's energy with the sum of its consumers' meters.",
+          "The expected technical loss and the meters that were offline are subtracted. What remains unexplained is the theft estimate, per transformer and per day.",
+          "Household ranking (Jokar method): a classifier learns what a household's normal daily curve looks like and what the known tampering patterns do to it, then flags days that look tampered. It is retrained every month.",
+          "Second check (Zheng method): a neural network from the research literature, run on a public data set from China that has real, confirmed theft labels.",
+        ]}
+        tested="The household detector was tuned on January to June and tested once on July to December. For each tampering pattern it was trained without ever seeing that pattern, so the score shows how it handles a kind of theft it was not shown. The energy totals are checked against the simulation's own record of what was stolen."
+        limits={[
+          "The household list is an order to inspect in, not proof. Most flagged households are honest; read the precision figures before the list.",
+          "The theft is simulated with six tampering patterns from the literature (Jokar h1 to h6). It says nothing about how theft actually happens in Delhi.",
+          "The low-voltage wires are not modelled, so their loss is an assumption (λ). The sensitivity card shows how the estimate moves if that assumption is wrong.",
+          "Patterns h5 and h6 only shift use to cheaper hours; they steal no energy, so the energy balance cannot see them.",
+        ]}
+        terms={[
+          ["Energy balance", "Energy in minus energy out over the same period. A gap that loss does not explain points to theft."],
+          ["Energy identity", "The bookkeeping check that every unit of simulated energy is accounted for. It must close before any estimate is trusted."],
+          ["λ (lambda)", "The assumed share of energy lost in the low-voltage wires."],
+          ["MAE", "Mean absolute error: the typical size of the gap between estimate and truth."],
+          ["Precision", "Of the households flagged, the share that really steal."],
+          ["Recall", "Of the households that steal, the share that were flagged."],
+          ["AUC", "How well a score separates thieves from honest users: 0.5 is a coin toss, 1.0 is perfect."],
+          ["h1 to h6", "Six ways of falsifying readings: h1 to h4 report less energy than was used, h5 and h6 move use to cheaper hours."],
+        ]}
+      />
 
       <Gate s={sum} h={84}>
         {(t) => (

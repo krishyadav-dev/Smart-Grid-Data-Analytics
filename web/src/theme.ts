@@ -1,12 +1,9 @@
 // Dataviz reference palette (validated; see the dataviz skill's palette.md).
-// Light and dark are each selected steps of the same hues, not a flip.
-import { useEffect, useState } from "react";
-
-export type Mode = "light" | "dark";
+// The dashboard is light only.
+export type Mode = "light";
 
 export const SERIES: Record<Mode, string[]> = {
   light: ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"],
-  dark: ["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#0ca30c", "#9085e9", "#e66767"],
 };
 
 // Sequential: one hue (blue), light -> dark.  Bins for maps and heatmaps.
@@ -18,43 +15,11 @@ export const STATUS = { good: "#0ca30c", warning: "#fab219", serious: "#ec835a",
 // Diverging blue <-> red with a neutral gray midpoint.
 export const DIVERGING: Record<Mode, { neg: string; mid: string; pos: string }> = {
   light: { neg: "#2a78d6", mid: "#f0efec", pos: "#e34948" },
-  dark: { neg: "#3987e5", mid: "#383835", pos: "#e66767" },
 };
 
 export const CHROME: Record<Mode, { surface: string; ink: string; ink2: string; muted: string; grid: string; axis: string }> = {
-  light: { surface: "#fcfcfb", ink: "#0b0b0b", ink2: "#52514e", muted: "#898781", grid: "#e1e0d9", axis: "#c3c2b7" },
-  dark: { surface: "#1a1a19", ink: "#f0efec", ink2: "#c3c2b7", muted: "#898781", grid: "#2c2c2a", axis: "#383835" },
+  light: { surface: "#ffffff", ink: "#1d1d1f", ink2: "#424245", muted: "#6e6e73", grid: "#e8e8ed", axis: "#d2d2d7" },
 };
-
-function resolve(): Mode {
-  const t = document.documentElement.dataset.theme;
-  if (t === "light" || t === "dark") return t;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
-
-export function useMode(): [Mode, (m: Mode) => void] {
-  const [mode, setMode] = useState<Mode>(resolve);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const on = () => setMode(resolve());
-    mq.addEventListener("change", on);
-    window.addEventListener("sg-theme", on);
-    return () => {
-      mq.removeEventListener("change", on);
-      window.removeEventListener("sg-theme", on);
-    };
-  }, []);
-  const set = (m: Mode) => {
-    document.documentElement.dataset.theme = m;
-    try {
-      localStorage.setItem("sg-theme", m);
-    } catch {
-      /* storage blocked: theme still applies for this page */
-    }
-    window.dispatchEvent(new Event("sg-theme"));
-  };
-  return [mode, set];
-}
 
 /** Base ECharts option for a mode: recessive hairline axes, system sans, palette order. */
 export function baseOption(mode: Mode) {
@@ -69,14 +34,14 @@ export function baseOption(mode: Mode) {
   return {
     color: SERIES[mode],
     backgroundColor: "transparent",
-    textStyle: { fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif', color: c.ink2 },
+    textStyle: { fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif', color: c.ink2 },
     grid: { left: 48, right: 16, top: 28, bottom: 32, containLabel: false },
     legend: { textStyle: { color: c.ink2, fontSize: 12 }, icon: "roundRect", itemWidth: 10, itemHeight: 10, top: 0, right: 0 },
     tooltip: {
-      backgroundColor: c.surface,
-      borderColor: mode === "dark" ? "rgba(255,255,255,0.12)" : "rgba(11,11,11,0.12)",
+      backgroundColor: "rgba(255,255,255,0.78)",
+      borderColor: "rgba(255,255,255,0.8)",
       textStyle: { color: c.ink, fontSize: 12 },
-      extraCssText: "border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.15);",
+      extraCssText: "border-radius:14px;backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 10px 30px rgba(0,0,0,.14);",
     },
     xAxis: { ...axis, splitLine: { show: false } },
     yAxis: { ...axis },

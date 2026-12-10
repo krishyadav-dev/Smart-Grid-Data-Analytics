@@ -128,12 +128,31 @@ export function useReplay() {
     const t = window.setInterval(load, playing ? 1000 : 4000);
     return () => { live.current = false; window.clearInterval(t); };
   }, [load, playing]);
-  const control = useCallback(async (action: string, speed?: number) => {
-    const s = await send("/api/ops/replay", { action, ...(speed ? { speed } : {}) });
+  const control = useCallback(async (action: string, speed?: number, date?: string) => {
+    const s = await send("/api/ops/replay", { action, ...(speed ? { speed } : {}), ...(date ? { date } : {}) });
     setState(s);
     return s;
   }, []);
   return { state, control };
+}
+
+/** Live mode: is the pipeline running, its counters and its latest alerts (/api/ops/live). */
+export function useLive() {
+  const [state, setState] = useState<Json | null>(null);
+  const running = !!state?.running;
+  useEffect(() => {
+    let live = true;
+    const load = async () => {
+      try {
+        const r = await fetch("/api/ops/live");
+        if (r.ok && live) setState(await r.json());
+      } catch { /* offline: keep the last state */ }
+    };
+    load();
+    const t = window.setInterval(load, running ? 2000 : 5000);
+    return () => { live = false; window.clearInterval(t); };
+  }, [running]);
+  return state;
 }
 
 /** "25 Oct · 16:32" from an ISO time (the simulated clock, shown as written). */

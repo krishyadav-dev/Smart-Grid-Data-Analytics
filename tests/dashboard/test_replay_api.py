@@ -91,3 +91,14 @@ def test_conditions(client):
     early = client.get("/api/ops/conditions?date=2024-03-01&time=12:00").json()
     assert early["month"] == "2024-07" and early["dts"]["dt_634_1"]["hotspot_forecast_c"] is None
     assert client.get("/api/ops/conditions?date=yesterday").status_code == 422
+
+
+def test_replay_can_start_on_another_recorded_day(client):
+    days = client.get("/api/ops/replay").json()["days"]
+    live = [d["date"] for d in days if d["kind"] == "live"]
+    assert "2024-10-25" in live and all(d["faults"] + d["lv"] > 0 for d in days)
+    other = next(d for d in live if d != "2024-10-25")
+    r = client.post("/api/ops/replay", json={"action": "start", "date": other})
+    assert r.status_code == 200 and r.json()["date"] == other and r.json()["status"] == "playing"
+    assert client.post("/api/ops/replay", json={"action": "start", "date": "2023-01-01"}).status_code in (409, 422)
+    assert client.post("/api/ops/replay", json={"action": "pause", "date": "2024-10-25"}).status_code in (409, 422)

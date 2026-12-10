@@ -1,6 +1,6 @@
-// Operations dashboard: the first page.  The map fills the screen under a slim
-// top bar; a docked side panel opens only for a fault, a job or the fault
-// simulator.  Two roles:
+// Operations dashboard: the first page.  The map fills the screen; the top bar
+// and every card float over it as glass, and a side sheet opens only for a
+// fault, a job or the fault simulator.  Two roles:
 //   Operator (control room) - sees the feeder, gets the fault, clears it remotely
 //     or isolates and dispatches a crew, restores power after the crew's report.
 //   Technician (field crew) - gets the job, navigates there, works through the
@@ -10,11 +10,12 @@ import { useApi, type Json } from "../api";
 import type { Mode } from "../theme";
 import OpsMap, { type AreaColor, type Basemap, type Layers } from "./OpsMap";
 import ResultsView from "./ResultsView";
-import { act, ago, nf, now2024, send, simClock, timeOf, tone, useIncidents, useReplay, type Incident, type Role } from "./opsApi";
-import { LensBar, LensCard, ReplayBar, ScorecardPanel, type Lens } from "./Live";
+import SummaryView from "./SummaryView";
+import { act, ago, nf, now2024, send, simClock, timeOf, tone, useIncidents, useLive, useReplay, type Incident, type Role } from "./opsApi";
+import { LensBar, LensCard, LivePanel, ReplayBar, ReplayCalendar, ScorecardPanel, type Lens } from "./Live";
 import "./ops.css";
 
-type Props = { mode: Mode; setMode: (m: Mode) => void; config: Json; layout: Json; meta: Json; view: "ops" | "results"; section: string };
+type Props = { mode: Mode; config: Json; layout: Json; meta: Json; view: "ops" | "summary" | "results"; section: string };
 
 const store = {
   get(k: string): string | null {
@@ -24,6 +25,9 @@ const store = {
     try { localStorage.setItem(k, v); } catch { /* storage blocked */ }
   },
 };
+
+// the side panel floats over the map (bottom sheet on narrow screens): the map frames around it
+const narrow = () => window.matchMedia("(max-width: 760px)").matches;
 
 const ACTION_LABEL: Record<string, string> = {
   reclose: "Reclose breaker",
@@ -41,8 +45,6 @@ const Icon = {
   bolt: I(<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" />, true),
   layers: I(<><path d="m12 3 9 5-9 5-9-5 9-5z" /><path d="m3 13 9 5 9-5" /></>),
   close: I(<path d="M6 6l12 12M18 6 6 18" />),
-  sun: I(<><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>),
-  moon: I(<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />),
   nav: I(<path d="M3 11 21 3l-8 18-2-8-8-2z" />),
   target: I(<><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="2" /></>),
   check: I(<path d="m5 12 5 5 9-10" />),
@@ -54,7 +56,7 @@ const Icon = {
 };
 
 // ======================================================================== shell
-export default function OpsApp({ mode, setMode, config, layout, meta, view, section }: Props) {
+export default function OpsApp({ mode, config, layout, meta, view, section }: Props) {
   const net = useApi("/api/ops/network");
   const grid = useApi("/api/results/grid/daily");
   const { items, error, upsert } = useIncidents();
@@ -81,6 +83,8 @@ export default function OpsApp({ mode, setMode, config, layout, meta, view, sect
   const [scoreOpen, setScoreOpen] = useState(false);
   const { state: rp, control: replayControl } = useReplay();
   const replayOn = !!rp && rp.status !== "idle";
+  const liveSt = useLive();
+  const [liveOpen, setLiveOpen] = useState(false);
   // the moment the condition views show: the replay clock while it runs, else the chosen date and time
   const moment = replayOn && rp.sim_time
     ? { date: rp.sim_time.slice(0, 10), time: `${rp.sim_time.slice(11, 13)}:${String(Math.floor(Number(rp.sim_time.slice(14, 16)) / 15) * 15).padStart(2, "0")}` }
@@ -91,7 +95,7 @@ export default function OpsApp({ mode, setMode, config, layout, meta, view, sect
   useEffect(() => { store.set("sg-basemap", basemap); }, [basemap]);
   useEffect(() => { setFocus((f) => f + 1); }, [role]);            // re-frame the map for the new role
   useEffect(() => {
-    document.title = view === "results" ? "Results · Grid Operations" : role === "technician" ? "Field jobs · Grid Operations" : "Grid Operations";
+    document.title = view === "results" ? "Results · Grid Operations" : view === "summary" ? "Day summary · Grid Operations" : role === "technician" ? "Field jobs · Grid Operations" : "Grid Operations";
   }, [role, view]);
 
   // peak loading per DT on today's calendar day of the simulated year
@@ -110,20 +114,21 @@ export default function OpsApp({ mode, setMode, config, layout, meta, view, sect
   const jobs = items.filter((i) => i.crew && (i.open || i.status === "fixed"));
   const current: Incident | null = items.find((i) => i.id === selected) ?? null;
   const mapIncident = current ?? (role === "operator" ? open[0] ?? null : null);
-  const panelOpen = !!current || simOpen || scoreOpen;
+  const panelOpen = !!current || simOpen || scoreOpen || liveOpen;
 
   const select = (id: string | null) => {
     setSelected(id);
-    if (id) { setSimOpen(false); setScoreOpen(false); }
+    if (id) { setSimOpen(false); setScoreOpen(false); setLiveOpen(false); }
     setFocus((f) => f + 1);
   };
-  const startSim = () => { setSelected(null); setLayersOpen(false); setScoreOpen(false); setSimOpen(true); };
-  const startReplay = async () => {
+  const startSim = () => { setSelected(null); setLayersOpen(false); setScoreOpen(false); setLiveOpen(false); setSimOpen(true); };
+  const openLive = () => { setSelected(null); setSimOpen(false); setScoreOpen(false); setLayersOpen(false); setLiveOpen(true); };
+  const startReplay = async (date?: string) => {
     setSelected(null); setSimOpen(false); setScoreOpen(false); setLayersOpen(false);
-    await replayControl("start");
+    await replayControl("start", undefined, date);
     setFocus((f) => f + 1);
   };
-  const openScore = () => { setSelected(null); setSimOpen(false); setScoreOpen(true); };
+  const openScore = () => { setSelected(null); setSimOpen(false); setLiveOpen(false); setScoreOpen(true); };
   const setPickMode = (m: "bus" | "dt" | null, cb?: (id: string) => void) => {
     setPick(m ? { mode: m, cb: cb! } : null);
     if (!m) setPicked(null);
@@ -131,15 +136,15 @@ export default function OpsApp({ mode, setMode, config, layout, meta, view, sect
 
   if (net.error) return <div className="ops-fatal">The operations API is not reachable ({net.error}). Start it with <code>python -m src.dashboard</code>.</div>;
 
-  if (view === "results") {
+  if (view !== "ops") {
     return (
       <div className="ops role-none">
         <TopBar
-          view="results" role={role} setRole={setRole} mode={mode} setMode={setMode} open={open} totals={net.data?.totals}
+          view={view} role={role} setRole={setRole} open={open} totals={net.data?.totals}
           onLayers={() => {}} layersOpen={false} onSelect={() => {}} error={error} onSimulate={() => {}} simOpen={false}
           onReplay={() => {}} replayOn={false}
         />
-        {net.data ? <ResultsView mode={mode} config={config} layout={layout} meta={meta} net={net.data} section={section} />
+        {view === "summary" ? <SummaryView /> : net.data ? <ResultsView mode={mode} config={config} layout={layout} meta={meta} net={net.data} section={section} />
           : <div className="ops-loading"><span className="spinner" /> Loading…</div>}
       </div>
     );
@@ -153,7 +158,7 @@ export default function OpsApp({ mode, setMode, config, layout, meta, view, sect
             mode={mode} basemap={basemap} layout={layout} net={net.data}
             layers={layers} areaColor={areaColor} loading={loading} incident={mapIncident} focus={focus}
             lens={lens} cond={lens !== "network" ? cond.data ?? null : null}
-            pickMode={pick?.mode ?? null} picked={picked}
+            pickMode={pick?.mode ?? null} picked={picked} padRight={panelOpen && !narrow() ? 420 : 0}
             onPick={(id) => { pick?.cb(id); setPicked(id); }}
             onReady={setProvider}
           />
@@ -163,9 +168,10 @@ export default function OpsApp({ mode, setMode, config, layout, meta, view, sect
       {net.data && (
         <>
           <TopBar
-            view="ops" role={role} setRole={setRole} mode={mode} setMode={setMode} open={open} totals={net.data.totals}
+            view="ops" role={role} setRole={setRole} open={open} totals={net.data.totals}
             onLayers={() => setLayersOpen((v) => !v)} layersOpen={layersOpen} onSelect={select}
             error={error} onSimulate={startSim} simOpen={simOpen} onReplay={startReplay} replayOn={replayOn}
+            replayDays={rp?.days} replayDate={rp?.date} live={liveSt} onLive={openLive}
           />
           {layersOpen && (
             <LayersPanel
@@ -187,10 +193,16 @@ export default function OpsApp({ mode, setMode, config, layout, meta, view, sect
             <ReplayBar st={rp} control={replayControl} canControl={role === "operator"} onScore={openScore} />
           )}
           {scoreOpen && <ScorecardPanel onClose={() => setScoreOpen(false)} />}
+          {liveOpen && <LivePanel st={liveSt} onClose={() => setLiveOpen(false)} />}
 
           {role === "operator" && (
             <>
               {!panelOpen && lens === "network" && open.length > 1 && <IncidentList title="Active incidents" items={open} onSelect={select} />}
+              {!(lens === "network" && open.length > 1) && (
+                <div className="ops-feeder" aria-label="Feeder">
+                  <span><b>{net.data.totals.dts}</b> transformers</span><i /><span><b>{nf(net.data.totals.consumers)}</b> consumers</span><i /><span><b>{net.data.totals.ht_km}</b> km of 11 kV line</span>
+                </div>
+              )}
               {simOpen && (
                 <SimulatePanel
                   net={net.data} setPick={setPickMode}
@@ -216,12 +228,18 @@ export default function OpsApp({ mode, setMode, config, layout, meta, view, sect
 
 // ======================================================================== top bar
 function TopBar(p: {
-  view: "ops" | "results"; role: Role | null; setRole: (r: Role | null) => void; mode: Mode; setMode: (m: Mode) => void;
+  view: "ops" | "summary" | "results"; role: Role | null; setRole: (r: Role | null) => void;
   open: Incident[]; totals: Json; onLayers: () => void; layersOpen: boolean; onSelect: (id: string) => void;
-  error: string | null; onSimulate: () => void; simOpen: boolean; onReplay: () => void; replayOn: boolean;
+  error: string | null; onSimulate: () => void; simOpen: boolean; onReplay: (date?: string) => void; replayOn: boolean;
+  replayDays?: Json[]; replayDate?: string | null; live?: Json | null; onLive?: () => void;
 }) {
   const [menu, setMenu] = useState(false);
   const [demo, setDemo] = useState(false);
+  const days: Json[] = p.replayDays ?? [];
+  const [day, setDay] = useState<string | null>(null);
+  const chosen = day ?? p.replayDate ?? days[0]?.date ?? null;
+  const chosenDay = days.find((d) => d.date === chosen);
+  const dayLabel = (d: Json) => `${new Date(`${d.date}T00:00:00`).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" })} · ${d.faults} fault${d.faults === 1 ? "" : "s"}, ${d.lv} LT outage${d.lv === 1 ? "" : "s"}`;
   const n = p.open.length;
   const critical = p.open.some((i) => tone(i) === "critical");
   const state = n ? (critical ? "critical" : "warning") : "good";
@@ -233,13 +251,18 @@ function TopBar(p: {
       </div>
       <nav className="tb-views" aria-label="Views">
         <a href="#/" aria-current={p.view === "ops" ? "page" : undefined}>Operations</a>
+        <a href="#/summary" aria-current={p.view === "summary" ? "page" : undefined}>Day summary</a>
         <a href="#/results/overview" aria-current={p.view === "results" ? "page" : undefined}>Results</a>
       </nav>
-      {p.view === "ops" && p.totals && <span className="tb-feeder">{p.totals.dts} transformers · {nf(p.totals.consumers)} consumers</span>}
       {p.view === "ops" && (
         <button className={`tb-status ${state}`} onClick={() => n && p.onSelect(p.open[0].id)} disabled={!n}>
           <span className="sdot" />
           {n ? `${n} active incident${n > 1 ? "s" : ""}` : "System normal"}
+        </button>
+      )}
+      {p.view === "ops" && p.live?.running && (
+        <button className="tb-live" onClick={p.onLive} title="The pipeline is running: meters, gateway, broker, validation, engines">
+          <span className="sdot" />Live{p.live.sim_time && <span className="mono hide-sm">{simClock(p.live.sim_time, false)}</span>}
         </button>
       )}
       <div className="tb-right">
@@ -250,22 +273,31 @@ function TopBar(p: {
               {Icon.flask}<span className="hide-sm">Demo</span>{Icon.down}
             </button>
             {demo && (
-              <div className="tb-demo-menu" role="menu" onMouseLeave={() => setDemo(false)}>
-                <button role="menuitem" onClick={() => { setDemo(false); p.onReplay(); }}>
-                  <b>{p.replayOn ? "Restart the recorded day" : "Replay a recorded day"}</b>
-                  <small>25 Oct 2024: faults and outages found by the system itself</small>
-                </button>
+              <div className="tb-demo-menu" role="menu">
+                <div className="tb-demo-replay">
+                  <b>Replay a recorded day</b>
+                  <small>Pick a day of 2024. The faults and outages the system found are played back on the map.</small>
+                  <ReplayCalendar days={days} value={chosen} onChange={setDay} />
+                  {chosenDay && (
+                    <p className="cal-sel"><b>{dayLabel(chosenDay)}</b>
+                      {chosenDay.kind === "live" ? "Recorded from the full pipeline: meters, gateway, MQTT, validation, engines." : "From the fault engine's batch run on the 2024 test faults. Not a live recording; 11 kV faults only."}</p>
+                  )}
+                  <button className="btn primary" disabled={!chosen} onClick={() => { setDemo(false); p.onReplay(chosen ?? undefined); }}>
+                    {p.replayOn && chosen === p.replayDate ? "Restart this day" : "Start replay"}
+                  </button>
+                </div>
+                <div className="tb-menu-sep" />
                 <button role="menuitem" onClick={() => { setDemo(false); p.onSimulate(); }}>
                   <b>Simulate a fault</b><small>Choose a cause, a place and a time</small>
+                </button>
+                <button role="menuitem" onClick={() => { setDemo(false); p.onLive?.(); }}>
+                  <b>Live pipeline</b><small>{p.live?.running ? "Running now: see what each stage has counted" : "Not running: how to start the meters, broker and engines"}</small>
                 </button>
               </div>
             )}
           </div>
         )}
         {p.view === "ops" && <button className={`tb-icon ${p.layersOpen ? "on" : ""}`} onClick={p.onLayers} aria-label="Map layers" title="Map layers">{Icon.layers}</button>}
-        <button className="tb-icon" onClick={() => p.setMode(p.mode === "dark" ? "light" : "dark")} aria-label="Toggle theme" title="Light / dark">
-          {p.mode === "dark" ? Icon.sun : Icon.moon}
-        </button>
         {p.role && (
           <div className="tb-user-wrap">
             <button className={`tb-user avatar ${p.role}`} onClick={() => setMenu((v) => !v)} aria-expanded={menu} aria-haspopup="menu"
@@ -547,7 +579,7 @@ function IncidentPanel({ inc, net, onClose, upsert }: { inc: Incident; net: Json
   const [err, setErr] = useState<string | null>(null);
   const [team, setTeam] = useState<string>(inc.dispatch.team);
   const [confirm, setConfirm] = useState<string | null>(null);
-  const [tab, setTab] = useState<"overview" | "checklist" | "guidance" | "activity">("overview");
+  const [tab, setTab] = useState<"overview" | "log" | "checklist" | "guidance">("overview");
   useEffect(() => { setTeam(inc.dispatch.team); setErr(null); setConfirm(null); }, [inc.id, inc.dispatch.team]);
   useEffect(() => { setTab("overview"); }, [inc.id]);
 
@@ -577,19 +609,20 @@ function IncidentPanel({ inc, net, onClose, upsert }: { inc: Incident; net: Json
     </button>
   );
 
-  const TABS: [typeof tab, string][] = [["overview", "Overview"], ["checklist", "Checklist"], ["guidance", "Guidance"], ["activity", "Activity"]];
+  const TABS: [typeof tab, string][] = [["overview", "Overview"], ["log", "Log"], ["checklist", "Checklist"], ["guidance", "Guidance"]];
   return (
     <Panel
       label="Incident" onClose={onClose}
       head={<>
         <div className="sp-meta"><span className="mono">INC-{inc.number}</span><span>·</span><span>{inc.network}</span><span>·</span>
           <span>{inc.source === "replay" ? simClock(inc.sim_time) : timeOf(inc.created_at)}</span>
-          {inc.source === "replay" && <><span>·</span><span className="auto-tag">Detected automatically</span></>}</div>
+          {inc.source === "replay" && <><span>·</span><span className="auto-tag">Detected automatically</span></>}
+          {inc.source === "live" && <><span>·</span><span className="auto-tag live"><span className="sdot" />Detected live</span></>}</div>
         <h2>{inc.title}</h2>
         <span className={`badge ${t}`}><span className="bdot" />{inc.status_label}</span>
       </>}
       tabs={<nav className="tabs" role="tablist">{TABS.map(([k, l]) => (
-        <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{l}{k === "activity" && <span className="tab-n">{inc.timeline.length}</span>}</button>
+        <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{l}{k === "log" && <span className="tab-n">{(inc.evidence?.steps?.length ?? 0) + inc.timeline.length}</span>}</button>
       ))}</nav>}
     >
       {tab === "overview" && <>
@@ -624,7 +657,7 @@ function IncidentPanel({ inc, net, onClose, upsert }: { inc: Incident; net: Json
         </div>
       </Sec>
 
-      <Sec title="Location">
+      <Sec title="Location" aside={<button className="lc-more" onClick={() => setTab("log")}>How we know</button>}>
         <p className="strong">{inc.location.label}</p>
         {isHT && inc.ftype && (
           <dl className="dl">
@@ -661,8 +694,9 @@ function IncidentPanel({ inc, net, onClose, upsert }: { inc: Incident; net: Json
 
       {tab === "checklist" && <Checklist inc={inc} />}
 
-      {tab === "activity" && <>
-      <Sec title="Activity">
+      {tab === "log" && <>
+      <EvidenceLog inc={inc} />
+      <Sec title="Actions taken">
         <ol className="activity">
           {[...inc.timeline].reverse().map((e: Json, i: number) => (
             <li key={i}><div className="act-h"><b className={`who ${e.who.toLowerCase()}`}>{e.who}</b><span className="mono">{e.sim_at ? simClock(e.sim_at, false) : timeOf(e.at)}</span></div><p>{e.text}</p></li>
@@ -672,10 +706,10 @@ function IncidentPanel({ inc, net, onClose, upsert }: { inc: Incident; net: Json
 
       <Sec>
         <details className="truth">
-          <summary>{inc.source === "replay" ? "Source" : "Simulation details"}</summary>
-          {inc.source === "replay" ? (
+          <summary>{inc.source !== "simulation" ? "Source" : "Simulation details"}</summary>
+          {inc.source !== "simulation" ? (
             <dl className="dl">
-              <dt>Source</dt><dd>Recorded live run of dataset v2</dd>
+              <dt>Source</dt><dd>{inc.source === "live" ? "Live pipeline (running now)" : "Recorded run"}</dd>
               <dt>Alerts</dt><dd className="mono">{(inc.alert_ids as string[]).join(", ")}</dd>
               <dt>Engine time</dt><dd className="mono">{String(inc.sim_time).slice(0, 19).replace("T", " ")}</dd>
             </dl>
@@ -696,6 +730,70 @@ function IncidentPanel({ inc, net, onClose, upsert }: { inc: Incident; net: Json
       </Sec>
       </>}
     </Panel>
+  );
+}
+
+// How the system reached its conclusion: the engines' own steps and the meter
+// measurements behind them (backend: ops.py _evidence_*; never the simulation truth).
+const PH = ["A", "B", "C"];
+function EvidenceLog({ inc }: { inc: Incident }) {
+  const ev: Json | null = inc.evidence ?? null;
+  const steps: Json[] = ev?.steps ?? [];
+  const meters: Json[] = ev?.meters ?? [];
+  const dts = meters.filter((m) => m.role === "dt");
+  const head = meters.find((m) => m.role === "feeder_head");
+  const max = Math.max(1, ...dts.map((m) => m.dip_pp as number));
+  const dtName = (id: string) => { const [, bus, k] = id.split("_"); return `DT ${bus}-${k}`; };
+  return (
+    <>
+      <Sec title="How the system reached this" aside={steps.length ? <span className="mono muted">{steps.length} steps</span> : undefined}>
+        {!steps.length && <p className="muted">No evidence log is stored for this incident. It was opened before the log was added; new incidents carry one.</p>}
+        <ol className="ev">
+          {steps.map((s, i) => (
+            <li key={i}>
+              <div className="ev-h"><span className={`ev-src ${String(s.src).toLowerCase().replace(/[^a-z]+/g, "-")}`}>{s.src}</span>{s.at && <span className="mono">{s.at}</span>}</div>
+              <b>{s.title}</b>
+              <p>{s.text}</p>
+              {s.facts?.length > 0 && (
+                <dl className="ev-facts">{(s.facts as [string, unknown][]).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{String(v ?? "–")}</dd></div>)}</dl>
+              )}
+            </li>
+          ))}
+        </ol>
+        {ev?.note && <p className="lc-note">{ev.note}</p>}
+      </Sec>
+      {meters.length > 0 && (
+        <Sec title="What each meter measured" aside={<span className="muted">{meters.length} meters</span>}>
+          {head && (
+            <div className="ev-head">
+              <b>Feeder-head meter</b><span className="muted">peak current per phase, and how many times the pre-fault level</span>
+              <div className="ev-ph">
+                {PH.map((ph, j) => {
+                  const hot = String(head.oc_phases).includes(ph.toLowerCase());
+                  return <div key={ph} className={hot ? "hot" : ""}><span>Phase {ph}</span><b>{nf(Math.round(head.i_fault_max_a[j] ?? 0))} A</b><small>{head.rho[j] != null ? `${Number(head.rho[j]).toFixed(1)}×` : "–"}</small></div>;
+                })}
+              </div>
+            </div>
+          )}
+          {dts.length > 0 && (
+            <table className="ev-table">
+              <thead><tr><th>Transformer meter</th><th>Voltage dip</th><th className="num">Lowest</th><th className="num">Seen at</th></tr></thead>
+              <tbody>
+                {dts.map((m) => (
+                  <tr key={m.meter_id} className={m.in_zone_set ? "sel" : ""}>
+                    <td>{dtName(m.load_id)}{m.in_zone_set && <span className="badge info">used</span>}</td>
+                    <td><span className="ev-bar"><i style={{ width: `${Math.max(2, (m.dip_pp / max) * 100)}%` }} /></span><span className="ev-dip">{Number(m.dip_pp).toFixed(1)}</span></td>
+                    <td className="num">{Math.round(Math.min(...(m.u_min_pct as number[]).filter((x) => x != null)))} %</td>
+                    <td className="num">{m.onset_ms != null ? `${m.onset_ms} ms` : "–"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+          <p className="lc-note">Dip in percentage points of nominal voltage, worst phase. “Used” marks the transformers whose dips place the fault. Times are from the start of the event.</p>
+        </Sec>
+      )}
+    </>
   );
 }
 

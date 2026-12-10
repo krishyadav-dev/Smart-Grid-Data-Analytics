@@ -122,6 +122,36 @@ def test_lv_fuse_goes_to_local_team(client):
     assert client.post("/api/ops/incidents", json={"cause": "lt_fuse", "device": "nope"}).status_code == 422
 
 
+def test_incident_carries_an_evidence_log(client):
+    """The fault pane's Log tab: ordered steps, each naming where the information came from."""
+    lv = client.post("/api/ops/incidents", json={"cause": "lt_fuse", "device": "dt_675_1/P2/S1/C3"}).json()
+    steps = lv["evidence"]["steps"]
+    assert [s["src"] for s in steps] == ["Meters", "GIS", "Feeder check"]
+    assert all(s["title"] and s["text"] for s in steps)
+    ht = client.post("/api/ops/incidents", json={"cause": "tree", "bus": "675"}).json()
+    srcs = [s["src"] for s in ht["evidence"]["steps"]]
+    assert "Relay check" in srcs and ht["evidence"]["source"] == "simulation"
+    # engine side only: the log never repeats the simulation's ground truth
+    assert "true_bus" not in str(ht["evidence"]) and "cause" not in str(ht["evidence"])
+
+
+def test_day_summary_lists_every_incident_with_its_outcome_and_log(client):
+    a = client.post("/api/ops/incidents", json={"cause": "tree", "bus": "675"}).json()
+    client.post(f"/api/ops/incidents/{a['id']}/actions", json={"action": "reclose", "role": "operator"})
+    b = client.post("/api/ops/incidents", json={"cause": "lt_fuse", "device": "dt_675_1/P2/S1/C3"}).json()
+    d = client.get("/api/ops/summary").json()
+    assert d["days"] == [d["date"]] and d["kpis"]["incidents"] == 2
+    assert d["kpis"]["ht"] == 1 and d["kpis"]["lt"] == 1 and d["kpis"]["open"] == 1 and d["kpis"]["cleared"] == 1
+    by = {i["id"]: i for i in d["incidents"]}
+    assert by[a["id"]]["cleared"] is True and "reclose held" in by[a["id"]]["outcome"]
+    assert by[a["id"]]["affected"] > 0 and by[a["id"]]["did"] == ["Remote reclose: held"]
+    assert by[b["id"]]["cleared"] is False and by[b["id"]]["outcome"].startswith("Still open")
+    assert len(d["log"]) == 3 and [e["at"] for e in d["log"]] == sorted(e["at"] for e in d["log"])
+    assert any("reclose held in 1 of 1" in x["title"] for x in d["learnings"])
+    assert client.get("/api/ops/summary?date=1999-01-01").json()["incidents"] == []
+    assert client.get("/api/ops/summary?date=today").status_code == 422
+
+
 def test_fixed_needs_no_photos(client):
     """Photos are off in the dashboard for now: a crew reports fixed without them."""
     inc = client.post("/api/ops/incidents", json={"cause": "lt_fuse", "device": "dt_652_1/P1/S1/C3"}).json()

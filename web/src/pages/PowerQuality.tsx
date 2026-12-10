@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import type { Ctx } from "../App";
 import { dayLabel, fmt, monthAxis, useApi, type Json } from "../api";
 import Chart from "../components/Chart";
-import { Card, Gate, Kpi, PageHead, Pill, Seg } from "../components/ui";
+import { Card, Gate, Kpi, PageHead, Pill, Seg, Explain } from "../components/ui";
 import { BLUE_RAMP, CHROME, SERIES } from "../theme";
 
 type Stat = "max_pct" | "p95_pct";
@@ -65,6 +65,29 @@ export default function PowerQuality({ mode }: Ctx) {
       <PageHead title="Power quality"
         sub="Voltage unbalance (IS 17036:2018 Cl. 4.2.4: 2 % for 95 % of each week) at the feeder head and the 13 DT LV supply points, from the metered 15-min voltages of the simulated year."
         right={<Seg label="Daily statistic" value={stat} onChange={setStat} options={[{ v: "p95_pct", label: "Daily p95" }, { v: "max_pct", label: "Daily max" }]} />} />
+      <Explain
+        lead="Electricity is supplied on three phases, and their voltages should be equal. When homes are spread unevenly across the phases the voltages drift apart. That unbalance overheats motors and wastes energy, so the standard limits it. This section measures the unbalance at the substation and at each transformer for every 15 minutes of 2024 and checks it against the limit."
+        how={[
+          "Each meter records the three voltages every 15 minutes.",
+          "The unbalance (VU, in percent) is calculated from the three line-to-line voltage magnitudes.",
+          "The standard IS 17036 allows VU above 2 % for no more than 5 % of the readings in any week. The engine checks every meter, week by week, and raises one alarm per meter and week that fails.",
+          "Missing readings are treated as missing. They are never counted as zero or as compliant.",
+          "To prove the alarm works, weeks with deliberately uneven loading were simulated and run through the same check.",
+        ]}
+        tested="The engine's weekly verdicts for 2024 are compared with the simulation's own voltages, week by week. The injected scenarios show at what severity the alarm starts to fire."
+        limits={[
+          "The low-voltage wires between a transformer and the homes are not modelled, so unbalance at a customer's own socket is not covered.",
+          "Only unbalance is checked here. Harmonics and flicker are outside the scope.",
+          "The check uses 15-minute readings, so an unbalance that lasts only seconds is not seen.",
+        ]}
+        terms={[
+          ["VU", "Voltage unbalance: how far the three phase voltages are from equal, in percent."],
+          ["Weekly compliance", "A week passes when VU stays at or below 2 % for at least 95 % of its readings."],
+          ["Feeder head", "The substation end of the 11 kV line."],
+          ["DT", "Distribution transformer. The check is made on its low-voltage side."],
+          ["Scenario", "A simulated week with a chosen severity of uneven loading across the phases."],
+        ]}
+      />
 
       <Gate s={sum} h={84}>
         {(u) => (

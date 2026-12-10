@@ -29,6 +29,13 @@ class DashboardSettings(BaseSettings):
                      else PROJECT_ROOT / "results" / "ops_dashboard")
     # Replay: the alert file of the dataset-v2 Phase 5 live run, and the scores of scripts/score_replay.py.
     replay_alerts: Path = PROJECT_ROOT / "results" / "final" / "phase5" / "live" / "alerts.jsonl"
+    replay_alerts_extra: list[Path] = [PROJECT_ROOT / "results" / "final" / "phase6" / "live_week" / "alerts.jsonl"]
+    # Days without a live recording: the fault engine's own event table of its batch run on the 2024 test faults.
+    replay_batch_faults: Path = PROJECT_ROOT / "results" / "layer3_v2" / "fault" / "summary_events.parquet"
     replay_scores: Path = PROJECT_ROOT / "results" / "ops_replay"
+    # Live mode: the directory the Layer 3 live runner writes (alerts.jsonl, live_state.json) and, optionally,
+    # the Layer 2 listener's address for its health and counters.  scripts/run_live.py sets both.
+    live_dir: Path = PROJECT_ROOT / "results" / "ops_dashboard" / "live"
+    live_listener: Optional[str] = None
     # Development: the Vite dev server origin allowed by CORS.
     dev_origin: Optional[str] = "http://127.0.0.1:5173"

@@ -22,6 +22,7 @@ type Props = {
   loading?: Record<string, number | null>;
   incident: Incident | null;
   focus: number;                       // bump to re-fit the view on the incident (or the network)
+  padRight?: number;                   // px of the map covered by the floating side panel
   pickMode?: "bus" | "dt" | null;
   picked?: string | null;
   onPick?: (id: string) => void;
@@ -48,10 +49,9 @@ const ESRI_SAT = {
   layers: [{ id: "sat", type: "raster", source: "sat" }],
 };
 
-function styleFor(basemap: Basemap, mode: Mode): any {
+function styleFor(basemap: Basemap): any {
   if (basemap === "satellite") return ESRI_SAT;
-  if (basemap === "streets") return mode === "dark" ? OFM + "fiord" : OFM + "liberty";
-  return mode === "dark" ? OFM + "dark" : OFM + "positron";
+  return OFM + (basemap === "streets" ? "liberty" : "positron");
 }
 
 const C = {
@@ -59,6 +59,7 @@ const C = {
   off: "#98a2b3",
   ok: "#12a150",
 };
+// dark: over satellite imagery
 function palette(dark: boolean) {
   return {
     ht: dark ? "#8fb0ff" : "#1e3a8a",
@@ -194,16 +195,16 @@ export default function OpsMap(p: Props) {
       const all = flat({ coordinates: (p.layout.features as Json[]).map((f) => f.geometry.coordinates) });
       const m = new lib.Map({
         container: el.current,
-        style: styleFor(pRef.current.basemap, pRef.current.mode),
+        style: styleFor(pRef.current.basemap),
         bounds: boundsOf(all)!,
-        fitBoundsOptions: { padding: 80 },
+        fitBoundsOptions: { padding: { top: 130, bottom: 80, left: 80, right: 80 + (pRef.current.padRight ?? 0) } },
         attributionControl: false,
         dragRotate: false,
         pitchWithRotate: false,
         maxZoom: 19.5,
       });
       mapRef.current = m;
-      shownStyle.current = `${pRef.current.basemap}|${pRef.current.mode}`;
+      shownStyle.current = pRef.current.basemap;
       m.touchZoomRotate?.disableRotation?.();
       m.addControl(new lib.AttributionControl({ compact: true }), "bottom-right");
       m.addControl(new lib.NavigationControl({ showCompass: false }), "bottom-right");
@@ -244,7 +245,7 @@ export default function OpsMap(p: Props) {
 
   // ---------------------------------------------------------------- layers (re-added after every style change)
   function addLayers(m: any) {
-    const dark = pRef.current.mode === "dark" || pRef.current.basemap === "satellite";
+    const dark = pRef.current.basemap === "satellite";
     const k = palette(dark);
     if (m.getSource("net")) return;
     m.addSource("net", { type: "geojson", data: dataRef.current });
@@ -438,18 +439,18 @@ export default function OpsMap(p: Props) {
   }
 
   // ---------------------------------------------------------------- reactions
-  // basemap / theme -> style (custom layers come back on style.load)
+  // basemap -> style (custom layers come back on style.load)
   // (the map is created asynchronously, so compare with the style it was built
   // with instead of skipping the first run, which ate the first switch)
-  const shownStyle = useRef(`${p.basemap}|${p.mode}`);
+  const shownStyle = useRef<string>(p.basemap);
   useEffect(() => {
     const m = mapRef.current;
-    const key = `${p.basemap}|${p.mode}`;
+    const key = p.basemap;
     if (!m || key === shownStyle.current) return;
     shownStyle.current = key;
     // diff: false — a diffed swap silently drops our layers and fires no style.load
-    m.setStyle(styleFor(p.basemap, p.mode), { diff: false });
-  }, [p.basemap, p.mode]);
+    m.setStyle(styleFor(p.basemap), { diff: false });
+  }, [p.basemap]);
 
   useEffect(() => {
     const m = mapRef.current;
@@ -518,18 +519,18 @@ export default function OpsMap(p: Props) {
     }
     if (!pts.length) pts = flat({ coordinates: (p.layout.features as Json[]).map((f) => f.geometry.coordinates) });
     const b = boundsOf(pts)!;
-    // the side panel docks beside the map (the container shrinks), so resize first
+    // the top bar and the side panel float over the map: frame what stays visible
     m.resize();
-    m.fitBounds(b, { padding: 64, maxZoom: inc?.open ? (inc.level === "feeder" ? 15.2 : 17) : 15, duration: 700 });
+    m.fitBounds(b, { padding: { top: 120, bottom: 64, left: 64, right: 64 + (p.padRight ?? 0) }, maxZoom: inc?.open ? (inc.level === "feeder" ? 15.2 : 17) : 15, duration: 700 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [p.focus, p.incident?.id, styleTick > 0, lens]);
+  }, [p.focus, p.incident?.id, styleTick > 0, lens, p.padRight]);
 
   // faulted-section colour (results view: engine zone right / wrong)
   useEffect(() => {
     const m = mapRef.current;
     if (!m || !styleTick || !m.getLayer("ht-lines")) return;
     const zc = p.zoneColor ?? C.fault;
-    const dark = p.mode === "dark" || p.basemap === "satellite";
+    const dark = p.basemap === "satellite";
     m.setPaintProperty("ht-glow", "line-color", zc);
     m.setPaintProperty("ht-lines", "line-color", ["case", ["==", ["get", "faulty"], true], zc, palette(dark).ht]);
     // eslint-disable-next-line react-hooks/exhaustive-deps

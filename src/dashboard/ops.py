@@ -90,6 +90,7 @@ FTYPE_PLAIN = {
     "LLG": "Two wires to ground",
     "3PH": "All three wires shorted",
 }
+AUTO = ("replay", "live")                              # incidents opened by the engines' own alerts
 HEAVY = {"LLG", "3PH"}                                 # never reclosed onto: damage likely
 
 TEAMS = {
@@ -363,6 +364,261 @@ def _dt_name(load_id: str) -> str:
     return f"DT {bus}-{k}"
 
 
+# --------------------------------------------------------------------------- evidence log
+# "How the system reached this": ordered steps built only from what the meters and the
+# engines reported (never from the simulation's ground truth).
+
+def _step(src: str, title: str, text: str, at: Optional[str] = None, facts: Optional[list] = None) -> dict:
+    return {"src": src, "title": title, "text": text, "at": at, "facts": [list(f) for f in (facts or [])]}
+
+
+def _ph(s: str) -> str:
+    return " and ".join(s.upper()) if len(s) <= 2 else ", ".join(s.upper())
+
+
+def _mname(m: dict) -> str:
+    return "Feeder-head meter" if m.get("role") == "feeder_head" else _dt_name(m["load_id"]) if \
+        str(m.get("load_id", "")).startswith("dt_") else str(m.get("load_id") or m.get("meter_id"))
+
+
+def _a(x) -> str:
+    return f"{x:,.0f} A"
+
+
+def _evidence_ht(d: dict, zones: dict) -> dict:
+    """Simulated 11 kV fault: the engine's own measurements (trigger.simulate -> evidence)."""
+    e, ev = d.get("engine") or {}, d.get("evidence") or {}
+    x, meters = ev.get("event") or {}, ev.get("meters") or []
+    par, pipe, rel = ev.get("params") or {}, ev.get("pipeline") or {}, ev.get("relay") or {}
+    steps: list[dict] = []
+    if not e.get("detected"):
+        steps.append(_step("Fault engine", "No fault event formed",
+                           "No meter burst crossed the engine's detection rules, so there is no type or zone."))
+        return {"steps": steps, "meters": [], "source": "simulation"}
+    head = next((m for m in meters if m["role"] == "feeder_head"), None)
+    dts = [m for m in meters if m["role"] == "dt"]
+    if meters:
+        det = [m for m in meters if m["detected"]]
+        first = min(det, key=lambda m: (m["onset_ms"] if m["onset_ms"] is not None else 1e12), default=None)
+        steps.append(_step(
+            "Meters", f"{len(det)} of {len(meters)} meters recorded the disturbance",
+            "Each meter keeps a rolling record and saves a burst of 10 ms voltage and current samples when a phase "
+            f"voltage leaves 90-110 % of nominal or a current jumps. The burst includes "
+            f"{pipe.get('pre_trigger_ms', 500) / 1000:.1f} s from before the trigger."
+            + (f" First to see it: {_mname(first)}." if first else ""),
+            at="0 ms",
+            facts=[("Meters that triggered", f"{len(det)} of {len(meters)}"),
+                   ("Sample interval", f"{pipe.get('sample_ms', 10):g} ms")]))
+        steps.append(_step(
+            "Gateway", f"{pipe.get('validated', len(meters))} burst records validated",
+            "The gateway read each burst from its meter over Modbus, checked it against the telemetry schema and "
+            "published it. The fault engine works only on these validated records.",
+            facts=[("Records passed validation", pipe.get("validated", len(meters)))]))
+    if head:
+        oc, rho, imax = head["oc_phases"], head["rho"], head["i_fault_max_a"]
+        if oc:
+            k = max(range(3), key=lambda j: rho[j] or 0)
+            steps.append(_step(
+                "Fault engine", "Fault current seen at the substation",
+                f"At the feeder-head meter the current on phase{'s' if len(oc) > 1 else ''} {_ph(oc)} rose to "
+                f"{rho[k]:.1f} times the pre-fault level (rule: more than {par.get('rho_star', 0):g} times). Peak {_a(max(v or 0 for v in imax))}.",
+                at=f"{head['onset_ms']} ms" if head["onset_ms"] is not None else None,
+                facts=[(f"Phase {p.upper()}", f"{_a(imax[j])} · {rho[j]:.1f}x" if rho[j] is not None else _a(imax[j]))
+                       for j, p in enumerate("abc")]))
+        elif head["dip_phases"]:
+            steps.append(_step(
+                "Fault engine", "Voltage dip seen at the substation",
+                f"No phase current rose above {par.get('rho_star', 0):g} times its pre-fault level, but the voltage on "
+                f"phase {_ph(head['dip_phases'])} fell below {par.get('dip_pct', 90):g} %.",
+                facts=[(f"Phase {p.upper()}", f"{head['u_min_pct'][j]:.0f} %") for j, p in enumerate("abc")]))
+    ft = e.get("ftype")
+    if ft and head:
+        phs = head["oc_phases"] or head["dip_phases"]
+        if len(phs) == 2:
+            i = [head["i_fault_max_a"]["abc".index(q)] or 0 for q in phs]
+            diff = abs(i[0] - i[1]) / max(max(i), 1e-9) * 100
+            why = (f"Two phases are involved ({_ph(phs)}). Their fault currents differ by {diff:.0f} % "
+                   f"(rule: up to {par.get('balance_tol', 0) * 100:g} % means the two wires touch each other only; "
+                   "more means the ground is involved).")
+        elif len(phs) == 1:
+            why = f"Only phase {_ph(phs)} carries fault current, so one wire is faulted to ground."
+        else:
+            why = "All three phases carry fault current: a three-phase short."
+        steps.append(_step("Fault engine", f"Type: {FTYPE_PLAIN.get(ft, ft)} ({ft})",
+                           why + " The type is read at the feeder head only; transformer meters see the 11 kV "
+                                 "phases through their windings."))
+    elif not ft:
+        steps.append(_step("Fault engine", "Type not determined",
+                           "The feeder-head meter recorded no detection, so the engine does not name a type."))
+    z = e.get("zone")
+    if z and dts:
+        deep = max(dts, key=lambda m: m["dip_pp"])
+        sel = [m for m in dts if m["in_zone_set"]]
+        names = ", ".join(_mname(m) for m in sel)
+        base = x.get("baseline_zone")
+        steps.append(_step(
+            "Fault engine", f"Location: zone {z}" + (f" ({zones[z]['name']})" if z in zones else ""),
+            f"A fault pulls the voltage down most at the transformers nearest to it. Deepest dip: "
+            f"{deep['dip_pp']:.1f} points at {_mname(deep)}. Transformers within {par.get('delta_pp', 0):g} points of "
+            f"that: {names}. The furthest-upstream point they share on the feeder is bus {x.get('zone_node')}, "
+            f"which is in zone {z}. The engine names a zone, not an exact spot.",
+            facts=[("Deepest dip", f"{deep['dip_pp']:.1f} points"), ("Transformers in the set", len(sel)),
+                   ("Common upstream bus", x.get("zone_node")),
+                   ("Simple check (deepest transformer only)", f"zone {base}" if base else "-")]))
+    c, exp = e.get("clearing_ms"), x.get("t_expected_clear_s")
+    if c is not None:
+        src = "the feeder-head current fell to 0 A" if x.get("clearing_source") == "feeder_head" else \
+            "every phase at the transformer meters fell below 5 %"
+        txt = f"The breaker opened {c / 1000:.2f} s after the fault began ({src})."
+        if exp is not None and math.isfinite(exp):
+            txt += (f" For {_a(x.get('i_head_max_a') or 0)} the relay's phase element gives about {exp:.2f} s "
+                    f"on its inverse-time curve (pickup {rel.get('is_a', 0):.0f} A, breaker "
+                    f"{rel.get('breaker_s', 0) * 1000:g} ms).")
+            txt += (" It opened sooner than that: the relay's earth-fault element, which the meters cannot check, "
+                    "acted first." if c / 1000 < exp - 0.1 else " The two agree.")
+        steps.append(_step("Relay check", f"Breaker CB-1 cleared the fault in {c / 1000:.2f} s", txt,
+                           at=f"{c:.0f} ms",
+                           facts=[("Observed", f"{c / 1000:.2f} s")] +
+                                 ([("Expected, phase element", f"{exp:.2f} s")] if exp is not None and math.isfinite(exp) else [])))
+    else:
+        steps.append(_step("Relay check", "Breaker did not open",
+                           "No meter shows the supply being cut during the burst. The fault current may be below the "
+                           "relay pickup: treat the line as live."))
+    return {"steps": steps, "meters": meters, "source": "simulation",
+            "note": "Built from the validated meter bursts of this fault and the engine's rules."}
+
+
+def _evidence_lv(level: str, device: str, n: int, lv: dict) -> dict:
+    """Simulated LT outage: the scenario sets the device; the steps show the rule the LV engine applies."""
+    what = {"circuit": f"LT circuit {_short(device)}", "incomer": f"pillar incomer {_short(device)}",
+            "dt": f"transformer {_dt_name(device)}"}[level]
+    if level == "dt":
+        circs = [k for k, v in lv["device"].items() if v["kind"] == "circuit" and v["dt"] == device]
+    else:
+        circs = list(lv["device"][device]["circuits"])
+    steps = [
+        _step("Meters", f"{n} smart meters sent a power-fail alarm",
+              "A consumer meter that loses supply uses its stored energy to push one last message (Last Gasp) to "
+              "the head-end before it goes dark.", facts=[("Last Gasp alarms", n)]),
+        _step("GIS", f"All dark meters are fed through {what}",
+              "The utility GIS records which circuit, pillar and transformer feeds each meter. The engine counts the "
+              "dark meters per circuit and walks up from the circuits: the smallest device that covers all of them "
+              "is the one whose fuse operated.",
+              facts=[("Circuits fully dark", len(circs)), ("Meters on them", n),
+                     ("Level named", {"circuit": "Circuit fuse", "incomer": "Pillar incomer", "dt": "Transformer"}[level])]),
+        _step("Feeder check", "The 11 kV feeder is healthy",
+              "The feeder breaker stayed closed and meters under the other transformers keep reporting, so this is "
+              "a local LT outage and not a feeder fault."),
+    ]
+    return {"steps": steps, "meters": [], "source": "simulation",
+            "note": "Demo outage: the device is chosen by the scenario; the steps show the rule the LV outage engine "
+                    "applies to real alarms."}
+
+
+
+# --------------------------------------------------------------------------- day summary
+
+def _median(xs: list) -> Optional[float]:
+    xs = sorted(x for x in xs if x is not None)
+    if not xs:
+        return None
+    m = len(xs) // 2
+    return round(xs[m] if len(xs) % 2 else (xs[m - 1] + xs[m]) / 2, 1)
+
+
+def _day_kpis(items: list[dict]) -> dict:
+    real = [i for i in items if i["status"] != "cancelled"]
+    done = [i for i in real if i["cleared"]]
+    return {
+        "incidents": len(items), "ht": sum(i["level"] == "feeder" for i in items),
+        "lt": sum(i["level"] != "feeder" for i in items),
+        "cleared": len(done), "open": sum(i["open"] for i in items),
+        "cancelled": sum(i["status"] == "cancelled" for i in items),
+        "cleared_remote": sum(i["status"] == "cleared_remote" for i in items),
+        "crew_jobs": sum(bool(i["crew"]) for i in items),
+        "detected_auto": sum(i["source"] in AUTO for i in items),
+        "live": sum(i["source"] == "live" for i in items),
+        "median_restore_min": _median([i["duration_min"] for i in done]),
+        "longest_restore_min": max((i["duration_min"] for i in done if i["duration_min"] is not None), default=None),
+        "largest_affected": max((i["affected"] for i in real), default=0),
+    }
+
+
+def _day_log(items: list[dict]) -> list[dict]:
+    rows = [{"at": e["at"], "sim_at": e.get("sim_at"), "who": e["who"], "text": e["text"], "number": i["number"],
+             "id": i["id"], "title": i["title"]} for i in items for e in i["timeline"]]
+    rows.sort(key=lambda r: r["at"])
+    return rows
+
+
+def _day_learnings(items: list[dict]) -> list[dict]:
+    """Observations that follow from the day's own records.  Each one states its count."""
+    out: list[dict] = []
+    real = [i for i in items if i["status"] != "cancelled"]
+    if not items:
+        return out
+
+    def add(tone: str, title: str, text: str) -> None:
+        out.append({"tone": tone, "title": title, "text": text})
+    still = [i for i in items if i["open"]]
+    if still:
+        add("warn", f"{len(still)} incident{'s' if len(still) > 1 else ''} still open",
+            "; ".join(f"INC-{i['number']} ({i['status_label'].lower()})" for i in still[:6]) + ".")
+    rec = [i for i in items if i["recloses"]]
+    if rec:
+        held = sum(bool(i["reclose_held"]) for i in rec)
+        add("good" if held == len(rec) else "info", f"Remote reclose held in {held} of {len(rec)} attempts",
+            "A reclose that holds restores every consumer without sending anyone. "
+            + (f"{len(rec) - held} tripped again, which marks a permanent fault that needs a crew." if held < len(rec)
+               else "None tripped again."))
+    zones: dict[str, int] = {}
+    for i in real:
+        if i["zone"]:
+            zones[i["zone"]] = zones.get(i["zone"], 0) + 1
+    rep = sorted(((n, z) for z, n in zones.items() if n >= 2), reverse=True)
+    if rep:
+        add("warn", f"Zone {rep[0][1]} had {rep[0][0]} incidents",
+            "Repeated trouble on one section is a reason to patrol it. Zones with more than one incident: "
+            + ", ".join(f"{z} ({n})" for n, z in rep) + ".")
+    chk = [i for i in items if i["check"] and i["check"]["zone_ok"] is not None]
+    if chk:
+        ok = sum(bool(i["check"]["zone_ok"]) for i in chk)
+        tk = [i for i in chk if i["check"]["type_ok"] is not None]
+        tok = sum(bool(i["check"]["type_ok"]) for i in tk)
+        add("good" if ok == len(chk) else "info", f"The engine placed {ok} of {len(chk)} demo faults in the right zone",
+            f"For faults triggered from the Demo menu the true place is known. Fault type was right in {tok} of "
+            f"{len(tk)}." + (" Wrong zones: " + ", ".join(
+                f"INC-{i['number']} (said {i['zone']}, was {i['check']['true_zone']})"
+                for i in chk if not i["check"]["zone_ok"]) + "." if ok < len(chk) else ""))
+    alarm = [i for i in items if i["level"] == "feeder" and not i["tripped"]]
+    if alarm:
+        add("warn", f"{len(alarm)} fault{'s' if len(alarm) > 1 else ''} did not trip the breaker",
+            "The meters saw a fault but the current stayed under the relay setting, so the line stayed live. "
+            "Treat these as a possible wire down: " + ", ".join(f"INC-{i['number']}" for i in alarm[:8]) + ".")
+    jobs = [i for i in items if i["crew"]]
+    if jobs:
+        parts = [(k, _median([i["times"][f] for i in jobs])) for k, f in (
+            ("fault to dispatch", "to_dispatch"), ("dispatch to accepted", "to_accept"), ("travel", "travel"),
+            ("repair on site", "repair"), ("repair reported to supply restored", "to_restore"))]
+        parts = [(k, v) for k, v in parts if v is not None]
+        if parts:
+            slow = max(parts, key=lambda kv: kv[1])
+            add("info", f"Slowest step of a crew job: {slow[0]} ({slow[1]:g} min, median)",
+                "Median minutes per step over " + f"{len(jobs)} crew job{'s' if len(jobs) > 1 else ''}: "
+                + ", ".join(f"{k} {v:g}" for k, v in parts) + ". Times are clock times of this demo, not field times.")
+    lt = [i for i in real if i["level"] != "feeder"]
+    if lt:
+        add("info", f"{len(lt)} LT outage{'s' if len(lt) > 1 else ''} located from meter alarms",
+            f"Smart-meter power-fail alarms and the network map named the device without a consumer call. "
+            f"Largest: {max(i['affected'] for i in lt):,} consumers.")
+    drills = sum(i["status"] == "cancelled" for i in items)
+    if drills:
+        add("info", f"{drills} of {len(items)} incidents were cancelled",
+            "Cancelled incidents are drills, tests or replays that ended. They are listed but left out of the "
+            "restore times.")
+    return out
+
+
 # --------------------------------------------------------------------------- incidents
 
 def _now() -> datetime:
@@ -413,8 +669,34 @@ class IncidentStore:
                                 kw["rf_ohm"], kw["when"])
 
     # ---- reads
+    def _backfill_evidence(self) -> None:
+        """Open demo incidents stored before the evidence log existed: rebuild the log once by running the
+        same fault again (same cause, place and time give the same bursts).  Kept only if the engine's
+        answer matches the stored one."""
+        changed = False
+        for inc in self._items.values():
+            if not inc["open"] or inc.get("evidence") or inc.get("evidence_tried") or inc.get("source") in AUTO:
+                continue
+            inc["evidence_tried"] = changed = True
+            try:
+                c = CAUSES[inc["sim"]["cause"]]
+                if inc.get("level", "feeder") == "feeder":
+                    d = self._sim(bus=inc["sim"]["true_bus"], ftype=c["ftype"], phases=c["phases"],
+                                  rf_ohm=c["rf_ohm"], when=inc["sim"]["time"])
+                    e = d.get("engine") or {}
+                    if d.get("evidence") and e.get("zone") == inc["zone"] and e.get("ftype") == inc["ftype"]:
+                        inc["evidence"] = _evidence_ht(d, _topology(self.config_dir)["zones"])
+                else:
+                    inc["evidence"] = _evidence_lv(inc["level"], inc["device"], self._lv_consumers(inc),
+                                                   _lv(self.config_dir))
+            except Exception:                           # noqa: BLE001 - the log is optional; the incident stays usable
+                pass
+        if changed:
+            self._save()
+
     def list(self, active_only: bool = False) -> list[dict]:
         with self._lock:
+            self._backfill_evidence()
             items = sorted(self._items.values(), key=lambda i: i["created_at"], reverse=True)
             out = [self._view(i) for i in items]
         return [i for i in out if i["open"]] if active_only else out
@@ -422,6 +704,75 @@ class IncidentStore:
     def get(self, iid: str) -> dict:
         with self._lock:
             return self._view(self._get(iid))
+
+    # ---- day summary: every incident of one day, what was done, the whole log, what the day shows
+    def summary(self, date: Optional[str] = None) -> dict:
+        with self._lock:
+            self._backfill_evidence()
+            raw = sorted(self._items.values(), key=lambda i: i["created_at"])
+            days = sorted({i["created_at"][:10] for i in raw}, reverse=True)
+            date = date or (days[0] if days else _iso(_now())[:10])
+            items = [self._summarise(i) for i in raw if i["created_at"][:10] == date]
+        return {"date": date, "days": days, "generated_at": _iso(_now()), "kpis": _day_kpis(items),
+                "incidents": items, "log": _day_log(items), "learnings": _day_learnings(items)}
+
+    def _summarise(self, inc: dict) -> dict:
+        v = self._view(inc)
+        level, st = v["level"], v["status"]
+        t0 = datetime.fromisoformat(inc["created_at"])
+        t1 = datetime.fromisoformat(inc["closed_at"]) if inc.get("closed_at") else None
+        if level == "feeder":
+            affected = network(self.config_dir)["totals"]["consumers"] if inc["tripped"] else 0
+        else:
+            affected = self._lv_consumers(inc)
+        crew = inc.get("crew") or {}
+        outcome, cleared = {
+            "cleared_remote": ("Cleared remotely: the reclose held", True),
+            "resolved": ("Patrol done, line clear" if crew and not inc.get("fix_note") and inc["recloses"] and
+                         inc.get("reclose_held") else "Repaired by the crew, supply restored", True),
+            "cancelled": ("Replay ended before it was handled" if inc.get("source") == "replay"
+                          else "Cancelled by the operator" if inc.get("source") == "live"
+                          else "Cancelled as a drill or test", None),
+        }.get(st, (f"Still open: {v['status_label']}", False))
+        did = []
+        if inc["recloses"]:
+            did.append("Remote reclose: " + ("held" if inc.get("reclose_held") else "tripped again, locked out"))
+        if any("sectionaliser" in e["text"] and e["who"] == "Operator" and "Opened" in e["text"]
+               for e in inc["timeline"]):
+            did.append(f"Section isolated ({v['switch_id']}), healthy sections re-energised")
+        if crew:
+            did.append(f"{crew['name']} dispatched")
+        if crew.get("done_at"):
+            did.append("Crew reported the repair" + (f": {inc['fix_note']}" if inc.get("fix_note") else ""))
+        if st == "resolved":
+            did.append("Supply restored by the operator")
+
+        def mins(a, b):
+            return None if not (a and b) else round((datetime.fromisoformat(b) - datetime.fromisoformat(a)).total_seconds() / 60, 1)
+        sim = inc["sim"]
+        return {
+            "id": v["id"], "number": v["number"], "title": v["title"], "network": v["network"], "level": level,
+            "zone": v["zone"], "where": v["location"]["label"], "ftype": v["ftype"], "ftype_plain": v["ftype_plain"],
+            "source": v["source"], "sim_time": v["sim_time"], "created_at": inc["created_at"],
+            "closed_at": inc.get("closed_at"), "open": v["open"], "status": st, "status_label": v["status_label"],
+            "outcome": outcome, "cleared": cleared, "did": did,
+            "duration_min": mins(inc["created_at"], inc.get("closed_at")),
+            "affected": affected, "tripped": inc["tripped"], "clearing_ms": inc["clearing_ms"],
+            "i_fault_a": inc["i_fault_a"], "recloses": inc["recloses"], "reclose_held": inc.get("reclose_held"),
+            "crew": crew or None, "fix_note": inc.get("fix_note"), "caveat": inc.get("caveat"),
+            "times": {"to_dispatch": mins(inc["created_at"], crew.get("assigned_at")),
+                      "to_accept": mins(crew.get("assigned_at"), crew.get("accepted_at")),
+                      "travel": mins(crew.get("accepted_at"), crew.get("arrived_at")),
+                      "repair": mins(crew.get("arrived_at"), crew.get("done_at")),
+                      "to_restore": mins(crew.get("done_at"), inc.get("closed_at")) if st == "resolved" else None},
+            # demo faults only: the simulation knows the true cause and place, so the engine can be checked
+            "check": None if v["source"] in AUTO else {
+                "cause": sim.get("cause_label"), "zone_ok": sim.get("zone_ok"), "type_ok": sim.get("type_ok"),
+                "true_zone": sim.get("true_zone"), "temporary": sim.get("temporary")},
+            "evidence": [{"src": x["src"], "title": x["title"], "text": x["text"], "at": x.get("at")}
+                         for x in (v.get("evidence") or {}).get("steps", [])],
+            "timeline": inc["timeline"],
+        }
 
     def _get(self, iid: str) -> dict:
         if iid not in self._items:
@@ -476,6 +827,7 @@ class IncidentStore:
                     "true_zone": tr["zone"], "true_ftype": tr["ftype"], "time": d["input"]["time"],
                     "zone_ok": e.get("zone_ok"), "type_ok": e.get("type_ok")},
         }
+        inc["evidence"] = _evidence_ht(d, t["zones"])
         z = inc["zone"]
         where = f"zone {z} ({t['zones'][z]['name']})" if z else "an unknown section"
         if inc["tripped"]:
@@ -519,6 +871,7 @@ class IncidentStore:
                     "true_zone": zone, "time": sim_time()},
         }
         n = self._lv_consumers(inc)
+        inc["evidence"] = _evidence_lv(c["level"], device, n, lv)
         what = {"circuit": f"LT circuit {_short(device)}", "incomer": f"pillar incomer {_short(device)}",
                 "dt": f"transformer {_dt_name(device)}"}[c["level"]]
         self._log(inc, "System", f"{n} smart meters sent a power-fail (Last Gasp) alarm. Located from the GIS: "
@@ -529,17 +882,73 @@ class IncidentStore:
             return self._view(inc)
 
     # ---- replay: incidents opened by the Layer 3 engines' own alerts (src/dashboard/replay.py)
-    def ingest_fault(self, ev: dict) -> dict:
-        """One fault of the recorded run: its `detected` and `classified` alerts and the feeder-wide LV alert."""
+    def ingest_fault(self, ev: dict, source: str = "replay") -> dict:
+        """One fault from the engines' alerts (a recorded run, or the live stream): its `detected` and
+        `classified` alerts and the feeder-wide LV alert."""
         det, cls, flv = ev.get("detected") or {}, ev.get("classified") or {}, ev.get("feeder_lv")
         d = cls.get("detail", {})
         onset = (det or cls)["t_sim"]
         tripped = d.get("clearing_ms") is not None
         inc = self._replay_base(level="feeder", device=None, zone=d.get("zone"), onset=onset,
-                                alert_ids=[ev["alert_id"]] + ([flv["alert_id"]] if flv else []))
+                                alert_ids=[ev["alert_id"]] + ([flv["alert_id"]] if flv else []), source=source)
         inc.update({"status": "tripped" if tripped else "alarm", "tripped": tripped, "breaker_closed": not tripped,
                     "detected": True, "ftype": d.get("ftype"), "clearing_ms": d.get("clearing_ms"),
                     "i_fault_a": d.get("i_head_max_a")})
+        steps = []
+        clk = lambda ts: str(ts)[11:19]
+        if det:
+            dd0 = det.get("detail", {})
+            steps.append(_step("Meters", f"Meter {dd0.get('first_meter', '?')} raised the first alarm",
+                               "A meter saved a burst of 10 ms samples when its voltage or current left the normal "
+                               "band; the gateway validated it and the live fault engine opened an event."
+                               + (" The alarm was raised "
+                                  + (f"{dd0['latency_ms']:.0f} ms" if dd0["latency_ms"] < 1000 else
+                                     f"{dd0['latency_ms'] / 1000:.1f} s") + " after the burst was read from the meter."
+                                  if dd0.get("latency_ms") is not None else ""),
+                               at=clk(det["t_sim"]), facts=[("First meter", dd0.get("first_meter", "?"))]))
+        if flv:
+            fd0 = flv["detail"]
+            steps.append(_step("LV outage engine", f"{fd0.get('n_last_gasp', 0):,} consumer meters went dark",
+                               "Consumer meters pushed a power-fail (Last Gasp) alarm. Every transformer is "
+                               "affected, so the LV engine calls it feeder-wide and leaves the location to the "
+                               "fault engine.", at=clk(fd0.get("t_decision") or flv["t_sim"]),
+                               facts=[("Last Gasp alarms", f"{fd0.get('n_last_gasp', 0):,}"),
+                                      ("Meters dark", f"{fd0.get('n_dark_meters', 0):,}"),
+                                      ("Transformers affected", len(fd0.get("dts") or []))]))
+        if cls:
+            steps.append(_step("Fault engine", f"Type: {FTYPE_PLAIN.get(d.get('ftype'), 'not determined')}"
+                               + (f" ({d['ftype']})" if d.get("ftype") else ""),
+                               f"Bursts from {d.get('n_meters', '?')} meters were merged into one event. The type is "
+                               "read from the phases carrying fault current at the feeder-head meter."
+                               if d.get("type_source") == "feeder_head" else
+                               "The feeder-head meter recorded no detection, so the type is not determined.",
+                               at=clk(cls["t_sim"]),
+                               facts=[("Meters in the event", d.get("n_meters", "?")),
+                                      ("Peak current at substation", _a(d["i_head_max_a"]) if d.get("i_head_max_a") else "-"),
+                                      ("Lowest voltage", f"{d['residual_pct']:.0f} %" if d.get("residual_pct") is not None else "-")]))
+            if d.get("zone"):
+                zs = d.get("zone_set") or []
+                steps.append(_step("Fault engine", f"Location: zone {d['zone']}",
+                                   "A fault pulls the voltage down most at the transformers nearest to it. "
+                                   f"Meters with the deepest dips: {', '.join(zs) or '?'}. The furthest-upstream point "
+                                   f"they share on the feeder is bus {d.get('zone_node', '?')}, in zone {d['zone']}. "
+                                   "The engine names a zone, not an exact spot.",
+                                   facts=[("Meters in the set", len(zs)), ("Common upstream bus", d.get("zone_node", "?")),
+                                          ("Simple check (deepest transformer only)", f"zone {d.get('baseline_zone', '?')}")]))
+            if tripped:
+                exp = d.get("t_expected_clear_s")
+                steps.append(_step("Relay check", f"Breaker CB-1 cleared the fault in {d['clearing_ms'] / 1000:.2f} s",
+                                   "The feeder-head current fell to 0 A."
+                                   + (f" The relay's inverse-time curve gives about {exp:.2f} s for this current."
+                                      if exp is not None and math.isfinite(exp) else ""),
+                                   facts=[("Observed", f"{d['clearing_ms'] / 1000:.2f} s")]
+                                   + ([("Expected, phase element", f"{exp:.2f} s")] if exp is not None and math.isfinite(exp) else [])))
+        eng = (cls or det).get("engine", {})
+        inc["evidence"] = {"steps": steps, "meters": [], "source": source,
+                           "note": (f"From the event table of {eng.get('name', 'the fault engine')}"
+                                    if "batch" in eng.get("name", "") else
+                                    f"From the alerts published by {eng.get('name', 'the fault engine')} "
+                                    + ("on the live stream" if source == "live" else "during the recorded run")) + f" (settings: {eng.get('settings', '-')})."}
         if det:
             dd = det.get("detail", {})
             lat = dd.get("latency_ms")
@@ -556,18 +965,45 @@ class IncidentStore:
                           "handed to the fault engine.")
         return self._add(inc)
 
-    def ingest_lv(self, alert: dict) -> dict:
-        """One located LV outage of the recorded run (circuit, incomer or DT level)."""
+    def ingest_lv(self, alert: dict, source: str = "replay") -> dict:
+        """One located LV outage from the LV engine's alert (circuit, incomer or DT level)."""
         d = alert["detail"]
         t = _topology(self.config_dir)
         dt = (d.get("dts") or [str(d["device"]).split("/")[0]])[0]
         bus = next(f["properties"]["bus"] for f in t["dts"] if f["properties"]["load_id"] == dt)
         level = d["level"] if d["level"] in ("circuit", "incomer", "dt") else "circuit"
         inc = self._replay_base(level=level, device=dt if level == "dt" else d["device"], zone=t["bus_zone"][bus],
-                                onset=alert["t_sim"], alert_ids=[alert["alert_id"]])
+                                onset=alert["t_sim"], alert_ids=[alert["alert_id"]], source=source)
         inc.update({"status": "outage", "partial": bool(d.get("partial")), "n_dark": d.get("n_dark_meters"),
                     "caveat": alert.get("caveat")})
         what = {"circuit": "LT circuit", "incomer": "pillar incomer", "dt": "transformer"}[level]
+        nm = _short(d["device"]) if level != "dt" else _dt_name(dt)
+        cov = d.get("coverage")
+        eng = alert.get("engine", {})
+        inc["evidence"] = {"source": source, "meters": [], "steps": [
+            _step("Meters", f"{d.get('n_last_gasp', 0)} smart meters sent a power-fail alarm",
+                  "A consumer meter that loses supply uses its stored energy to push one last message (Last Gasp) "
+                  "before it goes dark. The engine opens an incident at the first alarm and collects the rest.",
+                  at=str(alert["t_sim"])[11:19], facts=[("Last Gasp alarms", d.get("n_last_gasp", 0))]),
+            _step("GIS", f"Dark meters counted per circuit: {d.get('n_dark_meters', 0)} dark",
+                  "The utility GIS records which circuit, pillar and transformer feeds each meter. The engine counts "
+                  "dark meters per circuit against the meters known to be reachable that day. A meter that answered "
+                  "no read that day counts as unknown, never as on supply.",
+                  facts=[("Meters dark", d.get("n_dark_meters", 0))]
+                  + ([("Share of the device's meters dark", f"{cov * 100:.0f} %")] if cov is not None else [])),
+            _step("LV outage engine", f"Device named: {what} {nm}",
+                  ("Only part of the circuit is dark: one phase is out. The GIS holds no phase, so the phase is "
+                   "not named. " if d.get("partial") else
+                   "Working down from feeder to transformer to pillar incomer to circuit, this is the smallest "
+                   "device whose meters are (nearly) all dark. ")
+                  + f"Decided {d.get('time_to_locate_s', 0):.0f} s after the first alarm.",
+                  at=str(d.get("t_decision") or alert["t_sim"])[11:19],
+                  facts=[("Level", what.capitalize()), ("Time to locate", f"{d.get('time_to_locate_s', 0):.0f} s")]),
+            _step("Feeder check", "The 11 kV feeder is healthy",
+                  "Other transformers on the feeder kept supply, so this is a local LT outage and not a feeder fault."),
+        ], "note": f"From the alert published by {eng.get('name', 'the LV outage engine')} "
+                   + ("on the live stream " if source == "live" else "during the recorded run ") +
+                   f"(settings: {eng.get('settings', '-')})."}
         self._log_sim(inc, alert["t_sim"], f"{d.get('n_last_gasp', 0)} smart meters sent a power-fail alarm.")
         self._log_sim(inc, d.get("t_decision") or alert["t_sim"],
                       f"LV outage engine: {what} {_short(d['device']) if level != 'dt' else _dt_name(dt)}"
@@ -575,16 +1011,27 @@ class IncidentStore:
                       + f"; {d.get('n_dark_meters', 0)} meters dark, located in {d.get('time_to_locate_s', 0):.0f} s.")
         return self._add(inc)
 
-    def _replay_base(self, level, device, zone, onset, alert_ids) -> dict:
+    def note(self, iid: str, text: str, sim_at=None) -> None:
+        """A system line added to an incident's log (a later alert about the same event)."""
+        with self._lock:
+            inc = self._get(iid)
+            self._log_sim(inc, sim_at, text) if sim_at else self._log(inc, "System", text)
+            self._save()
+
+    def has_alert(self, alert_id: str) -> bool:
+        with self._lock:
+            return any(alert_id in i.get("alert_ids", []) for i in self._items.values())
+
+    def _replay_base(self, level, device, zone, onset, alert_ids, source: str = "replay") -> dict:
         return {
             "id": uuid.uuid4().hex[:8], "number": self._next_number(), "created_at": _iso(_now()),
-            "source": "replay", "alert_ids": alert_ids, "level": level, "device": device, "zone": zone,
+            "source": source, "alert_ids": alert_ids, "level": level, "device": device, "zone": zone,
             "status": "outage", "open": True, "tripped": False, "detected": True, "ftype": None,
             "clearing_ms": None, "i_fault_a": None, "recloses": 0, "reclose_held": None, "isolated": False,
             "breaker_closed": True, "crew": None, "photos": {"before": [], "after": []}, "fix_note": None,
             "timeline": [], "caveat": None,
             # no cause, truth or reclose outcome: a recording carries only what the engines published
-            "sim": {"source": "replay", "time": str(onset), "temporary": None},
+            "sim": {"source": source, "time": str(onset), "temporary": None},
         }
 
     def _add(self, inc: dict) -> dict:
@@ -872,6 +1319,7 @@ class IncidentStore:
             "caveat": inc.get("caveat"),
             "partial": bool(inc.get("partial")),
             "alert_ids": inc.get("alert_ids", []),
+            "evidence": inc.get("evidence"),
         }
 
     @staticmethod
@@ -916,8 +1364,9 @@ class IncidentStore:
                     "why": f"{FTYPE_PLAIN[inc['ftype']]}: usually temporary (a branch, a bird, wires clashing). "
                            "One reclose clears most of these without sending anyone."}
         if st in ("tripped", "locked_out") and "isolate" in actions:
-            replay = inc.get("source") == "replay"
+            replay = inc.get("source") in AUTO
             why = ("The reclose tripped again, so the fault is still there. " if st == "locked_out" else
+                   "No remote reclose is offered for a fault from the live stream. " if inc.get("source") == "live" else
                    "This fault comes from the recorded run, where no reclose was tried. " if replay else
                    f"{FTYPE_PLAIN.get(inc['ftype'], 'This fault')} - heavy damage is likely, do not reclose. ")
             return {"action": "isolate", "title": f"Isolate zone {z} and restore the rest",

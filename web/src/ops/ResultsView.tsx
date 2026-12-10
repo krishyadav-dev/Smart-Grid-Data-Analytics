@@ -55,7 +55,7 @@ export default function ResultsView(p: Props) {
         <div className="rs-nav-foot">Simulated Delhi 11 kV feeder (IEEE 13-bus, illustrative placement). Numbers are from the frozen test half unless marked.</div>
       </nav>
       <div className={`rs-body ${sec.id === "trigger" ? "full" : ""}`}>
-        {sec.id === "overview" && <Overview />}
+        {sec.id === "overview" && <Overview net={p.net} />}
         {sec.id === "trigger" && <TriggerLab {...p} />}
         {sec.id === "faults" && <div className="rs-page"><Faults {...ctx} /></div>}
         {sec.id === "theft" && <div className="rs-page"><Theft {...ctx} /></div>}
@@ -68,22 +68,32 @@ export default function ResultsView(p: Props) {
 }
 
 // ======================================================================== overview
-function Overview() {
+const pctCI = (x?: Json) => (x ? `${x.k} of ${x.n}; 95 % range ${Math.round(x.lo * 100)}–${Math.round(x.hi * 100)} %` : undefined);
+
+function Overview({ net }: { net: Json }) {
   const f = useApi("/api/results/faults").data as Json;
   const t = useApi("/api/results/theft").data as Json;
   const th = useApi("/api/results/thermal").data as Json;
   const u = useApi("/api/results/unbalance").data as Json;
   const live = f?.live?.pooled?.["900x"];
-  const steps = [
-    ["Simulate", "Layer 1", "A year of 15-min power flow on the feeder with 8,020 real (SGCC) household profiles, Delhi weather, theft and 200 faults."],
-    ["Measure", "Layer 2", "23 Modbus meters, a gateway and MQTT: every reading is validated against a schema before anything uses it."],
-    ["Analyse", "Layer 3", "Engines for faults (IS 17036), theft (energy balance, Jokar, Zheng), transformer heating and unbalance."],
-    ["Operate", "Layer 4", "This dashboard: the operator and crew workflow, and these results."],
+  const tot = net?.totals;
+  const steps: [string, string, string, string[]][] = [
+    ["Simulate", "Layer 1", "A computer model of one 11 kV feeder for every 15 minutes of 2024.",
+      ["IEEE 13-node feeder re-based to 11 kV, with 13 distribution transformers", "Household load curves from real meter data, Delhi weather and calendar", "200 faults and six kinds of meter tampering injected, with the true answer recorded"]],
+    ["Measure", "Layer 2", "The model is read the way a utility reads its network: through meters.",
+      ["14 meters at the substation and transformers, read over Modbus", "Every reading and fault recording published over MQTT", "Each message checked against a schema; rejects set aside, values never altered"]],
+    ["Analyse", "Layer 3", "Engines that see only the checked meter data, never the true answer.",
+      ["Fault engine: detects, types and places 11 kV faults", "Theft engine: energy balance and a per-household ranking", "Thermal and power-quality engines: transformer heating, voltage unbalance"]],
+    ["Operate", "Layer 4", "This dashboard, for the control room and the field crew.",
+      ["Operations: the live map, incidents with their evidence log, crew dispatch", "Results: what each engine scored, and how it was tested", "Fault trigger: try a fault yourself and compare with the truth"]],
   ];
-  const Card = ({ id, title, children }: { id: string; title: string; children: ReactNode }) => (
+  const Card = ({ id, title, about, reads, takeaway, children }: { id: string; title: string; about: string; reads: string; takeaway: ReactNode; children: ReactNode }) => (
     <section className="rs-card">
       <div className="rs-card-h"><b>{title}</b><a href={`#/results/${id}`}>Details {Icon.chevron}</a></div>
+      <p className="rs-about">{about}</p>
+      <p className="rs-reads"><span className="cap">Reads</span>{reads}</p>
       <div className="rs-kpis">{children}</div>
+      <p className="rs-take"><b>What this means.</b> {takeaway}</p>
     </section>
   );
   const K = ({ v, unit, label, sub }: { v: ReactNode; unit?: string; label: string; sub?: ReactNode }) => (
@@ -93,37 +103,110 @@ function Overview() {
     <div className="rs-overview">
       <header className="rs-hero">
         <h1>Smart-grid analytics on a simulated Delhi feeder</h1>
-        <p>We simulated an 11 kV distribution feeder for all of 2024, metered it like a utility would, and built engines that find faults, estimate theft and watch transformer health from those meter readings alone. Every figure here is scored against the simulation's ground truth on data the engines never saw while being tuned.</p>
+        <p>A power utility has meters at its substations, its transformers and, increasingly, in every home. This project asks how much those meters alone can tell the control room: where a fault is, where energy is being stolen, which transformer is running hot. We built a full year of a simulated 11 kV feeder, metered it the way a utility would, and wrote engines that work only from the meter data. Because the feeder is simulated, the true answer is always known, so every engine can be scored exactly.</p>
       </header>
-      <ol className="rs-steps">
-        {steps.map(([h, l, d]) => <li key={h}><span className="cap">{l}</span><b>{h}</b><p>{d}</p></li>)}
-      </ol>
-      <div className="rs-grid">
-        <Card id="faults" title="Fault detection">
-          <K v={f ? fmt.pct(prop(f.detection?.recall), 0) : "–"} label="faults detected" sub={f ? `${f.detection.recall.k} of ${f.detection.recall.n}; ${f.detection.quiet_windows_with_alarm.k} false alarms` : undefined} />
-          <K v={f ? fmt.pct(prop(f.zone?.accuracy), 0) : "–"} label="located to the right zone" sub={f ? `baseline ${fmt.pct(prop(f.zone.baseline), 0)}` : undefined} />
-          <K v={f ? fmt.pct(prop(f.type?.accuracy_4class), 0) : "–"} label="fault type correct" />
-          <K v={live ? fmt.n(live.alarm_latency_ms?.p95, 0) : "–"} unit="ms" label="alarm latency (p95)" sub="900× live replay" />
-        </Card>
-        <Card id="theft" title="Energy & theft">
-          <K v={t?.annual_mwh?.jul_dec_test ? fmt.n(t.annual_mwh.jul_dec_test.bottom_up_primary, 0) : "–"} unit="MWh" label="theft estimated, Jul–Dec"
-            sub={t?.annual_mwh?.jul_dec_test ? `true ${fmt.n(t.annual_mwh.jul_dec_test.true_energy_theft_h1_h4, 0)} MWh` : undefined} />
-          <K v={t?.energy_identity ? (t.energy_identity.closes ? "Closes" : "Open") : "–"} label="energy balance, Jul–Dec"
-            sub={t?.energy_identity ? `residual ${fmt.n(t.energy_identity.residual_kwh, 2)} kWh over ${fmt.int(t.energy_identity.steps)} steps` : undefined} />
-          <K v={t?.zheng ? fmt.n(t.zheng.mean_and_range.auc.mean, 2) : "–"} label="Zheng CNN AUC (real SGCC)" sub={t?.zheng ? `paper ${t.zheng.paper.auc}` : undefined} />
-          <K v={t?.jokar ? fmt.pct(t.jokar.macro_energy_theft_h1_h4.precision, 1) : "–"} label="Jokar precision" sub="an inspection order, not a verdict" />
-        </Card>
-        <Card id="thermal" title="Transformer thermal">
-          <K v={th?.acceptance ? (th.acceptance.passes ? "Pass" : "Fail") : "–"} label="IS 2026-7 Annex E check" />
-          <K v={th?.reference ? fmt.n(th.reference.main.peak_theta_h?.value_c, 0) : "–"} unit="°C" label="peak hot-spot, 2024" sub={th?.reference?.main?.peak_theta_h?.dt} />
-        </Card>
-        <Card id="pq" title="Power quality">
-          <K v={u?.year_2024_feeder_head ? fmt.n(u.year_2024_feeder_head.truth_vu_max_pct, 2) : "–"} unit="%" label="max voltage unbalance" sub="feeder head, limit 2 %" />
-          <K v={u ? u.n_scenarios ?? "–" : "–"} label="unbalance scenarios tested" />
-        </Card>
-      </div>
+
+      {tot && (
+        <div className="rs-facts">
+          <div><b>{tot.dts}</b><span>distribution transformers</span></div>
+          <div><b>{fmt.int(tot.consumers)}</b><span>consumer meters on the map</span></div>
+          <div><b>{fmt.n(tot.ht_km, 1)} <small>km</small></b><span>of 11 kV line</span></div>
+          <div><b>{fmt.int(tot.circuits)}</b><span>low-voltage circuits</span></div>
+          <div><b>35,136</b><span>15-minute steps in 2024</span></div>
+          <div><b>10 <small>ms</small></b><span>between samples in a fault recording</span></div>
+        </div>
+      )}
+
+      <section>
+        <h2 className="rs-h2">How it fits together</h2>
+        <p className="rs-sub">Four layers, each feeding the next. An engine in layer 3 can only see what layer 2 delivered.</p>
+        <ol className="rs-steps">
+          {steps.map(([h, l, d, pts]) => <li key={h}><span className="cap">{l}</span><b>{h}</b><p>{d}</p><ul>{pts.map((x) => <li key={x}>{x}</li>)}</ul></li>)}
+        </ol>
+      </section>
+
+      <section>
+        <h2 className="rs-h2">What each engine found</h2>
+        <p className="rs-sub">Headline figures, each scored against the simulation's true answer on data the engine had not seen while being set up. Open a card for the method, the full tables and the limits.</p>
+        <div className="rs-grid">
+          <Card id="faults" title="Fault detection" reads="10 ms voltage and current recordings from the substation meter and the 13 transformer meters"
+            about="When a wire on the 11 kV line touches the ground or another wire, the engine says that a fault happened, what kind it is, and which of seven sections of the feeder it is on."
+            takeaway={<>Every test fault raised exactly one alert and no quiet period raised any. The section is right in {f ? fmt.pct(prop(f.zone?.accuracy), 0) : "–"} of faults against {f ? fmt.pct(prop(f.zone?.baseline), 0) : "–"} for the simple rule “nearest transformer with the deepest dip”. Detection itself is easy on this feeder, because one breaker cuts everything.</>}>
+            <K v={f ? fmt.pct(prop(f.detection?.recall), 0) : "–"} label="faults detected" sub={f ? `${f.detection.recall.k} of ${f.detection.recall.n}; ${f.detection.quiet_windows_with_alarm.k} false alarms in ${f.detection.quiet_windows_with_alarm.n} quiet periods` : undefined} />
+            <K v={f ? fmt.pct(prop(f.zone?.accuracy), 0) : "–"} label="placed on the right section" sub={pctCI(f?.zone?.accuracy)} />
+            <K v={f ? fmt.pct(prop(f.type?.accuracy_4class), 0) : "–"} label="fault type correct" sub={pctCI(f?.type?.accuracy_4class)} />
+            <K v={live ? fmt.n(live.alarm_latency_ms?.p95, 0) : "–"} unit="ms" label="alarm delay, 95 % within" sub="from meter recording to alert, live replay at 900× speed" />
+          </Card>
+          <Card id="theft" title="Energy & theft" reads="15-minute energy from the substation, transformer and household meters"
+            about="Compares the energy sent out with the energy billed to estimate how much is stolen and under which transformer, then ranks households by how suspicious their readings look."
+            takeaway={<>The estimate of total stolen energy lands close to the truth. Picking out the individual household is much harder: the ranked list is a place to start inspecting, not proof against anyone.</>}>
+            <K v={t?.annual_mwh?.jul_dec_test ? fmt.n(t.annual_mwh.jul_dec_test.bottom_up_primary, 0) : "–"} unit="MWh" label="theft estimated, Jul–Dec"
+              sub={t?.annual_mwh?.jul_dec_test ? `true figure ${fmt.n(t.annual_mwh.jul_dec_test.true_energy_theft_h1_h4, 0)} MWh` : undefined} />
+            <K v={t?.energy_identity ? (t.energy_identity.closes ? "Closes" : "Open") : "–"} label="energy bookkeeping, Jul–Dec"
+              sub={t?.energy_identity ? `${fmt.n(t.energy_identity.residual_kwh, 2)} kWh unaccounted over ${fmt.int(t.energy_identity.steps)} steps` : undefined} />
+            <K v={t?.jokar ? fmt.pct(t.jokar.macro_energy_theft_h1_h4.precision, 1) : "–"} label="precision of the household ranking" sub="share of flags that are real theft (Jokar method)" />
+            <K v={t?.zheng ? fmt.n(t.zheng.mean_and_range.auc.mean, 2) : "–"} label="separation score on real theft data" sub={t?.zheng ? `AUC on public Chinese data; the published paper reports ${t.zheng.paper.auc}` : undefined} />
+          </Card>
+          <Card id="thermal" title="Transformer thermal" reads="15-minute transformer load and the outside air temperature"
+            about="Calculates the hottest point inside each transformer through the year, how much insulation life that used, and a forecast of the next day's temperature."
+            takeaway={<>{th?.acceptance?.passes ? "The calculation reproduces the standard's worked example. " : ""}The peak for the year is the figure to watch: 98 °C is where insulation starts to age faster than normal.</>}>
+            <K v={th?.acceptance ? (th.acceptance.passes ? "Pass" : "Fail") : "–"} label="check against the standard" sub="IS 2026-7 Annex E worked example" />
+            <K v={th?.reference ? fmt.n(th.reference.main.peak_theta_h?.value_c, 0) : "–"} unit="°C" label="highest hot-spot in 2024" sub={th?.reference?.main?.peak_theta_h?.dt ? `at ${th.reference.main.peak_theta_h.dt}` : undefined} />
+          </Card>
+          <Card id="pq" title="Power quality" reads="15-minute voltages on all three phases at every meter"
+            about="Checks that the three phase voltages stay close to equal. Unequal voltages overheat motors, so the standard limits the unbalance to 2 % for 95 % of each week."
+            takeaway={<>At the substation the worst reading of the year stays well inside the 2 % limit. Deliberately unbalanced test scenarios confirm the alarm does fire when it should.</>}>
+            <K v={u?.year_2024_feeder_head ? fmt.n(u.year_2024_feeder_head.truth_vu_max_pct, 2) : "–"} unit="%" label="worst unbalance at the substation" sub="limit 2 %" />
+            <K v={u ? u.n_scenarios ?? "–" : "–"} label="unbalance scenarios tested" sub="to prove the alarm works" />
+          </Card>
+        </div>
+      </section>
+
+      <section className="rs-two">
+        <div className="rs-card rs-prose">
+          <div className="rs-card-h"><b>How the numbers were produced</b></div>
+          <ol className="ex-steps">
+            <li>The simulation writes down the true answer for everything it injects: where each fault is, who steals, how hot each transformer runs.</li>
+            <li>The data is split in two. Engine settings are chosen on the first half only, then frozen.</li>
+            <li>The second half is run once. A separate scoring program, the only one allowed to read the true answers, compares them with what the engine said.</li>
+            <li>Shares come with a 95 % range, because a score from 100 cases is only known to within several points.</li>
+            <li>Each engine is compared with a simple alternative, so a good-looking number is not mistaken for skill.</li>
+          </ol>
+        </div>
+        <div className="rs-card rs-prose">
+          <div className="rs-card-h"><b>What to keep in mind</b></div>
+          <ul className="ex-limits">
+            <li>This is a simulation. It shows what the methods can do when the data is as described, not how a real Delhi feeder behaves.</li>
+            <li>The feeder has one breaker at the substation. Every fault trips it, so detecting a fault is easy here; naming its type and section is the real test.</li>
+            <li>The low-voltage wires to homes are not part of the electrical model. Their losses are an assumption, and outages on them are located from meter alarms and the network map.</li>
+            <li>Theft follows six tampering patterns from the research literature. Real theft may look different.</li>
+            <li>The map places the feeder on Delhi streets for illustration. The geometry is not a real utility network.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="rs-card rs-prose">
+        <div className="rs-card-h"><b>Terms used across the results</b></div>
+        <dl className="rs-terms">
+          {([
+            ["Feeder", "One 11 kV line leaving a substation, with everything it supplies."],
+            ["Substation / feeder head", "Where the feeder starts. The breaker, its relay and one meter sit here."],
+            ["Distribution transformer (DT)", "Steps 11 kV down to 433 V for a neighbourhood. Each has a meter."],
+            ["Zone", "One of seven sections of the feeder (A to G) that can be switched off separately."],
+            ["Breaker and relay", "The relay watches the current and tells the breaker to open when it is too high for too long."],
+            ["Fault", "An unintended contact: a wire to ground, or wires to each other."],
+            ["Burst", "A meter's recording of an event, one value every 10 ms."],
+            ["Last Gasp", "The alarm a home meter sends with its last stored energy when its supply fails."],
+            ["Hot-spot", "The hottest point inside a transformer winding."],
+            ["Voltage unbalance", "How far the three phase voltages are from equal, in percent."],
+            ["Baseline", "The simple method each engine is compared with."],
+            ["95 % range", "Where the true value plausibly lies, given how many cases were tested."],
+          ] as [string, string][]).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+      </section>
+
       <a className="rs-cta" href="#/results/trigger">
-        <span><b>Try it: trigger a fault</b><small>Pick a bus and a fault type; the engine sees only the meters. Compare its answer with the truth.</small></span>
+        <span><b>Try it: trigger a fault</b><small>Pick a place and a fault type. The engine sees only the meter recordings; its answer is shown next to the truth, with the recordings it used.</small></span>
         {Icon.chevron}
       </a>
     </div>
@@ -232,7 +315,7 @@ function TriggerLab({ mode, layout, net }: Props) {
   return (
     <div className={`rs-lab ${result ? "has-result" : ""}`}>
       <div className="rs-lab-map">
-        <OpsMap mode={mode} basemap="map" layout={layout} net={net} layers={LAYERS}
+        <OpsMap mode={mode} basemap="map" layout={layout} net={net} layers={LAYERS} padRight={window.matchMedia("(max-width: 760px)").matches ? 0 : 420}
           areaColor="none" incident={incident} focus={runNo}
           pickMode={picking ? "bus" : null} picked={picking ? form.bus : null} onPick={(b) => set({ bus: b })}
           zoneColor={eng?.zone_ok ? "#12a150" : "#d92d20"} faultTag="TRUE FAULT" />

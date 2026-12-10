@@ -75,13 +75,48 @@ def build_events(alerts: list[dict]) -> list[dict]:
     return events
 
 
+def batch_engine_events(path: Path) -> list[dict]:
+    """Events from the fault engine's batch run on the test half of 2024 (its own event table, one row per
+    event).  Same shape as :func:`build_events`, so a day of them replays like a recorded day.  Only the
+    engine's columns are read; the evaluator's ``matched`` column is not."""
+    if not Path(path).exists():
+        return []
+    try:
+        import pandas as pd
+        df = pd.read_parquet(path)
+    except Exception:                                   # noqa: BLE001 - optional source
+        return []
+    eng = {"name": "fault_engine (IS 17036 rule-based), batch run", "settings": "config/layer3_params_v2.yaml"}
+    out = []
+    for r in df.to_dict("records"):
+        t = _ts(str(r["onset"]))
+        num = lambda k: None if r.get(k) is None or r[k] != r[k] else float(r[k])        # NaN -> None
+        detail = {"ftype": r.get("ftype"), "type_source": r.get("type_source"), "zone": r.get("zone"),
+                  "zone_node": r.get("zone_node"), "zone_set": [m for m in str(r.get("zone_set") or "").split(",") if m],
+                  "baseline_zone": r.get("baseline_zone"), "residual_pct": num("residual_pct"),
+                  "clearing_ms": num("clearing_ms"), "i_head_max_a": num("i_head_max_a"),
+                  "t_expected_clear_s": num("t_expected_clear_s"), "n_meters": int(r.get("n_meters") or 0)}
+        aid = f"batch-fault-{int(r['onset_ms'])}"
+        out.append({"kind": "fault", "alert_id": aid, "t": t,
+                    "title": f"Fault type {detail['ftype'] or '?'}, zone {detail['zone'] or '?'}",
+                    "classified": {"alert_id": aid, "t_sim": str(r["onset"]), "detail": detail, "engine": eng}})
+    out.sort(key=lambda e: e["t"])
+    return out
+
+
 class Replay:
-    def __init__(self, alerts_path: Path, score_dir: Path, store: IncidentStore):
+    def __init__(self, alerts_path: Path, score_dir: Path, store: IncidentStore, extra_paths: tuple = (),
+                 batch_faults: Optional[Path] = None):
+        self.batch_faults = batch_faults
         self.alerts_path = Path(alerts_path)
+        # further recorded runs (the Phase 6 end-to-end week): each of their days can be replayed too
+        self.paths = [(self.alerts_path, "Recorded live run of dataset v2 (Phase 5)")] + [
+            (Path(x), "Recorded end-to-end week of dataset v2 (Phase 6)") for x in extra_paths]
+        self._by_day: Optional[dict[str, dict]] = None
+        self._date: Optional[str] = None        # the day chosen for the replay
         self.score_dir = Path(score_dir)
         self.store = store
         self._lock = threading.RLock()
-        self._events: Optional[list[dict]] = None
         self.status = "idle"                    # idle | playing | paused | ended
         self.speed = 60                         # a minute per second: calm enough to follow
         self._sim0: Optional[datetime] = None   # simulated time at the wall anchor
@@ -93,10 +128,39 @@ class Replay:
 
     # ---- data
     @property
+    def by_day(self) -> dict[str, dict]:
+        """date -> {events, source}; a day recorded in two runs is taken from the first."""
+        if self._by_day is None:
+            out: dict[str, dict] = {}
+            for path, label in self.paths:
+                per: dict[str, list] = {}
+                for ev in build_events(read_alerts(path)):
+                    per.setdefault(ev["t"].strftime("%Y-%m-%d"), []).append(ev)
+                for d, evs in per.items():
+                    out.setdefault(d, {"events": evs, "source": label, "kind": "live"})
+            # days with no live recording: the fault engine's batch run over the year (11 kV faults only)
+            per = {}
+            for ev in (batch_engine_events(self.batch_faults) if self.batch_faults else []):
+                per.setdefault(ev["t"].strftime("%Y-%m-%d"), []).append(ev)
+            for d, evs in per.items():
+                out.setdefault(d, {"events": evs, "kind": "batch",
+                                   "source": "Batch run of the fault engine on the 2024 test faults (dataset v2); "
+                                             "not a live recording, 11 kV faults only"})
+            self._by_day = out
+            if self._date is None and out:
+                first = build_events(read_alerts(self.alerts_path))
+                self._date = first[0]["t"].strftime("%Y-%m-%d") if first else sorted(out)[0]
+        return self._by_day
+
+    @property
     def events(self) -> list[dict]:
-        if self._events is None:
-            self._events = build_events(read_alerts(self.alerts_path))
-        return self._events
+        return self.by_day.get(self._date or "", {}).get("events", [])
+
+    def days(self) -> list[dict]:
+        return [{"date": d, "faults": sum(e["kind"] == "fault" for e in v["events"]),
+                 "lv": sum(e["kind"] == "lv" for e in v["events"]), "source": v["source"], "kind": v["kind"],
+                 "has_score": (self.score_dir / f"score_{d}.json").exists()}
+                for d, v in sorted(self.by_day.items())]
 
     @property
     def available(self) -> bool:
@@ -138,10 +202,18 @@ class Replay:
                 self.status = "ended"
 
     # ---- control
-    def control(self, action: str, speed: Optional[int] = None) -> dict:
+    def control(self, action: str, speed: Optional[int] = None, date: Optional[str] = None) -> dict:
         if not self.available:
             raise OpsError(f"no recorded run at {self.alerts_path}")
         with self._lock:
+            if date is not None and date != self._date:
+                if date not in self.by_day:
+                    raise OpsError(f"no recorded run for {date} (recorded: {', '.join(sorted(self.by_day))})")
+                if action != "start":
+                    raise OpsError("the day can only be chosen when a replay starts")
+                self.store.close_replay()               # incidents of the day being left
+                self.status, self._sim0, self._done, self._released = "idle", None, 0, []
+                self._date = date
             self.advance()
             if speed is not None:
                 if speed not in SPEEDS:
@@ -183,13 +255,15 @@ class Replay:
             progress = ((now - d0).total_seconds() / 86400.0) if (now and d0) else 0.0
             return {
                 "available": self.available, "status": self.status, "speed": self.speed, "speeds": list(SPEEDS),
-                "date": self.date, "sim_time": now.isoformat(timespec="seconds") if now else None,
+                "date": self.date, "days": self.days(), "sim_time": now.isoformat(timespec="seconds") if now else None,
                 "progress": round(min(1.0, max(0.0, progress)), 5),
                 "released": list(self._released),
                 "remaining": len(self.events) - self._done if self.status != "idle" else None,
                 "has_score": (self.score_dir / f"score_{self.date}.json").exists() if self.date else False,
-                "source": "Recorded live run of dataset v2 (Phase 5): meters -> gateway -> MQTT -> listener -> "
-                          "Layer 3 live runner",
+                "kind": self.by_day.get(self._date or "", {}).get("kind", "live"),
+                "source": self.by_day.get(self._date or "", {}).get("source", "Recorded live run")
+                          + (": meters -> gateway -> MQTT -> listener -> Layer 3 live runner"
+                             if self.by_day.get(self._date or "", {}).get("kind", "live") == "live" else ""),
             }
 
     def score(self) -> dict:

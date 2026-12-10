@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { Ctx } from "../App";
 import { fmt, get, useApi, type Json } from "../api";
 import Chart from "../components/Chart";
-import { Card, Gate, Kpi, PageHead, Pill } from "../components/ui";
+import { Card, Gate, Kpi, PageHead, Pill, Explain } from "../components/ui";
 import { SERIES } from "../theme";
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -52,6 +52,30 @@ export default function System({ mode, layout }: Ctx) {
   return (
     <>
       <PageHead title="System" sub="Ingestion benchmarks (Layer 2), the live-replay check of the fault engine, and which regenerable data files this checkout has." />
+      <Explain
+        lead="Before any engine can use a meter reading, the reading has to travel from the meter to the analytics and be checked on the way. This section is about that plumbing: how long a reading takes, whether anything gets lost, and whether the fault engine gives the same answers when it runs on a live stream as when it runs on stored data."
+        how={[
+          "A gateway polls the meters over Modbus, the protocol such meters commonly speak.",
+          "It publishes each reading and each fault burst as a message on an MQTT broker.",
+          "A listener checks every message: it must parse, carry the right schema version, come from a known meter, not be a duplicate, arrive in order and hold plausible values. A message that fails goes to a separate rejects queue. A value is never altered.",
+          "Checked messages are published again for the engines and the dashboard.",
+          "Live replay: recorded weeks are pushed through this whole chain at real speed and at 900 times real speed, and the fault engine's live alerts are compared with its offline run on the same weeks.",
+        ]}
+        tested="Latency is measured from the gateway's poll to the checked message reaching a subscriber, per benchmark run and replay speed. The live replay passes only if the live events are identical to the batch events."
+        limits={[
+          "Everything runs on one computer over the local network. Real links to field meters are slower and drop messages.",
+          "The meters are simulated devices that answer like real ones; no physical meter was connected.",
+          "Latency at 900 times speed shows the software's headroom, not what an operator would experience.",
+        ]}
+        terms={[
+          ["Modbus", "A simple request-and-reply protocol used by industrial meters."],
+          ["MQTT", "A lightweight publish-and-subscribe messaging protocol."],
+          ["Gateway", "The program that reads the meters and publishes their data."],
+          ["Validation", "The checks a message must pass before anything uses it."],
+          ["p50 / p95", "Half of the messages are faster than p50; 95 % are faster than p95."],
+          ["Live = batch", "The live stream produced exactly the same events as the offline run."],
+        ]}
+      />
 
       <div className="kpis">
         <Kpi label="Base map" value="OpenStreetMap" sub="OpenFreeMap tiles, no key" />
