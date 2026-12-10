@@ -452,4 +452,11 @@ class LiveRunner:
         self._t_state = now
         tmp = self.state_path.with_suffix(".tmp")
         tmp.write_text(json.dumps(self.state(), separators=(",", ":"), allow_nan=False), encoding="utf-8")
-        os.replace(tmp, self.state_path)
+        # On Windows os.replace fails while a reader (the stub) holds the target open: retry briefly, and if it still
+        # fails skip this write (the next one is a second away).  It is a file-system race, not an engine error.
+        for attempt in range(5):
+            try:
+                os.replace(tmp, self.state_path)
+                return
+            except PermissionError:
+                time.sleep(0.02 * (attempt + 1))

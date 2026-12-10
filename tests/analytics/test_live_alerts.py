@@ -245,6 +245,29 @@ def test_runner_routes_documents_and_writes_state(tmp_path):
     assert rows and rows[0]["kind"] == "lv_outage" and rows[0]["detail"]["level"] in ("dt", "incomer", "circuit")
 
 
+def test_state_write_survives_a_reader_holding_the_file(tmp_path, monkeypatch):
+    """Phase 6: on Windows os.replace fails while the stub reads the state file; the write retries and is not an error."""
+    import os
+    bus = A.AlertBus(A.JsonlSink(tmp_path / "alerts.jsonl", truncate=True))
+    r = L.LiveRunner(bus, tmp_path / "live_state.json", mqtt_port=1)
+    real, calls = os.replace, {"n": 0}
+
+    def flaky(src, dst):
+        calls["n"] += 1
+        if calls["n"] <= 2:
+            raise PermissionError(5, "Access is denied")
+        return real(src, dst)
+
+    monkeypatch.setattr(L.os, "replace", flaky)
+    r._write_state(force=True)
+    assert calls["n"] == 3 and (tmp_path / "live_state.json").exists()
+    assert r.state()["counts"]["errors"] == 0
+    # a reader that never lets go: the write is skipped, no exception, no error counted
+    monkeypatch.setattr(L.os, "replace", lambda s, d: (_ for _ in ()).throw(PermissionError(5, "denied")))
+    r._write_state(force=True)
+    assert r.state()["counts"]["errors"] == 0
+
+
 # ------------------------------------------------------------------------------------------------------ caveats
 def _levels(lv, rows_by_case):
     out = {}
