@@ -255,6 +255,9 @@ def main(argv=None) -> int:
                     "total_meter_write_to_alert": None if wr is None else (ta - wr) * 1e3,
                     "total_poll_to_alert": (ta - poll) * 1e3}
             if c_:
+                # the classified alert's t_sim is the event's own onset (the alert id carries the FIRST alarm's onset,
+                # which differs from it when a later-onset meter raises the first alarm): the key for live = batch
+                row["event_onset_ms"] = int(pd.Timestamp(c_["t_sim"]).value // 1_000_000)
                 row["classified_after_detected_s"] = t_alert[(best, "classified")] - t_alert[(best, "detected")]
                 row["classified_stub_lag_ms"] = (stub_lag.get((best, "classified")) or np.nan) * 1e3
         ft_rows.append(row)
@@ -272,7 +275,9 @@ def main(argv=None) -> int:
         for r in ft_rows:
             if not r["alert_id"]:
                 continue
-            ms_ = int(r["alert_id"].split("-")[1])
+            # Phase 6 final checkpoint fix (2026-12-10): match the batch event on the classified alert's event onset, not
+            # on the alert id (first alarm's onset), which gave a false 10/11 on event 39 (live SLG/A = batch SLG/A)
+            ms_ = r.get("event_onset_ms")
             rec = bt.get(ms_)
             eq["compared"] += 1
             if rec is not None and rec["ftype"] == r["ftype"] and rec["zone"] == r["zone"]:
