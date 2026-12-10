@@ -272,3 +272,6 @@
 .rs-page .record .cap { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
 .rs-page .record ul { margin: 4px 0 0; padding-left: 18px; }
 .rs-page .miss { color: var(--crit); font-weight: 600; }
+
+/* Sticky table headers need an opaque fill: rows scrolled under them must not show through. */
+.rs-page .tablewrap th { background-color: var(--panel); background-image: linear-gradient(var(--subtle), var(--subtle)); z-index: 2; }

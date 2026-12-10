@@ -71,9 +71,9 @@ def test_inspection_rule_reproduces_fold_counts():
     """The ranking's per-fold rule (share of online days flagged >= q) gives the
     scored tp / fp on each fold's evaluation set (honest + that attack's thieves)."""
     pd = pytest.importorskip("pandas")
-    from src.dashboard.detail import ENERGY_THEFT_FOLDS, _jokar_rank
+    from src.dashboard.detail import INSPECTION_FOLDS, _jokar_rank
     pf = _json(NTL / "summary.json")["jokar"]["update"]["ungated"]["per_fold"]
-    qs = tuple((f, pf[f]["q"]) for f in ENERGY_THEFT_FOLDS)
+    qs = tuple((f, pf[f]["q"]) for f in INSPECTION_FOLDS)
     r = _jokar_rank(NTL / "jokar_test.npz", 0.0, "update", qs)
     h = pd.read_parquet(YEAR / "households.parquet", columns=["household", "attack", "thief"])
     r = r.merge(h, on="household")
@@ -89,7 +89,7 @@ def test_inspection_rule_reproduces_fold_counts():
 def test_inspection_endpoint(client):
     j = client.get("/api/results/theft/inspection?dt=dt_652_1&limit=5").json()
     assert j["available"] is True and len(j["rows"]) == 5 and {r["dt"] for r in j["rows"]} == {"dt_652_1"}
-    assert j["folds"] == ["h1", "h2", "h3", "h4"] and set(j["q"]) == set(j["folds"]) and j["dataset"] == "v2"
+    assert j["folds"] == ["h1", "h2", "h3", "h4", "h5", "h6"] and set(j["q"]) == set(j["folds"]) and j["dataset"] == "v2"
     assert "evaluation only" in j["truth_note"]
     assert all(set(r["scores"]) == set(j["folds"]) for r in j["rows"])
     folds = [r["folds_flagging"] for r in j["rows"]]

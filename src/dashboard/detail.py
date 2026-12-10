@@ -39,6 +39,8 @@ from .results import VU_LIMIT_PCT, load, missing
 STEPS_PER_DAY = 96
 HALF_CYCLE_MS = 10.0                     # 50 Hz: burst samples are half-cycle RMS
 ENERGY_THEFT_FOLDS = ("h1", "h2", "h3", "h4")
+TARIFF_SHIFT_FOLDS = ("h5", "h6")
+INSPECTION_FOLDS = ENERGY_THEFT_FOLDS + TARIFF_SHIFT_FOLDS   # Stage 5 is the detector for h5-h6 too
 NTL_V2 = ("layer3_v2", "ntl")
 YEAR_V2 = "year_2024_v2"
 THERMAL_V2 = ("layer3_v2", "thermal")
@@ -341,7 +343,7 @@ def _inspection_all(results: Path) -> dict:
     variant, gate = "update", s.get("primary_gate", "ungated")
     if gate != "ungated":
         return {"available": False, "how": "gated ranking needs the transformer gate per DT-day; not built"}
-    qs = tuple((f, float(s[variant][gate]["per_fold"][f]["q"])) for f in ENERGY_THEFT_FOLDS)
+    qs = tuple((f, float(s[variant][gate]["per_fold"][f]["q"])) for f in INSPECTION_FOLDS)
     r = _jokar_rank(p, _mtime(p), variant, qs)
     hp = year_dir(results) / "households.parquet"
     truth = hp.exists()
@@ -354,6 +356,7 @@ def _inspection_all(results: Path) -> dict:
            "flagged_by_all_folds": ("folds_flagging", lambda x: int((x == len(qs)).sum()))}
     if truth:
         agg["true_energy_thieves"] = ("attack", lambda x: int(x.isin(ENERGY_THEFT_FOLDS).sum()))
+        agg["true_tariff_shift_thieves"] = ("attack", lambda x: int(x.isin(TARIFF_SHIFT_FOLDS).sum()))
     per_dt = scored.groupby("dt").agg(**agg)
 
     def rows(sel):
@@ -372,7 +375,7 @@ def _inspection_all(results: Path) -> dict:
             "dataset": "v2", "dataset_label": "dataset v2 (final)",
             "detector": "Stage 5 Jokar SVM, monthly update, ungated (the v2 development draw)",
             "variant": variant, "gate": gate,
-            "folds": list(ENERGY_THEFT_FOLDS), "q": dict(qs), "window": "test window Jul-Dec 2024 (184 days)",
+            "folds": list(INSPECTION_FOLDS), "q": dict(qs), "window": "test window Jul-Dec 2024 (184 days)",
             "rule": "per fold: score = share of online test days flagged; flagged when score >= q (frozen)",
             "truth_available": truth,
             "truth_note": "TRUTH column: evaluation only: ground truth from the simulation (households.parquet)",
@@ -383,7 +386,8 @@ def _inspection_all(results: Path) -> dict:
 
 def theft_inspection(results: Path, dt: Optional[str] = None, limit: int = 25, use_extract: bool = True) -> dict:
     """Stage 5 inspection ranking (Jul-Dec test window, dataset v2): households
-    ordered by how many energy-theft folds (h1-h4) flag them, then by mean score."""
+    ordered by how many of the six leave-one-attack-out fold models (h1-h6) flag them,
+    then by mean score."""
     p = ntl_dir(results) / "jokar_test.npz"
     if p.exists():
         a = _inspection_all(results)

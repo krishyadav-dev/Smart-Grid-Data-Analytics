@@ -97,7 +97,11 @@ def main(argv=None) -> int:
                 "inputs": {f: sha256(ROOT / f) for f in INPUTS[name] if (ROOT / f).exists()}}
         print(f"{name:18s} {size / 1024:8.1f} KiB  {'(dry run)' if args.dry_run else target.relative_to(ROOT)}")
     if not args.dry_run and record["extracts"]:
-        (out_dir / "inputs.json").write_text(json.dumps(record, indent=1), encoding="utf-8")
+        rec_path = out_dir / "inputs.json"
+        if args.only and rec_path.exists():          # keep the record of the views not rebuilt
+            old = json.loads(rec_path.read_text(encoding="utf-8")).get("extracts", {})
+            record["extracts"] = {**old, **record["extracts"]}
+        rec_path.write_text(json.dumps(record, indent=1), encoding="utf-8")
         print(f"{'inputs.json':18s} {(out_dir / 'inputs.json').relative_to(ROOT)}")
     return 1 if failed else 0
 

@@ -216,6 +216,39 @@ export default function Theft({ mode, meta }: Ctx) {
         {d?.available && <Source d={d}>{d.from_extract && <> (extract <code>{d.from_extract}</code>)</>}</Source>}
       </Card>
 
+      <Card title={`Inspection list, ${dt} (Stage 5)`} sub={ins?.rule ?? "Stage 5 ranking over the test window"}>
+        <div className="honesty">An order to inspect in, not a verdict: at the 1 % monthly budget {st5 ? fmt.pct(st5.energy_theft_h1_h4.budget_1pct?.macro, 0) : "–"} of inspections find an energy thief (h1–h4 macro, Stage 5 table below); no budget precision is scored for h5–h6. The TRUTH column is <b>evaluation only: ground truth from the simulation</b>; this is a report page.</div>
+        <Gate s={insp}>
+          {(r) => (
+            <>
+              {r.per_dt?.[dt] && <p className="note">
+                {r.per_dt[dt].flagged_by_any_fold} of {r.per_dt[dt].households_scored} households flagged by at least one fold, {r.per_dt[dt].flagged_by_all_folds} by all {r.folds.length}
+                {r.truth_available ? `; under this DT ${r.per_dt[dt].true_energy_thieves} true energy thieves (h1–h4) and ${r.per_dt[dt].true_tariff_shift_thieves} tariff-shift thieves (h5–h6), evaluation only` : ""}.
+              </p>}
+              <div className="tablewrap">
+                <table>
+                  <thead><tr><th>#</th><th>Household</th><th className="num">Folds flagging</th>
+                    {r.folds.map((f: string) => <th key={f} className="num">{f}</th>)}
+                    {r.truth_available && <th>Truth (evaluation only)</th>}</tr></thead>
+                  <tbody>
+                    {r.rows.map((x: Json, i: number) => (
+                      <tr key={x.household}>
+                        <td className="mono">{i + 1}</td><td className="mono">{x.household}</td>
+                        <td className="num">{x.folds_flagging}/{r.folds.length}</td>
+                        {r.folds.map((f: string) => <td key={f} className="num">{x.scores[f] == null ? "–" : fmt.n(x.scores[f], 2)}</td>)}
+                        {r.truth_available && <td>{x.true_attack ? <Pill status="serious">{x.true_attack}</Pill> : <span className="note">honest</span>}</td>}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="note">Fold score = share of online test days flagged; q per fold: {Object.entries(r.q).map(([f, q]) => `${f} ${fmt.n(q as number, 2)}`).join(", ")}. {r.phase4b_list}</p>
+              <Source d={r}>{r.from_extract && <> (extract <code>{r.from_extract}</code>)</>}</Source>
+            </>
+          )}
+        </Gate>
+      </Card>
+
       {/* ------------------------------------------------ Stage 5 detector */}
       <Gate s={sum}>
         {() => (
@@ -259,40 +292,8 @@ export default function Theft({ mode, meta }: Ctx) {
         )}
       </Gate>
 
-      <div className="grid g2">
-        <Card title={`Inspection list, ${dt} (Stage 5)`} sub={ins?.rule ?? "Stage 5 ranking over the test window"}>
-          <div className="honesty">An order to inspect in, not a verdict: at the 1 % monthly budget {st5 ? fmt.pct(st5.energy_theft_h1_h4.budget_1pct?.macro, 0) : "–"} of inspections find a thief (macro, Stage 5 table above). The TRUTH column is <b>evaluation only: ground truth from the simulation</b>; this is a report page.</div>
-          <Gate s={insp}>
-            {(r) => (
-              <>
-                {r.per_dt?.[dt] && <p className="note">
-                  {r.per_dt[dt].flagged_by_any_fold} of {r.per_dt[dt].households_scored} households flagged by at least one fold, {r.per_dt[dt].flagged_by_all_folds} by all four
-                  {r.truth_available ? `; ${r.per_dt[dt].true_energy_thieves} true energy thieves under this DT (evaluation only)` : ""}.
-                </p>}
-                <div className="tablewrap">
-                  <table>
-                    <thead><tr><th>#</th><th>Household</th><th className="num">Folds flagging</th>
-                      {r.folds.map((f: string) => <th key={f} className="num">{f}</th>)}
-                      {r.truth_available && <th>Truth (evaluation only)</th>}</tr></thead>
-                    <tbody>
-                      {r.rows.map((x: Json, i: number) => (
-                        <tr key={x.household}>
-                          <td className="mono">{i + 1}</td><td className="mono">{x.household}</td>
-                          <td className="num">{x.folds_flagging}/4</td>
-                          {r.folds.map((f: string) => <td key={f} className="num">{x.scores[f] == null ? "–" : fmt.n(x.scores[f], 2)}</td>)}
-                          {r.truth_available && <td>{x.true_attack ? <Pill status="serious">{x.true_attack}</Pill> : <span className="note">honest</span>}</td>}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                <p className="note">Fold score = share of online test days flagged; q per fold: {Object.entries(r.q).map(([f, q]) => `${f} ${fmt.n(q as number, 2)}`).join(", ")}. {r.phase4b_list}</p>
-                <Source d={r}>{r.from_extract && <> (extract <code>{r.from_extract}</code>)</>}</Source>
-              </>
-            )}
-          </Gate>
-        </Card>
-        <div className="grid" style={{ alignContent: "start" }}>
+      <div className="grid">
+        <div className="grid g2" style={{ alignItems: "start" }}>
           {s?.zheng && (
             <Card title="Zheng Wide & Deep CNN" sub={s.zheng.label}>
               <div className="kpis">
