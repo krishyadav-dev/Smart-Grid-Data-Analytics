@@ -69,3 +69,6 @@ results/layer3/ntl_inj2/**/*.npz
 results/layer3/ntl_inj2/*_parts*/
 results/layer3/sgcc_full/**/*.npz
 results/layer3/sgcc_full/**/*.pt
+
+# Operations dashboard state (incidents and crew photos), local only
+results/ops_dashboard/

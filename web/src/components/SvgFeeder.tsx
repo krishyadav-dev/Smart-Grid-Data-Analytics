@@ -18,6 +18,7 @@ type Props = {
   trueBus?: string | null;
   selectedDt?: string | null;
   onSelectDt?: (id: string) => void;
+  onSelectBus?: (bus: string) => void;
 };
 
 // Bus positions in grid units (column, row): the usual IEEE 13-bus drawing.
@@ -148,7 +149,9 @@ export default function SvgFeeder(p: Props) {
             const [x, y] = proj.pt(BUS[q.bus]);
             const sub = q.role === "substation";
             return (
-              <g key={q.id} onMouseMove={(ev) => show(ev, q)} onMouseLeave={() => setHover(null)}>
+              <g key={q.id} onMouseMove={(ev) => show(ev, q)} onMouseLeave={() => setHover(null)}
+                style={{ cursor: p.onSelectBus && !sub ? "crosshair" : "default" }}
+                onClick={() => !sub && p.onSelectBus?.(q.bus)}>
                 {q.bus === p.trueBus && <circle cx={x} cy={y} r={17} fill="none" stroke={c.ink} strokeWidth={2.5} />}
                 {sub
                   ? <rect x={x - 11} y={y - 11} width={22} height={22} rx={4} fill={hl.has(q.bus) ? hlColor : c.ink2} stroke={ring} strokeWidth={2.5} />

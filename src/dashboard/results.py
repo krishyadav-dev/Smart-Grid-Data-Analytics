@@ -126,12 +126,14 @@ def fault_events(results: Path, config_dir: Path) -> dict:
         zdoc = yaml.safe_load((config_dir / "zones.yaml").read_text(encoding="utf-8"))
         bus_zone = {str(b): z["id"] for z in zdoc["zones"] for b in z["buses"]}
         # Columns as read by evaluate.load_labels (the one Layer 3 module allowed to read labels).
-        keep = [c for c in ("event_id", "bus", "ftype", "phases", "rf_ohm", "rf_model") if c in tr.columns]
+        keep = [c for c in ("event_id", "bus", "ftype", "phases", "rf_ohm", "rf_model", "fault_time") if c in tr.columns]
         tr = tr[keep].rename(columns={"event_id": "matched", "bus": "true_bus", "ftype": "true_ftype"})
         if "rf_model" in tr.columns and "rf_ohm" in tr.columns:     # same rule as evaluate.load_labels
             tr["rf_class"] = [("arc" if m == "arc" else ("" if pd.isna(r) else f"{r:g}"))
                               for m, r in zip(tr.rf_model, tr.rf_ohm)]
         tr["true_bus"] = tr["true_bus"].astype(str)
+        if "fault_time" in tr.columns:                       # IST wall time, for replaying the fault
+            tr["fault_time"] = pd.to_datetime(tr["fault_time"]).dt.strftime("%Y-%m-%dT%H:%M:%S.%f").str[:-3]
         tr["true_zone"] = tr["true_bus"].map(bus_zone)
         ev = ev.merge(tr, on="matched", how="left")
         ev["zone_hit"] = ev["zone"] == ev["true_zone"]

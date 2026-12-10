@@ -21,6 +21,8 @@ class DashboardSettings(BaseSettings):
     config_dir: Path = PROJECT_ROOT / "config"
     data_dir: Path = PROJECT_ROOT / "data"
     web_dist: Path = PROJECT_ROOT / "web" / "dist"
+    # Operations dashboard state: incidents.json and crew photos (git-ignored).
+    ops_dir: Path = PROJECT_ROOT / "results" / "ops_dashboard"
     # Mapbox *public* token (pk.*), URL-restricted in the Mapbox account.  Served to
     # the browser by /api/config; never a secret (sk.*) token.
     mapbox_token: Optional[str] = Field(None, validation_alias=AliasChoices("MAPBOX_TOKEN", "SG_DASH_MAPBOX_TOKEN"))
