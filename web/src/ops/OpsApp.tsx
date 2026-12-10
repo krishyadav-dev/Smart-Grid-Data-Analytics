@@ -10,7 +10,8 @@ import { useApi, type Json } from "../api";
 import type { Mode } from "../theme";
 import OpsMap, { type AreaColor, type Basemap, type Layers } from "./OpsMap";
 import ResultsView from "./ResultsView";
-import { act, ago, nf, send, timeOf, tone, useIncidents, type Incident, type Role } from "./opsApi";
+import { act, ago, nf, now2024, send, simClock, timeOf, tone, useIncidents, useReplay, type Incident, type Role } from "./opsApi";
+import { LensBar, LensCard, ReplayBar, ScorecardPanel, type Lens } from "./Live";
 import "./ops.css";
 
 type Props = { mode: Mode; setMode: (m: Mode) => void; config: Json; layout: Json; meta: Json; view: "ops" | "results"; section: string };
@@ -73,6 +74,19 @@ export default function OpsApp({ mode, setMode, config, layout, meta, view, sect
   const [provider, setProvider] = useState("");
   const [pick, setPick] = useState<{ mode: "bus" | "dt"; cb: (id: string) => void } | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
+  const [lens, setLensState] = useState<Lens>(() => (store.get("sg-lens") as Lens) || "network");
+  const setLens = (l: Lens) => { setLensState(l); store.set("sg-lens", l); };
+  const [when, setWhen] = useState(now2024);
+  const [theftMonth, setTheftMonth] = useState<string | null>(null);
+  const [scoreOpen, setScoreOpen] = useState(false);
+  const { state: rp, control: replayControl } = useReplay();
+  const replayOn = !!rp && rp.status !== "idle";
+  // the moment the condition views show: the replay clock while it runs, else the chosen date and time
+  const moment = replayOn && rp.sim_time
+    ? { date: rp.sim_time.slice(0, 10), time: `${rp.sim_time.slice(11, 13)}:${String(Math.floor(Number(rp.sim_time.slice(14, 16)) / 15) * 15).padStart(2, "0")}` }
+    : when;
+  const condDate = lens === "theft" && theftMonth ? `${theftMonth}-15` : moment.date;
+  const cond = useApi(net.data && lens !== "network" ? `/api/ops/conditions?date=${condDate}&time=${moment.time}` : null);
 
   useEffect(() => { store.set("sg-basemap", basemap); }, [basemap]);
   useEffect(() => { setFocus((f) => f + 1); }, [role]);            // re-frame the map for the new role
@@ -96,14 +110,20 @@ export default function OpsApp({ mode, setMode, config, layout, meta, view, sect
   const jobs = items.filter((i) => i.crew && (i.open || i.status === "fixed"));
   const current: Incident | null = items.find((i) => i.id === selected) ?? null;
   const mapIncident = current ?? (role === "operator" ? open[0] ?? null : null);
-  const panelOpen = !!current || simOpen;
+  const panelOpen = !!current || simOpen || scoreOpen;
 
   const select = (id: string | null) => {
     setSelected(id);
-    if (id) setSimOpen(false);
+    if (id) { setSimOpen(false); setScoreOpen(false); }
     setFocus((f) => f + 1);
   };
-  const startSim = () => { setSelected(null); setLayersOpen(false); setSimOpen(true); };
+  const startSim = () => { setSelected(null); setLayersOpen(false); setScoreOpen(false); setSimOpen(true); };
+  const startReplay = async () => {
+    setSelected(null); setSimOpen(false); setScoreOpen(false); setLayersOpen(false);
+    await replayControl("start");
+    setFocus((f) => f + 1);
+  };
+  const openScore = () => { setSelected(null); setSimOpen(false); setScoreOpen(true); };
   const setPickMode = (m: "bus" | "dt" | null, cb?: (id: string) => void) => {
     setPick(m ? { mode: m, cb: cb! } : null);
     if (!m) setPicked(null);
@@ -117,6 +137,7 @@ export default function OpsApp({ mode, setMode, config, layout, meta, view, sect
         <TopBar
           view="results" role={role} setRole={setRole} mode={mode} setMode={setMode} open={open} totals={net.data?.totals}
           onLayers={() => {}} layersOpen={false} onSelect={() => {}} error={error} onSimulate={() => {}} simOpen={false}
+          onReplay={() => {}} replayOn={false}
         />
         {net.data ? <ResultsView mode={mode} config={config} layout={layout} meta={meta} net={net.data} section={section} />
           : <div className="ops-loading"><span className="spinner" /> Loading…</div>}
@@ -125,12 +146,13 @@ export default function OpsApp({ mode, setMode, config, layout, meta, view, sect
   }
 
   return (
-    <div className={`ops role-${role ?? "none"} ${panelOpen ? "has-panel" : ""}`}>
+    <div className={`ops role-${role ?? "none"} ${panelOpen ? "has-panel" : ""} ${replayOn ? "has-replay" : ""}`}>
       <div className="ops-mapwrap">
         {net.data ? (
           <OpsMap
             mode={mode} token={config.mapbox_token || null} basemap={basemap} layout={layout} net={net.data}
             layers={layers} areaColor={areaColor} loading={loading} incident={mapIncident} focus={focus}
+            lens={lens} cond={lens !== "network" ? cond.data ?? null : null}
             pickMode={pick?.mode ?? null} picked={picked}
             onPick={(id) => { pick?.cb(id); setPicked(id); }}
             onReady={setProvider}
@@ -143,7 +165,7 @@ export default function OpsApp({ mode, setMode, config, layout, meta, view, sect
           <TopBar
             view="ops" role={role} setRole={setRole} mode={mode} setMode={setMode} open={open} totals={net.data.totals}
             onLayers={() => setLayersOpen((v) => !v)} layersOpen={layersOpen} onSelect={select}
-            error={error} onSimulate={startSim} simOpen={simOpen}
+            error={error} onSimulate={startSim} simOpen={simOpen} onReplay={startReplay} replayOn={replayOn}
           />
           {layersOpen && (
             <LayersPanel
@@ -153,9 +175,22 @@ export default function OpsApp({ mode, setMode, config, layout, meta, view, sect
             />
           )}
 
+          {role && <LensBar lens={lens} setLens={setLens} />}
+          {role && lens !== "network" && (
+            <LensCard
+              lens={lens} cond={cond.data ?? null} loading={cond.loading} net={net.data} incidentsOpen={open}
+              when={moment} setWhen={replayOn ? undefined : setWhen} fromReplay={replayOn}
+              month={theftMonth} setMonth={setTheftMonth}
+            />
+          )}
+          {role && replayOn && rp && (
+            <ReplayBar st={rp} control={replayControl} canControl={role === "operator"} onScore={openScore} />
+          )}
+          {scoreOpen && <ScorecardPanel onClose={() => setScoreOpen(false)} />}
+
           {role === "operator" && (
             <>
-              {!panelOpen && open.length > 1 && <IncidentList title="Active incidents" items={open} onSelect={select} />}
+              {!panelOpen && lens === "network" && open.length > 1 && <IncidentList title="Active incidents" items={open} onSelect={select} />}
               {simOpen && (
                 <SimulatePanel
                   net={net.data} setPick={setPickMode}
@@ -183,9 +218,10 @@ export default function OpsApp({ mode, setMode, config, layout, meta, view, sect
 function TopBar(p: {
   view: "ops" | "results"; role: Role | null; setRole: (r: Role | null) => void; mode: Mode; setMode: (m: Mode) => void;
   open: Incident[]; totals: Json; onLayers: () => void; layersOpen: boolean; onSelect: (id: string) => void;
-  error: string | null; onSimulate: () => void; simOpen: boolean;
+  error: string | null; onSimulate: () => void; simOpen: boolean; onReplay: () => void; replayOn: boolean;
 }) {
   const [menu, setMenu] = useState(false);
+  const [demo, setDemo] = useState(false);
   const n = p.open.length;
   const critical = p.open.some((i) => tone(i) === "critical");
   const state = n ? (critical ? "critical" : "warning") : "good";
@@ -209,9 +245,22 @@ function TopBar(p: {
       <div className="tb-right">
         {p.view === "ops" && p.error && <span className="tb-offline">Reconnecting…</span>}
         {p.view === "ops" && p.role === "operator" && (
-          <button className={`tb-btn ${p.simOpen ? "on" : ""}`} onClick={p.onSimulate} title="Demo: simulate a fault">
-            {Icon.flask}<span className="hide-sm">Simulate fault</span>
-          </button>
+          <div className="tb-demo-wrap">
+            <button className={`tb-btn ${p.simOpen || demo ? "on" : ""}`} onClick={() => setDemo((v) => !v)} aria-expanded={demo} aria-haspopup="menu" title="Demo">
+              {Icon.flask}<span className="hide-sm">Demo</span>{Icon.down}
+            </button>
+            {demo && (
+              <div className="tb-demo-menu" role="menu" onMouseLeave={() => setDemo(false)}>
+                <button role="menuitem" onClick={() => { setDemo(false); p.onReplay(); }}>
+                  <b>{p.replayOn ? "Restart the recorded day" : "Replay a recorded day"}</b>
+                  <small>25 Oct 2024: faults and outages found by the system itself</small>
+                </button>
+                <button role="menuitem" onClick={() => { setDemo(false); p.onSimulate(); }}>
+                  <b>Simulate a fault</b><small>Choose a cause, a place and a time</small>
+                </button>
+              </div>
+            )}
+          </div>
         )}
         {p.view === "ops" && <button className={`tb-icon ${p.layersOpen ? "on" : ""}`} onClick={p.onLayers} aria-label="Map layers" title="Map layers">{Icon.layers}</button>}
         <button className="tb-icon" onClick={() => p.setMode(p.mode === "dark" ? "light" : "dark")} aria-label="Toggle theme" title="Light / dark">
@@ -409,6 +458,7 @@ function SimulatePanel(p: { net: Json; setPick: (m: "bus" | "dt" | null, cb?: (i
   const [network, setNetwork] = useState<"HT 11 kV" | "LT 433 V">("HT 11 kV");
   const [cause, setCause] = useState<string>("tree");
   const [where, setWhere] = useState<string>("");
+  const [at, setAt] = useState(now2024);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const c = causes.find((x) => x.id === cause)!;
@@ -425,7 +475,7 @@ function SimulatePanel(p: { net: Json; setPick: (m: "bus" | "dt" | null, cb?: (i
     setBusy(true);
     setErr(null);
     try {
-      const body: Json = { cause };
+      const body: Json = { cause, time: `${at.date}T${at.time}:00` };
       if (where) {
         if (lt) {
           body.bus = (p.net.dts as Json[]).find((d) => d.load_id === where)?.bus;
@@ -478,6 +528,14 @@ function SimulatePanel(p: { net: Json; setPick: (m: "bus" | "dt" | null, cb?: (i
         </select>
         <p className="hint">{Icon.target}{lt ? "Or click a transformer on the map." : "Or click an 11 kV line on the map."}</p>
       </Sec>
+      <Sec title="When">
+        <div className="when-row">
+          <input className="select" type="date" min="2024-01-01" max="2024-12-31" value={at.date} onChange={(e) => e.target.value && setAt({ ...at, date: e.target.value })} aria-label="Date" />
+          <input className="select" type="time" value={at.time} onChange={(e) => e.target.value && setAt({ ...at, time: e.target.value })} aria-label="Time" />
+          <button className="btn sm ghost" onClick={() => setAt(now2024())}>Now</button>
+        </div>
+        <p className="hint">{lt ? "LT outages are located from the meters at this time." : "The network's load at this time of the simulated year sets the fault current."}</p>
+      </Sec>
       {err && <div className="alert">{err}</div>}
     </Panel>
   );
@@ -524,7 +582,9 @@ function IncidentPanel({ inc, net, onClose, upsert }: { inc: Incident; net: Json
     <Panel
       label="Incident" onClose={onClose}
       head={<>
-        <div className="sp-meta"><span className="mono">INC-{inc.number}</span><span>·</span><span>{inc.network}</span><span>·</span><span>{timeOf(inc.created_at)}</span></div>
+        <div className="sp-meta"><span className="mono">INC-{inc.number}</span><span>·</span><span>{inc.network}</span><span>·</span>
+          <span>{inc.source === "replay" ? simClock(inc.sim_time) : timeOf(inc.created_at)}</span>
+          {inc.source === "replay" && <><span>·</span><span className="auto-tag">Detected automatically</span></>}</div>
         <h2>{inc.title}</h2>
         <span className={`badge ${t}`}><span className="bdot" />{inc.status_label}</span>
       </>}
@@ -574,6 +634,7 @@ function IncidentPanel({ inc, net, onClose, upsert }: { inc: Incident; net: Json
           </dl>
         )}
         {!isHT && <p className="muted">Located from smart-meter power-fail alarms and the utility GIS. The 11 kV feeder is healthy.</p>}
+        {inc.caveat && <p className="caveat">{inc.caveat}</p>}
       </Sec>
 
       {inc.crew && <CrewSection inc={inc} />}
@@ -604,14 +665,21 @@ function IncidentPanel({ inc, net, onClose, upsert }: { inc: Incident; net: Json
       <Sec title="Activity">
         <ol className="activity">
           {[...inc.timeline].reverse().map((e: Json, i: number) => (
-            <li key={i}><div className="act-h"><b className={`who ${e.who.toLowerCase()}`}>{e.who}</b><span className="mono">{timeOf(e.at)}</span></div><p>{e.text}</p></li>
+            <li key={i}><div className="act-h"><b className={`who ${e.who.toLowerCase()}`}>{e.who}</b><span className="mono">{e.sim_at ? simClock(e.sim_at, false) : timeOf(e.at)}</span></div><p>{e.text}</p></li>
           ))}
         </ol>
       </Sec>
 
       <Sec>
         <details className="truth">
-          <summary>Simulation details</summary>
+          <summary>{inc.source === "replay" ? "Source" : "Simulation details"}</summary>
+          {inc.source === "replay" ? (
+            <dl className="dl">
+              <dt>Source</dt><dd>Recorded live run of dataset v2</dd>
+              <dt>Alerts</dt><dd className="mono">{(inc.alert_ids as string[]).join(", ")}</dd>
+              <dt>Engine time</dt><dd className="mono">{String(inc.sim_time).slice(0, 19).replace("T", " ")}</dd>
+            </dl>
+          ) : (
           <dl className="dl">
             <dt>Cause</dt><dd>{inc.sim.cause_label}</dd>
             <dt>Nature</dt><dd>{inc.sim.temporary ? "Temporary" : "Permanent"}</dd>
@@ -620,6 +688,7 @@ function IncidentPanel({ inc, net, onClose, upsert }: { inc: Incident; net: Json
             {inc.sim.zone_ok != null && <><dt>Engine zone</dt><dd>{inc.sim.zone_ok ? "Correct" : "Wrong"}</dd></>}
             <dt>Sim. time (2024)</dt><dd className="mono">{String(inc.sim.time).replace("T", " ")}</dd>
           </dl>
+          )}
         </details>
         {inc.open && (inc.actions as string[]).includes("cancel") && (
           <button className={`btn ghost sm cancel ${confirm === "cancel" ? "warn" : ""}`} onClick={() => run("cancel")} disabled={!!busy}>{label("cancel")}</button>

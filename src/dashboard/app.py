@@ -12,7 +12,7 @@ from fastapi.staticfiles import StaticFiles
 
 from pydantic import BaseModel, Field
 
-from . import detail, geo, ops, results, trigger
+from . import conditions, detail, geo, ops, replay, results, trigger
 from .settings import DashboardSettings
 
 api = APIRouter(prefix="/api")
@@ -169,6 +169,43 @@ OPERATOR_ACTIONS = {"reclose", "isolate", "dispatch", "restore", "cancel"}
 TECHNICIAN_ACTIONS = {"accept", "arrive", "fixed"}
 
 
+class ReplayRequest(BaseModel):
+    action: str = Field(..., examples=["start"], description="start | pause | resume | next | stop | speed")
+    speed: Optional[int] = Field(None, description="simulated seconds per wall second")
+
+
+def _replay(request: Request) -> replay.Replay:
+    return request.app.state.replay
+
+
+@api.get("/ops/replay")
+def ops_replay(request: Request) -> dict:
+    return _replay(request).state()
+
+
+@api.post("/ops/replay")
+def ops_replay_control(request: Request, req: ReplayRequest) -> dict:
+    try:
+        return _replay(request).control(req.action, req.speed)
+    except ops.OpsError as e:
+        raise HTTPException(status_code=422, detail=str(e)) from e
+
+
+@api.get("/ops/replay/score")
+def ops_replay_score(request: Request) -> dict:
+    try:
+        return _replay(request).score()
+    except FileNotFoundError as e:
+        raise HTTPException(status_code=404, detail=str(e)) from e
+
+
+@api.get("/ops/conditions")
+def ops_conditions(request: Request, date: Optional[str] = Query(None, pattern=DAY),
+                   time: Optional[str] = Query(None, pattern=r"^\d{2}:\d{2}$")) -> dict:
+    s = _s(request)
+    return conditions.conditions(s.results_dir, s.config_dir, s.data_dir, date, time)
+
+
 @api.get("/ops/network")
 def ops_network(request: Request) -> dict:
     return ops.network(_s(request).config_dir)
@@ -176,6 +213,7 @@ def ops_network(request: Request) -> dict:
 
 @api.get("/ops/incidents")
 def ops_incidents(request: Request, active: bool = False) -> list:
+    _replay(request).advance()
     return _store(request).list(active_only=active)
 
 
@@ -238,6 +276,7 @@ def create_app(settings: Optional[DashboardSettings] = None) -> FastAPI:
                   description="Layer 4: report mode over the frozen Layer 3 results, and the feeder map.")
     app.state.settings = s
     app.state.incidents = ops.IncidentStore(s.ops_dir, s.config_dir, s.results_dir)
+    app.state.replay = replay.Replay(s.replay_alerts, s.replay_scores, app.state.incidents)
     if s.dev_origin:
         app.add_middleware(CORSMiddleware, allow_origins=[s.dev_origin], allow_methods=["GET", "POST"], allow_headers=["*"])
     app.add_middleware(GZipMiddleware, minimum_size=2048)

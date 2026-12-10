@@ -5,7 +5,7 @@
 // dataset-v2 GIS (/api/ops/network).  Placement is illustrative.
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Json } from "../api";
-import { BLUE_RAMP, binColor, SERIES, type Mode } from "../theme";
+import { BLUE_RAMP, binColor, ORANGE_RAMP, SERIES, type Mode } from "../theme";
 import type { Incident } from "./opsApi";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -30,7 +30,11 @@ type Props = {
   onReady?: (provider: string) => void;
   zoneColor?: string;                  // colour of the faulted 11 kV section (default red); results view: green / red
   faultTag?: string;                   // label on the fault marker (default "FAULT")
+  lens?: "network" | "health" | "theft" | "meters";
+  cond?: Json | null;                  // /api/ops/conditions for the lens views
 };
+
+const HEALTH_FILL: Record<string, string> = { ok: "#12a150", watch: "#e0a100", alarm: "#d92d20" };
 
 const OFM = "https://tiles.openfreemap.org/styles/";
 const ESRI_SAT = {
@@ -117,8 +121,15 @@ export default function OpsMap(p: Props) {
   const inc0 = p.incident;
   const incKey = JSON.stringify([inc0?.id, inc0?.open, inc0?.level, inc0?.off, inc0?.location?.faulty_segments,
     inc0?.location?.faulty_circuits, inc0?.isolated, inc0?.breaker, inc0?.switch_id]);
+  const lens = p.lens ?? "network";
+  const cond = p.cond ?? null;
+  const condKey = JSON.stringify([lens, cond?.date, cond?.time, cond?.month, cond?.suspects?.length]);
   const data = useMemo(() => {
     const inc = p.incident;
+    const sus: Record<string, Json> = {};
+    if (lens === "theft") for (const x of (cond?.suspects ?? []) as Json[]) sus[x.meter_id] = x;
+    const bal = Object.values((cond?.dts ?? {}) as Record<string, Json>).map((d) => d.theft_balance_kwh ?? 0);
+    const balMax = Math.max(1, ...bal);
     const offSeg = new Set<string>(inc?.off?.segments ?? []);
     const faultySeg = new Set<string>(inc?.open ? inc?.location?.faulty_segments ?? [] : []);
     const offCirc = new Set<string>(inc?.off?.circuits ?? []);
@@ -142,7 +153,11 @@ export default function OpsMap(p: Props) {
       if (q.kind === "segment") feats.push({ ...f, properties: { ...q, off: offSeg.has(q.segment), faulty: faultySeg.has(q.segment) } });
       else if (q.kind === "service_area") {
         let fill: string | null = null;
-        if (p.areaColor === "zones") fill = SERIES.light[zoneIdx[q.zone] % 8];
+        const cd = cond?.dts?.[q.load_id];
+        if (lens === "health" && cd) fill = HEALTH_FILL[cd.status] ?? null;
+        else if (lens === "theft" && cd) fill = cd.theft_balance_kwh > 0 ? binColor(cd.theft_balance_kwh, 0, balMax, ORANGE_RAMP) : null;
+        else if (lens !== "network") fill = null;
+        else if (p.areaColor === "zones") fill = SERIES.light[zoneIdx[q.zone] % 8];
         else if (p.areaColor === "consumers") fill = binColor(cons[q.load_id], cmin, cmax, BLUE_RAMP);
         else if (p.areaColor === "loading") fill = loadColor(p.loading?.[q.load_id]);
         feats.push({ ...f, properties: { ...q, fill, off: offDt.has(q.load_id) } });
@@ -151,7 +166,13 @@ export default function OpsMap(p: Props) {
     for (const f of p.net.features as Json[]) {
       const q = f.properties;
       if (q.kind === "lt_line") feats.push({ ...f, properties: { ...q, off: offCirc.has(q.circuit), faulty: faultyCirc.has(q.circuit), dim: dim && !faultyCirc.has(q.circuit) } });
-      else if (q.kind === "consumer" || q.kind === "lt_pole") feats.push({ ...f, properties: { ...q, off: offCirc.has(q.circuit) } });
+      else if (q.kind === "consumer") {
+        const x = sus[q.meter_id];
+        feats.push({ ...f, properties: { ...q, off: offCirc.has(q.circuit),
+          suspect: x ? (x.methods.length > 1 ? "both" : x.methods[0]) : null,
+          rank_c1: x?.rank_c1 ?? null, rank_s5: x?.rank_stage5 ?? null, drop: x?.drop_kwh_per_day ?? null,
+          step_day: x?.step_day ?? null, household: x?.household ?? null } });
+      } else if (q.kind === "lt_pole") feats.push({ ...f, properties: { ...q, off: offCirc.has(q.circuit) } });
       else if (q.kind === "lt_cable") feats.push({ ...f, properties: { ...q, off: offPillar.has(q.pillar), faulty: faultyPillar.has(q.pillar) } });
       else if (q.kind === "pillar") feats.push({ ...f, properties: { ...q, off: offPillar.has(q.pillar), faulty: faultyPillar.has(q.pillar) } });
       else if (q.kind === "switch") feats.push({ ...f, properties: { ...q, open: q.switch_id === "CB-1" ? cbOpen : q.switch_id === sw } });
@@ -159,7 +180,7 @@ export default function OpsMap(p: Props) {
     }
     return { type: "FeatureCollection", features: feats };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [p.layout, p.net, incKey, p.areaColor, p.loading]);
+  }, [p.layout, p.net, incKey, p.areaColor, p.loading, condKey]);
   const dataRef = useRef(data);
   dataRef.current = data;
 
@@ -269,6 +290,13 @@ export default function OpsMap(p: Props) {
         "circle-stroke-color": k.stroke, "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 15, 0, 17, 1],
         "circle-opacity": ["case", off, 0.7, 0.9],
       } });
+    m.addLayer({ id: "suspects", type: "circle", source: "net", filter: ["all", is("consumer"), ["to-boolean", ["get", "suspect"]]],
+      paint: {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 11, 3, 15, 5, 18, 8],
+        "circle-color": "#ffffff",
+        "circle-stroke-color": ["match", ["get", "suspect"], "stage5", "#7a5af8", "#d92d20"],
+        "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 11, 1.5, 16, 2.5],
+      } });
     // HT 11 kV
     const zc = pRef.current.zoneColor ?? C.fault;
     m.addLayer({ id: "ht-glow", type: "line", source: "net", filter: ["all", is("segment"), faulty],
@@ -309,7 +337,10 @@ export default function OpsMap(p: Props) {
     vis(["ht-glow", "ht-case", "ht-lines", "ht-lines-off"], L.ht);
     vis(["lt-glow", "lt-lines", "lt-lines-off", "pillars"], L.lt);
     vis(["lt-poles", "ht-poles"], L.poles);
-    vis(["consumers"], L.consumers);
+    const lensNow = pRef.current.lens ?? "network";
+    vis(["consumers"], L.consumers || lensNow === "meters");
+    vis(["suspects"], lensNow === "theft");
+    if (m.getLayer("consumers")) m.setLayerZoomRange("consumers", lensNow === "meters" ? 12.5 : 15, 24);
     vis(["switches"], L.switches);
     vis(["area-fill", "area-line"], true);
   }
@@ -326,7 +357,7 @@ export default function OpsMap(p: Props) {
     for (const dt of pRef.current.net.dts as Json[]) {
       const d = document.createElement("div");
       d.className = "mk-dt";
-      d.innerHTML = `<div class="mk-sym">${ICON_TX}</div><div class="mk-tag">${esc(dt.name)}<span>${esc(dt.rating_kva)} kVA</span></div>`;
+      d.innerHTML = `<div class="mk-sym">${ICON_TX}</div><span class="mk-badge"></span><div class="mk-tag">${esc(dt.name)}<span>${esc(dt.rating_kva)} kVA</span></div>`;
       d.addEventListener("mouseenter", () => showDtPopup(dt));
       d.addEventListener("mouseleave", () => popup.current?.remove());
       d.addEventListener("click", (ev) => {
@@ -352,7 +383,19 @@ export default function OpsMap(p: Props) {
       row("Rating", `${dt.rating_kva} kVA`) + row("Consumers", dt.consumers.toLocaleString("en-IN")) +
       row("Feeder pillars", dt.pillars.length) + row("LT circuits", dt.circuits) +
       row("Zone · bus", `${dt.zone} · ${dt.bus}`) + row("DT meter", dt.meter_id) +
-      (load != null ? row("Peak loading today", `${Math.round(load)} %`) : "") + "</div>").addTo(m);
+      (() => {
+        const cd = pRef.current.cond?.dts?.[dt.load_id];
+        if (!cd) return load != null ? row("Peak loading today", `${Math.round(load)} %`) : "";
+        const st = cd.status === "alarm" ? "bad" : cd.status === "watch" ? "muted" : "ok";
+        return `<div class="pop-sep"></div>` +
+          `<div class="pop-row"><span>Health</span><b><i class="pill-${st}">${esc(cd.status)}</i></b></div>` +
+          (cd.hotspot_c != null ? row("Hot-spot now", `${cd.hotspot_c} °C${cd.hotspot_forecast_c != null ? ` (next 4 h ≤ ${cd.hotspot_forecast_c})` : ""}`) : "") +
+          (cd.loading_pct != null ? row("Peak load (day)", `${cd.loading_pct} %`) : "") +
+          (cd.vu_pct != null ? row("Voltage unbalance", `${cd.vu_pct} %`) : "") +
+          (cd.meters != null ? row("Meters reporting", `${cd.reporting} / ${cd.meters}`) : "") +
+          (pRef.current.lens === "theft" ? row("Theft suspects", cd.suspects) +
+            (cd.theft_balance_kwh != null ? row("Unexplained energy", `${Math.round(cd.theft_balance_kwh).toLocaleString("en-IN")} kWh`) : "") : "");
+      })() + "</div>").addTo(m);
   }
 
   function wireEvents(m: any) {
@@ -386,6 +429,12 @@ export default function OpsMap(p: Props) {
       row("Device", q.device) + row("Zone", q.zone) + "</div>");
     hover("consumers", (q) => `<div class="pop"><div class="pop-h"><b>Smart meter ${esc(q.meter_id)}</b>${q.off ? `<i class="muted">No supply</i>` : `<i class="ok">On supply</i>`}</div>` +
       row("Circuit", String(q.circuit).split("/").filter((x: string) => x !== "S1").slice(1).join(" · ")) + "</div>");
+    hover("suspects", (q) => `<div class="pop"><div class="pop-h"><b>Inspect ${esc(q.meter_id)}</b><i class="bad">Suspect</i></div>` +
+      (q.rank_c1 != null && q.rank_c1 !== "null" ? row("Step-drop list (C1)", `rank ${q.rank_c1}`) : "") +
+      (q.rank_s5 != null && q.rank_s5 !== "null" ? row("Tariff-shift list (Stage 5)", `rank ${q.rank_s5}`) : "") +
+      (q.drop != null && q.drop !== "null" ? row("Drop in use", `${Number(q.drop).toFixed(1)} kWh/day`) : "") +
+      (q.step_day && q.step_day !== "null" ? row("Since", q.step_day) : "") +
+      row("Circuit", String(q.circuit).split("/").filter((x: string) => x !== "S1").slice(1).join(" · ")) + "</div>");
     hover("ht-poles", () => `<div class="pop"><b>11 kV pole</b></div>`);
     hover("lt-poles", () => `<div class="pop"><b>LT pole</b></div>`);
     m.on("click", "ht-lines", (ev: any) => {
@@ -418,7 +467,7 @@ export default function OpsMap(p: Props) {
     const m = mapRef.current;
     if (m && styleTick) applyVisibility(m);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [p.layers, styleTick]);
+  }, [p.layers, styleTick, lens]);
 
   // transformer markers: state classes
   useEffect(() => {
@@ -431,9 +480,15 @@ export default function OpsMap(p: Props) {
       el.classList.toggle("is-fault", zoneDts.has(id) || id === lvDt);
       el.classList.toggle("is-picked", p.picked === id);
       el.classList.toggle("pickable", !!p.pickMode);
+      const cd = cond?.dts?.[id];
+      for (const k of ["ok", "watch", "alarm"]) el.classList.toggle(`h-${k}`, lens === "health" && cd?.status === k);
+      const n = lens === "theft" ? cd?.suspects ?? 0 : 0;
+      el.classList.toggle("show-badge", n > 0);
+      const b = el.querySelector(".mk-badge");
+      if (b) b.textContent = n ? String(n) : "";
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [incKey, p.picked, p.pickMode, styleTick]);
+  }, [incKey, p.picked, p.pickMode, styleTick, condKey]);
 
   // fault marker + fly to
   useEffect(() => {

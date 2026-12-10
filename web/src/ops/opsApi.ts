@@ -107,3 +107,48 @@ export function tone(inc: Incident): "critical" | "warning" | "good" | "neutral"
 }
 
 export const nf = (n: number | null | undefined) => (n == null ? "–" : Math.round(n).toLocaleString("en-IN"));
+
+// ---------------------------------------------------------------- replay of the recorded live day
+export type ReplayState = Json;
+
+/** Replay clock (server side); polled every second while it plays so both roles see the same day. */
+export function useReplay() {
+  const [state, setState] = useState<ReplayState | null>(null);
+  const live = useRef(true);
+  const load = useCallback(async () => {
+    try {
+      const r = await fetch("/api/ops/replay");
+      if (r.ok && live.current) setState(await r.json());
+    } catch { /* offline: keep the last state */ }
+  }, []);
+  const playing = state?.status === "playing";
+  useEffect(() => {
+    live.current = true;
+    load();
+    const t = window.setInterval(load, playing ? 1000 : 4000);
+    return () => { live.current = false; window.clearInterval(t); };
+  }, [load, playing]);
+  const control = useCallback(async (action: string, speed?: number) => {
+    const s = await send("/api/ops/replay", { action, ...(speed ? { speed } : {}) });
+    setState(s);
+    return s;
+  }, []);
+  return { state, control };
+}
+
+/** "25 Oct · 16:32" from an ISO time (the simulated clock, shown as written). */
+export function simClock(iso?: string | null, withDate = true): string {
+  if (!iso) return "–";
+  const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
+  if (!m) return String(iso);
+  const mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(m[2]) - 1];
+  return withDate ? `${Number(m[3])} ${mon} · ${m[4]}:${m[5]}` : `${m[4]}:${m[5]}`;
+}
+
+/** Today's calendar day and time, in the simulated year 2024. */
+export function now2024(): { date: string; time: string } {
+  const n = new Date();
+  const day = n.getMonth() === 1 ? Math.min(n.getDate(), 28) : n.getDate();
+  const q = Math.floor(n.getMinutes() / 15) * 15;
+  return { date: `2024-${String(n.getMonth() + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`, time: `${String(n.getHours()).padStart(2, "0")}:${String(q).padStart(2, "0")}` };
+}

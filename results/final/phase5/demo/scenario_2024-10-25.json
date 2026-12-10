@@ -1,0 +1,49 @@
+{
+ "date": "2024-10-25",
+ "faults": [
+  "2024-10-25 17:22:59.780000",
+  "2024-10-25 16:32:24.080000",
+  "2024-10-25 21:44:21.750000",
+  "2024-10-25 18:09:06.309999999"
+ ],
+ "n_burst_records": 115,
+ "lv_outages": [
+  {
+   "kind": "circuit",
+   "device": "dt_652_1/P1/S1/C3",
+   "phases": "abc",
+   "t_start": "2024-10-25 03:12:00",
+   "duration_s": 2400,
+   "n_dark": 24,
+   "dt": "dt_652_1"
+  },
+  {
+   "kind": "circuit",
+   "device": "dt_675_1/P2/S1/C3",
+   "phases": "a",
+   "t_start": "2024-10-25 09:41:00",
+   "duration_s": 1500,
+   "n_dark": 11,
+   "dt": "dt_675_1"
+  },
+  {
+   "kind": "incomer",
+   "device": "dt_646_1/P1/S1",
+   "phases": "abc",
+   "t_start": "2024-10-25 13:07:00",
+   "duration_s": 1800,
+   "n_dark": 189,
+   "dt": "dt_646_1"
+  },
+  {
+   "kind": "circuit",
+   "device": "dt_671_2/P1/S1/C3",
+   "phases": "abc",
+   "t_start": "2024-10-25 20:36:00",
+   "duration_s": 1200,
+   "n_dark": 112,
+   "dt": "dt_671_2"
+  }
+ ],
+ "note": "TRUTH of the demo: the dashboard stub never reads this directory"
+}

@@ -23,6 +23,9 @@ class DashboardSettings(BaseSettings):
     web_dist: Path = PROJECT_ROOT / "web" / "dist"
     # Operations dashboard state: incidents.json and crew photos (git-ignored).
     ops_dir: Path = PROJECT_ROOT / "results" / "ops_dashboard"
+    # Replay: the alert file of the dataset-v2 Phase 5 live run, and the scores of scripts/score_replay.py.
+    replay_alerts: Path = PROJECT_ROOT / "results" / "final" / "phase5" / "live" / "alerts.jsonl"
+    replay_scores: Path = PROJECT_ROOT / "results" / "ops_replay"
     # Mapbox *public* token (pk.*), URL-restricted in the Mapbox account.  Served to
     # the browser by /api/config; never a secret (sk.*) token.
     mapbox_token: Optional[str] = Field(None, validation_alias=AliasChoices("MAPBOX_TOKEN", "SG_DASH_MAPBOX_TOKEN"))

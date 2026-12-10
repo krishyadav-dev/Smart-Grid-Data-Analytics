@@ -528,7 +528,91 @@ class IncidentStore:
             self._save()
             return self._view(inc)
 
+    # ---- replay: incidents opened by the Layer 3 engines' own alerts (src/dashboard/replay.py)
+    def ingest_fault(self, ev: dict) -> dict:
+        """One fault of the recorded run: its `detected` and `classified` alerts and the feeder-wide LV alert."""
+        det, cls, flv = ev.get("detected") or {}, ev.get("classified") or {}, ev.get("feeder_lv")
+        d = cls.get("detail", {})
+        onset = (det or cls)["t_sim"]
+        tripped = d.get("clearing_ms") is not None
+        inc = self._replay_base(level="feeder", device=None, zone=d.get("zone"), onset=onset,
+                                alert_ids=[ev["alert_id"]] + ([flv["alert_id"]] if flv else []))
+        inc.update({"status": "tripped" if tripped else "alarm", "tripped": tripped, "breaker_closed": not tripped,
+                    "detected": True, "ftype": d.get("ftype"), "clearing_ms": d.get("clearing_ms"),
+                    "i_fault_a": d.get("i_head_max_a")})
+        if det:
+            dd = det.get("detail", {})
+            lat = dd.get("latency_ms")
+            self._log_sim(inc, det["t_sim"], f"Fault detected by meter {dd.get('first_meter', '?')}"
+                          + (f" (alarm {lat / 1000:.1f} s after the burst)." if lat is not None else "."))
+        if cls:
+            self._log_sim(inc, cls["t_sim"], f"Fault engine: {FTYPE_PLAIN.get(d.get('ftype'), 'type unknown')}"
+                          f" ({d.get('ftype') or '?'}), zone {d.get('zone') or '?'}"
+                          + (f", breaker cleared in {d['clearing_ms'] / 1000:.2f} s." if tripped else "."))
+        if flv:
+            fd = flv["detail"]
+            self._log_sim(inc, fd.get("t_decision") or flv["t_sim"],
+                          f"{fd.get('n_last_gasp', 0):,} consumer meters sent a power-fail alarm: feeder-wide outage, "
+                          "handed to the fault engine.")
+        return self._add(inc)
+
+    def ingest_lv(self, alert: dict) -> dict:
+        """One located LV outage of the recorded run (circuit, incomer or DT level)."""
+        d = alert["detail"]
+        t = _topology(self.config_dir)
+        dt = (d.get("dts") or [str(d["device"]).split("/")[0]])[0]
+        bus = next(f["properties"]["bus"] for f in t["dts"] if f["properties"]["load_id"] == dt)
+        level = d["level"] if d["level"] in ("circuit", "incomer", "dt") else "circuit"
+        inc = self._replay_base(level=level, device=dt if level == "dt" else d["device"], zone=t["bus_zone"][bus],
+                                onset=alert["t_sim"], alert_ids=[alert["alert_id"]])
+        inc.update({"status": "outage", "partial": bool(d.get("partial")), "n_dark": d.get("n_dark_meters"),
+                    "caveat": alert.get("caveat")})
+        what = {"circuit": "LT circuit", "incomer": "pillar incomer", "dt": "transformer"}[level]
+        self._log_sim(inc, alert["t_sim"], f"{d.get('n_last_gasp', 0)} smart meters sent a power-fail alarm.")
+        self._log_sim(inc, d.get("t_decision") or alert["t_sim"],
+                      f"LV outage engine: {what} {_short(d['device']) if level != 'dt' else _dt_name(dt)}"
+                      + (", one phase (the GIS holds no phase, so it is not named)" if d.get("partial") else "")
+                      + f"; {d.get('n_dark_meters', 0)} meters dark, located in {d.get('time_to_locate_s', 0):.0f} s.")
+        return self._add(inc)
+
+    def _replay_base(self, level, device, zone, onset, alert_ids) -> dict:
+        return {
+            "id": uuid.uuid4().hex[:8], "number": self._next_number(), "created_at": _iso(_now()),
+            "source": "replay", "alert_ids": alert_ids, "level": level, "device": device, "zone": zone,
+            "status": "outage", "open": True, "tripped": False, "detected": True, "ftype": None,
+            "clearing_ms": None, "i_fault_a": None, "recloses": 0, "reclose_held": None, "isolated": False,
+            "breaker_closed": True, "crew": None, "photos": {"before": [], "after": []}, "fix_note": None,
+            "timeline": [], "caveat": None,
+            # no cause, truth or reclose outcome: a recording carries only what the engines published
+            "sim": {"source": "replay", "time": str(onset), "temporary": None},
+        }
+
+    def _add(self, inc: dict) -> dict:
+        with self._lock:
+            self._items[inc["id"]] = inc
+            self._save()
+            return self._view(inc)
+
+    @staticmethod
+    def _log_sim(inc: dict, t_sim, text: str) -> None:
+        inc["timeline"].append({"at": _iso(_now()), "sim_at": str(t_sim), "who": "System", "text": text})
+
+    def close_replay(self) -> int:
+        """Cancel the open incidents of a replay (on restart or stop)."""
+        n = 0
+        with self._lock:
+            for inc in self._items.values():
+                if inc.get("source") == "replay" and inc["open"]:
+                    self._do_cancel(inc)
+                    inc["timeline"][-1]["text"] = "Replay ended: incident closed."
+                    n += 1
+            if n:
+                self._save()
+        return n
+
     def _lv_consumers(self, inc: dict) -> int:
+        if inc.get("n_dark") is not None:               # replay: the dark meters the engine counted
+            return int(inc["n_dark"])
         lv = _lv(self.config_dir)
         if inc["level"] == "dt":
             return lv["consumers_of_dt"].get(inc["device"], 0)
@@ -723,7 +807,8 @@ class IncidentStore:
         open_ = inc["open"]
         actions: list[str] = []
         crew = inc["crew"]
-        can_reclose = (level == "feeder" and inc["tripped"] and not inc["breaker_closed"] and inc["recloses"] == 0
+        can_reclose = (level == "feeder" and inc["sim"].get("temporary") is not None
+                       and inc["tripped"] and not inc["breaker_closed"] and inc["recloses"] == 0
                        and ftype in ("SLG", "LL") and st == "tripped")
         if open_:
             if can_reclose:
@@ -753,7 +838,8 @@ class IncidentStore:
             what = {"circuit": "LT circuit", "incomer": "Pillar incomer", "dt": "Transformer"}[level]
             name = _dt_name(dev) if level == "dt" else _short(dev)
             label = f"{what} {name} · zone {z}"
-            title = {"circuit": f"LT fuse blown · {name}", "incomer": f"Pillar incomer fuse blown · {name}",
+            title = {"circuit": f"{'One phase out' if inc.get('partial') else 'LT fuse blown'} · {name}",
+                     "incomer": f"Pillar incomer fuse blown · {name}",
                      "dt": f"Transformer failed · {name}"}[level]
         return {
             "id": inc["id"], "number": inc["number"], "created_at": inc["created_at"],
@@ -781,6 +867,11 @@ class IncidentStore:
                           else _checklist_lv(level, dev, lv)),
             "timeline": inc["timeline"],
             "sim": inc["sim"],
+            "source": inc.get("source", "simulation"),
+            "sim_time": inc["sim"].get("time"),
+            "caveat": inc.get("caveat"),
+            "partial": bool(inc.get("partial")),
+            "alert_ids": inc.get("alert_ids", []),
         }
 
     @staticmethod
@@ -816,6 +907,7 @@ class IncidentStore:
                    else "A failed transformer needs the HT crew and a replacement unit.")
             return {"action": "dispatch", "title": f"Dispatch the {tn.lower()}",
                     "why": f"{what} has operated; the 11 kV feeder is healthy, so nothing can be reclosed. {fix}"}
+        if st == "alarm":
             return {"action": "dispatch", "title": f"Send the {tn.lower()} now",
                     "why": "The breaker did not trip but the meters saw a fault. A wire may be on the ground and "
                            "still live. Keep people away and isolate the section."}
@@ -824,7 +916,9 @@ class IncidentStore:
                     "why": f"{FTYPE_PLAIN[inc['ftype']]}: usually temporary (a branch, a bird, wires clashing). "
                            "One reclose clears most of these without sending anyone."}
         if st in ("tripped", "locked_out") and "isolate" in actions:
+            replay = inc.get("source") == "replay"
             why = ("The reclose tripped again, so the fault is still there. " if st == "locked_out" else
+                   "This fault comes from the recorded run, where no reclose was tried. " if replay else
                    f"{FTYPE_PLAIN.get(inc['ftype'], 'This fault')} - heavy damage is likely, do not reclose. ")
             return {"action": "isolate", "title": f"Isolate zone {z} and restore the rest",
                     "why": why + f"Opening {_switch_id(z)} gives power back to every section before it."}
