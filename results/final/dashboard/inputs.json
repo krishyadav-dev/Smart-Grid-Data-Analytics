@@ -1,0 +1,43 @@
+{
+ "script": "scripts/build_dashboard_extracts.py",
+ "created_utc": "2026-12-10T17:04:58+00:00",
+ "head_commit": "067bfc8b7c1e356b75a02dfd54bbf76f1e1a276c",
+ "rule": "each extract is the API response of src/dashboard/detail.py on the local files below; no input under ntl_inj3 or a sealed folder",
+ "extracts": {
+  "theft_dt_daily.json": {
+   "bytes": 59722,
+   "sha256": "0c13a5b43e48aecdfce114a966ad384ffb9641b2db9c4ac991ebd77d61eb6747",
+   "inputs": {
+    "results/layer3_v2/ntl/dt_day.parquet": "9258f5f94c05a481294c4355ccf6d28483287c33d131271811a8975179e24037",
+    "results/year_2024_v2/household_daily_labels.parquet": "76e6a9a4cafcd4579ff1c3f81e489e60902984ffdcfb6c8c1862f05fafea07fb",
+    "results/year_2024_v2/households.parquet": "168d8e4f1ba6164e604b0ec404b0a78880ee1b9ffe140ae4e07de3f4a6c19b29"
+   }
+  },
+  "theft_inspection.json": {
+   "bytes": 55549,
+   "sha256": "0d7e5f0208807f37db91c2f291e12e82ae339e8ce0df717d0454973103996d5c",
+   "inputs": {
+    "results/layer3_v2/ntl/jokar_test.npz": "de709cb72c6cd57351ad69f4eb5673f071e879f1146327c650c479a00b1275a1",
+    "results/layer3_v2/ntl/summary.json": "35639c1c90776143b3f4effd7428a9caa93e1149a2ce6caa1c4f1505e258d3ba",
+    "results/year_2024_v2/households.parquet": "168d8e4f1ba6164e604b0ec404b0a78880ee1b9ffe140ae4e07de3f4a6c19b29"
+   }
+  },
+  "thermal_daily.json": {
+   "bytes": 87922,
+   "sha256": "88964098ca518db426fda287ac9c868e1ef8a410a7910892180080cfb0662abe",
+   "inputs": {
+    "results/layer3_v2/thermal/reference_main.npz": "f7fe46fb338c0cc382a6f5e0dde0c1e6028e0bfc7f375a5534f56fe5013964df",
+    "config/meters.yaml": "e6024d0710954d0138a2ce6c957576c9af9586e96ccc91d2366a1ba049135de5",
+    "data/era5/era5_t2m_delhi_2024_ist_15min.parquet": "567b4286013bb9ebd516fc3836b9a7def62af68b7e25320536006d097cdcc914"
+   }
+  },
+  "vuf_daily.json": {
+   "bytes": 66617,
+   "sha256": "bfebca0ab19cdbb9ab75e94b504e6f498d070195c0f18a5f40bca7a51c9bb5fc",
+   "inputs": {
+    "results/year_2024_v2/meter_frame_metered.parquet": "17d1738c3ddd21e95fcabe0def7e72c8eb387d7f2166e6fc68b0d3d843044acd",
+    "config/meters.yaml": "e6024d0710954d0138a2ce6c957576c9af9586e96ccc91d2366a1ba049135de5"
+   }
+  }
+ }
+}
