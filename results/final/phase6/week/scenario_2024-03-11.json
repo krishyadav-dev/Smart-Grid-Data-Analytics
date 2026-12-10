@@ -1,0 +1,236 @@
+{
+ "week_start": "2024-03-11",
+ "week_end": "2024-03-17",
+ "faults": [
+  "2024-03-11 20:00:20.380000",
+  "2024-03-12 09:50:54.190000",
+  "2024-03-12 13:53:45.380000",
+  "2024-03-12 21:42:34.490000",
+  "2024-03-13 08:00:21.660000",
+  "2024-03-13 11:07:08.180000",
+  "2024-03-13 15:48:48.680000",
+  "2024-03-13 19:18:25.710000",
+  "2024-03-14 19:42:51.240000",
+  "2024-03-14 22:22:17.550000",
+  "2024-03-17 02:34:07.870000"
+ ],
+ "quiet_windows": [
+  "2024-03-16 00:21:32.680000"
+ ],
+ "n_burst_records": 276,
+ "lv_outages": [
+  {
+   "kind": "circuit",
+   "device": "dt_675_1/P3/S1/C6",
+   "phases": "b",
+   "t_start": "2024-03-11 06:50:00",
+   "duration_s": 900,
+   "n_dark": 4,
+   "dt": "dt_675_1",
+   "partial": true
+  },
+  {
+   "kind": "incomer",
+   "device": "dt_671_3/P1/S1",
+   "phases": "abc",
+   "t_start": "2024-03-11 12:00:00",
+   "duration_s": 2580,
+   "n_dark": 339,
+   "dt": "dt_671_3",
+   "partial": false
+  },
+  {
+   "kind": "circuit",
+   "device": "dt_652_1/P1/S1/C4",
+   "phases": "abc",
+   "t_start": "2024-03-11 18:15:00",
+   "duration_s": 1740,
+   "n_dark": 24,
+   "dt": "dt_652_1",
+   "partial": false
+  },
+  {
+   "kind": "incomer",
+   "device": "dt_675_1/P2/S1",
+   "phases": "abc",
+   "t_start": "2024-03-12 04:20:00",
+   "duration_s": 1320,
+   "n_dark": 147,
+   "dt": "dt_675_1",
+   "partial": false
+  },
+  {
+   "kind": "circuit",
+   "device": "dt_670_1/P1/S1/C1",
+   "phases": "b",
+   "t_start": "2024-03-12 16:55:00",
+   "duration_s": 2760,
+   "n_dark": 18,
+   "dt": "dt_670_1",
+   "partial": true
+  },
+  {
+   "kind": "circuit",
+   "device": "dt_611_1/P1/S1/C1",
+   "phases": "abc",
+   "t_start": "2024-03-12 18:50:00",
+   "duration_s": 1020,
+   "n_dark": 66,
+   "dt": "dt_611_1",
+   "partial": false
+  },
+  {
+   "kind": "incomer",
+   "device": "dt_652_1/P1/S1",
+   "phases": "abc",
+   "t_start": "2024-03-13 08:45:00",
+   "duration_s": 2400,
+   "n_dark": 185,
+   "dt": "dt_652_1",
+   "partial": false
+  },
+  {
+   "kind": "circuit",
+   "device": "dt_611_1/P1/S1/C2",
+   "phases": "c",
+   "t_start": "2024-03-13 18:55:00",
+   "duration_s": 1080,
+   "n_dark": 22,
+   "dt": "dt_611_1",
+   "partial": true
+  },
+  {
+   "kind": "circuit",
+   "device": "dt_671_3/P1/S2/C3",
+   "phases": "abc",
+   "t_start": "2024-03-13 22:05:00",
+   "duration_s": 1260,
+   "n_dark": 111,
+   "dt": "dt_671_3",
+   "partial": false
+  },
+  {
+   "kind": "incomer",
+   "device": "dt_634_1/P1/S1",
+   "phases": "abc",
+   "t_start": "2024-03-14 03:20:00",
+   "duration_s": 2880,
+   "n_dark": 352,
+   "dt": "dt_634_1",
+   "partial": false
+  },
+  {
+   "kind": "circuit",
+   "device": "dt_646_1/P1/S2/C3",
+   "phases": "abc",
+   "t_start": "2024-03-14 15:30:00",
+   "duration_s": 2160,
+   "n_dark": 60,
+   "dt": "dt_646_1",
+   "partial": false
+  },
+  {
+   "kind": "circuit",
+   "device": "dt_675_3/P2/S1/C3",
+   "phases": "c",
+   "t_start": "2024-03-14 20:05:00",
+   "duration_s": 1440,
+   "n_dark": 7,
+   "dt": "dt_675_3",
+   "partial": true
+  },
+  {
+   "kind": "circuit",
+   "device": "dt_611_1/P1/S1/C4",
+   "phases": "abc",
+   "t_start": "2024-03-15 07:40:00",
+   "duration_s": 1380,
+   "n_dark": 64,
+   "dt": "dt_611_1",
+   "partial": false
+  },
+  {
+   "kind": "circuit",
+   "device": "dt_671_2/P1/S1/C2",
+   "phases": "b",
+   "t_start": "2024-03-15 09:10:00",
+   "duration_s": 780,
+   "n_dark": 38,
+   "dt": "dt_671_2",
+   "partial": true
+  },
+  {
+   "kind": "incomer",
+   "device": "dt_675_1/P3/S1",
+   "phases": "abc",
+   "t_start": "2024-03-15 15:30:00",
+   "duration_s": 1200,
+   "n_dark": 141,
+   "dt": "dt_675_1",
+   "partial": false
+  },
+  {
+   "kind": "incomer",
+   "device": "dt_611_1/P1/S1",
+   "phases": "abc",
+   "t_start": "2024-03-16 02:25:00",
+   "duration_s": 1440,
+   "n_dark": 262,
+   "dt": "dt_611_1",
+   "partial": false
+  },
+  {
+   "kind": "circuit",
+   "device": "dt_675_3/P2/S1/C6",
+   "phases": "c",
+   "t_start": "2024-03-16 16:20:00",
+   "duration_s": 1020,
+   "n_dark": 16,
+   "dt": "dt_675_3",
+   "partial": true
+  },
+  {
+   "kind": "circuit",
+   "device": "dt_645_1/P1/S1/C2",
+   "phases": "abc",
+   "t_start": "2024-03-16 17:55:00",
+   "duration_s": 1560,
+   "n_dark": 66,
+   "dt": "dt_645_1",
+   "partial": false
+  },
+  {
+   "kind": "circuit",
+   "device": "dt_671_3/P1/S1/C1",
+   "phases": "a",
+   "t_start": "2024-03-17 06:15:00",
+   "duration_s": 1200,
+   "n_dark": 38,
+   "dt": "dt_671_3",
+   "partial": true
+  },
+  {
+   "kind": "circuit",
+   "device": "dt_645_1/P1/S1/C1",
+   "phases": "abc",
+   "t_start": "2024-03-17 10:25:00",
+   "duration_s": 2520,
+   "n_dark": 66,
+   "dt": "dt_645_1",
+   "partial": false
+  },
+  {
+   "kind": "incomer",
+   "device": "dt_675_2/P1/S1",
+   "phases": "abc",
+   "t_start": "2024-03-17 19:10:00",
+   "duration_s": 1080,
+   "n_dark": 191,
+   "dt": "dt_675_2",
+   "partial": false
+  }
+ ],
+ "stream": "phase6.week",
+ "rule": "the ISO week of 2024 with the most dataset-v2 HV fault events (ties: earliest)",
+ "note": "TRUTH of the week: the dashboard stub and the engines never read this directory"
+}

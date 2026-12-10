@@ -1,0 +1,10 @@
+﻿idle baseline (10 s) ...
+{'cpu_total_pct_mean': 14.0, 'cpu_total_pct_max': 34.614774, 'samples': 10}
+venv\Scripts\python : host not idle: baseline mean CPU 14.0 % > 10.0 %; nothing was started
+At line:1 char:428
++ ... | Out-Null; venv\Scripts\python scripts\run_week_phase6.py --out-dir  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (host not idle: ...ing was started:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+exit=3

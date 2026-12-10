@@ -2,7 +2,7 @@
   "programme": "completion of the platform (owner brief 2026-11-30): Phases 0-6 with checkpoints",
   "branch": "feat/dataset-v2",
   "head_at_start": "e779ace",
-  "updated": "2026-12-02",
+  "updated": "2026-12-10",
   "phase_0": {
     "status": "Checkpoint P0 APPROVED by the owner 2026-11-30; decisions recorded below and in results/final/p0_plan.md section 9",
     "report": "results/final/p0_plan.md",
@@ -30,7 +30,7 @@
     "obis_event_push": "use 0.4.25.9.0.255 (IS 15959 Part 2, Amendment No. 1, April 2017, PDF p. 24, replacing 0.0.25.9.5.255 of Cl. 6.1.5); cite the amendment",
     "readme": "README.md stays unstaged and is never committed"
   },
-  "next": "Phase 6 in a new session",
+  "next": "final checkpoint: owner review of the final report and the Part C proposals",
   "phase_1": {
     "status": "complete; Checkpoint 1 APPROVED by the owner 2026-11-30; F4 interval addenda done 2026-12-01",
     "commits": {
@@ -177,5 +177,99 @@
     "live_log_confirmed_relocation": "not needed; stated as a limitation of the live path (INTERFACE.md section 7); the batch Phase 3 results stand",
     "phase_6": "go, in a new session",
     "record": "decisions recorded here and in results/final/checkpoint_5_stub_report.md appendix; then stop"
+  },
+  "phase_6": {
+    "status": "Parts A, B, C done; stopped at the final checkpoint for the owner",
+    "week_choice": {
+      "week": [
+        "2024-03-11",
+        "2024-03-17"
+      ],
+      "rule": "the ISO week (Monday-Sunday) of 2024 with the most dataset-v2 HV fault events, ties earliest (scripts/build_week_scenario.py most_faults_week) [our choice]",
+      "reason": "the most faults gives the most fault alerts to time and to match; the LV-overlay outages are placed by the scenario script in any week",
+      "contents": "11 HV faults (2024-03-11 to 03-14 and 03-17), 1 quiet window (2024-03-16), 276 burst records; 21 LV-overlay outages, 3 per day: 7 pillar incomers, 7 whole circuits, 7 one-phase circuit operations (results/final/phase6/week/scenario_2024-03-11.json)",
+      "stream": "phase6.week (new) [our choice]; the scenario truth is read only by scripts/phase6_analyse.py, never by the engines or the stub",
+      "recorded": "2026-12-10, before the measured run"
+    },
+    "smoke_run": {
+      "day": "2024-03-11 (first day of the week, same scenario files)",
+      "results": "results/final/phase6_smoke_results.json; files results/final/phase6/live/",
+      "outcome": "134.8 s wall at 900x; 1 fault, 3 LV outages alerted with the device named correctly, 1 extra circuit operation (GIS error); every telemetry, burst and AMI message accounted for, DLQ 0; 6 runner errors (PermissionError on live_state.json while the stub read it), fixed in src/analytics/live_alerts.py",
+      "not_the_measurement": "idle baseline before the run 36.4 % mean CPU: the host was not idle"
+    },
+    "run_code_changes_2026_12_10": [
+      "scripts/run_week_phase6.py: --out-dir (the week goes to results/final/phase6/live_week, keeping the smoke files) and --max-idle-cpu (default 10 %: abort before starting anything if the 10 s idle baseline is above it)"
+    ],
+    "measured_run": {
+      "out_dir": "results/final/phase6/live_week",
+      "status": "done 2026-12-10: exit 0, 744.6 s wall, no timeout",
+      "stop_2026_12_10": "host not idle: 29.8 % mean CPU (10 s typeperf sample, 2026-12-10), 22.8 % in the script's own baseline; Windows Search indexer and SmartConnect and an Antigravity installer running; owner asked to close other applications. The full suite before the code commit also waits for an idle host",
+      "attempts_2026_12_10": [
+        {
+          "baseline_mean_cpu_pct": 14.0,
+          "max": 34.6,
+          "result": "aborted, nothing started (log results/final/phase6/live_week/run_week_abort1.out)",
+          "load": "Windows Search (SearchIndexer + SearchProtocolHost ~14 %) after the suite"
+        },
+        {
+          "baseline_mean_cpu_pct": 17.4,
+          "max": 38.6,
+          "result": "aborted, nothing started (log results/final/phase6/live_week/run_week.out)",
+          "load": "Windows Search in bursts, Antigravity IDE ~4-5 %, System; 30 s means between waits 8.2-27.6 %"
+        }
+      ],
+      "owner_choice_2026_12_10": "wait and retry (after the first abort); the retry aborted",
+      "stop_reason": "host does not stay below 10 % mean CPU; owner asked how to free it (rule: do not measure on a busy host)",
+      "owner_actions_2026_12_10": "Windows Search stopped, D:\\Projects\\SmartGrid excluded from Defender scanning, best-performance power plan, Antigravity IDE closed",
+      "owner_rule_2026_12_10": {
+        "set": "by the owner before any result of the measured run",
+        "rule": "re-sample up to 3 times, 2 minutes apart. If a baseline is <= 10 %, start the run. If none is, but one is <= 15 % and the remaining load is only Windows/System background, start the run anyway, record that baseline here and print it beside every latency in the final report as 'measured with a <X> % background load'. If all three are above 15 %, stop and tell the owner",
+        "implementation [our choice, before any result]": "each sample: typeperf 10 s at 1 s (the script's method) plus a per-process breakdown; the run is started with --max-idle-cpu 15 so its own baseline cannot abort a run the rule allows; both the gating sample and the run's own baseline are recorded, and if the run's own baseline is above 10 % it is the value used in the label"
+      },
+      "gating_samples": [
+        {
+          "t_local": "2026-12-10 14:35:05",
+          "mean_cpu_pct": 21.1,
+          "max": 32.4,
+          "load": "Antigravity IDE remnants ~1.9 %, WmiPrvSE, System; Windows Search stopped"
+        },
+        {
+          "t_local": "2026-12-10 14:37:27",
+          "mean_cpu_pct": 5.7,
+          "max": 14.0,
+          "note": "<= 10 %: run started under the owner rule"
+        }
+      ],
+      "run_own_baseline": {
+        "mean_cpu_pct": 7.8,
+        "max": 35.5,
+        "label_needed": false
+      },
+      "files": {
+        "raw": "results/final/phase6/live_week/ (run.json, alerts.jsonl, cpu.csv, logs/, live_state.json)",
+        "results": "results/final/phase6/week_results.json (sha256 a91a9d8d886f6f75f7e81befcb3d91ffe69208e7d5fa93ef686e0c1f086f1999)",
+        "not_committed": {
+          "results/final/phase6/live_week/tap.jsonl.gz": "10,366,868 B, sha256 43b5633869d6e735dfb1b2b10f7fdb3870981704d8cb2191fec22278e1a1973c",
+          "results/final/phase6/live/tap.jsonl.gz": "1,117,043 B, sha256 e2ddef7db3fe8b20e3a25c6005cc0c801b14b645156bd235b75170df8126274e",
+          "decision": "owner (proposals C3 item 8); Phase 4 precedent: large raw arrays untracked with hashes"
+        }
+      },
+      "findings": [
+        "completeness: telemetry 15,456/15,456, bursts 276/276, pushes 130,886 generated = delivered = validated, profile 2,184/2,184, daily 91/91; 0 rejected, DLQ 0, gateway buffer_dropped 0; event-log documents 40,385 against 40,340 expected meter-days (no duplicates; likely day-split reads, not verified)",
+        "faults 11/11 alerted (detected + classified), 0 false, 0 in the quiet window; live = batch 11/11 (stored 10/11 is an onset-key artefact; batch on event 39 gives SLG/A as live)",
+        "LV: 21/21 alerted, 18/21 device right (2 single-incomer DTs named DT outage, the Checkpoint 3 structural case; dt_645_1 C2 named partial: 2 offline meters + GIS, coverage 0.882 < theta_full 0.9); 7 extra partial operations (GIS); 11/11 storms matched to faults",
+        "fault poll->alert median 855 / p95 2,230 / max 2,275 ms: Evaluation Plan p99 <= 1 s at 900x NOT met; cause measured: 704-3,438 pushes in flight for the 9 slow faults, 0 for the 2 at 10 ms; engine ~1 ms",
+        "LV normal first push->alert 1.66 / 4.91 / 8.13 s; storm 6.58 / 7.37 / 7.41 s; fixed wall settles 1.5 s (LV) and 3.0 s (classification) in live_alerts.py",
+        "alert -> stub 65 / 94 / 104 ms, 61/61 stages; hot-spot alerts 0; runner errors 0; broker peak 4,635 msg/s; host CPU during the run mean 26.2 %, p95 73.5 %"
+      ]
+    },
+    "commits": {
+      "run_code": "12b8d32 (full suite before it, host idle at 8.6 % mean: 846 passed, 0 failed, 783 s)"
+    },
+    "drafts": {
+      "final_report": "results/final/final_report.md",
+      "readme": "results/final/README_proposed.md",
+      "proposals": "results/final/phase6_proposals.md"
+    }
   }
 }
