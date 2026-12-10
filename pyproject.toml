@@ -1,0 +1,22 @@
+# Dependencies of the dashboard API only, for the Vercel `api` service (vercel.json).
+# Development and the Layer 3 experiments use requirements.txt (CUDA torch, scikit-learn, ERA5 download);
+# the dashboard does not import those, and torch alone would exceed the function size limit.
+[project]
+name = "smart-grid-dashboard-api"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.142.4",
+    "pydantic==2.13.5",
+    "pydantic-settings==2.15.0",
+    "PyYAML==6.0.3",
+    "numpy>=1.24",
+    "pandas>=2.1",
+    "pyarrow==26.0.0",
+    "pandapower>=2.14.0",   # fault simulation (src/dashboard/trigger.py); numba is optional and left out
+    "pymodbus==3.15.0",     # src/data_source/meter_server.py, imported by the fault simulation
+    "aiomqtt==2.5.1",       # src/ingestion (imported by src/offline_pipeline.py)
+]
+
+[tool.vercel]
+entrypoint = "app:app"
