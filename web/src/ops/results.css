@@ -1,0 +1,134 @@
+/* Results tab of the operations dashboard.  Uses the .ops tokens (ops.css);
+   .rs-page restyles the report pages (pages/*.tsx, written for styles.css)
+   so they read as part of the same product. */
+
+.rs { position: absolute; top: var(--top); left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 232px minmax(0, 1fr); background: var(--bg); }
+
+/* section nav */
+.rs-nav { background: var(--panel); border-right: 1px solid var(--border); padding: 4px 8px 16px; display: flex; flex-direction: column; gap: 1px; overflow: auto; }
+.rs-nav .cap.pad { padding: 14px 10px 8px; }
+.rs-nav a { display: flex; flex-direction: column; padding: 8px 10px; border-radius: 6px; color: var(--text); text-decoration: none; position: relative; }
+.rs-nav a b { font-weight: 500; }
+.rs-nav a small { color: var(--text-3); font-size: 12px; }
+.rs-nav a:hover { background: var(--hover); }
+.rs-nav a[aria-current="page"] { background: var(--accent-soft); }
+.rs-nav a[aria-current="page"] b { color: var(--accent); font-weight: 600; }
+.rs-nav-foot { margin-top: auto; padding: 16px 10px 0; color: var(--text-3); font-size: 11.5px; line-height: 1.45; }
+
+.rs-body { overflow: auto; min-width: 0; }
+.rs-body.full { overflow: hidden; position: relative; }
+
+/* ---------------------------------------------------------------- overview */
+.rs-overview { max-width: 1120px; margin: 0 auto; padding: 32px 32px 48px; display: flex; flex-direction: column; gap: 24px; }
+.rs-hero h1 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+.rs-hero p { margin-top: 8px; color: var(--text-2); font-size: 14px; max-width: 72ch; }
+.rs-steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--border); border-radius: 8px; background: var(--panel); overflow: hidden; }
+.rs-steps li { padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; position: relative; }
+.rs-steps li + li { border-left: 1px solid var(--border); }
+.rs-steps li b { font-size: 14px; }
+.rs-steps li p { color: var(--text-2); font-size: 12.5px; margin-top: 2px; }
+.rs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.rs-card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.rs-card-h { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.rs-card-h b { font-size: 13.5px; }
+.rs-card-h a { display: inline-flex; align-items: center; gap: 2px; color: var(--accent); text-decoration: none; font-weight: 500; font-size: 12.5px; }
+.rs-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rs-kpis > div { padding: 14px 16px; display: flex; flex-direction: column; gap: 1px; border-bottom: 1px solid var(--border); }
+.rs-kpis > div:nth-child(odd) { border-right: 1px solid var(--border); }
+.rs-kpis > div:nth-last-child(-n + 2):nth-child(odd), .rs-kpis > div:last-child { border-bottom: 0; }
+.rs-kpis b { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.rs-kpis b small { font-size: 12.5px; font-weight: 500; color: var(--text-3); }
+.rs-kpis span { color: var(--text-2); }
+.rs-kpis em { font-style: normal; color: var(--text-3); font-size: 12px; }
+.rs-cta { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border: 1px solid var(--accent-line); background: var(--accent-soft); border-radius: 8px; color: var(--text); text-decoration: none; }
+.rs-cta > span { flex: 1; display: flex; flex-direction: column; }
+.rs-cta b { font-size: 14px; color: var(--accent); }
+.rs-cta small { color: var(--text-2); font-size: 12.5px; }
+.rs-cta svg { color: var(--accent); }
+
+/* ---------------------------------------------------------------- fault trigger vs engine */
+.rs-lab { position: absolute; inset: 0; }
+.rs-lab-map { position: absolute; top: 0; left: 0; bottom: 0; right: var(--side); }
+.rs .rs-side { top: 0; }   /* ops.css (loaded after this file) docks .ops-side under the top bar */
+.rs-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.rs-row label { flex: 1; min-width: 110px; display: flex; flex-direction: column; gap: 4px; color: var(--text-3); font-size: 12px; font-weight: 500; }
+.rs-hint, .rs-legend { position: absolute; z-index: 3; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; box-shadow: var(--shadow); }
+.rs-hint { left: 50%; top: 12px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 7px 12px; color: var(--text-2); white-space: nowrap; }
+.rs-legend { left: 12px; bottom: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; color: var(--text-2); font-size: 12px; }
+.rs-legend span { display: flex; align-items: center; gap: 8px; }
+.lg-fault { width: 11px; height: 11px; border-radius: 50%; background: #d92d20; border: 2px solid #fff; box-shadow: 0 0 0 1px #d92d20; flex: none; }
+.lg-zone { width: 20px; height: 4px; border-radius: 2px; flex: none; }
+.lg-zone.ok { background: #12a150; }
+.lg-zone.bad { background: #d92d20; }
+.c-ok { color: var(--ok); }
+.kpi-strip b small { font-size: 12px; font-weight: 500; color: var(--text-3); }
+.rs-cmp { width: 100%; border-collapse: collapse; font-size: 13px; }
+.rs-cmp th { text-align: left; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-3); padding: 0 8px 6px 0; }
+.rs-cmp td { padding: 8px 8px 8px 0; border-top: 1px solid var(--border); vertical-align: top; }
+.rs-cmp td:first-child { color: var(--text-3); width: 84px; }
+.rs-cmp td:last-child { width: 22px; padding-right: 0; }
+.rs-cmp small { display: block; color: var(--text-3); font-size: 11.5px; }
+.rs-mark { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; }
+.rs-mark svg { width: 12px; height: 12px; }
+.rs-mark.ok { background: var(--ok-soft); color: var(--ok); }
+.rs-mark.bad { background: var(--crit-soft); color: var(--crit); }
+.rs-side .list .irow:disabled { opacity: 0.6; cursor: progress; }
+.rs-bursts { margin-top: 10px; padding: 0 !important; }
+
+/* ---------------------------------------------------------------- report pages, in the ops look */
+.rs-page {
+  --page: var(--bg); --surface: var(--panel); --surface-2: var(--subtle); --ink: var(--text); --ink-2: var(--text-2);
+  --muted: var(--text-3); --grid: var(--border); --axis: var(--border-strong); --accent-wash: var(--accent-soft);
+  --good-text: var(--ok); --critical: var(--crit); --font: var(--font-ui);
+  max-width: 1280px; margin: 0 auto; padding: 28px 32px 48px; display: flex; flex-direction: column; gap: 16px;
+}
+.rs-page .topbar h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+.rs-page .topbar p { color: var(--text-2); font-size: 13.5px; }
+.rs-page .card { border-radius: 8px; box-shadow: none; padding: 0; gap: 0; overflow: hidden; }
+.rs-page .card > .card-head { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.rs-page .card > .card-head h2 { font-size: 13.5px; font-weight: 600; }
+.rs-page .card > .card-head p { font-size: 12px; color: var(--text-3); }
+.rs-page .card > :not(.card-head) { margin: 12px 16px; }
+.rs-page .card > .chart, .rs-page .card > div > .chart { margin-left: 8px; margin-right: 8px; }
+.rs-page .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); overflow: hidden; }
+.rs-page .kpis > div { border: 0; border-bottom: 0; padding: 0; }
+.rs-page .kpis > .kpi { border: 0; border-radius: 0; box-shadow: none; padding: 14px 16px; border-right: 1px solid var(--border); }
+.rs-page .kpi .label { color: var(--text-3); font-size: 12px; }
+.rs-page .kpi .value { font-size: 22px; letter-spacing: -0.02em; }
+.rs-page .card .kpis { border: 0; border-radius: 0; }
+.rs-page .tablewrap { border-radius: 6px; }
+.rs-page th { background: var(--subtle); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-3); }
+.rs-page td { border-bottom-color: var(--border); }
+.rs-page .pill { border-radius: 4px; }
+.rs-page .honesty { border-left-color: var(--warn-dot); background: var(--warn-soft); color: var(--text-2); }
+.rs-page .empty { background: var(--subtle); border-color: var(--border-strong); }
+.rs-page .seg { display: inline-grid; }
+.rs-page .note { margin: 0; padding: 0; border: 0; background: none; color: var(--text-3); font-size: 12px; }
+.rs-page .mapbox { border-radius: 6px; }
+
+@media (max-width: 1100px) {
+  .rs-grid { grid-template-columns: 1fr; }
+  .rs-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rs-steps li:nth-child(3) { border-left: 0; }
+  .rs-steps li:nth-child(n + 3) { border-top: 1px solid var(--border); }
+}
+@media (max-width: 760px) {
+  .rs { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .rs-nav { flex-direction: row; overflow-x: auto; padding: 6px 8px; border-right: 0; border-bottom: 1px solid var(--border); }
+  .rs-nav .cap.pad, .rs-nav a small, .rs-nav-foot { display: none; }
+  .rs-nav a { white-space: nowrap; }
+  .rs-overview, .rs-page { padding: 20px 16px 32px; }
+  .rs-lab-map { right: 0; bottom: 58vh; }
+  .rs-side { top: auto; }
+}
+
+/* top bar: Operations | Results */
+.tb-views { display: flex; align-items: center; gap: 2px; height: 100%; margin-left: 8px; }
+.tb-views a { position: relative; display: flex; align-items: center; height: 100%; padding: 0 10px; color: var(--text-3); text-decoration: none; font-weight: 500; }
+.tb-views a:hover { color: var(--text); }
+.tb-views a[aria-current="page"] { color: var(--text); }
+.tb-views a[aria-current="page"]::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; border-radius: 2px; background: var(--accent); }
+.ops-top .tb-feeder { color: var(--text-3); }
+@media (max-width: 760px) { .tb-views { margin-left: 0; } .tb-views a { padding: 0 8px; } }
+/* ops.css makes every .select full width; in report-page headers they sit beside the title */
+.rs-page .card-head .select, .rs-page .toolbar .select { width: auto; height: 32px; padding: 4px 8px; }

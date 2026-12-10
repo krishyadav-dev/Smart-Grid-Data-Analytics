@@ -72,6 +72,9 @@ results/layer3/ntl_inj2/*_parts*/
 results/layer3/sgcc_full/**/*.npz
 results/layer3/sgcc_full/**/*.pt
 
+# Operations dashboard state (incidents and crew photos), local only
+results/ops_dashboard/
+
 # Stage 5 engines on dataset v2 (results/layer3_v2/): regenerable data as for v1; JSON summaries are versioned
 results/layer3_v2/fault/batch/
 results/layer3_v2/unbalance_scenarios/*

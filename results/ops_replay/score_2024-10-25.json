@@ -1,0 +1,203 @@
+{
+ "date": "2024-10-25",
+ "what": "Phase 5 live run of dataset v2 (feat/dataset-v2): one day replayed at 900x through the meter server, 5,824-meter consumer field, gateway, head-end, MQTT, listener and the Layer 3 live runner.",
+ "summary": {
+  "faults": 4,
+  "faults_detected": 4,
+  "lv_outages": 4,
+  "lv_located": 4,
+  "lv_correct": 4,
+  "false_operations": 1,
+  "alarm_latency_s": [
+   5.37,
+   12.98,
+   10.01,
+   0.03
+  ]
+ },
+ "faults": [
+  {
+   "t_true": "2024-10-25 16:32:24",
+   "detected": true,
+   "alert_id": "fault-1729854144080",
+   "first_meter": "m19",
+   "alarm_latency_s": 5.37,
+   "engine_type": "3PH",
+   "engine_zone": "C",
+   "clearing_ms": 480.0,
+   "i_head_max_a": 1397.198,
+   "feeder_lv_alert": {
+    "n_last_gasp": 5815,
+    "n_dark_meters": 5824
+   }
+  },
+  {
+   "t_true": "2024-10-25 17:22:59",
+   "detected": true,
+   "alert_id": "fault-1729857179780",
+   "first_meter": "m18",
+   "alarm_latency_s": 12.98,
+   "engine_type": "LL",
+   "engine_zone": "D",
+   "clearing_ms": 320.0,
+   "i_head_max_a": 1554.504,
+   "feeder_lv_alert": {
+    "n_last_gasp": 5815,
+    "n_dark_meters": 5824
+   }
+  },
+  {
+   "t_true": "2024-10-25 18:09:06",
+   "detected": true,
+   "alert_id": "fault-1729859946310",
+   "first_meter": "m10",
+   "alarm_latency_s": 10.01,
+   "engine_type": "LL",
+   "engine_zone": "C",
+   "clearing_ms": 490.0,
+   "i_head_max_a": 1312.206,
+   "feeder_lv_alert": {
+    "n_last_gasp": 5815,
+    "n_dark_meters": 5824
+   }
+  },
+  {
+   "t_true": "2024-10-25 21:44:21",
+   "detected": true,
+   "alert_id": "fault-1729872861750",
+   "first_meter": "m10",
+   "alarm_latency_s": 0.03,
+   "engine_type": "LL",
+   "engine_zone": "A",
+   "clearing_ms": 450.0,
+   "i_head_max_a": 1596.825,
+   "feeder_lv_alert": {
+    "n_last_gasp": 5815,
+    "n_dark_meters": 5824
+   }
+  }
+ ],
+ "lv_outages": [
+  {
+   "t_start": "2024-10-25 03:12:00",
+   "device_true": "dt_652_1/P1/S1/C3",
+   "kind": "circuit",
+   "one_phase": false,
+   "n_dark_true": 24,
+   "duration_s": 2400,
+   "located": true,
+   "device_alert": "dt_652_1/P1/S1/C3",
+   "partial_alert": false,
+   "n_dark_alert": 22,
+   "time_to_locate_s": 30.0,
+   "correct": true
+  },
+  {
+   "t_start": "2024-10-25 09:41:00",
+   "device_true": "dt_675_1/P2/S1/C3",
+   "kind": "circuit",
+   "one_phase": true,
+   "n_dark_true": 11,
+   "duration_s": 1500,
+   "located": true,
+   "device_alert": "dt_675_1/P2/S1/C3",
+   "partial_alert": true,
+   "n_dark_alert": 9,
+   "time_to_locate_s": 30.0,
+   "correct": true
+  },
+  {
+   "t_start": "2024-10-25 13:07:00",
+   "device_true": "dt_646_1/P1/S1",
+   "kind": "incomer",
+   "one_phase": false,
+   "n_dark_true": 189,
+   "duration_s": 1800,
+   "located": true,
+   "device_alert": "dt_646_1/P1/S1",
+   "partial_alert": false,
+   "n_dark_alert": 192,
+   "time_to_locate_s": 30.0,
+   "correct": true
+  },
+  {
+   "t_start": "2024-10-25 20:36:00",
+   "device_true": "dt_671_2/P1/S1/C3",
+   "kind": "circuit",
+   "one_phase": false,
+   "n_dark_true": 112,
+   "duration_s": 1200,
+   "located": true,
+   "device_alert": "dt_671_2/P1/S1/C3",
+   "partial_alert": false,
+   "n_dark_alert": 111,
+   "time_to_locate_s": 30.0,
+   "correct": true
+  }
+ ],
+ "false_operations": [
+  {
+   "t": "2024-10-25 09:41:01",
+   "level": "circuit",
+   "device": "dt_675_1/P2/S1/C2",
+   "partial": true,
+   "n_dark_meters": 1,
+   "why": "no true outage on this device; the GIS error (nominal 5 %) puts a dark meter of a neighbouring outage on this circuit"
+  }
+ ],
+ "not_scored": "Fault type and zone of these four faults: their truth (bus, type) is in results/faults_2024_v2/fault_events.parquet, regenerable and not part of the recording. The tested accuracy below is the engine's result on the dataset-v2 test half.",
+ "tested": {
+  "fault": {
+   "on": "dataset v2 test half: 100 faults, 100 quiet windows",
+   "detected": {
+    "k": 100,
+    "n": 100,
+    "p": 1.0,
+    "lo": 0.963,
+    "hi": 1.0
+   },
+   "quiet_windows_alarmed": {
+    "k": 0,
+    "n": 100,
+    "p": 0.0,
+    "lo": 0.0,
+    "hi": 0.037
+   },
+   "type_4class": {
+    "k": 90,
+    "n": 100,
+    "p": 0.9,
+    "lo": 0.826,
+    "hi": 0.945
+   },
+   "zone": {
+    "k": 91,
+    "n": 100,
+    "p": 0.91,
+    "lo": 0.838,
+    "hi": 0.952
+   },
+   "source": "results/layer3_v2/fault/summary.json"
+  },
+  "lv": {
+   "on": "LV-overlay event set, test half, nominal sweep member",
+   "device_named": {
+    "k": 811,
+    "n": 869,
+    "p": 0.9333,
+    "lo": 0.915,
+    "hi": 0.948
+   },
+   "predicted_ops": 1137,
+   "false_ops": 128,
+   "time_to_locate_s_median": 36.0,
+   "source": "results/final/phase3/test_results.json members/nominal"
+  }
+ },
+ "inputs": {
+  "results/final/phase5/live/alerts.jsonl": "e065ee252111ce78a5b16eb55cac054bc6b2fbdd1f96f0eec14f019e481f11b3",
+  "results/final/phase5/demo/scenario_2024-10-25.json": "fbb79b39f3a756688f935d13c016de0677969c33ed38c97abfa3e01bc1d9c186",
+  "results/layer3_v2/fault/summary.json": "cdf328c81db832e76b71f42dfb417e5732087bea28ec8422c928f2decee24547",
+  "results/final/phase3/test_results.json": "0827e3621a93cd6f41236bf833ae9bbc0cbf001f501c75013054c192e0220de4"
+ }
+}
