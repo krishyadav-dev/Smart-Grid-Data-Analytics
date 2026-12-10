@@ -9,6 +9,8 @@ import type { Ctx } from "../App";
 import { fmt, p as prop, useApi, type Json } from "../api";
 import Bursts from "../components/Bursts";
 import Faults from "../pages/Faults";
+import LvOutage from "../pages/LvOutage";
+import Platform from "../pages/Platform";
 import PowerQuality from "../pages/PowerQuality";
 import System from "../pages/System";
 import Theft from "../pages/Theft";
@@ -23,10 +25,12 @@ export const SECTIONS: { id: string; label: string; blurb: string }[] = [
   { id: "overview", label: "Overview", blurb: "What we built, in numbers" },
   { id: "trigger", label: "Fault trigger vs engine", blurb: "Simulate a fault, compare" },
   { id: "faults", label: "Fault detection", blurb: "100 test faults, scored once" },
+  { id: "lv", label: "LV outage location", blurb: "Consumer meters name the fuse" },
   { id: "theft", label: "Energy & theft", blurb: "Energy balance, detectors" },
   { id: "thermal", label: "Transformer thermal", blurb: "Hot-spot, forecast" },
   { id: "pq", label: "Power quality", blurb: "Voltage unbalance" },
-  { id: "system", label: "System", blurb: "Ingestion, live replay" },
+  { id: "platform", label: "Platform week", blurb: "Every process, end to end" },
+  { id: "system", label: "System", blurb: "Early benchmarks, data files" },
 ];
 
 const I = (d: ReactNode) => (
@@ -52,13 +56,15 @@ export default function ResultsView(p: Props) {
             <b>{s.label}</b><small>{s.blurb}</small>
           </a>
         ))}
-        <div className="rs-nav-foot">Simulated Delhi 11 kV feeder (IEEE 13-bus, illustrative placement). Numbers are from the frozen test half unless marked.</div>
+        <div className="rs-nav-foot">Simulated Delhi 11 kV feeder (IEEE 13-bus, illustrative placement). Headlines are dataset v2, the final results; dataset v1 appears only as a labelled, superseded comparison. Numbers are from the frozen test half unless marked.</div>
       </nav>
       <div className={`rs-body ${sec.id === "trigger" ? "full" : ""}`}>
         {sec.id === "overview" && <Overview net={p.net} />}
         {sec.id === "trigger" && <TriggerLab {...p} />}
         {sec.id === "faults" && <div className="rs-page"><Faults {...ctx} /></div>}
+        {sec.id === "lv" && <div className="rs-page"><LvOutage {...ctx} /></div>}
         {sec.id === "theft" && <div className="rs-page"><Theft {...ctx} /></div>}
+        {sec.id === "platform" && <div className="rs-page"><Platform {...ctx} /></div>}
         {sec.id === "thermal" && <div className="rs-page"><Thermal {...ctx} /></div>}
         {sec.id === "pq" && <div className="rs-page"><PowerQuality {...ctx} /></div>}
         {sec.id === "system" && <div className="rs-page"><System {...ctx} /></div>}
@@ -75,7 +81,10 @@ function Overview({ net }: { net: Json }) {
   const t = useApi("/api/results/theft").data as Json;
   const th = useApi("/api/results/thermal").data as Json;
   const u = useApi("/api/results/unbalance").data as Json;
-  const live = f?.live?.pooled?.["900x"];
+  const lv = useApi("/api/results/lv-outage").data as Json;
+  const w = useApi("/api/results/platform").data as Json;
+  const p4 = t?.phase4b;
+  const n3 = (v?: number | null) => (v == null ? "–" : v.toFixed(3));
   const tot = net?.totals;
   const steps: [string, string, string, string[]][] = [
     ["Simulate", "Layer 1", "A computer model of one 11 kV feeder for every 15 minutes of 2024.",
@@ -131,26 +140,31 @@ function Overview({ net }: { net: Json }) {
         <div className="rs-grid">
           <Card id="faults" title="Fault detection" reads="10 ms voltage and current recordings from the substation meter and the 13 transformer meters"
             about="When a wire on the 11 kV line touches the ground or another wire, the engine says that a fault happened, what kind it is, and which of seven sections of the feeder it is on."
-            takeaway={<>Every test fault raised exactly one alert and no quiet period raised any. The section is right in {f ? fmt.pct(prop(f.zone?.accuracy), 0) : "–"} of faults against {f ? fmt.pct(prop(f.zone?.baseline), 0) : "–"} for the simple rule “nearest transformer with the deepest dip”. Detection itself is easy on this feeder, because one breaker cuts everything.</>}>
+            takeaway={<>The section is right in {f ? fmt.pct(prop(f.zone?.accuracy), 0) : "–"} of faults against {f ? fmt.pct(prop(f.zone?.baseline), 0) : "–"} for the simple rule “transformer with the deepest dip”. Detection is saturated by construction: one breaker cuts everything. On the full platform the alert misses its 1 s target, because the consumer meters' Last Gasp storm queues with the fault recording.</>}>
             <K v={f ? fmt.pct(prop(f.detection?.recall), 0) : "–"} label="faults detected" sub={f ? `${f.detection.recall.k} of ${f.detection.recall.n}; ${f.detection.quiet_windows_with_alarm.k} false alarms in ${f.detection.quiet_windows_with_alarm.n} quiet periods` : undefined} />
             <K v={f ? fmt.pct(prop(f.zone?.accuracy), 0) : "–"} label="placed on the right section" sub={pctCI(f?.zone?.accuracy)} />
             <K v={f ? fmt.pct(prop(f.type?.accuracy_4class), 0) : "–"} label="fault type correct" sub={pctCI(f?.type?.accuracy_4class)} />
-            <K v={live ? fmt.n(live.alarm_latency_ms?.p95, 0) : "–"} unit="ms" label="alarm delay, 95 % within" sub="from meter recording to alert, live replay at 900× speed" />
+            <K v={f?.latency ? fmt.n(f.latency.alert_chain_ms.total_poll_to_alert.p50, 0) : "–"} unit="ms" label="alert delay, median, full platform" sub={f?.latency ? `p95 ${fmt.n(f.latency.alert_chain_ms.total_poll_to_alert.p95, 0)} ms; 1 s target missed` : undefined} />
           </Card>
           <Card id="theft" title="Energy & theft" reads="15-minute energy from the substation, transformer and household meters"
             about="Compares the energy sent out with the energy billed to estimate how much is stolen and under which transformer, then ranks households by how suspicious their readings look."
-            takeaway={<>The estimate of total stolen energy lands close to the truth. Picking out the individual household is much harder: the ranked list is a place to start inspecting, not proof against anyone.</>}>
-            <K v={t?.annual_mwh?.jul_dec_test ? fmt.n(t.annual_mwh.jul_dec_test.bottom_up_primary, 0) : "–"} unit="MWh" label="theft estimated, Jul–Dec"
-              sub={t?.annual_mwh?.jul_dec_test ? `true figure ${fmt.n(t.annual_mwh.jul_dec_test.true_energy_theft_h1_h4, 0)} MWh` : undefined} />
-            <K v={t?.energy_identity ? (t.energy_identity.closes ? "Closes" : "Open") : "–"} label="energy bookkeeping, Jul–Dec"
-              sub={t?.energy_identity ? `${fmt.n(t.energy_identity.residual_kwh, 2)} kWh unaccounted over ${fmt.int(t.energy_identity.steps)} steps` : undefined} />
-            <K v={t?.jokar ? fmt.pct(t.jokar.macro_energy_theft_h1_h4.precision, 1) : "–"} label="precision of the household ranking" sub="share of flags that are real theft (Jokar method)" />
-            <K v={t?.zheng ? fmt.n(t.zheng.mean_and_range.auc.mean, 2) : "–"} label="separation score on real theft data" sub={t?.zheng ? `AUC on public Chinese data; the published paper reports ${t.zheng.paper.auc}` : undefined} />
+            takeaway={<>The year's stolen energy is recovered closely. The new ranking method ranks thieves better, but at a realistic inspection budget it is no more precise than the old detector and finds half as many distinct thieves: a ranked list is a place to start inspecting, not proof.</>}>
+            <K v={t?.balance ? fmt.n(t.balance.annual_mwh.year.bottom_up_primary, 1) : "–"} unit="MWh" label="theft estimated, 2024"
+              sub={t?.balance ? `true figure ${fmt.n(t.balance.annual_mwh.year.true_energy_theft_h1_h4, 1)} MWh` : undefined} />
+            <K v={p4 ? n3(p4.method.average_precision) : "–"} label="ranking quality (macro AP), new method" sub={p4 ? `old detector ${n3(p4.baseline.average_precision)}` : undefined} />
+            <K v={p4 ? n3(p4.method.precision_at_1pct) : "–"} label="precision at a 1 % monthly budget" sub={p4 ? `old detector ${n3(p4.baseline.precision_at_1pct)}; thieves found ${p4.method.pooled.thieves_found} against ${p4.baseline.pooled.thieves_found}` : undefined} />
+          </Card>
+          <Card id="lv" title="LV outage location" reads={`Last Gasp pushes from ${t?.injection_summary ? fmt.int(t.injection_summary.households) : "the"} consumer meters and the utility's network records`}
+            about="When a street fuse blows, the transformer meter sees nothing. The homes' meters send a last message as their supply fails; the engine names the fuse or incomer that operated and its phase."
+            takeaway={<>The consumer meters name the operated device and its phase where the transformer meter cannot (0 by construction) and customer calls rarely do. Each correct answer comes with some false operations, shown beside it.</>}>
+            <K v={lv?.nominal ? n3(lv.nominal.engine.primary_accuracy.p) : "–"} label="device and phase named correctly" sub={lv?.nominal ? `${lv.nominal.engine.primary_accuracy.k} of ${lv.nominal.engine.primary_accuracy.n} LV outages` : undefined} />
+            <K v={lv?.nominal ? `${fmt.int(lv.nominal.predicted_ops)} / ${lv.nominal.false_incident_ops}` : "–"} label="operations reported / false" />
+            <K v={lv?.nominal ? n3(lv.nominal.call_baseline.primary_accuracy.p) : "–"} label="customer calls, same measure" />
           </Card>
           <Card id="thermal" title="Transformer thermal" reads="15-minute transformer load and the outside air temperature"
             about="Calculates the hottest point inside each transformer through the year, how much insulation life that used, and a forecast of the next day's temperature."
-            takeaway={<>{th?.acceptance?.passes ? "The calculation reproduces the standard's worked example. " : ""}The peak for the year is the figure to watch: 98 °C is where insulation starts to age faster than normal.</>}>
-            <K v={th?.acceptance ? (th.acceptance.passes ? "Pass" : "Fail") : "–"} label="check against the standard" sub="IS 2026-7 Annex E worked example" />
+            takeaway={<>The forecast beats “tomorrow equals today” by a small, statistically clear margin, but no transformer reaches 98 °C in the year, so it changes no operational decision, and the temperature input adds nothing.</>}>
+            <K v={th?.bootstrap ? `+${th.bootstrap.rmse_persistence_minus_lstm_k.point.toFixed(3)}` : "–"} unit="K" label="forecast gain over persistence" sub={th?.models ? `on a ${fmt.n(th.models.persistence.hot_spot_pooled.all_96.rmse, 3)} K error` : undefined} />
             <K v={th?.reference ? fmt.n(th.reference.main.peak_theta_h?.value_c, 0) : "–"} unit="°C" label="highest hot-spot in 2024" sub={th?.reference?.main?.peak_theta_h?.dt ? `at ${th.reference.main.peak_theta_h.dt}` : undefined} />
           </Card>
           <Card id="pq" title="Power quality" reads="15-minute voltages on all three phases at every meter"
@@ -158,6 +172,13 @@ function Overview({ net }: { net: Json }) {
             takeaway={<>At the substation the worst reading of the year stays well inside the 2 % limit. Deliberately unbalanced test scenarios confirm the alarm does fire when it should.</>}>
             <K v={u?.year_2024_feeder_head ? fmt.n(u.year_2024_feeder_head.truth_vu_max_pct, 2) : "–"} unit="%" label="worst unbalance at the substation" sub="limit 2 %" />
             <K v={u ? u.n_scenarios ?? "–" : "–"} label="unbalance scenarios tested" sub="to prove the alarm works" />
+          </Card>
+          <Card id="platform" title="Platform week" reads="Every process of the platform, run together for one simulated week"
+            about="One week of 2024 replayed at 900 times real speed through the meter servers, gateway, head-end, broker, listener, live analytics and dashboard."
+            takeaway={<>Nothing was lost, rejected or dead-lettered, and every scripted fault and LV outage raised an alert. The fault alert misses its 1 s target because of the consumer meters' storm; the engine itself takes a median {w?.faults ? fmt.n(w.faults.alert_chain_ms.validated_topic_to_alert.p50, 1) : "–"} ms.</>}>
+            <K v={w?.faults ? `${w.faults.alerted}/${w.faults.scenario}` : "–"} label="faults alerted" />
+            <K v={w?.lv_outages ? `${w.lv_outages.scenario_outages_alerted}/${w.lv_outages.scenario}` : "–"} label="LV outages alerted" sub={w?.lv_outages ? `${w.lv_outages.extra_operations.length} false LV operations` : undefined} />
+            <K v={w?.completeness ? w.completeness.dlq.messages : "–"} label="messages dead-lettered" sub={w?.completeness ? `${fmt.int(w.completeness.listener.received + w.completeness.listener_ami.received)} received` : undefined} />
           </Card>
         </div>
       </section>
@@ -356,9 +377,9 @@ function TriggerLab({ mode, layout, net }: Props) {
           <>
             <div className="sp-head">
               <div className="sp-head-main">
-                <div className="sp-meta"><span className="badge neutral">Demo</span></div>
+                <div className="sp-meta"><span className="badge neutral">Demo</span> <span className="ds v1">dataset v1 (superseded)</span></div>
                 <h2>Can the engine find the fault?</h2>
-                <p className="sp-sub">We simulate a fault on the feeder. The engine sees only the 14 meters' readings and must say where it is and what kind it is.</p>
+                <p className="sp-sub">We simulate a fault on the feeder. The engine sees only the 14 meters' readings and must say where it is and what kind it is. This lab runs the dataset v1 engine settings on the dataset v1 year; the results of record are in Fault detection.</p>
               </div>
             </div>
             <nav className="tabs" role="tablist">

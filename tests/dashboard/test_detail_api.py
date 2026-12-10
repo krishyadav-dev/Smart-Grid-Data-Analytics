@@ -14,7 +14,9 @@ from src.dashboard.settings import DashboardSettings
 
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "results"
-INJ2 = RES / "layer3" / "ntl_inj2"
+NTL = RES / "layer3_v2" / "ntl"
+YEAR = RES / "year_2024_v2"
+THERM = RES / "layer3_v2" / "thermal"
 
 pytest.importorskip("pyarrow")
 
@@ -51,11 +53,12 @@ def test_fault_burst(client):
     assert client.get("/api/results/faults/bursts/999999").json()["available"] is False
 
 
-@need(INJ2 / "summary.json", INJ2 / "dt_day.parquet", RES / "year_2024_inj2" / "household_daily_labels.parquet")
+@need(NTL / "dt_day.parquet", YEAR / "household_daily_labels.parquet", YEAR / "households.parquet")
 def test_theft_dt_daily_truth_matches_scored_mean(client):
     np = pytest.importorskip("numpy")
     d = client.get("/api/results/theft/dt-daily").json()
-    src = _json(INJ2 / "summary.json")["balance"]["dt"]["jul_dec_test"]["netted_lambda_0"]["all_dt_days"]
+    src = _json(NTL / "summary.json")["balance"]["dt"]["jul_dec_test"]["netted_lambda_0"]["all_dt_days"]
+    assert d["dataset"] == "v2"
     i = d["days"].index("2024-07-01")
     truth = np.array([d["true_theft_kwh"][k][i:] for k in d["dts"]], dtype=float)
     est = np.array([d["estimate_kwh"][k][i:] for k in d["dts"]], dtype=float)
@@ -63,16 +66,16 @@ def test_theft_dt_daily_truth_matches_scored_mean(client):
     assert np.nanmean(est) == pytest.approx(src["mean_estimate_kwh"], abs=1e-3)
 
 
-@need(INJ2 / "summary.json", INJ2 / "jokar_test.npz", RES / "year_2024_inj2" / "households.parquet")
+@need(NTL / "jokar_test.npz", YEAR / "households.parquet")
 def test_inspection_rule_reproduces_fold_counts():
     """The ranking's per-fold rule (share of online days flagged >= q) gives the
     scored tp / fp on each fold's evaluation set (honest + that attack's thieves)."""
     pd = pytest.importorskip("pandas")
     from src.dashboard.detail import ENERGY_THEFT_FOLDS, _jokar_rank
-    pf = _json(INJ2 / "summary.json")["jokar"]["update"]["ungated"]["per_fold"]
+    pf = _json(NTL / "summary.json")["jokar"]["update"]["ungated"]["per_fold"]
     qs = tuple((f, pf[f]["q"]) for f in ENERGY_THEFT_FOLDS)
-    r = _jokar_rank(INJ2 / "jokar_test.npz", 0.0, "update", qs)
-    h = pd.read_parquet(RES / "year_2024_inj2" / "households.parquet", columns=["household", "attack", "thief"])
+    r = _jokar_rank(NTL / "jokar_test.npz", 0.0, "update", qs)
+    h = pd.read_parquet(YEAR / "households.parquet", columns=["household", "attack", "thief"])
     r = r.merge(h, on="household")
     for f, q in qs:
         ev = r[(~r.thief | (r.attack == f)) & r[f"score_{f}"].notna()]
@@ -82,20 +85,22 @@ def test_inspection_rule_reproduces_fold_counts():
         assert int((flagged & ~ev.thief).sum()) == pf[f]["fp"]
 
 
-@need(INJ2 / "jokar_test.npz")
+@need(NTL / "jokar_test.npz")
 def test_inspection_endpoint(client):
     j = client.get("/api/results/theft/inspection?dt=dt_652_1&limit=5").json()
     assert j["available"] is True and len(j["rows"]) == 5 and {r["dt"] for r in j["rows"]} == {"dt_652_1"}
-    assert j["folds"] == ["h1", "h2", "h3", "h4"] and set(j["q"]) == set(j["folds"])
+    assert j["folds"] == ["h1", "h2", "h3", "h4"] and set(j["q"]) == set(j["folds"]) and j["dataset"] == "v2"
+    assert "evaluation only" in j["truth_note"]
     assert all(set(r["scores"]) == set(j["folds"]) for r in j["rows"])
     folds = [r["folds_flagging"] for r in j["rows"]]
     assert folds == sorted(folds, reverse=True)
 
 
-@need(RES / "year_2024" / "meter_frame_metered.parquet")
+@need(YEAR / "meter_frame_metered.parquet")
 def test_vuf_daily_matches_fault_summary(client):
     u = client.get("/api/results/unbalance/daily").json()
-    per = _json(RES / "layer3" / "fault" / "summary.json")["unbalance_per_meter_2024"]["per_meter"]
+    assert u["dataset"] == "v2"
+    per = _json(RES / "layer3_v2" / "fault" / "summary.json")["unbalance_per_meter_2024"]["per_meter"]
     for key, v in per.items():
         lid = key.split()[1]
         got = max(x for x in u["max_pct"][lid] if x is not None)
@@ -111,10 +116,11 @@ def test_grid_daily_and_day(client):
     assert client.get("/api/results/grid/day/2025-01-01").json()["available"] is False
 
 
-@need(RES / "layer3" / "thermal" / "reference_main.npz")
+@need(THERM / "reference_main.npz", THERM / "trajectories_test_main.npz")
 def test_thermal_daily_peaks_match_summary(client):
     t = client.get("/api/results/thermal/daily").json()
-    ref = _json(RES / "layer3" / "thermal" / "summary.json")["reference"]["main"]
+    assert t["dataset"] == "v2"
+    ref = _json(THERM / "summary.json")["reference"]["main"]
     for dt, v in t["theta_h_max_c"].items():
         peak = ref["per_dt"][dt].get("peak_theta_h_c", ref["per_dt"][dt].get("theta_h_max_c"))
         if peak is not None:

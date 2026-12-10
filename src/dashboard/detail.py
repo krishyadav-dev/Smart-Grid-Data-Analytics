@@ -11,6 +11,17 @@ Ground truth (fault buses, true theft per DT-day, thief labels) appears only in
 fields whose names start with ``true_`` / ``truth`` and is labelled on screen as
 simulation ground truth (plan.md §3.4).
 
+Dataset: the results views read **dataset v2** (``results/layer3_v2/``,
+``results/year_2024_v2/``).  The grid views (``grid_daily`` / ``grid_day``, used by the
+operations map) and the fault bursts (used by the fault trigger lab, which runs the
+v1 engine) still read the dataset v1 year cache and fault set.
+
+Deployment: the v2 detail files are git-ignored, so a deployment (Vercel serves
+git-tracked files only) has none of them.  Views that have a small derived
+extract in ``results/final/dashboard/`` (written by
+``scripts/build_dashboard_extracts.py`` from these same functions) read it when the
+source file is missing; otherwise they say the panel is available when run locally.
+
 Every view returns ``{"available": False, "how": ...}`` when its file is missing.
 """
 
@@ -23,11 +34,29 @@ from typing import Optional
 
 import numpy as np
 
-from .results import VU_LIMIT_PCT, missing
+from .results import VU_LIMIT_PCT, load, missing
 
 STEPS_PER_DAY = 96
 HALF_CYCLE_MS = 10.0                     # 50 Hz: burst samples are half-cycle RMS
 ENERGY_THEFT_FOLDS = ("h1", "h2", "h3", "h4")
+NTL_V2 = ("layer3_v2", "ntl")
+YEAR_V2 = "year_2024_v2"
+THERMAL_V2 = ("layer3_v2", "thermal")
+EXTRACTS = ("final", "dashboard")
+LOCAL_ONLY = "available when run locally"
+
+
+def extract_path(results: Path, name: str) -> Path:
+    return results.joinpath(*EXTRACTS, f"{name}.json")
+
+
+def _from_extract(results: Path, name: str, src: Path, how: str) -> dict:
+    """The committed extract of a view whose git-ignored source is missing, else the
+    "available when run locally" notice."""
+    ep = extract_path(results, name)
+    if ep.exists():
+        return {**load(ep), "from_extract": str(ep.relative_to(results.parent)).replace("\\", "/")}
+    return {**missing(src, how), "local_only": True, "notice": LOCAL_ONLY}
 
 
 def _mtime(p: Path) -> float:
@@ -173,13 +202,15 @@ def _vuf_daily(path: Path, mtime: float, ids: tuple[str, ...]) -> dict:
             "p95_pct": {k: _r(p95[k]) for k in ids if k in p95}}
 
 
-def vuf_daily(results: Path, config_dir: Path) -> dict:
-    p = results / "year_2024" / "meter_frame_metered.parquet"
+def vuf_daily(results: Path, config_dir: Path, use_extract: bool = True) -> dict:
+    p = results / YEAR_V2 / "meter_frame_metered.parquet"
     if not p.exists():
-        return missing(p, "python scripts/run_year.py")
+        how = "python scripts/run_year.py (dataset v2 year cache)"
+        return _from_extract(results, "vuf_daily", p, how) if use_extract else missing(p, how)
     meters = physical_meters(config_dir)
     ids = tuple(m["load_id"] for m in meters)
-    return {"available": True, "source": "results/year_2024/meter_frame_metered.parquet",
+    return {"available": True, "source": f"results/{YEAR_V2}/meter_frame_metered.parquet",
+            "dataset": "v2", "dataset_label": "dataset v2 (final)",
             "method": "VU = V_N / V_P from line-to-line magnitudes (src/analytics/unbalance.vuf_pct_from_ll), "
                       "per 15-min metered reading; daily max and daily 95th percentile",
             "limit_pct": VU_LIMIT_PCT,
@@ -224,16 +255,14 @@ def fault_burst(results: Path, event_id: int) -> dict:
             "note": "half-cycle RMS (10 ms at 50 Hz); voltage per unit of the meter's v_base_ln_v"}
 
 
-# --------------------------------------------------------------------------- theft (injection 2)
+# --------------------------------------------------------------------------- theft (dataset v2, Stage 5)
 
 def ntl_dir(results: Path) -> Path:
-    """Injection 2 (Stage 4 fix) when its summary exists, else the v1 theft run."""
-    d = results / "layer3" / "ntl_inj2"
-    return d if (d / "summary.json").exists() else results / "layer3" / "ntl"
+    return results.joinpath(*NTL_V2)
 
 
 def year_dir(results: Path) -> Path:
-    return results / ("year_2024_inj2" if ntl_dir(results).name == "ntl_inj2" else "year_2024")
+    return results / YEAR_V2
 
 
 @lru_cache(maxsize=2)
@@ -247,24 +276,22 @@ def _true_theft_dt_day(labels: Path, lm: float, hh: Path, hm: float) -> "object"
     return lab.groupby(["date", "dt"]).theft_kwh.sum().unstack("dt")
 
 
-def theft_dt_daily(results: Path) -> dict:
-    """Engine daily NTL estimate per DT (lambda = 0, netted) with the simulation's
-    true energy theft (h1-h4) per DT-day beside it."""
+def theft_dt_daily(results: Path, use_extract: bool = True) -> dict:
+    """Engine daily NTL estimate per DT (lambda = 0, netted; dataset v2) with the
+    simulation's true energy theft (h1-h4) per DT-day beside it."""
     import pandas as pd
     nd = ntl_dir(results)
     p = nd / "dt_day.parquet"
     if not p.exists():
-        return missing(p, "python scripts/run_layer3_ntl_inj2.py balance" if nd.name == "ntl_inj2"
-                       else "python scripts/run_layer3_ntl.py balance")
+        how = "python scripts/run_layer3_ntl_inj2.py --dataset v2 balance"
+        return _from_extract(results, "theft_dt_daily", p, how) if use_extract else missing(p, how)
     df = pd.read_parquet(p)
     days = [d.strftime("%Y-%m-%d") for d in df.index]
     dts = list(df["ntl_dt_lambda_0"].columns)
-    out = {"available": True, "source": str(p.relative_to(results.parent)), "injection": nd.name,
+    out = {"available": True, "source": str(p.relative_to(results.parent)).replace("\\", "/"),
+           "dataset": "v2", "dataset_label": "dataset v2 (final)",
            "days": days, "dts": dts,
            "estimate_kwh": {dt: _r(df["ntl_dt_lambda_0"][dt], 2) for dt in dts},
-           "b_unnetted_kwh": {dt: _r(df["B"][dt], 2) for dt in dts},
-           "billed_kwh": {dt: _r(df["billed_dt"][dt], 1) for dt in dts},
-           "offline_est_kwh": {dt: _r(df["eoff_dt"][dt], 2) for dt in dts},
            "truth_available": False, "true_theft_kwh": None,
            "test_window": ["2024-07-01", "2024-12-31"]}
     yd = year_dir(results)
@@ -273,7 +300,8 @@ def theft_dt_daily(results: Path) -> dict:
         t = _true_theft_dt_day(lp, _mtime(lp), hp, _mtime(hp)).reindex(index=df.index, columns=dts).fillna(0.0)
         out["truth_available"] = True
         out["true_theft_kwh"] = {dt: _r(t[dt], 2) for dt in dts}
-        out["truth_note"] = "simulation ground truth: energy theft h1-h4 (theft_kwh), summed per DT-day"
+        out["truth_note"] = ("evaluation only: ground truth from the simulation (energy theft h1-h4, theft_kwh, "
+                             "summed per DT-day)")
     return out
 
 
@@ -301,17 +329,14 @@ def _jokar_rank(path: Path, mtime: float, variant: str, qs: tuple) -> "object":
     return pd.DataFrame(cols)
 
 
-def theft_inspection(results: Path, dt: Optional[str] = None, limit: int = 25) -> dict:
-    """Jokar inspection ranking (Jul-Dec test window), primary variant: households
-    ordered by how many energy-theft folds (h1-h4) flag them, then by mean score."""
+INSPECTION_MAX = 25
+
+
+def _inspection_all(results: Path) -> dict:
+    """Stage 5 inspection ranking for every DT (top ``INSPECTION_MAX`` each) and overall."""
     import pandas as pd
-    from .results import load
     nd = ntl_dir(results)
-    if nd.name != "ntl_inj2":
-        return {"available": False, "how": "inspection ranking needs injection 2 (results/layer3/ntl_inj2/)"}
     p = nd / "jokar_test.npz"
-    if not p.exists():
-        return missing(p, "python scripts/run_layer3_ntl_inj2.py jokar-test")
     s = load(nd / "summary.json")["jokar"]
     variant, gate = "update", s.get("primary_gate", "ungated")
     if gate != "ungated":
@@ -321,7 +346,7 @@ def theft_inspection(results: Path, dt: Optional[str] = None, limit: int = 25) -
     hp = year_dir(results) / "households.parquet"
     truth = hp.exists()
     h = (pd.read_parquet(hp, columns=["household", "dt", "thief", "attack"]) if truth
-         else pd.read_parquet(results / "layer3" / "ntl" / "consumer_index.parquet")[["household", "dt"]])
+         else pd.read_parquet(nd / "consumer_index.parquet")[["household", "dt"]])
     r = r.merge(h, on="household", how="left")
     scored = r[r.mean_score.notna()]
     agg = {"households_scored": ("household", "size"),
@@ -330,25 +355,50 @@ def theft_inspection(results: Path, dt: Optional[str] = None, limit: int = 25) -
     if truth:
         agg["true_energy_thieves"] = ("attack", lambda x: int(x.isin(ENERGY_THEFT_FOLDS).sum()))
     per_dt = scored.groupby("dt").agg(**agg)
-    sel = scored if dt is None else scored[scored.dt == dt]
-    sel = sel.sort_values(["folds_flagging", "mean_score"], ascending=False).head(limit)
-    rows = []
-    for x in sel.itertuples():
-        row = {"household": x.household, "dt": x.dt, "folds_flagging": int(x.folds_flagging),
-               "mean_score": round(float(x.mean_score), 3),
-               "scores": {f: (None if np.isnan(getattr(x, f"score_{f}")) else round(float(getattr(x, f"score_{f}")), 3))
-                          for f, _ in qs}}
-        if truth:
-            row["true_attack"] = x.attack or None
-        rows.append(row)
-    return {"available": True, "source": str(p.relative_to(results.parent)), "variant": variant, "gate": gate,
+
+    def rows(sel):
+        out = []
+        for x in sel.sort_values(["folds_flagging", "mean_score"], ascending=False).head(INSPECTION_MAX).itertuples():
+            row = {"household": x.household, "dt": x.dt, "folds_flagging": int(x.folds_flagging),
+                   "mean_score": round(float(x.mean_score), 3),
+                   "scores": {f: (None if np.isnan(getattr(x, f"score_{f}"))
+                                  else round(float(getattr(x, f"score_{f}")), 3)) for f, _ in qs}}
+            if truth:
+                row["true_attack"] = x.attack or None
+            out.append(row)
+        return out
+
+    return {"available": True, "source": str(p.relative_to(results.parent)).replace("\\", "/"),
+            "dataset": "v2", "dataset_label": "dataset v2 (final)",
+            "detector": "Stage 5 Jokar SVM, monthly update, ungated (the v2 development draw)",
+            "variant": variant, "gate": gate,
             "folds": list(ENERGY_THEFT_FOLDS), "q": dict(qs), "window": "test window Jul-Dec 2024 (184 days)",
             "rule": "per fold: score = share of online test days flagged; flagged when score >= q (frozen)",
             "truth_available": truth,
-            "truth_note": "true_attack is simulation ground truth (households.parquet), shown for review only",
-            "honesty": "Macro precision about 2 %: this is an order to inspect in, not a list of thieves.",
+            "truth_note": "TRUTH column: evaluation only: ground truth from the simulation (households.parquet)",
             "per_dt": {k: {kk: int(vv) for kk, vv in v.items()} for k, v in per_dt.to_dict(orient="index").items()},
-            "rows": rows}
+            "rows_by_dt": {k: rows(g) for k, g in scored.groupby("dt")},
+            "rows_all": rows(scored)}
+
+
+def theft_inspection(results: Path, dt: Optional[str] = None, limit: int = 25, use_extract: bool = True) -> dict:
+    """Stage 5 inspection ranking (Jul-Dec test window, dataset v2): households
+    ordered by how many energy-theft folds (h1-h4) flag them, then by mean score."""
+    p = ntl_dir(results) / "jokar_test.npz"
+    if p.exists():
+        a = _inspection_all(results)
+    elif use_extract:
+        a = _from_extract(results, "theft_inspection", p, "python scripts/run_layer3_ntl_inj2.py --dataset v2 jokar-test")
+    else:
+        a = missing(p, "python scripts/run_layer3_ntl_inj2.py --dataset v2 jokar-test")
+    if a.get("available") is False or not use_extract:
+        return a                                 # unavailable, or the full view (the extract script)
+    rows = a["rows_all"] if dt is None else a["rows_by_dt"].get(dt, [])
+    out = {k: v for k, v in a.items() if k not in ("rows_all", "rows_by_dt")}
+    out["rows"] = rows[:max(0, min(limit, INSPECTION_MAX))]
+    out["phase4b_list"] = ("The Phase 4b C1 monthly lists are not shown: building them would re-run the evaluator's "
+                           "list logic (scripts/run_phase4b.py).  Its scored budget metrics are in the Phase 4b table.")
+    return out
 
 
 # --------------------------------------------------------------------------- thermal
@@ -359,19 +409,21 @@ def _thermal_ref(path: Path, mtime: float) -> dict:
     return {k: z[k] for k in ("days", "theta_h_max", "theta_h_end", "theta_o", "lol_h")}
 
 
-def thermal_daily(results: Path, config_dir: Path, data_dir: Path) -> dict:
-    p = results / "layer3" / "thermal" / "reference_main.npz"
+def thermal_daily(results: Path, config_dir: Path, data_dir: Path, use_extract: bool = True) -> dict:
+    p = results.joinpath(*THERMAL_V2, "reference_main.npz")
     if not p.exists():
-        return missing(p, "python scripts/run_layer3_thermal.py reference")
+        how = "python scripts/run_layer3_thermal.py --dataset v2 reference"
+        return _from_extract(results, "thermal_daily", p, how) if use_extract else missing(p, how)
     z = _thermal_ref(p, _mtime(p))
     names = dt_names(config_dir)
     hmax = z["theta_h_max"].reshape(-1, STEPS_PER_DAY, len(names)).max(1)
     omax = z["theta_o"].reshape(-1, STEPS_PER_DAY, len(names)).max(1)
     lol = z["lol_h"].reshape(-1, STEPS_PER_DAY, len(names)).sum(1)
     amb = ambient_daily(data_dir)
-    return {"available": True, "source": "results/layer3/thermal/reference_main.npz",
+    return {"available": True, "source": "results/layer3_v2/thermal/reference_main.npz",
+            "dataset": "v2", "dataset_label": "dataset v2 (final)",
             "note": "IS 2026-7 reference trajectories (metered load, ERA5 ambient); daily max",
-            "days": [str(d) for d in z["days"]], "dts": names,
+            "days": [str(d)[:10] for d in z["days"]], "dts": names,
             "theta_h_max_c": {dt: _r(hmax[:, k], 1) for k, dt in enumerate(names)},
             "theta_o_max_c": {dt: _r(omax[:, k], 1) for k, dt in enumerate(names)},
             "loss_of_life_h": {dt: _r(lol[:, k], 4) for k, dt in enumerate(names)},
@@ -389,12 +441,13 @@ def thermal_day(results: Path, config_dir: Path, data_dir: Path, day: str) -> di
     """15-min hot-spot and top-oil per DT for one day; the day-ahead forecast
     hot-spot trajectories beside the reference when the day is a test origin."""
     import pandas as pd
-    p = results / "layer3" / "thermal" / "reference_main.npz"
+    p = results.joinpath(*THERMAL_V2, "reference_main.npz")
     if not p.exists():
-        return missing(p, "python scripts/run_layer3_thermal.py reference")
+        return {**missing(p, "python scripts/run_layer3_thermal.py --dataset v2 reference"), "local_only": True,
+                "notice": LOCAL_ONLY}
     z = _thermal_ref(p, _mtime(p))
     names = dt_names(config_dir)
-    days = [str(d) for d in z["days"]]
+    days = [str(d)[:10] for d in z["days"]]
     if day not in days:
         return {"available": False, "how": f"{day} is outside the simulated year"}
     k = days.index(day)
@@ -404,7 +457,7 @@ def thermal_day(results: Path, config_dir: Path, data_dir: Path, day: str) -> di
            "theta_h_c": {dt: _r(z["theta_h_end"][sl, j], 2) for j, dt in enumerate(names)},
            "theta_o_c": {dt: _r(z["theta_o"][sl, j], 2) for j, dt in enumerate(names)},
            "ambient_c": ambient_day(data_dir, k), "forecast": None}
-    fp = results / "layer3" / "thermal" / "trajectories_test_main.npz"
+    fp = results.joinpath(*THERMAL_V2, "trajectories_test_main.npz")
     if fp.exists():
         fc = _thermal_fc(fp, _mtime(fp))
         hit = np.flatnonzero(fc["origins"] == k)
