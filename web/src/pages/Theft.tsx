@@ -2,16 +2,10 @@ import { useMemo, useState } from "react";
 import type { Ctx } from "../App";
 import { fmt, monthAxis, p, useApi, type Json } from "../api";
 import Chart from "../components/Chart";
-import FeederMap, { RampLegend } from "../components/FeederMap";
 import { Card, Gate, Kpi, PageHead, Pill } from "../components/ui";
-import { CHROME, ORANGE_RAMP, SERIES, binColor } from "../theme";
+import { CHROME, SERIES } from "../theme";
 
-const mean = (a: (number | null)[]) => {
-  const v = a.filter((x): x is number => x !== null && isFinite(x));
-  return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null;
-};
-
-export default function Theft({ mode, config, layout, meta }: Ctx) {
+export default function Theft({ mode, meta }: Ctx) {
   const sum = useApi("/api/results/theft");
   const daily = useApi("/api/results/theft/dt-daily");
   const [dt, setDt] = useState("dt_634_1");
@@ -20,16 +14,6 @@ export default function Theft({ mode, config, layout, meta }: Ctx) {
   const S = SERIES[mode];
   const s: Json = sum.data;
   const d: Json = daily.data;
-
-  // test-window mean daily estimate per DT -> service-area shading
-  const area = useMemo(() => {
-    if (!d?.available) return null;
-    const i0 = d.days.indexOf(d.test_window[0]);
-    const est: Record<string, number | null> = {};
-    for (const k of d.dts) est[k] = mean(d.estimate_kwh[k].slice(i0));
-    const hi = Math.max(...Object.values(est).map((x) => x ?? 0));
-    return { est, hi: Math.ceil(hi / 10) * 10 };
-  }, [d]);
 
   const sankey = useMemo(() => {
     if (!s?.worked_example) return null;
@@ -114,20 +98,10 @@ export default function Theft({ mode, config, layout, meta }: Ctx) {
         )}
       </Gate>
 
-      <div className="grid g2">
-        <Card title="Where the unbilled energy goes, 2024"
-          sub={s ? `Head ${fmt.n(s.worked_example.head_energy, 0)} MWh, billed ${fmt.n(s.worked_example.household_metered, 0)} MWh (${fmt.pct(s.worked_example.household_metered / s.worked_example.head_energy, 1)}). The engine splits the rest; the NTL estimate is what remains. True energy theft h1–h4: ${fmt.n(s.worked_example.true_energy_theft_h1_h4, 0)} MWh (ground truth).` : undefined}>
-          <Gate s={sum}>{() => <Chart mode={mode} option={sankey} className="chart tall" ariaLabel="Energy flow from feeder head" />}</Gate>
-        </Card>
-        <Card title="Estimated theft by DT area" sub="Service areas shaded by the mean daily engine estimate over the test window. Click a DT to inspect it.">
-          <FeederMap mode={mode} layout={layout} token={config.mapbox_token} note={config.map_note}
-            areaColor={area ? Object.fromEntries(Object.entries(area.est).map(([k, v]) => [k, binColor(v, 0, area.hi, ORANGE_RAMP)])) : undefined}
-            dtColor={area ? Object.fromEntries(Object.entries(area.est).map(([k, v]) => [k, binColor(v, 0, area.hi, ORANGE_RAMP)])) : undefined}
-            dtInfo={area ? Object.fromEntries(Object.entries(area.est).map(([k, v]) => [k, `${fmt.n(v, 1)} kWh/day (est.)`])) : undefined}
-            selectedDt={dt} onSelectDt={setDt}
-            legend={area ? <RampLegend title="Mean NTL estimate, Jul–Dec" ramp={ORANGE_RAMP} lo="0" hi={`${area.hi}`} unit="kWh/day" /> : <b>Daily DT estimates not present</b>} />
-        </Card>
-      </div>
+      <Card title="Where the unbilled energy goes, 2024"
+        sub={s ? `Head ${fmt.n(s.worked_example.head_energy, 0)} MWh, billed ${fmt.n(s.worked_example.household_metered, 0)} MWh (${fmt.pct(s.worked_example.household_metered / s.worked_example.head_energy, 1)}). The engine splits the rest; the NTL estimate is what remains. True energy theft h1–h4: ${fmt.n(s.worked_example.true_energy_theft_h1_h4, 0)} MWh (ground truth).` : undefined}>
+        <Gate s={sum}>{() => <Chart mode={mode} option={sankey} className="chart tall" ariaLabel="Energy flow from feeder head" />}</Gate>
+      </Card>
 
       <Card title={`Daily NTL at ${dt}`}
         sub={d?.truth_available ? d.truth_note : "Engine estimate only (ground-truth labels not present)."}

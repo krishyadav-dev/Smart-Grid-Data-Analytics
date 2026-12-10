@@ -9,10 +9,11 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useApi, type Json } from "../api";
 import type { Mode } from "../theme";
 import OpsMap, { type AreaColor, type Basemap, type Layers } from "./OpsMap";
+import ResultsView from "./ResultsView";
 import { act, ago, nf, send, timeOf, tone, useIncidents, type Incident, type Role } from "./opsApi";
 import "./ops.css";
 
-type Props = { mode: Mode; setMode: (m: Mode) => void; config: Json; layout: Json };
+type Props = { mode: Mode; setMode: (m: Mode) => void; config: Json; layout: Json; meta: Json; view: "ops" | "results"; section: string };
 
 const store = {
   get(k: string): string | null {
@@ -52,7 +53,7 @@ const Icon = {
 };
 
 // ======================================================================== shell
-export default function OpsApp({ mode, setMode, config, layout }: Props) {
+export default function OpsApp({ mode, setMode, config, layout, meta, view, section }: Props) {
   const net = useApi("/api/ops/network");
   const grid = useApi("/api/results/grid/daily");
   const { items, error, upsert } = useIncidents();
@@ -76,8 +77,8 @@ export default function OpsApp({ mode, setMode, config, layout }: Props) {
   useEffect(() => { store.set("sg-basemap", basemap); }, [basemap]);
   useEffect(() => { setFocus((f) => f + 1); }, [role]);            // re-frame the map for the new role
   useEffect(() => {
-    document.title = role === "technician" ? "Field jobs · Grid Operations" : "Grid Operations";
-  }, [role]);
+    document.title = view === "results" ? "Results · Grid Operations" : role === "technician" ? "Field jobs · Grid Operations" : "Grid Operations";
+  }, [role, view]);
 
   // peak loading per DT on today's calendar day of the simulated year
   const loading = useMemo(() => {
@@ -110,6 +111,19 @@ export default function OpsApp({ mode, setMode, config, layout }: Props) {
 
   if (net.error) return <div className="ops-fatal">The operations API is not reachable ({net.error}). Start it with <code>python -m src.dashboard</code>.</div>;
 
+  if (view === "results") {
+    return (
+      <div className="ops role-none">
+        <TopBar
+          view="results" role={role} setRole={setRole} mode={mode} setMode={setMode} open={open} totals={net.data?.totals}
+          onLayers={() => {}} layersOpen={false} onSelect={() => {}} error={error} onSimulate={() => {}} simOpen={false}
+        />
+        {net.data ? <ResultsView mode={mode} config={config} layout={layout} meta={meta} net={net.data} section={section} />
+          : <div className="ops-loading"><span className="spinner" /> Loading…</div>}
+      </div>
+    );
+  }
+
   return (
     <div className={`ops role-${role ?? "none"} ${panelOpen ? "has-panel" : ""}`}>
       <div className="ops-mapwrap">
@@ -127,7 +141,7 @@ export default function OpsApp({ mode, setMode, config, layout }: Props) {
       {net.data && (
         <>
           <TopBar
-            role={role} setRole={setRole} mode={mode} setMode={setMode} open={open} totals={net.data.totals}
+            view="ops" role={role} setRole={setRole} mode={mode} setMode={setMode} open={open} totals={net.data.totals}
             onLayers={() => setLayersOpen((v) => !v)} layersOpen={layersOpen} onSelect={select}
             error={error} onSimulate={startSim} simOpen={simOpen}
           />
@@ -167,7 +181,7 @@ export default function OpsApp({ mode, setMode, config, layout }: Props) {
 
 // ======================================================================== top bar
 function TopBar(p: {
-  role: Role | null; setRole: (r: Role | null) => void; mode: Mode; setMode: (m: Mode) => void;
+  view: "ops" | "results"; role: Role | null; setRole: (r: Role | null) => void; mode: Mode; setMode: (m: Mode) => void;
   open: Incident[]; totals: Json; onLayers: () => void; layersOpen: boolean; onSelect: (id: string) => void;
   error: string | null; onSimulate: () => void; simOpen: boolean;
 }) {
@@ -180,21 +194,26 @@ function TopBar(p: {
       <div className="tb-left">
         <span className="tb-mark">{Icon.bolt}</span>
         <span className="tb-name">Grid Operations</span>
-        <span className="tb-sep" />
-        <span className="tb-feeder">11 kV feeder · {p.totals.dts} transformers · {nf(p.totals.consumers)} consumers</span>
       </div>
-      <button className={`tb-status ${state}`} onClick={() => n && p.onSelect(p.open[0].id)} disabled={!n}>
-        <span className="sdot" />
-        {n ? `${n} active incident${n > 1 ? "s" : ""}` : "System normal"}
-      </button>
+      <nav className="tb-views" aria-label="Views">
+        <a href="#/" aria-current={p.view === "ops" ? "page" : undefined}>Operations</a>
+        <a href="#/results/overview" aria-current={p.view === "results" ? "page" : undefined}>Results</a>
+      </nav>
+      {p.view === "ops" && p.totals && <span className="tb-feeder">{p.totals.dts} transformers · {nf(p.totals.consumers)} consumers</span>}
+      {p.view === "ops" && (
+        <button className={`tb-status ${state}`} onClick={() => n && p.onSelect(p.open[0].id)} disabled={!n}>
+          <span className="sdot" />
+          {n ? `${n} active incident${n > 1 ? "s" : ""}` : "System normal"}
+        </button>
+      )}
       <div className="tb-right">
-        {p.error && <span className="tb-offline">Reconnecting…</span>}
-        {p.role === "operator" && (
+        {p.view === "ops" && p.error && <span className="tb-offline">Reconnecting…</span>}
+        {p.view === "ops" && p.role === "operator" && (
           <button className={`tb-btn ${p.simOpen ? "on" : ""}`} onClick={p.onSimulate} title="Demo: simulate a fault">
             {Icon.flask}<span className="hide-sm">Simulate fault</span>
           </button>
         )}
-        <button className={`tb-icon ${p.layersOpen ? "on" : ""}`} onClick={p.onLayers} aria-label="Map layers" title="Map layers">{Icon.layers}</button>
+        {p.view === "ops" && <button className={`tb-icon ${p.layersOpen ? "on" : ""}`} onClick={p.onLayers} aria-label="Map layers" title="Map layers">{Icon.layers}</button>}
         <button className="tb-icon" onClick={() => p.setMode(p.mode === "dark" ? "light" : "dark")} aria-label="Toggle theme" title="Light / dark">
           {p.mode === "dark" ? Icon.sun : Icon.moon}
         </button>
@@ -210,9 +229,6 @@ function TopBar(p: {
                 <button role="menuitem" onClick={() => { p.setRole(p.role === "operator" ? "technician" : "operator"); setMenu(false); }}>
                   Switch to {p.role === "operator" ? "Technician" : "Operator"}
                 </button>
-                <div className="tb-menu-sep" />
-                <a role="menuitem" href="#/analysis" onClick={() => setMenu(false)}>Engineering analysis</a>
-                <a role="menuitem" href="#/results/faults" onClick={() => setMenu(false)}>Project results</a>
               </div>
             )}
           </div>

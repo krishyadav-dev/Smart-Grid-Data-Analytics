@@ -28,6 +28,8 @@ type Props = {
   picked?: string | null;
   onPick?: (id: string) => void;
   onReady?: (provider: string) => void;
+  zoneColor?: string;                  // colour of the faulted 11 kV section (default red); results view: green / red
+  faultTag?: string;                   // label on the fault marker (default "FAULT")
 };
 
 const OFM = "https://tiles.openfreemap.org/styles/";
@@ -268,15 +270,16 @@ export default function OpsMap(p: Props) {
         "circle-opacity": ["case", off, 0.7, 0.9],
       } });
     // HT 11 kV
+    const zc = pRef.current.zoneColor ?? C.fault;
     m.addLayer({ id: "ht-glow", type: "line", source: "net", filter: ["all", is("segment"), faulty],
-      layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": C.fault, "line-width": 14, "line-opacity": 0.25, "line-blur": 4 } });
+      layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": zc, "line-width": 14, "line-opacity": 0.25, "line-blur": 4 } });
     m.addLayer({ id: "ht-case", type: "line", source: "net", filter: is("segment"),
       layout: { "line-cap": "round", "line-join": "round" },
       paint: { "line-color": k.htCase, "line-width": ["interpolate", ["linear"], ["zoom"], 12, 4.5, 17, 8.5], "line-opacity": 0.9 } });
     const htW = ["interpolate", ["linear"], ["zoom"], 12, 2.5, 17, 5];
     m.addLayer({ id: "ht-lines", type: "line", source: "net", filter: ["all", is("segment"), ["!", deadOnly]],
       layout: { "line-cap": "round", "line-join": "round" },
-      paint: { "line-color": ["case", faulty, C.fault, k.ht], "line-width": htW } });
+      paint: { "line-color": ["case", faulty, zc, k.ht], "line-width": htW } });
     m.addLayer({ id: "ht-lines-off", type: "line", source: "net", filter: ["all", is("segment"), deadOnly],
       layout: { "line-join": "round" },
       paint: { "line-color": C.off, "line-width": htW, "line-dasharray": [2, 1.2] } });
@@ -443,7 +446,7 @@ export default function OpsMap(p: Props) {
       const d = document.createElement("div");
       d.className = `mk-fault ${inc.level === "feeder" ? "" : "lv"}`;
       d.innerHTML = `<span class="ring"></span><span class="ring r2"></span><div class="mk-fault-dot"></div>` +
-        `<div class="mk-fault-tag">${inc.level === "feeder" ? "FAULT" : "LT FAULT"}</div>`;
+        `<div class="mk-fault-tag">${pRef.current.faultTag ?? (inc.level === "feeder" ? "FAULT" : "LT FAULT")}</div>`;
       faultMarker.current = new lib.Marker({ element: d }).setLngLat(inc.location.center).addTo(m);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -470,6 +473,17 @@ export default function OpsMap(p: Props) {
     m.fitBounds(b, { padding: 64, maxZoom: inc?.open ? (inc.level === "feeder" ? 15.2 : 17) : 15, duration: 700 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [p.focus, p.incident?.id, styleTick > 0]);
+
+  // faulted-section colour (results view: engine zone right / wrong)
+  useEffect(() => {
+    const m = mapRef.current;
+    if (!m || !styleTick || !m.getLayer("ht-lines")) return;
+    const zc = p.zoneColor ?? C.fault;
+    const dark = p.mode === "dark" || p.basemap === "satellite";
+    m.setPaintProperty("ht-glow", "line-color", zc);
+    m.setPaintProperty("ht-lines", "line-color", ["case", ["==", ["get", "faulty"], true], zc, palette(dark).ht]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [p.zoneColor, styleTick]);
 
   // pulse the faulty lines
   useEffect(() => {
