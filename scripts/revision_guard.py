@@ -70,8 +70,16 @@ def _excluded(rel: str) -> bool:
         part in SKIP_NAMES for part in rel.split("/"))
 
 
+TEXT_SUFFIXES = {".py", ".md", ".json", ".yaml", ".yml", ".conf", ".txt", ".csv", ".html", ".toml"}
+
+
 def _sha256(p: Path) -> str:
+    """SHA-256 of the content; text files are hashed with CRLF -> LF, so the same committed file
+    hashes alike in checkouts with different line-ending conversion (main vs worktrees)."""
     h = hashlib.sha256()
+    if p.suffix.lower() in TEXT_SUFFIXES and p.stat().st_size < 50_000_000:
+        h.update(p.read_bytes().replace(b"\r\n", b"\n"))
+        return h.hexdigest()
     with p.open("rb") as f:
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
