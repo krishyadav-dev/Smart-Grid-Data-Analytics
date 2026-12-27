@@ -137,3 +137,44 @@ def test_computed_kp_maxima_recompute():
         r = R.kp_max(R.V2_FRAMES[kind])
         assert r == c["detail"], c["id"]
         assert r["value"] == c["value"]
+
+
+# The numbers as written in the plan (sections 4 E0 and 5), each with the precision the plan quotes.
+PLAN_VALUES = [
+    ("fault.zone_k", 91, 0), ("fault.zone_baseline_k", 67, 0), ("fault.zone_diff_point", 0.24, 2),
+    ("fault.zone_diff_ci_lo", 0.14, 2), ("fault.zone_diff_ci_hi", 0.34, 2), ("fault.mcnemar_b", 29, 0),
+    ("fault.mcnemar_c", 5, 0), ("fault.mcnemar_p", 3.9e-5, 6), ("fault.type4_k", 90, 0),
+    ("fault.no_dip_detected_k", 11, 0), ("fault.min_head_rho_no_dip", 2.327, 3), ("derived.rho_margin", 0.327, 3),
+    ("balance.annual_estimate_mwh", 171.90, 2), ("balance.annual_truth_h1_h4_mwh", 169.78, 2),
+    ("balance.annual_un_netted_C_mwh", 397.57, 2), ("balance.dt_day_corr_lambda0", 0.945, 3),
+    ("detector.update_macro_ap_h1_h4", 0.254, 3), ("detector.update_macro_ap_ci_lo", 0.202, 3),
+    ("detector.update_macro_ap_ci_hi", 0.343, 3), ("detector.update_precision_at_1pct", 0.299, 3),
+    ("detector.budget_prevalence_h1_h4", 0.0125, 4), ("detector.update_ap_h1", 0.114, 3),
+    ("detector.update_ap_h2", 0.291, 3), ("detector.update_ap_h3", 0.322, 3), ("detector.update_ap_h4", 0.289, 3),
+    ("detector.update_ap_h5", 0.288, 3), ("detector.update_ap_h6", 0.382, 3),
+    ("detector.honest_day_rate_update", 0.382, 3), ("detector.static_macro_ap_h1_h4", 0.215, 3),
+    ("p4.c1_macro_ap", 0.408, 3), ("p4.baseline_macro_ap", 0.242, 3), ("p4.diff_macro_ap", 0.166, 3),
+    ("p4.diff_macro_ap_ci_lo", 0.062, 3), ("p4.diff_macro_ap_ci_hi", 0.383, 3),
+    ("p4.c1_precision_at_1pct", 0.29938, 5), ("p4.baseline_precision_at_1pct", 0.3017, 4),
+    ("p4.c1_thieves_found", 105, 0), ("p4.baseline_thieves_found", 210, 0),
+    ("thermal.peak_theta_h_c", 78.35, 2), ("thermal.events_98_main", 0, 0), ("thermal.events_98_table_e1", 0, 0),
+    ("thermal.persistence_minus_lstm_k", 0.101, 3), ("thermal.persistence_minus_lstm_ci_lo", 0.073, 3),
+    ("thermal.persistence_minus_lstm_ci_hi", 0.133, 3), ("cv.twins_same_dt_share", 0.619, 3),
+    ("cv.V3_simulated", 0.633, 3), ("cv.V3_emarc", 0.805, 3),
+    ("relay.is_a", 261.95, 2), ("relay.v1_peak_carried_in_v2_summary_a", 218.288, 3),
+    ("relay.v2_max_head_load_current_a", 177.28, 2), ("derived.relay_is_over_v2_peak", 1.478, 3),
+    ("derived.relay_is_rederived_from_v2_a", 212.73, 2), ("derived.relay_ef_rederived_from_v2_a", 53.18, 2),
+    ("era5.t2m_min_c", 4.66, 2), ("era5.t2m_max_c", 46.46, 2),
+    ("computed.kp_max_metered", 1.0764, 4), ("derived.thermal_k_limit_over_metered_kp_max", 1.39, 2),
+]
+
+
+@needs_inputs
+def test_plan_values_match_at_plan_precision():
+    s = _sheet()
+    v = {e["id"]: e["value"] for e in s["entries"]}
+    v.update({d["id"]: d["value"] for d in s["derived"]})
+    v.update({c["id"]: c["value"] for c in s["computed"]})
+    bad = [(k, v.get(k), x) for k, x, n in PLAN_VALUES if k in v and round(v[k], n) != x]
+    missing = [k for k, _, _ in PLAN_VALUES if k not in v and not k.startswith(("computed.", "derived.thermal"))]
+    assert not bad and not missing, (bad, missing)
