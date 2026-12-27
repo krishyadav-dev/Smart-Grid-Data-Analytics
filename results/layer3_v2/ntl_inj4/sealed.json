@@ -1,0 +1,61 @@
+{
+  "label": "injection 4 on dataset v2: paper revision E3 (theft families N1-N4), drawn and sealed before any scoring",
+  "drawn": "2026-12-28T00:46:10",
+  "streams": [
+    "theft.pick/v2_inj4",
+    "theft.attack/v2_inj4"
+  ],
+  "families": [
+    "N1",
+    "N2",
+    "N3",
+    "N4"
+  ],
+  "theft_prevalence_p": 0.08531577456811101,
+  "households": 5824,
+  "thieves_total": 497,
+  "code": "theft_families.assign_families + theft_reinjection.write (v2 cache, sweep=False); population check: simulation_v2.check_reproduction equal",
+  "out": "results/year_2024_v2_inj4",
+  "sealed_files": [
+    "sealed/households.parquet",
+    "sealed/household_daily.parquet",
+    "sealed/household_daily_labels.parquet",
+    "sealed/reinject_info.json",
+    "sealed/family_params.parquet"
+  ],
+  "engine_files": [
+    "ami/ami_2024-MM.parquet",
+    "household_daily.parquet (household, date, metered_kwh)"
+  ],
+  "ideal_meter_household_daily": {
+    "file": "results/revision/e3/ideal_meter/household_daily.parquet",
+    "sha256": "3665ee10138328e099eea0e782a604c86f203ded5fd231c52adec9d09784eb4c",
+    "columns": [
+      "household",
+      "date",
+      "metered_kwh"
+    ]
+  },
+  "sha256": {
+    "ami/ami_2024-01.parquet": "4f18d85368931e074e846a44629316be2e20d730d804b6c39c7855d0bf6bfb2e",
+    "ami/ami_2024-02.parquet": "5b0f6854c0f61133f157e5bfa16634250857b5ca88d0f8b9fcd827baf3564c2c",
+    "ami/ami_2024-03.parquet": "4aa75de234239e8e3a80cf0f7c865903ad400a2e77f3a404790e5a3b43402edf",
+    "ami/ami_2024-04.parquet": "9a29913a694d667f074d2fad123d048bf7e2f2cd85b5e1644cdd659f41e08c1c",
+    "ami/ami_2024-05.parquet": "ba5f4cdfec3fc0f8898a1aadeef21e84820c9f4fef1f3bbc38e78417c3fb3da3",
+    "ami/ami_2024-06.parquet": "4526d1088c4053d22df14b139b44f4bb1e74790648ed9a57d7aa77c222c5fdbe",
+    "ami/ami_2024-07.parquet": "f3baddf67f0220d5ab78f5457fa766dbcfd9a37d21cf51647b96dd5ed5484dfc",
+    "ami/ami_2024-08.parquet": "c490533f985b941c1b64be9cf8358768732677c591de830b3609736ac8c51cf0",
+    "ami/ami_2024-09.parquet": "1e802e79ccf675f0da52fea3ff11d780e12c42f2709acc6badf6849aa32200a7",
+    "ami/ami_2024-10.parquet": "9ad1b7a86bdb22516e1ba4dfdf0b768314bc7acbc55d38e4aac359403bc67b2e",
+    "ami/ami_2024-11.parquet": "c6bf411104b284f8f1e313c0e36c42abc7d9a80d4a80c19b33effe97cfab3d1f",
+    "ami/ami_2024-12.parquet": "3f926b5e8b19940071b33c58f914065fe9a5bc32b6f5df98666d645c89fef167",
+    "household_daily.parquet": "3ddf205c4395f6b1dccbe1b3039ecac0ebe690670dcbfa4836eedfda637923f7",
+    "sealed/family_params.parquet": "806f1a82161a864204845a77294abf4e4514f8996bd6853ef93fed3ce22e44dc",
+    "sealed/household_daily.parquet": "ea12616e8be4bcb7bb5bb30fa7951650570e9c69bac84631cad639dab9b87ea5",
+    "sealed/household_daily_labels.parquet": "d0e021b860043e4ddfb0a055c82552ea7ced9c63ec8d351fb10c1a227ca6101d",
+    "sealed/households.parquet": "ec4ac99a04016ce85c7013ad902886011822c0b20a8baa86169b583890ead672",
+    "sealed/reinject_info.json": "165aae1641b1726a319e5fdfef100514379990d9cc3df5957b957da68fa9bb45"
+  },
+  "rule": "labels are not read until the E3 design, scoring code and pre-registration are committed; opened once (scripts/revision_e3_score.py open)",
+  "elapsed_s": 89.9
+}

@@ -138,8 +138,20 @@ def test_injection4_is_sealed_and_unchanged():
     for p in (base / "ami").glob("*.parquet"):
         names = pq.read_schema(p).names
         assert names[0] == "timestamp" and all(n.startswith("hh_") for n in names[1:])
-    allowed = {"revision_e3_score.py"}
+    allowed = {"revision_e3_score.py", "revision_e3_inject.py"}          # the evaluator step and the writer
     for p in [*sorted((root / "src" / "analytics").glob("*.py")), *sorted((root / "scripts").glob("*.py"))]:
         if p.name in allowed or p.name == "leakage.py":
             continue
         assert "v2_inj4/sealed" not in p.read_text(encoding="utf-8"), f"{p.name} names the sealed directory"
+
+
+def test_e3_scoring_code_reproduced_stage5_before_opening():
+    """The E3 scoring code, rehearsed on the v2 development draw, reproduced the committed Stage 5 numbers."""
+    import json
+    from pathlib import Path
+    p = Path(__file__).resolve().parents[2] / "results" / "revision" / "e3" / "rehearsal_dev.json"
+    if not p.exists():
+        pytest.skip("rehearsal not run")
+    r = json.loads(p.read_text(encoding="utf-8"))["reproduction_checks"]
+    assert r["passed"] and r["jokar_circular_update_all_six_ap"]["equal_1e-9"]
+    assert abs(r["balance_bottom_up_year_mwh"]["this_code"] - 171.8966587612418) < 1e-6
