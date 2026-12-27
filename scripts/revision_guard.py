@@ -123,7 +123,8 @@ def check(strict: bool) -> int:
         if not p.is_file():
             absent.append(rel)
             continue
-        if p.stat().st_size != e["size"] or _sha256(p) != e["sha256"]:
+        size_differs = p.suffix.lower() not in TEXT_SUFFIXES and p.stat().st_size != e["size"]
+        if size_differs or _sha256(p) != e["sha256"]:
             changed.append(rel)
     for p in _walk():
         rel = _rel(p)
