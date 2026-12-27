@@ -1,0 +1,236 @@
+{
+  "experiment": "E1",
+  "dataset": "v2",
+  "label": "after review; pre-registered at tag revision-e1-cp1",
+  "items": [
+    {
+      "name": "frozen engine: switching windows with a false alarm, all types",
+      "value": {
+        "k": 194,
+        "n": 300,
+        "p": 0.6466666666666666,
+        "lo": 0.5910319849316535,
+        "hi": 0.6985926089356772
+      },
+      "source": "results/revision/e1/scores.json switching.frozen_engine.false_alarm_windows_all"
+    },
+    {
+      "name": "frozen engine: false-alarm windows S1_inrush",
+      "value": {
+        "k": 60,
+        "n": 60,
+        "p": 1.0,
+        "lo": 0.9398260695220669,
+        "hi": 0.9999999999999999
+      },
+      "source": "results/revision/e1/scores.json switching.frozen_engine.per_type.S1_inrush"
+    },
+    {
+      "name": "frozen engine: false-alarm windows S2_motor",
+      "value": {
+        "k": 47,
+        "n": 60,
+        "p": 0.7833333333333333,
+        "lo": 0.6637973165265748,
+        "hi": 0.8687707895359299
+      },
+      "source": "results/revision/e1/scores.json switching.frozen_engine.per_type.S2_motor"
+    },
+    {
+      "name": "frozen engine: false-alarm windows S3_capacitor",
+      "value": {
+        "k": 25,
+        "n": 60,
+        "p": 0.4166666666666667,
+        "lo": 0.30064086487871833,
+        "hi": 0.5427214568676039
+      },
+      "source": "results/revision/e1/scores.json switching.frozen_engine.per_type.S3_capacitor"
+    },
+    {
+      "name": "frozen engine: false-alarm windows S4_cold_load",
+      "value": {
+        "k": 60,
+        "n": 60,
+        "p": 1.0,
+        "lo": 0.9398260695220669,
+        "hi": 0.9999999999999999
+      },
+      "source": "results/revision/e1/scores.json switching.frozen_engine.per_type.S4_cold_load"
+    },
+    {
+      "name": "frozen engine: false-alarm windows S5_step",
+      "value": {
+        "k": 2,
+        "n": 60,
+        "p": 0.03333333333333333,
+        "lo": 0.009189126490150246,
+        "hi": 0.11363987528925378
+      },
+      "source": "results/revision/e1/scores.json switching.frozen_engine.per_type.S5_step"
+    },
+    {
+      "name": "engine + R1-R3: false-alarm windows S1_inrush, test half",
+      "value": {
+        "k": 30,
+        "n": 30,
+        "p": 1.0,
+        "lo": 0.8864829086095221,
+        "hi": 1.0
+      },
+      "source": "results/revision/e1/scores.json switching.rules.R1_R3.test.per_type.S1_inrush"
+    },
+    {
+      "name": "engine + R1-R3: false-alarm windows S2_motor, test half",
+      "value": {
+        "k": 3,
+        "n": 30,
+        "p": 0.1,
+        "lo": 0.03459925995971615,
+        "hi": 0.25621441315266624
+      },
+      "source": "results/revision/e1/scores.json switching.rules.R1_R3.test.per_type.S2_motor"
+    },
+    {
+      "name": "engine + R1-R3: false-alarm windows S3_capacitor, test half",
+      "value": {
+        "k": 9,
+        "n": 30,
+        "p": 0.3,
+        "lo": 0.16664562643958933,
+        "hi": 0.4787612101166018
+      },
+      "source": "results/revision/e1/scores.json switching.rules.R1_R3.test.per_type.S3_capacitor"
+    },
+    {
+      "name": "engine + R1-R3: false-alarm windows S4_cold_load, test half",
+      "value": {
+        "k": 0,
+        "n": 30,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.113517091390478
+      },
+      "source": "results/revision/e1/scores.json switching.rules.R1_R3.test.per_type.S4_cold_load"
+    },
+    {
+      "name": "engine + R1-R3: false-alarm windows S5_step, test half",
+      "value": {
+        "k": 0,
+        "n": 30,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.113517091390478
+      },
+      "source": "results/revision/e1/scores.json switching.rules.R1_R3.test.per_type.S5_step"
+    },
+    {
+      "name": "engine + R1-R3: all types, test half",
+      "value": {
+        "k": 42,
+        "n": 150,
+        "p": 0.28,
+        "lo": 0.21432932072113417,
+        "hi": 0.35665798050298214
+      },
+      "source": "results/revision/e1/scores.json switching.rules.R1_R3.test.false_alarm_windows"
+    },
+    {
+      "name": "engine + R1-R3 with R2e (secondary): all types, test half",
+      "value": {
+        "k": 12,
+        "n": 150,
+        "p": 0.08,
+        "lo": 0.0463531819392169,
+        "hi": 0.13462257494318683
+      },
+      "source": "results/revision/e1/scores.json switching.rules.R1_R3_R2e.test.false_alarm_windows"
+    },
+    {
+      "name": "head rho max S1_inrush",
+      "value": 17.843257443082294,
+      "source": "results/revision/e1/scores.json switching.rho_separation.per_type.S1_inrush.head_rho_max"
+    },
+    {
+      "name": "head rho max S2_motor",
+      "value": 1.3987872435993423,
+      "source": "results/revision/e1/scores.json switching.rho_separation.per_type.S2_motor.head_rho_max"
+    },
+    {
+      "name": "head rho max S3_capacitor",
+      "value": 9.985739436619715,
+      "source": "results/revision/e1/scores.json switching.rho_separation.per_type.S3_capacitor.head_rho_max"
+    },
+    {
+      "name": "head rho max S4_cold_load",
+      "value": null,
+      "source": "results/revision/e1/scores.json switching.rho_separation.per_type.S4_cold_load.head_rho_max"
+    },
+    {
+      "name": "head rho max S5_step",
+      "value": 1.0752062811239147,
+      "source": "results/revision/e1/scores.json switching.rho_separation.per_type.S5_step.head_rho_max"
+    },
+    {
+      "name": "fault test half, engine + R1-R3: recall",
+      "value": {
+        "k": 100,
+        "n": 100,
+        "p": 1.0,
+        "lo": 0.9630051925239981,
+        "hi": 0.9999999999999999
+      },
+      "source": "results/revision/e1/scores.json faults_test_half.R1_R3.recall"
+    },
+    {
+      "name": "fault test half, engine + R1-R3: type 4-class",
+      "value": {
+        "k": 90,
+        "n": 100,
+        "p": 0.9,
+        "lo": 0.8256326956323347,
+        "hi": 0.9447714583868639
+      },
+      "source": "results/revision/e1/scores.json faults_test_half.R1_R3.type_4class"
+    },
+    {
+      "name": "fault test half, engine + R1-R3: zone",
+      "value": {
+        "k": 91,
+        "n": 100,
+        "p": 0.91,
+        "lo": 0.8377362530335634,
+        "hi": 0.9519280048361151
+      },
+      "source": "results/revision/e1/scores.json faults_test_half.R1_R3.zone"
+    },
+    {
+      "name": "quiet test windows with an alarm, engine + R1-R3",
+      "value": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.03699480747600191
+      },
+      "source": "results/revision/e1/scores.json faults_test_half.R1_R3.quiet_windows_with_alarm"
+    },
+    {
+      "name": "changes against the frozen engine on the fault test half",
+      "value": {
+        "lost_faults": [],
+        "type_changed": [],
+        "zone_changed": [],
+        "pq_events": 0,
+        "restorations": 0,
+        "pq_or_restoration_matching_a_fault": []
+      },
+      "source": "results/revision/e1/scores.json faults_test_half.R1_R3.changes_vs_frozen"
+    },
+    {
+      "name": "frozen engine re-run reproduces F2 (100/90/91, 0 quiet)",
+      "value": true,
+      "source": "results/revision/e1/scores.json faults_test_half.frozen_rerun_equals_reference"
+    }
+  ]
+}
