@@ -175,7 +175,7 @@ AMI messages, 0 rejected, 0 DLQ, 11/11 faults, 21/21 LV outages, 18/21 devices r
 - `results/revision/e0/numbers.json`, `numbers.md`, `results.json`, `response_timeline.md`, `report.md`
 
 **Tests run:**
-- `tests/revision/` (new tests): 12 passed, plus the 3 existing infra tests.
+- `tests/revision/test_revision_numbers.py` (new): 9 passed; `tests/revision/test_revision_infra.py` (existing): 3 passed.
 - G6 pinning test `tests/dashboard/test_results_v2.py`: 11 passed.
 - No full suite.
 - Guard check: PASS.
