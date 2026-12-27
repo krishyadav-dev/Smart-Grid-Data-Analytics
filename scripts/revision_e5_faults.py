@@ -51,6 +51,9 @@ FOUT = OUT / "faults"
 PREREG = OUT / "preregistration.json"
 RUNS = FOUT / "runs.jsonl"
 MARKER = FOUT / "scored_once.json"
+# Correction after the first summary (2026-12-28): evaluate.wilson returns hi = 0.9999999999999999 for
+# 100/100, so 100/100 itself fell "outside" its own interval.  A float tolerance; no threshold changed.
+TOL = 1e-9
 
 for _p in (RECORDS, LABELS, PARAMS):
     assert "_v2" in _p.as_posix(), f"not a v2 input: {_p}"           # plan G1
@@ -320,13 +323,13 @@ def cmd_summarise(args) -> int:
         for m, wkey in (("detected", "recall"), ("quiet_windows_with_alarm", "quiet_windows_with_alarm")):
             w = base["wilson"][wkey]
             bp[m]["median_outside_baseline_interval"] = next(
-                (L["level"] for L in levels if not (w["lo"] <= L["metrics"][m]["median"] / n[m] <= w["hi"])), None)
+                (L["level"] for L in levels if not (w["lo"] - TOL <= L["metrics"][m]["median"] / n[m] <= w["hi"] + TOL)), None)
         for m, wkey in (("type_correct", "type_4class"), ("zone_correct", "zone")):
             w = base["wilson"][wkey]
             bp[m]["median_outside_baseline_interval"] = next(
                 (L["level"] for L in levels
-                 if not (w["lo"] <= float(np.median([k / max(d, 1) for k, d in zip(
-                     L["metrics"][m]["per_seed"], L["metrics"][m]["n_detected_per_seed"])])) <= w["hi"])), None)
+                 if not (w["lo"] - TOL <= float(np.median([k / max(d, 1) for k, d in zip(
+                     L["metrics"][m]["per_seed"], L["metrics"][m]["n_detected_per_seed"])])) <= w["hi"] + TOL)), None)
         out["breakpoints"][sweep] = bp
     out["n_runs"] = len(runs)
     out["run_s_total"] = round(sum(r["run_s"] for r in runs), 1)

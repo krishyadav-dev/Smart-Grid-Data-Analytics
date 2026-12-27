@@ -1,0 +1,1119 @@
+{
+  "source_faults": "results/revision/e5/faults/summary.json",
+  "source_balances": "results/revision/e5/balances/summary.json",
+  "fault_baseline": {
+    "detected": 100,
+    "quiet_windows_with_alarm": 0,
+    "false_positive_alerts": 0,
+    "faults_split": 0,
+    "type_correct": 90,
+    "zone_correct": 91,
+    "no_dip_detected": 11,
+    "no_dip_faults": 11,
+    "alerts": 100,
+    "n_detected": 100,
+    "rejected_documents": 0
+  },
+  "fault_breakpoints": {
+    "noise": {
+      "detected": {
+        "first_change": null,
+        "median_outside_baseline_interval": null
+      },
+      "quiet_windows_with_alarm": {
+        "first_change": 2.0,
+        "median_outside_baseline_interval": 2.0
+      },
+      "false_positive_alerts": {
+        "first_change": 2.0
+      },
+      "faults_split": {
+        "first_change": null
+      },
+      "type_correct": {
+        "first_change": 0.2,
+        "median_outside_baseline_interval": null
+      },
+      "zone_correct": {
+        "first_change": 0.1,
+        "median_outside_baseline_interval": 5.0
+      },
+      "no_dip_detected": {
+        "first_change": 2.0
+      },
+      "rejected_documents": {
+        "first_change": null
+      }
+    },
+    "gain": {
+      "detected": {
+        "first_change": null,
+        "median_outside_baseline_interval": null
+      },
+      "quiet_windows_with_alarm": {
+        "first_change": null,
+        "median_outside_baseline_interval": null
+      },
+      "false_positive_alerts": {
+        "first_change": null
+      },
+      "faults_split": {
+        "first_change": null
+      },
+      "type_correct": {
+        "first_change": 0.2,
+        "median_outside_baseline_interval": null
+      },
+      "zone_correct": {
+        "first_change": 1.0,
+        "median_outside_baseline_interval": null
+      },
+      "no_dip_detected": {
+        "first_change": null
+      },
+      "rejected_documents": {
+        "first_change": null
+      }
+    },
+    "jitter": {
+      "detected": {
+        "first_change": null,
+        "median_outside_baseline_interval": null
+      },
+      "quiet_windows_with_alarm": {
+        "first_change": null,
+        "median_outside_baseline_interval": null
+      },
+      "false_positive_alerts": {
+        "first_change": null
+      },
+      "faults_split": {
+        "first_change": 5
+      },
+      "type_correct": {
+        "first_change": null,
+        "median_outside_baseline_interval": null
+      },
+      "zone_correct": {
+        "first_change": 5,
+        "median_outside_baseline_interval": null
+      },
+      "no_dip_detected": {
+        "first_change": null
+      },
+      "rejected_documents": {
+        "first_change": null
+      }
+    },
+    "missing_dt": {
+      "detected": {
+        "first_change": null,
+        "median_outside_baseline_interval": null
+      },
+      "quiet_windows_with_alarm": {
+        "first_change": null,
+        "median_outside_baseline_interval": null
+      },
+      "false_positive_alerts": {
+        "first_change": null
+      },
+      "faults_split": {
+        "first_change": null
+      },
+      "type_correct": {
+        "first_change": null,
+        "median_outside_baseline_interval": null
+      },
+      "zone_correct": {
+        "first_change": 1,
+        "median_outside_baseline_interval": null
+      },
+      "no_dip_detected": {
+        "first_change": null
+      },
+      "rejected_documents": {
+        "first_change": null
+      }
+    },
+    "missing_head": {
+      "detected": {
+        "first_change": null,
+        "median_outside_baseline_interval": null
+      },
+      "quiet_windows_with_alarm": {
+        "first_change": null,
+        "median_outside_baseline_interval": null
+      },
+      "false_positive_alerts": {
+        "first_change": null
+      },
+      "faults_split": {
+        "first_change": null
+      },
+      "type_correct": {
+        "first_change": 1,
+        "median_outside_baseline_interval": 1
+      },
+      "zone_correct": {
+        "first_change": null,
+        "median_outside_baseline_interval": null
+      },
+      "no_dip_detected": {
+        "first_change": 1
+      },
+      "rejected_documents": {
+        "first_change": null
+      }
+    },
+    "combined": {
+      "detected": {
+        "first_change": null,
+        "median_outside_baseline_interval": null
+      },
+      "quiet_windows_with_alarm": {
+        "first_change": null,
+        "median_outside_baseline_interval": null
+      },
+      "false_positive_alerts": {
+        "first_change": null
+      },
+      "faults_split": {
+        "first_change": 1
+      },
+      "type_correct": {
+        "first_change": 1,
+        "median_outside_baseline_interval": null
+      },
+      "zone_correct": {
+        "first_change": 1,
+        "median_outside_baseline_interval": null
+      },
+      "no_dip_detected": {
+        "first_change": null
+      },
+      "rejected_documents": {
+        "first_change": null
+      }
+    }
+  },
+  "fault_n_runs": 97,
+  "balance_baseline_error_pct": 1.2481625979764415,
+  "balance_drift_error_pct_min_median_max": {
+    "0.25": [
+      -1.817756376914584,
+      -0.14317808217426714,
+      0.9322467262315824
+    ],
+    "0.5": [
+      -0.6015473923460355,
+      1.710906849859821,
+      4.287815197556798
+    ],
+    "1.0": [
+      -5.536910516343067,
+      2.505768733226625,
+      3.3562831810914386
+    ],
+    "2.0": [
+      -13.051289636727757,
+      8.328600036491345,
+      9.422384251523013
+    ]
+  },
+  "balance_missing_frozen_engine_error_pct_min_median_max": {
+    "1.0": [
+      -64.31884853300363,
+      -57.455656516102216,
+      -55.8504703032262
+    ],
+    "2.0": [
+      -132.88205681814455,
+      -125.3529017216755,
+      -116.54313765463264
+    ],
+    "5.0": [
+      -324.58623573378975,
+      -306.53631190803435,
+      -300.19496353324854
+    ],
+    "10.0": [
+      -619.2616508666418,
+      -607.0992653109502,
+      -602.0942193455413
+    ]
+  },
+  "balance_missing_skip_and_scale_error_pct_min_median_max": {
+    "1.0": [
+      1.174630467655372,
+      1.2650271988250488,
+      1.4060093946167307
+    ],
+    "2.0": [
+      1.1082572530312134,
+      1.2787507037353514,
+      1.483258884539896
+    ],
+    "5.0": [
+      0.7161701622066035,
+      1.2000354990233688,
+      1.3200623003988436
+    ],
+    "10.0": [
+      0.8335315776674075,
+      1.0743280021268278,
+      1.4715870586669728
+    ]
+  },
+  "fault_noise_per_level": {
+    "0.1": {
+      "detected": [
+        100,
+        100.0,
+        100
+      ],
+      "quiet_windows_with_alarm": [
+        0,
+        0.0,
+        0
+      ],
+      "false_positive_alerts": [
+        0,
+        0.0,
+        0
+      ],
+      "faults_split": [
+        0,
+        0.0,
+        0
+      ],
+      "type_correct": [
+        90,
+        90.0,
+        90
+      ],
+      "zone_correct": [
+        90,
+        91.0,
+        91
+      ],
+      "no_dip_detected": [
+        11,
+        11.0,
+        11
+      ],
+      "rejected_documents": [
+        0,
+        0.0,
+        0
+      ]
+    },
+    "0.2": {
+      "detected": [
+        100,
+        100.0,
+        100
+      ],
+      "quiet_windows_with_alarm": [
+        0,
+        0.0,
+        0
+      ],
+      "false_positive_alerts": [
+        0,
+        0.0,
+        0
+      ],
+      "faults_split": [
+        0,
+        0.0,
+        0
+      ],
+      "type_correct": [
+        89,
+        90.0,
+        90
+      ],
+      "zone_correct": [
+        90,
+        90.0,
+        91
+      ],
+      "no_dip_detected": [
+        11,
+        11.0,
+        11
+      ],
+      "rejected_documents": [
+        0,
+        0.0,
+        0
+      ]
+    },
+    "0.5": {
+      "detected": [
+        100,
+        100.0,
+        100
+      ],
+      "quiet_windows_with_alarm": [
+        0,
+        0.0,
+        0
+      ],
+      "false_positive_alerts": [
+        0,
+        0.0,
+        0
+      ],
+      "faults_split": [
+        0,
+        0.0,
+        0
+      ],
+      "type_correct": [
+        89,
+        89.0,
+        91
+      ],
+      "zone_correct": [
+        89,
+        90.0,
+        91
+      ],
+      "no_dip_detected": [
+        11,
+        11.0,
+        11
+      ],
+      "rejected_documents": [
+        0,
+        0.0,
+        0
+      ]
+    },
+    "1.0": {
+      "detected": [
+        100,
+        100.0,
+        100
+      ],
+      "quiet_windows_with_alarm": [
+        0,
+        0.0,
+        0
+      ],
+      "false_positive_alerts": [
+        0,
+        0.0,
+        0
+      ],
+      "faults_split": [
+        0,
+        0.0,
+        0
+      ],
+      "type_correct": [
+        88,
+        89.0,
+        90
+      ],
+      "zone_correct": [
+        86,
+        89.0,
+        89
+      ],
+      "no_dip_detected": [
+        11,
+        11.0,
+        11
+      ],
+      "rejected_documents": [
+        0,
+        0.0,
+        0
+      ]
+    },
+    "2.0": {
+      "detected": [
+        100,
+        100.0,
+        100
+      ],
+      "quiet_windows_with_alarm": [
+        11,
+        13.0,
+        16
+      ],
+      "false_positive_alerts": [
+        12,
+        14.0,
+        17
+      ],
+      "faults_split": [
+        0,
+        0.0,
+        0
+      ],
+      "type_correct": [
+        89,
+        90.0,
+        91
+      ],
+      "zone_correct": [
+        85,
+        87.0,
+        89
+      ],
+      "no_dip_detected": [
+        9,
+        10.0,
+        10
+      ],
+      "rejected_documents": [
+        0,
+        0.0,
+        0
+      ]
+    },
+    "5.0": {
+      "detected": [
+        100,
+        100.0,
+        100
+      ],
+      "quiet_windows_with_alarm": [
+        100,
+        100.0,
+        100
+      ],
+      "false_positive_alerts": [
+        100,
+        100.0,
+        100
+      ],
+      "faults_split": [
+        0,
+        0.0,
+        0
+      ],
+      "type_correct": [
+        89,
+        89.0,
+        90
+      ],
+      "zone_correct": [
+        78,
+        79.0,
+        83
+      ],
+      "no_dip_detected": [
+        0,
+        0.0,
+        0
+      ],
+      "rejected_documents": [
+        0,
+        0.0,
+        0
+      ]
+    }
+  },
+  "fault_gain_per_level": {
+    "0.2": {
+      "detected": [
+        100,
+        100.0,
+        100
+      ],
+      "quiet_windows_with_alarm": [
+        0,
+        0.0,
+        0
+      ],
+      "false_positive_alerts": [
+        0,
+        0.0,
+        0
+      ],
+      "faults_split": [
+        0,
+        0.0,
+        0
+      ],
+      "type_correct": [
+        89,
+        89.0,
+        90
+      ],
+      "zone_correct": [
+        91,
+        91.0,
+        91
+      ],
+      "no_dip_detected": [
+        11,
+        11.0,
+        11
+      ],
+      "rejected_documents": [
+        0,
+        0.0,
+        0
+      ]
+    },
+    "0.5": {
+      "detected": [
+        100,
+        100.0,
+        100
+      ],
+      "quiet_windows_with_alarm": [
+        0,
+        0.0,
+        0
+      ],
+      "false_positive_alerts": [
+        0,
+        0.0,
+        0
+      ],
+      "faults_split": [
+        0,
+        0.0,
+        0
+      ],
+      "type_correct": [
+        89,
+        90.0,
+        90
+      ],
+      "zone_correct": [
+        91,
+        91.0,
+        91
+      ],
+      "no_dip_detected": [
+        11,
+        11.0,
+        11
+      ],
+      "rejected_documents": [
+        0,
+        0.0,
+        0
+      ]
+    },
+    "1.0": {
+      "detected": [
+        100,
+        100.0,
+        100
+      ],
+      "quiet_windows_with_alarm": [
+        0,
+        0.0,
+        0
+      ],
+      "false_positive_alerts": [
+        0,
+        0.0,
+        0
+      ],
+      "faults_split": [
+        0,
+        0.0,
+        0
+      ],
+      "type_correct": [
+        89,
+        90.0,
+        90
+      ],
+      "zone_correct": [
+        89,
+        91.0,
+        91
+      ],
+      "no_dip_detected": [
+        11,
+        11.0,
+        11
+      ],
+      "rejected_documents": [
+        0,
+        0.0,
+        0
+      ]
+    },
+    "2.0": {
+      "detected": [
+        100,
+        100.0,
+        100
+      ],
+      "quiet_windows_with_alarm": [
+        0,
+        0.0,
+        0
+      ],
+      "false_positive_alerts": [
+        0,
+        0.0,
+        0
+      ],
+      "faults_split": [
+        0,
+        0.0,
+        0
+      ],
+      "type_correct": [
+        88,
+        89.0,
+        90
+      ],
+      "zone_correct": [
+        88,
+        89.0,
+        90
+      ],
+      "no_dip_detected": [
+        11,
+        11.0,
+        11
+      ],
+      "rejected_documents": [
+        0,
+        0.0,
+        0
+      ]
+    },
+    "5.0": {
+      "detected": [
+        100,
+        100.0,
+        100
+      ],
+      "quiet_windows_with_alarm": [
+        0,
+        0.0,
+        0
+      ],
+      "false_positive_alerts": [
+        0,
+        0.0,
+        0
+      ],
+      "faults_split": [
+        0,
+        0.0,
+        0
+      ],
+      "type_correct": [
+        89,
+        89.0,
+        91
+      ],
+      "zone_correct": [
+        79,
+        84.0,
+        88
+      ],
+      "no_dip_detected": [
+        11,
+        11.0,
+        11
+      ],
+      "rejected_documents": [
+        0,
+        0.0,
+        0
+      ]
+    }
+  },
+  "fault_jitter_per_level": {
+    "5": {
+      "detected": [
+        100,
+        100.0,
+        100
+      ],
+      "quiet_windows_with_alarm": [
+        0,
+        0.0,
+        0
+      ],
+      "false_positive_alerts": [
+        0,
+        0.0,
+        0
+      ],
+      "faults_split": [
+        0,
+        0.0,
+        3
+      ],
+      "type_correct": [
+        90,
+        90.0,
+        90
+      ],
+      "zone_correct": [
+        90,
+        91.0,
+        91
+      ],
+      "no_dip_detected": [
+        11,
+        11.0,
+        11
+      ],
+      "rejected_documents": [
+        0,
+        0.0,
+        0
+      ]
+    },
+    "10": {
+      "detected": [
+        100,
+        100.0,
+        100
+      ],
+      "quiet_windows_with_alarm": [
+        0,
+        0.0,
+        0
+      ],
+      "false_positive_alerts": [
+        0,
+        0.0,
+        0
+      ],
+      "faults_split": [
+        0,
+        1.0,
+        2
+      ],
+      "type_correct": [
+        90,
+        90.0,
+        90
+      ],
+      "zone_correct": [
+        90,
+        91.0,
+        91
+      ],
+      "no_dip_detected": [
+        11,
+        11.0,
+        11
+      ],
+      "rejected_documents": [
+        0,
+        0.0,
+        0
+      ]
+    },
+    "20": {
+      "detected": [
+        100,
+        100.0,
+        100
+      ],
+      "quiet_windows_with_alarm": [
+        0,
+        0.0,
+        0
+      ],
+      "false_positive_alerts": [
+        0,
+        0.0,
+        0
+      ],
+      "faults_split": [
+        0,
+        1.0,
+        1
+      ],
+      "type_correct": [
+        90,
+        90.0,
+        90
+      ],
+      "zone_correct": [
+        90,
+        91.0,
+        91
+      ],
+      "no_dip_detected": [
+        11,
+        11.0,
+        11
+      ],
+      "rejected_documents": [
+        0,
+        0.0,
+        0
+      ]
+    },
+    "50": {
+      "detected": [
+        100,
+        100.0,
+        100
+      ],
+      "quiet_windows_with_alarm": [
+        0,
+        0.0,
+        0
+      ],
+      "false_positive_alerts": [
+        0,
+        0.0,
+        0
+      ],
+      "faults_split": [
+        0,
+        0.0,
+        1
+      ],
+      "type_correct": [
+        90,
+        90.0,
+        90
+      ],
+      "zone_correct": [
+        91,
+        91.0,
+        91
+      ],
+      "no_dip_detected": [
+        11,
+        11.0,
+        11
+      ],
+      "rejected_documents": [
+        0,
+        0.0,
+        0
+      ]
+    }
+  },
+  "fault_missing_dt_per_level": {
+    "1": {
+      "detected": [
+        100,
+        100.0,
+        100
+      ],
+      "quiet_windows_with_alarm": [
+        0,
+        0.0,
+        0
+      ],
+      "false_positive_alerts": [
+        0,
+        0.0,
+        0
+      ],
+      "faults_split": [
+        0,
+        0.0,
+        0
+      ],
+      "type_correct": [
+        90,
+        90.0,
+        90
+      ],
+      "zone_correct": [
+        90,
+        91.0,
+        91
+      ],
+      "no_dip_detected": [
+        11,
+        11.0,
+        11
+      ],
+      "rejected_documents": [
+        0,
+        0.0,
+        0
+      ]
+    },
+    "2": {
+      "detected": [
+        100,
+        100.0,
+        100
+      ],
+      "quiet_windows_with_alarm": [
+        0,
+        0.0,
+        0
+      ],
+      "false_positive_alerts": [
+        0,
+        0.0,
+        0
+      ],
+      "faults_split": [
+        0,
+        0.0,
+        0
+      ],
+      "type_correct": [
+        90,
+        90.0,
+        90
+      ],
+      "zone_correct": [
+        87,
+        88.0,
+        90
+      ],
+      "no_dip_detected": [
+        11,
+        11.0,
+        11
+      ],
+      "rejected_documents": [
+        0,
+        0.0,
+        0
+      ]
+    },
+    "3": {
+      "detected": [
+        100,
+        100.0,
+        100
+      ],
+      "quiet_windows_with_alarm": [
+        0,
+        0.0,
+        0
+      ],
+      "false_positive_alerts": [
+        0,
+        0.0,
+        0
+      ],
+      "faults_split": [
+        0,
+        0.0,
+        0
+      ],
+      "type_correct": [
+        90,
+        90.0,
+        90
+      ],
+      "zone_correct": [
+        85,
+        86.0,
+        89
+      ],
+      "no_dip_detected": [
+        11,
+        11.0,
+        11
+      ],
+      "rejected_documents": [
+        0,
+        0.0,
+        0
+      ]
+    }
+  },
+  "fault_missing_head_per_level": {
+    "1": {
+      "detected": [
+        100,
+        100.0,
+        100
+      ],
+      "quiet_windows_with_alarm": [
+        0,
+        0.0,
+        0
+      ],
+      "false_positive_alerts": [
+        0,
+        0.0,
+        0
+      ],
+      "faults_split": [
+        0,
+        0.0,
+        0
+      ],
+      "type_correct": [
+        0,
+        0.0,
+        0
+      ],
+      "zone_correct": [
+        91,
+        91.0,
+        91
+      ],
+      "no_dip_detected": [
+        0,
+        0.0,
+        0
+      ],
+      "rejected_documents": [
+        0,
+        0.0,
+        0
+      ]
+    }
+  },
+  "fault_combined_per_level": {
+    "1": {
+      "detected": [
+        100,
+        100.0,
+        100
+      ],
+      "quiet_windows_with_alarm": [
+        0,
+        0.0,
+        0
+      ],
+      "false_positive_alerts": [
+        0,
+        0.0,
+        0
+      ],
+      "faults_split": [
+        0,
+        0.0,
+        3
+      ],
+      "type_correct": [
+        88,
+        89.0,
+        90
+      ],
+      "zone_correct": [
+        87,
+        90.0,
+        92
+      ],
+      "no_dip_detected": [
+        11,
+        11.0,
+        11
+      ],
+      "rejected_documents": [
+        0,
+        0.0,
+        0
+      ]
+    }
+  }
+}
