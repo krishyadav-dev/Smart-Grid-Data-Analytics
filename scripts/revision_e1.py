@@ -400,28 +400,51 @@ def score_faults(params, relay) -> dict:
     return out
 
 
-def rho_plot(win: pd.DataFrame, rho_min: float, rho_star: float, path: Path) -> None:
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
+def rho_svg(win: pd.DataFrame, rho_min: float, rho_star: float, path: Path) -> None:
+    """Head rho of every switching window by type (log scale) against rho* and the smallest no-dip fault rho.
+    Plain SVG (no plotting library in the venv); data = switching_windows_scored.csv column head_rho."""
     types = sorted(win.stype.unique())
-    fig, ax = plt.subplots(figsize=(7.0, 3.6))
-    rng = np.random.default_rng(0)                       # jitter only
-    for x, t in enumerate(types):
+    W, H, L, B, T = 720, 380, 70, 60, 30
+    lo, hi = math.log10(0.8), math.log10(max(30.0, float(np.nanmax(win.head_rho)) * 1.2))
+    y = lambda r: T + (H - T - B) * (1 - (math.log10(r) - lo) / (hi - lo))
+    x0 = lambda k: L + (W - L - 20) * (k + 0.5) / len(types)
+    el = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" font-family="sans-serif" font-size="11">',
+          f'<rect width="{W}" height="{H}" fill="white"/>',
+          f'<text x="{W / 2}" y="18" text-anchor="middle" font-size="12">E1: feeder-head rho of switching windows '
+          f'(dataset v2, frozen engine)</text>']
+    for r in (1, 2, 5, 10, 20, 50, 100):
+        if lo <= math.log10(r) <= hi:
+            el.append(f'<line x1="{L}" x2="{W - 20}" y1="{y(r):.1f}" y2="{y(r):.1f}" stroke="#e5e5e5"/>')
+            el.append(f'<text x="{L - 6}" y="{y(r) + 4:.1f}" text-anchor="end">{r}</text>')
+    el.append(f'<text x="16" y="{(H - B + T) / 2}" transform="rotate(-90 16 {(H - B + T) / 2})" '
+              f'text-anchor="middle">head rho, max phase (log)</text>')
+    rng = np.random.default_rng(0)                           # horizontal jitter only
+    for k, t in enumerate(types):
         h = win[win.stype == t].head_rho.to_numpy(float)
+        n_undef = int((~np.isfinite(h)).sum())
         h = h[np.isfinite(h)]
-        ax.scatter(x + rng.uniform(-0.18, 0.18, len(h)), h, s=12, color="#3366aa", alpha=0.7,
-                   label="feeder head, switching window" if x == 0 else None)
-    ax.axhline(rho_star, color="#333333", lw=1, ls="--", label=f"rho* = {rho_star:g}")
-    ax.axhline(rho_min, color="#aa3333", lw=1, label=f"smallest no-dip fault head rho = {rho_min:.3f}")
-    ax.set_xticks(range(len(types)), [t.replace("_", "\n", 1) for t in types])
-    ax.set_ylabel("head rho (max phase)")
-    ax.set_yscale("log")
-    ax.legend(fontsize=7, loc="upper right")
-    ax.set_title("E1: feeder-head current ratio of switching windows (dataset v2)", fontsize=9)
-    fig.tight_layout()
-    fig.savefig(path, dpi=150)
-    plt.close(fig)
+        for r in h:
+            el.append(f'<circle cx="{x0(k) + rng.uniform(-22, 22):.1f}" cy="{y(max(r, 0.8)):.1f}" r="2.6" '
+                      f'fill="#2a5fa8" fill-opacity="0.65"/>')
+        lab = t + (f" ({n_undef} undefined, i_pre = 0)" if n_undef else "")
+        el.append(f'<text x="{x0(k):.1f}" y="{H - B + 18}" text-anchor="middle">{lab.split(" ")[0]}</text>')
+        if n_undef:
+            el.append(f'<text x="{x0(k):.1f}" y="{H - B + 32}" text-anchor="middle" font-size="9">{n_undef} with '
+                      f'i_pre = 0</text>')
+    for r, c, d, txt in ((rho_star, "#333333", "5,4", f"rho* = {rho_star:g}"),
+                         (rho_min, "#b03030", "", f"smallest head rho of the no-dip faults = {rho_min:.3f}")):
+        el.append(f'<line x1="{L}" x2="{W - 20}" y1="{y(r):.1f}" y2="{y(r):.1f}" stroke="{c}" stroke-dasharray="{d}"/>')
+        el.append(f'<text x="{W - 24}" y="{y(r) - 4:.1f}" text-anchor="end" fill="{c}">{txt}</text>')
+    el.append("</svg>")
+    path.write_text("\n".join(el), encoding="utf-8")
+
+
+def cmd_plot(args) -> int:
+    win = pd.read_csv(OUT / "switching_windows_scored.csv")
+    sc = json.loads((OUT / "scores.json").read_text(encoding="utf-8"))
+    rs = sc["switching"]["rho_separation"]
+    rho_svg(win, rs["min_head_rho_no_dip_faults"], rs["rho_star"], OUT / "rho_separation.svg")
+    return 0
 
 
 def cmd_score(args) -> int:
@@ -439,7 +462,9 @@ def cmd_score(args) -> int:
         print(f"design files not committed:\n{dirty}", file=sys.stderr)
         return 1
     _v2(PARAMS_V2, FAULT_DOCS_V2, F2)
-    write_json(MARKER, {"scored_utc": pd.Timestamp.now(tz="UTC").isoformat(), "head": _git("rev-parse", "HEAD")})
+    prev = json.loads(MARKER.read_text(encoding="utf-8")) if MARKER.exists() else None
+    write_json(MARKER, {"scored_utc": pd.Timestamp.now(tz="UTC").isoformat(), "head": _git("rev-parse", "HEAD"),
+                        "previous_attempt": prev})
     t0 = time.perf_counter()
     params, relay = E.load_params(PARAMS_V2), E.load_relay(RELAY_YAML)
     assert params.rho_star == 2.0, params            # v2 frozen value, not v1's 1.7
@@ -448,7 +473,6 @@ def cmd_score(args) -> int:
     docs = V.read_docs(DOCS)
     sw, win = score_switching(docs, lab, params, relay)
     fl = score_faults(params, relay)
-    rho_plot(win, sw["rho_separation"]["min_head_rho_no_dip_faults"], params.rho_star, OUT / "rho_separation.png")
     win.reset_index().to_csv(OUT / "switching_windows_scored.csv", index=False)
     res = {"experiment": "E1", "dataset": "v2", "after_review": True, "params": params.__dict__,
            "relay": relay.__dict__, "switching": sw, "faults_test_half": fl,
@@ -466,12 +490,13 @@ def main(argv=None) -> int:
     d.add_argument("--force", action="store_true")
     sub.add_parser("smoke")
     sub.add_parser("build")
+    sub.add_parser("plot")
     s = sub.add_parser("score")
     s.add_argument("--again", action="store_true", help="re-run after a crash (recorded in the report)")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.WARNING)
     warnings.simplefilter("ignore")
-    return {"draw": cmd_draw, "smoke": cmd_smoke, "build": cmd_build, "score": cmd_score}[args.cmd](args)
+    return {"draw": cmd_draw, "smoke": cmd_smoke, "build": cmd_build, "score": cmd_score, "plot": cmd_plot}[args.cmd](args)
 
 
 if __name__ == "__main__":
