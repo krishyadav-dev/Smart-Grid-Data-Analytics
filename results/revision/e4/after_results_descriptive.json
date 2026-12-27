@@ -1,0 +1,187 @@
+{
+  "label": "after results, descriptive (not pre-registered); E4 C1 on SGCC test rows",
+  "draws": {
+    "0": {
+      "rows_with_step": 7298,
+      "thieves_with_step": 547,
+      "auc_rows_with_step": 0.48133542136218155,
+      "ap_rows_with_step": 0.07574020812392768,
+      "thief_share_rows_with_step": 0.07495204165524802,
+      "auc_step_indicator": 0.43594138004083915
+    },
+    "1": {
+      "rows_with_step": 7300,
+      "thieves_with_step": 546,
+      "auc_rows_with_step": 0.4774496675962474,
+      "ap_rows_with_step": 0.0742929072942238,
+      "thief_share_rows_with_step": 0.0747945205479452,
+      "auc_step_indicator": 0.4350672844405885
+    },
+    "2": {
+      "rows_with_step": 7304,
+      "thieves_with_step": 546,
+      "auc_rows_with_step": 0.4879720629572657,
+      "ap_rows_with_step": 0.0752263398793536,
+      "thief_share_rows_with_step": 0.07475355969331873,
+      "auc_step_indicator": 0.4348088531187123
+    },
+    "3": {
+      "rows_with_step": 7286,
+      "thieves_with_step": 543,
+      "auc_rows_with_step": 0.48755847753170944,
+      "ap_rows_with_step": 0.07674893811344219,
+      "thief_share_rows_with_step": 0.07452648915728795,
+      "auc_step_indicator": 0.43373715424921744
+    },
+    "4": {
+      "rows_with_step": 7308,
+      "thieves_with_step": 555,
+      "auc_rows_with_step": 0.48297426702579965,
+      "ap_rows_with_step": 0.07624195531382477,
+      "thief_share_rows_with_step": 0.07594417077175698,
+      "auc_step_indicator": 0.44125434125064933
+    },
+    "5": {
+      "rows_with_step": 7310,
+      "thieves_with_step": 555,
+      "auc_rows_with_step": 0.48044331526196815,
+      "ap_rows_with_step": 0.07649010728957124,
+      "thief_share_rows_with_step": 0.0759233926128591,
+      "auc_step_indicator": 0.44112512558971123
+    },
+    "6": {
+      "rows_with_step": 7265,
+      "thieves_with_step": 547,
+      "auc_rows_with_step": 0.4810053538394219,
+      "ap_rows_with_step": 0.07554479460575696,
+      "thief_share_rows_with_step": 0.07529249827942189,
+      "auc_step_indicator": 0.4380734384463179
+    },
+    "7": {
+      "rows_with_step": 7262,
+      "thieves_with_step": 540,
+      "auc_rows_with_step": 0.47173625574399153,
+      "ap_rows_with_step": 0.07327473241448684,
+      "thief_share_rows_with_step": 0.07435968052877995,
+      "auc_step_indicator": 0.43305310236253697
+    },
+    "8": {
+      "rows_with_step": 7284,
+      "thieves_with_step": 545,
+      "auc_rows_with_step": 0.48580942643873604,
+      "ap_rows_with_step": 0.07584184649756309,
+      "thief_share_rows_with_step": 0.07482152663371774,
+      "auc_step_indicator": 0.43535612978878074
+    },
+    "9": {
+      "rows_with_step": 7295,
+      "thieves_with_step": 544,
+      "auc_rows_with_step": 0.491407727177673,
+      "ap_rows_with_step": 0.07602806061797868,
+      "thief_share_rows_with_step": 0.07457162440027416,
+      "auc_step_indicator": 0.4339005637143086
+    },
+    "10": {
+      "rows_with_step": 7316,
+      "thieves_with_step": 546,
+      "auc_rows_with_step": 0.47317039189269616,
+      "ap_rows_with_step": 0.07386910392291757,
+      "thief_share_rows_with_step": 0.07463094587206123,
+      "auc_step_indicator": 0.43403355915308367
+    },
+    "11": {
+      "rows_with_step": 7312,
+      "thieves_with_step": 552,
+      "auc_rows_with_step": 0.4825572420890147,
+      "ap_rows_with_step": 0.07649967945214775,
+      "thief_share_rows_with_step": 0.07549234135667396,
+      "auc_step_indicator": 0.4387612701108354
+    },
+    "12": {
+      "rows_with_step": 7299,
+      "thieves_with_step": 550,
+      "auc_rows_with_step": 0.47969140209323946,
+      "ap_rows_with_step": 0.07522317018742974,
+      "thief_share_rows_with_step": 0.07535278805315797,
+      "auc_step_indicator": 0.43811141202830794
+    },
+    "13": {
+      "rows_with_step": 7326,
+      "thieves_with_step": 549,
+      "auc_rows_with_step": 0.48211901768894194,
+      "ap_rows_with_step": 0.07555645226348665,
+      "thief_share_rows_with_step": 0.07493857493857493,
+      "auc_step_indicator": 0.4356221206663309
+    },
+    "14": {
+      "rows_with_step": 7306,
+      "thieves_with_step": 549,
+      "auc_rows_with_step": 0.47287936978531064,
+      "ap_rows_with_step": 0.07388010428513933,
+      "thief_share_rows_with_step": 0.07514371749247194,
+      "auc_step_indicator": 0.43691427727571197
+    },
+    "15": {
+      "rows_with_step": 7299,
+      "thieves_with_step": 546,
+      "auc_rows_with_step": 0.48498781439696587,
+      "ap_rows_with_step": 0.0754382548421014,
+      "thief_share_rows_with_step": 0.07480476777640772,
+      "auc_step_indicator": 0.43513189227105753
+    },
+    "16": {
+      "rows_with_step": 7311,
+      "thieves_with_step": 545,
+      "auc_rows_with_step": 0.4809773367647737,
+      "ap_rows_with_step": 0.07542621500382465,
+      "thief_share_rows_with_step": 0.07454520585419232,
+      "auc_step_indicator": 0.43361171836611634
+    },
+    "17": {
+      "rows_with_step": 7291,
+      "thieves_with_step": 546,
+      "auc_rows_with_step": 0.47586300529221215,
+      "ap_rows_with_step": 0.07484909762013989,
+      "thief_share_rows_with_step": 0.07488684679742148,
+      "auc_step_indicator": 0.43564875491481
+    },
+    "18": {
+      "rows_with_step": 7297,
+      "thieves_with_step": 553,
+      "auc_rows_with_step": 0.47861953241136984,
+      "ap_rows_with_step": 0.07548430500231564,
+      "thief_share_rows_with_step": 0.0757845690009593,
+      "auc_step_indicator": 0.4404752675071838
+    },
+    "19": {
+      "rows_with_step": 7290,
+      "thieves_with_step": 543,
+      "auc_rows_with_step": 0.4795749887884145,
+      "ap_rows_with_step": 0.07444012348357437,
+      "thief_share_rows_with_step": 0.07448559670781893,
+      "auc_step_indicator": 0.43347872292734124
+    }
+  },
+  "mean_and_range": {
+    "auc_rows_with_step": {
+      "mean": 0.48090660380689665,
+      "min": 0.47173625574399153,
+      "max": 0.491407727177673
+    },
+    "ap_rows_with_step": {
+      "mean": 0.0753048198106603,
+      "min": 0.07327473241448684,
+      "max": 0.07674893811344219
+    },
+    "thief_share_rows_with_step": {
+      "mean": 0.07500024290651748,
+      "min": 0.07435968052877995,
+      "max": 0.07594417077175698
+    },
+    "auc_step_indicator": {
+      "mean": 0.4362053184111221,
+      "min": 0.43305310236253697,
+      "max": 0.44125434125064933
+    }
+  }
+}
