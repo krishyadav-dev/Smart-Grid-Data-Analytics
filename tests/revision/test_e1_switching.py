@@ -178,6 +178,31 @@ def test_windows_physics_directions(net_state):
 
 
 @needs_v2
+@pytest.mark.parametrize("cap", ["Cap_611", "Cap_675"])
+def test_s3_energising_head_current_in_amperes(net_state, cap):
+    """S3 'on': first post sample at the head = |I_head| (A, cap in) + k_cap * I_cap,rated per phase
+    (design.json S3 k_cap), then back to |I_head|.  Catches per-unit / ampere mixing (review of cp2)."""
+    from src.revision import switching as S
+    net, c = net_state
+    idx = int(net.shunt.index[net.shunt.name == cap][0])
+    i_cap = float(-net.shunt.at[idx, "q_mvar"]) * 1e3 / (math.sqrt(3) * float(net.shunt.at[idx, "vn_kv"]))
+    k = 8.5
+    b = S.build_window(net, c, _ev(stype="S3_capacitor", sub=f"{cap}_on", cap=cap, op="on",
+                                   overshoot_o=0.05, k_cap=k))
+    vh, ih, _ = b[S.HEAD_ID]
+    first, after = ih[S.N_PRE], ih[S.N_PRE + 1]
+    assert after.min() > 10.0                                     # head load current in A, not per unit
+    assert np.allclose(first, after + k * i_cap, rtol=1e-9, atol=1e-6)
+    assert (first > ih[:S.N_PRE].max(axis=0)).all()               # energising raises the head current
+    assert np.allclose(vh[S.N_PRE], vh[S.N_PRE + 1] * 1.05, rtol=1e-9)
+    # S3 'off' has no inrush sample: the head current never exceeds the larger of pre and post levels
+    b = S.build_window(net, c, _ev(stype="S3_capacitor", sub=f"{cap}_off", cap=cap, op="off",
+                                   overshoot_o=0.05, k_cap=k))
+    _, ih, _ = b[S.HEAD_ID]
+    assert ih.max() <= max(ih[0].max(), ih[-1].max()) + 1e-9
+
+
+@needs_v2
 def test_draw_is_reproducible_and_disjoint():
     from src.analytics import evaluate as V
     from src.data_source.feeder_model import build_network

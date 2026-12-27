@@ -33,3 +33,15 @@ section 4, E1 (decision D4: R1–R3 pre-registered). Everything here is "after r
 3. **Secondary (pre-registered).** R2e (event level) in place of R2, on the same data. Tune-half results of the rules
    are reported next to the test half; nothing is chosen on the tune half.
 4. Anything computed after the scoring run is labelled "after results, descriptive".
+
+## Addendum after review (2026-12-28; not part of the frozen design)
+
+1. **Smoke check disclosure.** Besides building the 10 smoke windows, the smoke command ran the frozen engine and
+   R1–R3 on them and printed the engine events, rule faults, power-quality events, restorations and the event table
+   (`scripts/revision_e1.py`, `cmd_smoke`). These outputs were seen before the design was frozen at cp1, and R2e
+   was added as a secondary analysis before cp1. R1–R3 as scored are the plan's text.
+2. **S3 units bug (after results, correction).** The cp1 code for capacitor energising (S3 'on') added the
+   feeder-head current in per unit to `k_cap * I_cap,rated` in A, so the first post-switching head sample lost the
+   head load current. The design text above (|I_head| + k_cap · I_cap,rated, A per phase) was not changed; the code
+   was corrected to match it, the set was rebuilt, and the switching windows were scored a second time. See
+   `report.md`, section "Repair after review".

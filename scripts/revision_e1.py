@@ -463,8 +463,11 @@ def cmd_score(args) -> int:
         return 1
     _v2(PARAMS_V2, FAULT_DOCS_V2, F2)
     prev = json.loads(MARKER.read_text(encoding="utf-8")) if MARKER.exists() else None
+    if args.correction and not args.again:
+        print("--correction needs --again", file=sys.stderr)
+        return 1
     write_json(MARKER, {"scored_utc": pd.Timestamp.now(tz="UTC").isoformat(), "head": _git("rev-parse", "HEAD"),
-                        "previous_attempt": prev})
+                        "correction": args.correction, "previous_attempt": prev})
     t0 = time.perf_counter()
     params, relay = E.load_params(PARAMS_V2), E.load_relay(RELAY_YAML)
     assert params.rho_star == 2.0, params            # v2 frozen value, not v1's 1.7
@@ -493,6 +496,8 @@ def main(argv=None) -> int:
     sub.add_parser("plot")
     s = sub.add_parser("score")
     s.add_argument("--again", action="store_true", help="re-run after a crash (recorded in the report)")
+    s.add_argument("--correction", default=None,
+                   help="with --again: re-score after a bug fix in frozen code (reason recorded in scored.json)")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.WARNING)
     warnings.simplefilter("ignore")

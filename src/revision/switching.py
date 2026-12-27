@@ -430,10 +430,12 @@ def build_window(net, cache_entry, ev) -> dict:
             ser.add(N_PRE, st_off.v012, st_off.i_dt, ihead=head_i012(st, st_off.v012))
             # first post sample: voltage overshoot (all meters) and capacitor inrush at the head
             o, k = ev["overshoot_o"], ev["k_cap"]
-            ih0 = head_i012(st, v0)
-            mag_head = np.abs(F.A @ ih0) + k * i_cap                     # A per phase
-            ph = np.angle(F.A @ ih0)
-            ih_first = F.A_INV @ (mag_head * np.exp(1j * ph)) / _ib_head(st.sn)
+            # Correction after results (review of cp2): head_i012 is per unit; the cp1 code added the
+            # per-unit head current to k*I_cap in A, which lost the head load current.  Both terms in A.
+            ib = _ib_head(st.sn)
+            i_ph = F.A @ head_i012(st, v0)                               # per unit, phases a, b, c
+            mag_head = np.abs(i_ph) * ib + k * i_cap                     # A per phase
+            ih_first = F.A_INV @ (mag_head * np.exp(1j * np.angle(i_ph))) / ib
             ser.add(1, v0 * (1.0 + o), i0, ihead=ih_first)
             ser.add(N_POST - 1, v0, i0)
     elif t == "S4_cold_load":
