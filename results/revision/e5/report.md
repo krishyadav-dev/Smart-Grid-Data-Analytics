@@ -261,7 +261,7 @@ Notes:
 - The descriptive diagnosis (§4.4) was first queued for every seed at 2 % and 5 %; after waiting over 40 min behind
   other experiments' jobs it was cut to every seed at 2 % and seed 0 at 5 % (97 s) and run outside the queue.
 - Process note: `scored_once.json` markers in `faults/` and `balances/` record when each scoring was opened, with the
-  pre-registration commit. The fault events of all runs are in `faults/events_1798400108.parquet`; logs in `logs/`.
+  pre-registration commit. The fault events of all runs (`faults/events_1798400108.parquet`) and the run logs (`logs/`) are local only (git-ignored by `results/revision/**/*.parquet` and `*.log`); every number in this report is in the committed JSON files.
 
 ## 7. Limitations (state with the results)
 
