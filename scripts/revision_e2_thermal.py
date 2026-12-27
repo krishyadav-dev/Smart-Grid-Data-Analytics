@@ -48,7 +48,13 @@ OUT = ROOT / "results" / "revision" / "e2"
 PREREG = OUT / "preregistration.json"
 PART_FILES = {"limits": OUT / "part1_limits.json", "growth": OUT / "part2_growth.json",
               "count": OUT / "part3_events.json", "lstm": OUT / "part3_lstm_run.json",
-              "score": OUT / "part3_scores.json", "d3": OUT / "part4_rated_load.json"}
+              "score": OUT / "part3_scores.json", "d3": OUT / "part4_rated_load.json",
+              "lstm_desc": OUT / "part3_lstm_run_descriptive.json",
+              "score_desc": OUT / "part3_scores_descriptive.json"}
+DESCRIPTIVE_LABEL = ("after results, descriptive: the pre-registered gate failed (main set, 98 degC: fewer than 20 "
+                     "event DT-days at the alert scale), so part 3 reports the count only; this run was decided "
+                     "after that count was known, to show what the same forecasters do on the table_e1 "
+                     "sensitivity set (85 event DT-days) and on the 8 main-set events.  Not a pre-registered result.")
 RESULTS = OUT / "results.json"
 FC_SCALED = OUT / "forecasts_scaled.npz"            # LSTM forecasts on the scaled data (git-ignored)
 REF_SCALED = OUT / "reference_scaled_{ps}.npz"      # scaled reference trajectories (git-ignored)
@@ -554,7 +560,7 @@ def cmd_lstm(args) -> int:
     """Residual LSTM retrained on the scaled data: the v2 cmd_test protocol for the 'lstm' model."""
     pre = _prereg()
     cnt = _read(PART_FILES["count"])
-    if not cnt["gate_passed_main_98"]:
+    if not cnt["gate_passed_main_98"] and not args.descriptive:
         print("STOP: gate not passed (count only); no LSTM retrain")
         return 1
     if FC_SCALED.exists():
@@ -596,7 +602,9 @@ def cmd_lstm(args) -> int:
                 if not np.isfinite(x["best_val_mse"])]
     out = {"alert_scale_f": f, "frozen": cfg, "device": str(m._device()), "rounds": rounds,
            "diverged_seeds": diverged, "elapsed_s": round(time.perf_counter() - t0, 1)}
-    _write(PART_FILES["lstm"], out)
+    if not cnt["gate_passed_main_98"]:
+        out["label"] = DESCRIPTIVE_LABEL
+    _write(PART_FILES["lstm_desc" if not cnt["gate_passed_main_98"] else "lstm"], out)
     print(f"scaled LSTM done: {len(origins)} origins, {out['elapsed_s']} s")
     return 0
 
@@ -612,7 +620,7 @@ def _forecast_day_summary(m, fc: np.ndarray, origins: np.ndarray, inp: dict, ref
 def cmd_score(args) -> int:
     pre = _prereg()
     cnt = _read(PART_FILES["count"])
-    if not cnt["gate_passed_main_98"]:
+    if not cnt["gate_passed_main_98"] and not args.descriptive:
         print("STOP: gate not passed; part 3 reports the count only")
         return 1
     t0 = time.perf_counter()
@@ -639,7 +647,9 @@ def cmd_score(args) -> int:
                          "hot_spot_rmse_all_96_k": float(np.sqrt(np.mean((th - ref_th) ** 2)))}
         out["sets"][ps] = res
     out["elapsed_s"] = round(time.perf_counter() - t0, 1)
-    _write(PART_FILES["score"], out)
+    if not cnt["gate_passed_main_98"]:
+        out["label"] = DESCRIPTIVE_LABEL
+    _write(PART_FILES["score_desc" if not cnt["gate_passed_main_98"] else "score"], out)
     for ps in T.PARAM_SETS:
         print(ps, {n: (r["events"]["98"]["detected"], r["events"]["98"]["forecast_only_dt_days"])
                    for n, r in out["sets"][ps].items()})
@@ -700,7 +710,11 @@ def main() -> int:
     r.set_defaults(fn=cmd_register)
     for name, fn in (("limits", cmd_limits), ("growth", cmd_growth), ("count", cmd_count), ("lstm", cmd_lstm),
                      ("score", cmd_score), ("d3", cmd_d3), ("collect", cmd_collect)):
-        sub.add_parser(name).set_defaults(fn=fn)
+        sp = sub.add_parser(name)
+        sp.set_defaults(fn=fn)
+        if name in ("lstm", "score"):
+            sp.add_argument("--descriptive", action="store_true",
+                            help="run although the pre-registered gate failed; outputs labelled descriptive")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     return args.fn(args)
