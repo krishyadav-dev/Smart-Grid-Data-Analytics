@@ -28,6 +28,7 @@ LABEL_FILES = (
     "lv_outages_test_nominal.parquet",  # results/final/phase3: realised true outages (Phase 3 truth)
     "test_scores_nominal_engine.parquet",  # results/final/phase3: scored predictions (contain the truth)
     "test_scores_nominal_calls.parquet",
+    "family_params.parquet",            # results/year_2024_v2_inj4/sealed: theft families drawn per thief (revision E3)
 )
 
 # Label columns (by column name)
@@ -56,7 +57,8 @@ LABEL_MODULES = ("simulation", "metering", "ntl_inputs", "households", "theft_re
                  "consumer_meters", "ami_field",          # Phase 2: the consumer-meter fleet reads households.parquet
                                                           # (placement) and the fault table (outages); engines read only
                                                           # what the head-end publishes (schema 2.1)
-                 "lv_overlay")                            # Phase 3: the LV-overlay truth (topology, events, calls)
+                 "lv_overlay",                            # Phase 3: the LV-overlay truth (topology, events, calls)
+                 "theft_families")                        # revision E3: theft families N1-N4 (draws the labels)
 
 # Stage 4 run sheet §0: the input directories added for injection 2.  Every
 # Parquet file an engine reads there must carry no label column; the label
@@ -104,3 +106,14 @@ CONSUMER_INDEX_COLUMNS = ("household", "dt", "bus")
 # The event record's event_id is a label (run sheet rule 1): engines must not
 # use it to group, merge or match bursts; only evaluate.py matches on it.
 EVENT_ID_FIELD = "event_id"
+
+# Paper revision E3: injection 4 (theft families N1-N4 outside Jokar h1-h6; scripts/revision_e3_inject.py).  Its label
+# files are in the sealed directory; only the E3 evaluator step (scripts/revision_e3_score.py open) reads them, once,
+# after the E3 design and scoring code are committed.  The injection 3 entries above are unchanged.
+INJ4_DIR = "results/year_2024_v2_inj4"
+INJ4_SEALED_DIR = "results/year_2024_v2_inj4/sealed"
+INJ4_RECORD = "results/layer3_v2/ntl_inj4/sealed.json"
+INJ4_ENGINE_FILES = {
+    "results/year_2024_v2_inj4/household_daily.parquet": ("household", "date", "metered_kwh"),
+}
+INJ4_ARCHIVE_DIR = "results/layer3_v2/ntl_inj4/hes_archive"
