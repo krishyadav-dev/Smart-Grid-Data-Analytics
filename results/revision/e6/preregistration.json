@@ -1,0 +1,260 @@
+{
+  "experiment": "E6a",
+  "label": "after review",
+  "written_before_any_test_half_run": true,
+  "plan": "results/final/revision/paper_revision_plan.md section 4 E6a",
+  "human_readable": "results/revision/e6/preregistration.md",
+  "inputs": {
+    "year_cache": "results/year_2024_v2",
+    "labels": "results/faults_2024_v2/fault_events.parquet",
+    "stored_records": "results/faults_2024_v2/event_records.npz",
+    "params": "config/layer3_params_v2.yaml",
+    "relay": "config/relay.yaml",
+    "split": "config/fault_split.yaml",
+    "v2_peak_head_a": 177.2765903614145
+  },
+  "half": {
+    "faults": "faults_test",
+    "quiet": "quiet_test"
+  },
+  "tap_rule": {
+    "regulated": "oltc.regulate(net, max_moves=40) after set_prefault",
+    "cached": "the v2 cache's tap"
+  },
+  "bootstrap": {
+    "resamples": 2000,
+    "stream": "revision.e6.zone.<variant>",
+    "seed": "config.MASTER_SEED"
+  },
+  "variants": [
+    {
+      "vid": "base",
+      "description": "frozen network, cached tap, frozen relay: must reproduce the stored v2 records and the stored test-half scores",
+      "line_factor": 1.0,
+      "ssc_factor": 1.0,
+      "load_factor": 1.0,
+      "tap": "cached",
+      "relay": "frozen",
+      "tms": null,
+      "reference": "base",
+      "source": "frozen v2 pipeline",
+      "relay_settings": {
+        "is_a": 261.9461032536608,
+        "tms": 0.1,
+        "ef_is_a": 65.4865258134152,
+        "ef_tms": 0.1,
+        "breaker_s": 0.06
+      }
+    },
+    {
+      "vid": "base_regulated",
+      "description": "frozen network and load; OLTC re-settled at every step (control for the regulated rule of the network and load variants)",
+      "line_factor": 1.0,
+      "ssc_factor": 1.0,
+      "load_factor": 1.0,
+      "tap": "regulated",
+      "relay": "frozen",
+      "tms": null,
+      "reference": "base",
+      "source": "control",
+      "relay_settings": {
+        "is_a": 261.9461032536608,
+        "tms": 0.1,
+        "ef_is_a": 65.4865258134152,
+        "ef_tms": 0.1,
+        "breaker_s": 0.06
+      }
+    },
+    {
+      "vid": "lines_x0.5",
+      "description": "every line length x 0.5",
+      "line_factor": 0.5,
+      "ssc_factor": 1.0,
+      "load_factor": 1.0,
+      "tap": "regulated",
+      "relay": "frozen",
+      "tms": null,
+      "reference": "base_regulated",
+      "source": "[our choice]",
+      "relay_settings": {
+        "is_a": 261.9461032536608,
+        "tms": 0.1,
+        "ef_is_a": 65.4865258134152,
+        "ef_tms": 0.1,
+        "breaker_s": 0.06
+      }
+    },
+    {
+      "vid": "lines_x2",
+      "description": "every line length x 2",
+      "line_factor": 2.0,
+      "ssc_factor": 1.0,
+      "load_factor": 1.0,
+      "tap": "regulated",
+      "relay": "frozen",
+      "tms": null,
+      "reference": "base_regulated",
+      "source": "[our choice]",
+      "relay_settings": {
+        "is_a": 261.9461032536608,
+        "tms": 0.1,
+        "ef_is_a": 65.4865258134152,
+        "ef_tms": 0.1,
+        "breaker_s": 0.06
+      }
+    },
+    {
+      "vid": "ssc_+50pct",
+      "description": "66 kV source short-circuit level x 1.5 (37.8 kA)",
+      "line_factor": 1.0,
+      "ssc_factor": 1.5,
+      "load_factor": 1.0,
+      "tap": "regulated",
+      "relay": "frozen",
+      "tms": null,
+      "reference": "base_regulated",
+      "source": "[our choice]",
+      "relay_settings": {
+        "is_a": 261.9461032536608,
+        "tms": 0.1,
+        "ef_is_a": 65.4865258134152,
+        "ef_tms": 0.1,
+        "breaker_s": 0.06
+      }
+    },
+    {
+      "vid": "ssc_-50pct",
+      "description": "66 kV source short-circuit level x 0.5 (12.6 kA)",
+      "line_factor": 1.0,
+      "ssc_factor": 0.5,
+      "load_factor": 1.0,
+      "tap": "regulated",
+      "relay": "frozen",
+      "tms": null,
+      "reference": "base_regulated",
+      "source": "[our choice]",
+      "relay_settings": {
+        "is_a": 261.9461032536608,
+        "tms": 0.1,
+        "ef_is_a": 65.4865258134152,
+        "ef_tms": 0.1,
+        "breaker_s": 0.06
+      }
+    },
+    {
+      "vid": "load_x0.5",
+      "description": "pre-fault DT load (P and Q) x 0.5",
+      "line_factor": 1.0,
+      "ssc_factor": 1.0,
+      "load_factor": 0.5,
+      "tap": "regulated",
+      "relay": "frozen",
+      "tms": null,
+      "reference": "base_regulated",
+      "source": "[our choice]",
+      "relay_settings": {
+        "is_a": 261.9461032536608,
+        "tms": 0.1,
+        "ef_is_a": 65.4865258134152,
+        "ef_tms": 0.1,
+        "breaker_s": 0.06
+      }
+    },
+    {
+      "vid": "load_x1.3",
+      "description": "pre-fault DT load (P and Q) x 1.3",
+      "line_factor": 1.0,
+      "ssc_factor": 1.0,
+      "load_factor": 1.3,
+      "tap": "regulated",
+      "relay": "frozen",
+      "tms": null,
+      "reference": "base_regulated",
+      "source": "[our choice]",
+      "relay_settings": {
+        "is_a": 261.9461032536608,
+        "tms": 0.1,
+        "ef_is_a": 65.4865258134152,
+        "ef_tms": 0.1,
+        "breaker_s": 0.06
+      }
+    },
+    {
+      "vid": "tms_0.05",
+      "description": "relay TMS 0.05 (phase and earth-fault elements)",
+      "line_factor": 1.0,
+      "ssc_factor": 1.0,
+      "load_factor": 1.0,
+      "tap": "cached",
+      "relay": "tms",
+      "tms": 0.05,
+      "reference": "base",
+      "source": "[our choice]",
+      "relay_settings": {
+        "is_a": 261.9461032536608,
+        "tms": 0.05,
+        "ef_is_a": 65.4865258134152,
+        "ef_tms": 0.05,
+        "breaker_s": 0.06
+      }
+    },
+    {
+      "vid": "tms_0.2",
+      "description": "relay TMS 0.2 (phase and earth-fault elements)",
+      "line_factor": 1.0,
+      "ssc_factor": 1.0,
+      "load_factor": 1.0,
+      "tap": "cached",
+      "relay": "tms",
+      "tms": 0.2,
+      "reference": "base",
+      "source": "[our choice]",
+      "relay_settings": {
+        "is_a": 261.9461032536608,
+        "tms": 0.2,
+        "ef_is_a": 65.4865258134152,
+        "ef_tms": 0.2,
+        "breaker_s": 0.06
+      }
+    },
+    {
+      "vid": "relay_v2peak",
+      "description": "relay pickups re-derived from the v2 year peak: Is = 1.2 x 177.28 A, EF = 0.30 x 177.28 A (decision D1 check)",
+      "line_factor": 1.0,
+      "ssc_factor": 1.0,
+      "load_factor": 1.0,
+      "tap": "cached",
+      "relay": "v2peak",
+      "tms": null,
+      "reference": "base",
+      "source": "faults.relay_settings rule (IS_FACTOR 1.2, EF_FACTOR 0.30) on the v2 peak",
+      "relay_settings": {
+        "is_a": 212.73190843369738,
+        "tms": 0.1,
+        "ef_is_a": 53.182977108424346,
+        "ef_tms": 0.1,
+        "breaker_s": 0.06
+      }
+    }
+  ],
+  "base_reproduction_gate": {
+    "records_max_abs_diff": 1e-06,
+    "frozen_test_headline": {
+      "detection_k": 100,
+      "quiet_alarm_k": 0,
+      "type_k": 90,
+      "zone_k": 91,
+      "baseline_k": 67
+    }
+  },
+  "asserts_recorded_not_relaxed": [
+    "hand_3ph_632_within_2pct",
+    "is_below_730a",
+    "remote_margin_ge_1_5",
+    "pickup_above_max_load_current_approx",
+    "pickup_above_max_prefault_head_current_windows",
+    "ef_security_prefault_residual_lt_half_pickup",
+    "classification_matches_simulated",
+    "no_3ph_ll_no_trip"
+  ]
+}
