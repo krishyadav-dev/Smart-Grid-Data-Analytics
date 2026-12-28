@@ -1,0 +1,12 @@
+{
+  "noise_5_s0": {
+    "documents": 2100,
+    "rejected": 0,
+    "stream": "revision.f1b.dev.switching_noise.5.0"
+  },
+  "noise_5_s1": {
+    "documents": 2100,
+    "rejected": 0,
+    "stream": "revision.f1b.dev.switching_noise.5.1"
+  }
+}

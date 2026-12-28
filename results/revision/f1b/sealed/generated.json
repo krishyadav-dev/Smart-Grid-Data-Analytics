@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-12-28T22:50:20.241099+00:00",
+  "prereg_commit": "95ce404ca803f9af362cc5bb8eb9605dd13d9055",
+  "head": "95ce404ca803f9af362cc5bb8eb9605dd13d9055",
+  "streams": {
+    "switching": "revision.f1b.switching",
+    "switching_noise": "revision.f1b.switching_noise.<level>.<seed>",
+    "sotf": "revision.f1b.sotf",
+    "faults": "revision.f1b.faults",
+    "noise": "revision.f1b.sealed_noise.<level>.<seed>",
+    "missing_dt": "revision.f1b.sealed_missing_dt.1.<seed>",
+    "newcase": "revision.f1b.newcase",
+    "stress": "revision.f1b.stress",
+    "duration_sweep": "revision.f1b.duration_sweep",
+    "noise_sweep": "revision.f1b.g11_noise.<kind>.<level>"
+  },
+  "previous": null
+}
