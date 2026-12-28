@@ -1,0 +1,38 @@
+{
+ "started_utc": "2026-12-28T22:38:32+00:00",
+ "prereg_commit": "92f01e147a33ff3981cb318fefd95bf2f68e62b2",
+ "tag": "revision-f7b-cp1",
+ "head": "92f01e147a33ff3981cb318fefd95bf2f68e62b2",
+ "streams": {
+  "n123": "revision.f7b.sealed123",
+  "n13": "revision.f7b.sealed13"
+ },
+ "previous": null,
+ "built_utc": "2026-12-28T22:41:04+00:00",
+ "build_s": 152.74213027954102,
+ "n123": {
+  "documents": 17200,
+  "faults": 100,
+  "quiet": 100,
+  "not_cleared": 0,
+  "class_mismatches": 0,
+  "type_mix": {
+   "LL": 31,
+   "LLG": 27,
+   "SLG": 25,
+   "3PH": 17
+  }
+ },
+ "n13": {
+  "documents": 2800,
+  "faults": 100,
+  "not_cleared": 0,
+  "class_mismatches": 0,
+  "type_mix": {
+   "3PH": 32,
+   "LLG": 26,
+   "LL": 21,
+   "SLG": 21
+  }
+ }
+}
