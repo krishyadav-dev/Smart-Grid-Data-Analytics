@@ -1,0 +1,114 @@
+{
+  "label": "F3 injection 5: identity check before resuming the interrupted engine run (no label read)",
+  "checked": "2026-12-28T16:46:36",
+  "interruption": "heavy job f3-inj5 (scripts/revision_f3_engines.py all) started 2026-12-28T15:43:44, killed at about 16:20 during archive month 2024-11 (queue log line of 16:22:16)",
+  "sealed_preregistration_commit": "5930548",
+  "streams": [
+    "theft.pick/v2_inj5",
+    "theft.attack/v2_inj5"
+  ],
+  "draw_files": {
+    "files_recorded": 18,
+    "files_on_disk": 18,
+    "differ": [],
+    "missing": [],
+    "extra": [],
+    "passed": true
+  },
+  "archive_months": {
+    "months": {
+      "2024-01": {
+        "sha256_ami_file": "3cc84296094ac19ee26e29145e874c25da6f4665f2194a876f6746311a8faf64",
+        "sha256_ami_archive_json": "3cc84296094ac19ee26e29145e874c25da6f4665f2194a876f6746311a8faf64",
+        "sha256_export_sealed_json": "3cc84296094ac19ee26e29145e874c25da6f4665f2194a876f6746311a8faf64",
+        "daily_part": true,
+        "passed": true
+      },
+      "2024-02": {
+        "sha256_ami_file": "05424ff93c1596bc1269898d407e035e75d13b6e795858419280fe3328649f2a",
+        "sha256_ami_archive_json": "05424ff93c1596bc1269898d407e035e75d13b6e795858419280fe3328649f2a",
+        "sha256_export_sealed_json": "05424ff93c1596bc1269898d407e035e75d13b6e795858419280fe3328649f2a",
+        "daily_part": true,
+        "passed": true
+      },
+      "2024-03": {
+        "sha256_ami_file": "be837ac01544e81d920f60f103853e41cc697ed9297644db1dcd2f49a764c364",
+        "sha256_ami_archive_json": "be837ac01544e81d920f60f103853e41cc697ed9297644db1dcd2f49a764c364",
+        "sha256_export_sealed_json": "be837ac01544e81d920f60f103853e41cc697ed9297644db1dcd2f49a764c364",
+        "daily_part": true,
+        "passed": true
+      },
+      "2024-04": {
+        "sha256_ami_file": "61737c40c776b588abf36f65ccb9346cd2e2d519d5f0abdf41c16a236a0d3d2f",
+        "sha256_ami_archive_json": "61737c40c776b588abf36f65ccb9346cd2e2d519d5f0abdf41c16a236a0d3d2f",
+        "sha256_export_sealed_json": "61737c40c776b588abf36f65ccb9346cd2e2d519d5f0abdf41c16a236a0d3d2f",
+        "daily_part": true,
+        "passed": true
+      },
+      "2024-05": {
+        "sha256_ami_file": "65c938ef4fe806775eee8921a036a4e9c4e1d3ae07a3a82956f2730c1a8b9406",
+        "sha256_ami_archive_json": "65c938ef4fe806775eee8921a036a4e9c4e1d3ae07a3a82956f2730c1a8b9406",
+        "sha256_export_sealed_json": "65c938ef4fe806775eee8921a036a4e9c4e1d3ae07a3a82956f2730c1a8b9406",
+        "daily_part": true,
+        "passed": true
+      },
+      "2024-06": {
+        "sha256_ami_file": "765d17d7e8052b95e7d18a635f5ff81b57c4591aff52bb1597c906b34069e169",
+        "sha256_ami_archive_json": "765d17d7e8052b95e7d18a635f5ff81b57c4591aff52bb1597c906b34069e169",
+        "sha256_export_sealed_json": "765d17d7e8052b95e7d18a635f5ff81b57c4591aff52bb1597c906b34069e169",
+        "daily_part": true,
+        "passed": true
+      },
+      "2024-07": {
+        "sha256_ami_file": "a14fe47db2e2e415c366f98f4c0b2c9b073a716ec4711e74d83f6b528f53bd3c",
+        "sha256_ami_archive_json": "a14fe47db2e2e415c366f98f4c0b2c9b073a716ec4711e74d83f6b528f53bd3c",
+        "sha256_export_sealed_json": "a14fe47db2e2e415c366f98f4c0b2c9b073a716ec4711e74d83f6b528f53bd3c",
+        "daily_part": true,
+        "passed": true
+      },
+      "2024-08": {
+        "sha256_ami_file": "b9baf1aaad48d097d3dcd79bff0c87cfedc1cc5769ae4bce444cfcd153f0566d",
+        "sha256_ami_archive_json": "b9baf1aaad48d097d3dcd79bff0c87cfedc1cc5769ae4bce444cfcd153f0566d",
+        "sha256_export_sealed_json": "b9baf1aaad48d097d3dcd79bff0c87cfedc1cc5769ae4bce444cfcd153f0566d",
+        "daily_part": true,
+        "passed": true
+      },
+      "2024-09": {
+        "sha256_ami_file": "5e34c26cf9cdef77a71f1ebe1816e575b99449fa5995d2d59243ffbfc734cca0",
+        "sha256_ami_archive_json": "5e34c26cf9cdef77a71f1ebe1816e575b99449fa5995d2d59243ffbfc734cca0",
+        "sha256_export_sealed_json": "5e34c26cf9cdef77a71f1ebe1816e575b99449fa5995d2d59243ffbfc734cca0",
+        "daily_part": true,
+        "passed": true
+      },
+      "2024-10": {
+        "sha256_ami_file": "5dc87174032dedcec199acc1454fedfdc074a562ced945be98e511f4e43da9f9",
+        "sha256_ami_archive_json": "5dc87174032dedcec199acc1454fedfdc074a562ced945be98e511f4e43da9f9",
+        "sha256_export_sealed_json": "5dc87174032dedcec199acc1454fedfdc074a562ced945be98e511f4e43da9f9",
+        "daily_part": true,
+        "passed": true
+      }
+    },
+    "months_done": [
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04",
+      "2024-05",
+      "2024-06",
+      "2024-07",
+      "2024-08",
+      "2024-09",
+      "2024-10"
+    ],
+    "files_of_unfinished_months": [],
+    "passed": true
+  },
+  "rederived_month": {
+    "month": "2024-01",
+    "sha256_ami_rederived": "3cc84296094ac19ee26e29145e874c25da6f4665f2194a876f6746311a8faf64",
+    "sha256_ami_recorded": "3cc84296094ac19ee26e29145e874c25da6f4665f2194a876f6746311a8faf64",
+    "elapsed_s": 200.3,
+    "passed": true
+  },
+  "passed": true
+}

@@ -1,0 +1,163 @@
+{
+  "label": "leave-one-family-out on injection 4 (descriptive; after E3's results; development data)",
+  "per_family_ap_all_detectors": {
+    "jokar_update": {
+      "N1": 0.3926994727321819,
+      "N2": 0.15491492259354694,
+      "N3": 0.05673504401008944,
+      "N4": 0.019493357850707764
+    },
+    "jokar_static": {
+      "N1": 0.19362874736647948,
+      "N2": 0.1231161539012859,
+      "N3": 0.034649228595644205,
+      "N4": 0.0408282271511194
+    },
+    "c1": {
+      "N1": 0.4604717876322721,
+      "N2": 0.0942631021065573,
+      "N3": 0.054520509463712924,
+      "N4": 0.040676413049291524
+    },
+    "block": {
+      "N1": 0.02565675810912535,
+      "N2": 0.08376359706449536,
+      "N3": 0.021488941332734473,
+      "N4": 0.5784909317056418
+    },
+    "peak": {
+      "N1": 0.02791152002415533,
+      "N2": 0.733414600897664,
+      "N3": 0.027885081180232366,
+      "N4": 0.016289436957520238
+    },
+    "frac": {
+      "N1": 0.47128147143752047,
+      "N2": 0.061693178910194504,
+      "N3": 0.19191906036887102,
+      "N4": 0.03528564505309574
+    },
+    "fuse3_mean": {
+      "N1": 0.42595090290105375,
+      "N2": 0.13222454132471534,
+      "N3": 0.07312571782027891,
+      "N4": 0.02929781890017287
+    },
+    "fuse6_mean": {
+      "N1": 0.34233256499806175,
+      "N2": 0.26489523159473544,
+      "N3": 0.10580440254739208,
+      "N4": 0.04516001730036558
+    },
+    "fuse6_max": {
+      "N1": 0.6005913304210134,
+      "N2": 0.5608142970401133,
+      "N3": 0.08154884181288109,
+      "N4": 0.45998441608649354
+    },
+    "fuse_new3_max": {
+      "N1": 0.4340472577713826,
+      "N2": 0.6605238074149079,
+      "N3": 0.1206793008783486,
+      "N4": 0.5346154846212718
+    }
+  },
+  "selection_lofo": {
+    "N1": {
+      "chosen_on_other_three": "fuse_new3_max",
+      "mean_ap_other_three": 0.4386061976381761,
+      "held_out_ap": 0.4340472577713826,
+      "best_single_or_fusion_on_held_out": "fuse6_max",
+      "best_held_out_ap": 0.6005913304210134,
+      "jokar_update_held_out_ap": 0.3926994727321819
+    },
+    "N2": {
+      "chosen_on_other_three": "fuse6_max",
+      "mean_ap_other_three": 0.380708196106796,
+      "held_out_ap": 0.5608142970401133,
+      "best_single_or_fusion_on_held_out": "peak",
+      "best_held_out_ap": 0.733414600897664,
+      "jokar_update_held_out_ap": 0.15491492259354694
+    },
+    "N3": {
+      "chosen_on_other_three": "fuse_new3_max",
+      "mean_ap_other_three": 0.5430621832691874,
+      "held_out_ap": 0.1206793008783486,
+      "best_single_or_fusion_on_held_out": "frac",
+      "best_held_out_ap": 0.19191906036887102,
+      "jokar_update_held_out_ap": 0.05673504401008944
+    },
+    "N4": {
+      "chosen_on_other_three": "fuse6_max",
+      "mean_ap_other_three": 0.41431815642466935,
+      "held_out_ap": 0.45998441608649354,
+      "best_single_or_fusion_on_held_out": "block",
+      "best_held_out_ap": 0.5784909317056418,
+      "jokar_update_held_out_ap": 0.019493357850707764
+    }
+  },
+  "supervised_lofo": {
+    "N1": {
+      "held_out_ap": 0.5111291133289352,
+      "jokar_update_ap_same_rows": 0.45885944459792827,
+      "prevalence": 0.04673913043478261,
+      "train_rows": 3064,
+      "test_rows": 2760,
+      "coefficients": {
+        "jokar_update": 0.9625923903645527,
+        "jokar_static": 1.4337763017201062,
+        "c1": 3.248299882893049,
+        "block": 0.6953870734407943,
+        "peak": 0.08372139035700171,
+        "frac": 0.7854372621831364
+      }
+    },
+    "N2": {
+      "held_out_ap": 0.054679178907597326,
+      "jokar_update_ap_same_rows": 0.21573899066987035,
+      "prevalence": 0.04570184983677911,
+      "train_rows": 3067,
+      "test_rows": 2757,
+      "coefficients": {
+        "jokar_update": 1.1663363376013005,
+        "jokar_static": 1.546850375820747,
+        "c1": 4.801545496859775,
+        "block": 0.9314140141654854,
+        "peak": -1.9428723717818244,
+        "frac": 1.385999050207726
+      }
+    },
+    "N3": {
+      "held_out_ap": 0.10423477236332518,
+      "jokar_update_ap_same_rows": 0.10496119602223146,
+      "prevalence": 0.043968023255813955,
+      "train_rows": 3072,
+      "test_rows": 2752,
+      "coefficients": {
+        "jokar_update": 0.9798692374207486,
+        "jokar_static": 1.4358707241269424,
+        "c1": 3.9708256955519636,
+        "block": 0.9653770760768686,
+        "peak": -0.3749074289391311,
+        "frac": 0.6503447288120112
+      }
+    },
+    "N4": {
+      "held_out_ap": 0.04244808532540508,
+      "jokar_update_ap_same_rows": 0.04020826830186676,
+      "prevalence": 0.043968023255813955,
+      "train_rows": 3072,
+      "test_rows": 2752,
+      "coefficients": {
+        "jokar_update": 1.4266599283392378,
+        "jokar_static": 1.8458430182511911,
+        "c1": 4.062414210423498,
+        "block": -1.0106571036631116,
+        "peak": 1.0058866340273893,
+        "frac": 1.6249630793262588
+      }
+    }
+  },
+  "supervised_note": "logistic regression (scikit-learn defaults, max_iter 2000) on the household ranks of ['jokar_update', 'jokar_static', 'c1', 'block', 'peak', 'frac']; honest households split by source group (even / odd code) so no source appears on both sides; held-out-family thieves never in training",
+  "elapsed_s": 4.2
+}

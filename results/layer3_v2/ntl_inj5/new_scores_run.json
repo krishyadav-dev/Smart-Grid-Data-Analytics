@@ -1,0 +1,30 @@
+{
+  "file": "results/layer3_v2/ntl_inj5/new_scores.npz",
+  "sha256": "987bec00bd1d01cbe96314a96e794abebcbeedbe1bc247ceeebe8f98c671368a",
+  "ami": "results/layer3_v2/ntl_inj5/hes_archive/ami",
+  "daily": "results/layer3_v2/ntl_inj5/hes_archive/household_daily.parquet",
+  "daily_sha256": "6737bec793e36e2bcdf7cb0820548ce2f26e20b03378fa309850ba3121e6896f",
+  "scores": [
+    "block",
+    "peak",
+    "frac"
+  ],
+  "cutoffs": [
+    "2024-07-31",
+    "2024-08-31",
+    "2024-09-30",
+    "2024-10-31",
+    "2024-11-30",
+    "2024-12-31"
+  ],
+  "settings": {
+    "block_hours": 4,
+    "eps_share": 0.01,
+    "eps_ratio": 0.01,
+    "frac_tau": 0.5,
+    "frac_window_days": 46,
+    "min_segment_days": 14
+  },
+  "elapsed_s": 21.1,
+  "label": "F3 scores on injection 5 (engine inputs only)"
+}

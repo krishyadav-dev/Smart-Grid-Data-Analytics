@@ -55,6 +55,7 @@ FROZEN_FILES = [
 # New outputs of the revision that live inside frozen folders.
 EXCLUDE_PREFIXES = [
     "results/layer3_v2/ntl_inj4/",
+    "results/layer3_v2/ntl_inj5/",
     "results/final/revision/",
     "config/revision_",
 ]
