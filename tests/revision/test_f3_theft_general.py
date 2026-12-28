@@ -234,7 +234,10 @@ def test_injection5_is_sealed():
         assert hashlib.sha256((base / rel).read_bytes()).hexdigest() == h, rel
     for rel, cols in L.INJ5_ENGINE_FILES.items():
         assert tuple(pq.read_schema(ROOT / rel).names) == cols
-    allowed = {"revision_f3_score.py", "revision_f3_engines.py", "leakage.py"}
+    # revision_f2b_score.py: F2b (round 2 of F2) used injection 5 as its sealed base.  It reads the labels only in its
+    # 'run' step, after writing results/revision/f2b/labels_opened.json (29 Dec 02:09 IST), which is after F3 scored
+    # injection 5 once (741ded6, 28 Dec 19:55 IST); F2b's design scripts read the engine side only (with_truth=False).
+    allowed = {"revision_f3_score.py", "revision_f3_engines.py", "leakage.py", "revision_f2b_score.py"}
     for p in [*sorted((ROOT / "src").rglob("*.py")), *sorted((ROOT / "scripts").glob("*.py"))]:
         if p.name in allowed:
             continue
