@@ -1,0 +1,342 @@
+{
+  "experiment": "F2 balance with missing and correlated meter data (paper revision, fix phase; extension designed after the E5 results were seen, tested on fresh sealed draws)",
+  "plan": "results/final/revision/revision_fix_plan.md section 2 F2 (shortcomings S13, S15)",
+  "dataset": "v2",
+  "engine": "ntl_engine.balance_estimates(frame, hh, consumer_index, None, lambdas_assumed=(0.0,), dt_energy_15min=<perturbed>, offline='neighbour'); bottom-up A2 primary estimate (as E5)",
+  "layer": "src/revision/balance_gaps.py (rules in its module docstring)",
+  "household_gap_rule": "frozen engine (variants frozen, sas, lf): an offline household day counts 0 in the billed sum and gets E^_offline (neighbour ratio as a median of daily ratios; fallback own median by month and day type). F2 variants (gaps, f2, f2_sas): the same neighbour structure with the ratio taken as a ratio of sums (balance_gaps.offline_estimate_ratio_of_sums), and a DT-day with no household online is treated as missing. Evidence (development draws only): results/revision/f2/dev/grid.json (dcu_days, dcu_as_missing_w30_m3) and results/revision/f2/dev/candidates.json (households)",
+  "completeness_rule": "a DT-day is used only if all its 15-min DT-meter intervals are present and finite",
+  "variants": {
+    "frozen": "frozen engine as is (a missing DT interval counts 0 kWh)",
+    "sas": "E5 skip-and-scale on DT-completeness gaps; frozen E^_offline",
+    "lf": "local fill on DT-completeness gaps; frozen E^_offline",
+    "gaps": "DT-completeness and zero-household-coverage gaps; ratio-of-sums E^_offline; local fill",
+    "f2": "gaps + drift track correction (head-referenced, balance A): the F2 pipeline",
+    "f2_sas": "as f2 with skip-and-scale instead of local fill"
+  },
+  "rules": {
+    "local_fill_window_days": 14,
+    "local_fill_min_days": 3,
+    "drift_track_half_window_days": 7,
+    "drift_flag_threshold_max_abs_factor_dev": 0.0005,
+    "drift_track_anchor_days": 30,
+    "household_coverage_min": 0.0,
+    "choice_evidence": "results/revision/f2/dev/grid.json (pass 1: windows 7/14/30/60 x min days 3/7; 14/3 chosen: best or tied on peak-month and long blocks, 60 worse), results/revision/f2/dev/candidates.json (pass 2: ratio of sums, zero-coverage rule, drift track half-window 7 chosen over 15/30 and over the straight line, which failed gain steps; track_noise: anchor 30 days chosen over the first track value (noise) and over 60 days (bias under drift)), results/revision/f2/dev/final_dry_run.json"
+  },
+  "recommended": "f2",
+  "primary_gap_rule": "sas",
+  "drift_layer": {
+    "statistic": "r_d = (sum_DT E_DT,d + L^_tech,d) / E_head,d on days with every DT-day used",
+    "track": "s = centred rolling median of r over +/- 7 days (min 5 days), linearly interpolated over other days; factor c_d = s_d / anchor, anchor = median of r over the first 30 days of the year (assumed calibration period)",
+    "correction": "E_DT,d / c_d for every DT; applied always (c ~ 1 when nothing drifts)",
+    "flag": "max_d |c_d - 1| > 0.0005",
+    "threshold_reasoning": "a common DT drift reaching x at the year end (linear) shifts the annual bottom-up estimate by about x/2 x 10.3 GWh; x = 1e-3 moves it by about the band half-width (~3 % of 169.8 MWh); the flag fires at half that (5e-4)",
+    "diagnostic": "the straight-line slope (balance_gaps.drift_check) is reported per run, not used",
+    "ltech": "results/layer3_v2/ntl/ltech_real.parquet (frozen power-flow losses on the unperturbed metered DT loads); not re-run under drift (its own change is ~2 delta x L_tech / E_head, about 4 % of delta); a loss-model error is swept in g11_ltech_scale",
+    "assumption": "the head meter is stable; swept in g11_head_drift (G11)"
+  },
+  "scenarios": {
+    "common_days": {
+      "group": "A correlated DT outages",
+      "levels": [
+        0.5,
+        2.0,
+        5.0,
+        10.0
+      ],
+      "unit": "% of days; every DT missing on the same days (head-end / system outage)"
+    },
+    "group_days": {
+      "group": "A correlated DT outages",
+      "levels": [
+        3,
+        6,
+        9
+      ],
+      "unit": "DTs in one random group, missing together on 5 % of days"
+    },
+    "blocks_independent": {
+      "group": "A correlated DT outages",
+      "levels": [
+        3,
+        7,
+        14
+      ],
+      "unit": "block length (days); blocks per DT drawn independently, 5 % of each DT's days"
+    },
+    "blocks_common": {
+      "group": "A correlated DT outages",
+      "levels": [
+        3,
+        7,
+        14
+      ],
+      "unit": "block length (days); one block pattern for every DT, 5 % of days"
+    },
+    "peak_months": {
+      "group": "A correlated DT outages",
+      "levels": [
+        10.0,
+        25.0,
+        50.0,
+        75.0,
+        100.0
+      ],
+      "unit": "% of the peak-month days missing in common 7-day blocks (every DT)"
+    },
+    "long_blocks": {
+      "group": "A correlated DT outages (G11 stress of the gap rules)",
+      "levels": [
+        30,
+        60,
+        90
+      ],
+      "unit": "one common block of this many days (every DT)"
+    },
+    "intraday": {
+      "group": "A correlated DT outages",
+      "levels": [
+        6,
+        12
+      ],
+      "unit": "head-end outages of U{1..H} hours on 5 % of days, every DT (partial DT-days)"
+    },
+    "ct_batch": {
+      "group": "B correlated gain drift",
+      "levels": [
+        [
+          4,
+          0.25
+        ],
+        [
+          4,
+          0.5
+        ],
+        [
+          4,
+          1.0
+        ],
+        [
+          13,
+          0.25
+        ],
+        [
+          13,
+          0.5
+        ],
+        [
+          13,
+          1.0
+        ]
+      ],
+      "unit": "[DTs in the batch, D %]: one linear drift delta ~ U(-D, D) shared by the batch"
+    },
+    "ct_step": {
+      "group": "B correlated gain drift",
+      "levels": [
+        [
+          13,
+          0.5
+        ],
+        [
+          13,
+          1.0
+        ]
+      ],
+      "unit": "[DTs, D %]: one gain step delta ~ U(-D, D) on a random day, shared by the batch"
+    },
+    "hh_episodes": {
+      "group": "C household gaps with DT gaps",
+      "levels": [
+        5.0,
+        10.0,
+        20.0
+      ],
+      "unit": "% extra household-days offline (V-b episode model) + 5 % independent DT-days"
+    },
+    "hh_dcu": {
+      "group": "C household gaps with DT gaps",
+      "levels": [
+        2.0,
+        5.0
+      ],
+      "unit": "% DT-days with every household of the DT offline (data concentrator) + 5 % independent DT-days"
+    },
+    "hh_dcu_with_dt": {
+      "group": "C household gaps with DT gaps",
+      "levels": [
+        5.0
+      ],
+      "unit": "% DT-days with every household and the DT meter offline together"
+    }
+  },
+  "dt_gap_share_pct": 5.0,
+  "g11_sweeps": {
+    "g11_common_drift": {
+      "levels": [
+        -1.0,
+        -0.5,
+        -0.25,
+        -0.1,
+        -0.05,
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0
+      ],
+      "unit": "% end-of-year drift of every DT meter (linear), head stable"
+    },
+    "g11_head_drift": {
+      "levels": [
+        -0.5,
+        -0.25,
+        -0.1,
+        -0.05,
+        0.05,
+        0.1,
+        0.25,
+        0.5
+      ],
+      "unit": "% end-of-year drift of the head meter (linear), DT meters stable"
+    },
+    "g11_ltech_scale": {
+      "levels": [
+        0.5,
+        0.75,
+        1.25,
+        1.5
+      ],
+      "unit": "factor on L^_tech in the drift check (loss-model error), no drift"
+    },
+    "g11_ratio_noise": {
+      "levels": [
+        0.02,
+        0.05,
+        0.1,
+        0.25,
+        0.5
+      ],
+      "seeds": 3,
+      "unit": "% daily noise on the head energy seen by the drift track, N(0, s) x reading independent per day (field noise of balance A), no drift"
+    },
+    "g11_ratio_noise_drift": {
+      "levels": [
+        0.02,
+        0.05,
+        0.1,
+        0.25,
+        0.5
+      ],
+      "seeds": 3,
+      "unit": "as g11_ratio_noise, with a common linear drift of every DT meter (+0.5 % at year end)"
+    }
+  },
+  "core_levels": {
+    "common_days": [
+      0.5,
+      2.0,
+      5.0,
+      10.0
+    ],
+    "group_days": [
+      3,
+      6,
+      9
+    ],
+    "blocks_independent": [
+      3,
+      7,
+      14
+    ],
+    "blocks_common": [
+      3,
+      7,
+      14
+    ],
+    "peak_months": [
+      10.0,
+      25.0
+    ],
+    "long_blocks": [],
+    "intraday": [
+      6,
+      12
+    ],
+    "ct_batch": [
+      [
+        4,
+        0.25
+      ],
+      [
+        4,
+        0.5
+      ],
+      [
+        13,
+        0.25
+      ],
+      [
+        13,
+        0.5
+      ]
+    ],
+    "ct_step": [
+      [
+        13,
+        0.5
+      ]
+    ],
+    "hh_episodes": [
+      5.0,
+      10.0
+    ],
+    "hh_dcu": [
+      2.0,
+      5.0
+    ],
+    "hh_dcu_with_dt": [
+      5.0
+    ]
+  },
+  "seeds": {
+    "sealed_per_level": 10,
+    "streams": "src.data_source.config.rng('revision.f2.sealed/<scenario>/L<level index>/s<seed>')"
+  },
+  "peak_months_rule": "the 3 calendar months with the largest metered DT energy (engine-visible data)",
+  "engine_calls": "household scenarios: the frozen engine is re-run on every draw; DT-only scenarios: the exact fast path (NTL^_B linear in E_DT; dev check results/revision/f2/dev/checks.json) on every draw and, on seed 0 of every DT-only level and every G11 run, the real engine as well, which must agree to 1e-6 kWh per DT-day or the run stops",
+  "criteria": {
+    "annual_error_band": {
+      "source": "results/revision/e5/balances/summary.json baseline.error_pct and drift[level_pct<=0.5].error_pct_per_seed",
+      "unperturbed_error_pct": 1.2481625979764415,
+      "within_class_drift_error_pct": [
+        -0.39560362418232997,
+        0.9322467262315824,
+        0.2866905366550512,
+        -0.14317808217426714,
+        -1.817756376914584,
+        -0.6015473923460355,
+        1.710906849859821,
+        2.252894913973203,
+        -0.3054995375746878,
+        4.287815197556798
+      ],
+      "half_width_pp": 3.0659189748910256,
+      "lo_pct": -1.8177563769145841,
+      "hi_pct": 4.314081572867467
+    },
+    "dt_day_mae_band": {
+      "source": "results/layer3_v2/ntl/summary.json balance.dt.jul_dec_test.netted_lambda_0.all_dt_days.mae_kwh",
+      "unperturbed_mae_kwh": 7.885425947652038,
+      "factor": 1.25,
+      "max_kwh": 9.856782434565048
+    },
+    "dt_day_mae_definition": "Jul-Dec DT-day MAE against the h1-h4 truth over DT-days with an estimate (frozen and lf: every DT-day; sas: used DT-days only, coverage reported)",
+    "level_pass": "per (variant, scenario, level): annual pass = every sealed seed's annual error inside the band; MAE pass = every seed's DT-day MAE at most the MAE band; pass = both",
+    "scenario_pass": "a scenario passes (annual / MAE / both) for a variant if every core level passes it; stress levels report the smallest level that fails (breaking point), no verdict",
+    "group_pass": "group A (correlated outages), B (drift, head meter stable), C (household gaps with DT gaps): every scenario of the group with core levels passes (annual / MAE / both)",
+    "fix_verdict": "pass: the recommended variant passes groups A, B and C on both criteria; partial: it passes the annual criterion in groups A and C (whatever B and the MAE give); fail otherwise. Every component is reported. The plan's skip-and-scale is judged the same way and reported beside it",
+    "drift_flag": "sensitivity: of the group-B runs (all levels) whose frozen error lies outside the band, at least 90% flagged; false flags: of the group-A and C runs, at most 5% flagged"
+  },
+  "sources": "results/revision/f2/references.md (BSES Delhi AMISP SLA levels; IS 2705 (Part 2):1992 Table 1C CT class 0.5S; IS 14697:1999 Table 11 via E5)"
+}
