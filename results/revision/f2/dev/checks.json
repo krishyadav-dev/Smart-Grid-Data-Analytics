@@ -1,0 +1,56 @@
+{
+  "baseline": {
+    "bottom_up_mwh": 171.8966587612418,
+    "truth_mwh": 169.77755877288124,
+    "error_pct": 1.2481625979764415,
+    "frozen_summary_bottom_up_mwh": 171.8966587612418,
+    "equal_to_0_01_mwh": true,
+    "dt_day_jul_dec": {
+      "n": 2392,
+      "bias_kwh": 0.4006929572281059,
+      "mae_kwh": 7.885425947652038
+    },
+    "score_dt_all_dt_days": {
+      "n": 2392,
+      "bias_kwh": 0.4006929572281059,
+      "mae_kwh": 7.885425947652038,
+      "corr": 0.9449555645594829,
+      "mean_truth_kwh": 52.48866481028982,
+      "mean_estimate_kwh": 52.88935776751792
+    },
+    "mae_equal": true
+  },
+  "peak_months": [
+    6,
+    7,
+    8
+  ],
+  "fast_path_vs_engine": {
+    "blocks_common": {
+      "max_abs_diff_kwh": 2.2737367544323206e-13,
+      "equal": true
+    },
+    "intraday": {
+      "max_abs_diff_kwh": 2.2737367544323206e-13,
+      "equal": true
+    },
+    "ct_batch": {
+      "max_abs_diff_kwh": 2.842170943040401e-14,
+      "equal": true
+    }
+  },
+  "drift_correction_vs_engine": {
+    "max_abs_diff_kwh": 9.166001291305292e-13,
+    "equal": true
+  },
+  "drift_check_unperturbed": {
+    "days_used": 366,
+    "a": 1.0036747374171577,
+    "b": 3.750362501912794e-06,
+    "beta_per_year": 3.7366313628296785e-06,
+    "resid_std": 2.0501509358681087e-05,
+    "threshold_per_year": 0.0005,
+    "flag": false
+  },
+  "elapsed_s": 70.6
+}
