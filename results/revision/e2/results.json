@@ -1,0 +1,436 @@
+{
+  "experiment": "E2",
+  "files": {
+    "limits": "results/revision/e2/part1_limits.json",
+    "growth": "results/revision/e2/part2_growth.json",
+    "count": "results/revision/e2/part3_events.json",
+    "d3": "results/revision/e2/part4_rated_load.json",
+    "lstm_desc": "results/revision/e2/part3_lstm_run_descriptive.json",
+    "score_desc": "results/revision/e2/part3_scores_descriptive.json",
+    "describe": "results/revision/e2/descriptive_event_days.json",
+    "carryover": "results/revision/e2/descriptive_carryover.json"
+  },
+  "headline": [
+    {
+      "name": "f* first 98 degC DT-day, main ambient +0 K",
+      "value": 1.3355957031249999,
+      "source": "results/revision/e2/part1_limits.json f_star.0.f_hi_event"
+    },
+    {
+      "name": "K_p max at f*, main ambient +0 K",
+      "value": 1.437662867570232,
+      "source": "results/revision/e2/part1_limits.json f_star.0.kp_max_at_f_star_pu"
+    },
+    {
+      "name": "f* first 98 degC DT-day, main ambient +2 K",
+      "value": 1.3084228515624998,
+      "source": "results/revision/e2/part1_limits.json f_star.1.f_hi_event"
+    },
+    {
+      "name": "K_p max at f*, main ambient +2 K",
+      "value": 1.4084134475503867,
+      "source": "results/revision/e2/part1_limits.json f_star.1.kp_max_at_f_star_pu"
+    },
+    {
+      "name": "f* first 98 degC DT-day, table_e1 ambient +0 K",
+      "value": 1.183270263671875,
+      "source": "results/revision/e2/part1_limits.json f_star.2.f_hi_event"
+    },
+    {
+      "name": "K_p max at f*, table_e1 ambient +0 K",
+      "value": 1.2736966107339152,
+      "source": "results/revision/e2/part1_limits.json f_star.2.kp_max_at_f_star_pu"
+    },
+    {
+      "name": "f* first 98 degC DT-day, table_e1 ambient +2 K",
+      "value": 1.1539916992187498,
+      "source": "results/revision/e2/part1_limits.json f_star.3.f_hi_event"
+    },
+    {
+      "name": "K_p max at f*, table_e1 ambient +2 K",
+      "value": 1.242180557761049,
+      "source": "results/revision/e2/part1_limits.json f_star.3.kp_max_at_f_star_pu"
+    },
+    {
+      "name": "factor at which metered K_p max reaches 1.5 pu",
+      "value": 1.3935071982998342,
+      "source": "results/revision/e2/part1_limits.json f_1p5_pu_metered"
+    },
+    {
+      "name": "factor at which true loading max reaches 1.5 pu",
+      "value": 1.387604070305273,
+      "source": "results/revision/e2/part1_limits.json f_1p5_pu_true"
+    },
+    {
+      "name": "growth rate low_historical_10y",
+      "value": 0.04457547798185191,
+      "source": "results/revision/e2/part2_growth.json curves.low_historical_10y.rate"
+    },
+    {
+      "name": "first 98 degC event year, low_historical_10y, main_ambient+0K",
+      "value": 7,
+      "source": "results/revision/e2/part2_growth.json curves.low_historical_10y.first_98c_event_year.main_ambient+0K.curve_year"
+    },
+    {
+      "name": "first 98 degC event year, low_historical_10y, main_ambient+2K",
+      "value": 7,
+      "source": "results/revision/e2/part2_growth.json curves.low_historical_10y.first_98c_event_year.main_ambient+2K.curve_year"
+    },
+    {
+      "name": "first 98 degC event year, low_historical_10y, table_e1_ambient+0K",
+      "value": 4,
+      "source": "results/revision/e2/part2_growth.json curves.low_historical_10y.first_98c_event_year.table_e1_ambient+0K.curve_year"
+    },
+    {
+      "name": "first 98 degC event year, low_historical_10y, table_e1_ambient+2K",
+      "value": 4,
+      "source": "results/revision/e2/part2_growth.json curves.low_historical_10y.first_98c_event_year.table_e1_ambient+2K.curve_year"
+    },
+    {
+      "name": "first year over 1.5 pu, low_historical_10y",
+      "value": 8,
+      "source": "results/revision/e2/part2_growth.json curves.low_historical_10y.stop_year_over_1p5_pu"
+    },
+    {
+      "name": "growth rate central_cea_20th_eps",
+      "value": 0.05247007361783873,
+      "source": "results/revision/e2/part2_growth.json curves.central_cea_20th_eps.rate"
+    },
+    {
+      "name": "first 98 degC event year, central_cea_20th_eps, main_ambient+0K",
+      "value": 6,
+      "source": "results/revision/e2/part2_growth.json curves.central_cea_20th_eps.first_98c_event_year.main_ambient+0K.curve_year"
+    },
+    {
+      "name": "first 98 degC event year, central_cea_20th_eps, main_ambient+2K",
+      "value": 6,
+      "source": "results/revision/e2/part2_growth.json curves.central_cea_20th_eps.first_98c_event_year.main_ambient+2K.curve_year"
+    },
+    {
+      "name": "first 98 degC event year, central_cea_20th_eps, table_e1_ambient+0K",
+      "value": 4,
+      "source": "results/revision/e2/part2_growth.json curves.central_cea_20th_eps.first_98c_event_year.table_e1_ambient+0K.curve_year"
+    },
+    {
+      "name": "first 98 degC event year, central_cea_20th_eps, table_e1_ambient+2K",
+      "value": 3,
+      "source": "results/revision/e2/part2_growth.json curves.central_cea_20th_eps.first_98c_event_year.table_e1_ambient+2K.curve_year"
+    },
+    {
+      "name": "first year over 1.5 pu, central_cea_20th_eps",
+      "value": 7,
+      "source": "results/revision/e2/part2_growth.json curves.central_cea_20th_eps.stop_year_over_1p5_pu"
+    },
+    {
+      "name": "growth rate high_realised_since_eps_base",
+      "value": 0.05732719965885402,
+      "source": "results/revision/e2/part2_growth.json curves.high_realised_since_eps_base.rate"
+    },
+    {
+      "name": "first 98 degC event year, high_realised_since_eps_base, main_ambient+0K",
+      "value": null,
+      "source": "results/revision/e2/part2_growth.json curves.high_realised_since_eps_base.first_98c_event_year.main_ambient+0K.curve_year"
+    },
+    {
+      "name": "first 98 degC event year, high_realised_since_eps_base, main_ambient+2K",
+      "value": 5,
+      "source": "results/revision/e2/part2_growth.json curves.high_realised_since_eps_base.first_98c_event_year.main_ambient+2K.curve_year"
+    },
+    {
+      "name": "first 98 degC event year, high_realised_since_eps_base, table_e1_ambient+0K",
+      "value": 4,
+      "source": "results/revision/e2/part2_growth.json curves.high_realised_since_eps_base.first_98c_event_year.table_e1_ambient+0K.curve_year"
+    },
+    {
+      "name": "first 98 degC event year, high_realised_since_eps_base, table_e1_ambient+2K",
+      "value": 3,
+      "source": "results/revision/e2/part2_growth.json curves.high_realised_since_eps_base.first_98c_event_year.table_e1_ambient+2K.curve_year"
+    },
+    {
+      "name": "first year over 1.5 pu, high_realised_since_eps_base",
+      "value": 6,
+      "source": "results/revision/e2/part2_growth.json curves.high_realised_since_eps_base.stop_year_over_1p5_pu"
+    },
+    {
+      "name": "alert scale f",
+      "value": 1.387,
+      "source": "results/revision/e2/part3_events.json alert_scale_f"
+    },
+    {
+      "name": "main-set 98 degC event DT-days at the alert scale (test origins)",
+      "value": 8,
+      "source": "results/revision/e2/part3_events.json sets.main.98.test_origins"
+    },
+    {
+      "name": "table_e1 98 degC event DT-days at the alert scale (test origins)",
+      "value": 85,
+      "source": "results/revision/e2/part3_events.json sets.table_e1.98.test_origins"
+    },
+    {
+      "name": "part 3 gate passed (main, 98 degC, >= 20)",
+      "value": false,
+      "source": "results/revision/e2/part3_events.json gate_passed_main_98"
+    },
+    {
+      "name": "rated-load (K_hs > 1.0 pu) event DT-days, test origins",
+      "value": 8,
+      "source": "results/revision/e2/part4_rated_load.json events_test_origins"
+    },
+    {
+      "name": "rated-load event DT-days, 2024 without 2024-01-01",
+      "value": 8,
+      "source": "results/revision/e2/part4_rated_load.json events_year_2024"
+    },
+    {
+      "name": "part 4 gate passed (>= 20)",
+      "value": false,
+      "source": "results/revision/e2/part4_rated_load.json gate_passed"
+    },
+    {
+      "name": "rated-load events detected by persistence",
+      "value": 0,
+      "source": "results/revision/e2/part4_rated_load.json models.persistence.detected"
+    },
+    {
+      "name": "rated-load forecast-only DT-days, persistence",
+      "value": 8,
+      "source": "results/revision/e2/part4_rated_load.json models.persistence.forecast_only_dt_days"
+    },
+    {
+      "name": "rated-load events detected by seasonal_naive",
+      "value": 1,
+      "source": "results/revision/e2/part4_rated_load.json models.seasonal_naive.detected"
+    },
+    {
+      "name": "rated-load forecast-only DT-days, seasonal_naive",
+      "value": 7,
+      "source": "results/revision/e2/part4_rated_load.json models.seasonal_naive.forecast_only_dt_days"
+    },
+    {
+      "name": "rated-load events detected by lstm",
+      "value": 0,
+      "source": "results/revision/e2/part4_rated_load.json models.lstm.detected"
+    },
+    {
+      "name": "rated-load forecast-only DT-days, lstm",
+      "value": 8,
+      "source": "results/revision/e2/part4_rated_load.json models.lstm.forecast_only_dt_days"
+    },
+    {
+      "name": "[descriptive] main 98 degC detected / events, persistence",
+      "value": 6,
+      "source": "results/revision/e2/part3_scores_descriptive.json sets.main.persistence.events.98.detected"
+    },
+    {
+      "name": "[descriptive] main 98 degC forecast-only DT-days, persistence",
+      "value": 2,
+      "source": "results/revision/e2/part3_scores_descriptive.json sets.main.persistence.events.98.forecast_only_dt_days"
+    },
+    {
+      "name": "[descriptive] main 98 degC detected / events, seasonal_naive",
+      "value": 4,
+      "source": "results/revision/e2/part3_scores_descriptive.json sets.main.seasonal_naive.events.98.detected"
+    },
+    {
+      "name": "[descriptive] main 98 degC forecast-only DT-days, seasonal_naive",
+      "value": 1,
+      "source": "results/revision/e2/part3_scores_descriptive.json sets.main.seasonal_naive.events.98.forecast_only_dt_days"
+    },
+    {
+      "name": "[descriptive] main 98 degC detected / events, lstm",
+      "value": 6,
+      "source": "results/revision/e2/part3_scores_descriptive.json sets.main.lstm.events.98.detected"
+    },
+    {
+      "name": "[descriptive] main 98 degC forecast-only DT-days, lstm",
+      "value": 2,
+      "source": "results/revision/e2/part3_scores_descriptive.json sets.main.lstm.events.98.forecast_only_dt_days"
+    },
+    {
+      "name": "[descriptive] table_e1 98 degC detected / events, persistence",
+      "value": 54,
+      "source": "results/revision/e2/part3_scores_descriptive.json sets.table_e1.persistence.events.98.detected"
+    },
+    {
+      "name": "[descriptive] table_e1 98 degC forecast-only DT-days, persistence",
+      "value": 27,
+      "source": "results/revision/e2/part3_scores_descriptive.json sets.table_e1.persistence.events.98.forecast_only_dt_days"
+    },
+    {
+      "name": "[descriptive] table_e1 98 degC precision, persistence",
+      "value": {
+        "k": 54,
+        "n": 81,
+        "p": 0.6666666666666666,
+        "lo": 0.5585263111530069,
+        "hi": 0.7597137974729501
+      },
+      "source": "results/revision/e2/part3_scores_descriptive.json sets.table_e1.persistence.events.98.precision"
+    },
+    {
+      "name": "[descriptive] table_e1 98 degC recall, persistence",
+      "value": {
+        "k": 54,
+        "n": 85,
+        "p": 0.6352941176470588,
+        "lo": 0.5291793557946364,
+        "hi": 0.729708372476804
+      },
+      "source": "results/revision/e2/part3_scores_descriptive.json sets.table_e1.persistence.events.98.recall"
+    },
+    {
+      "name": "[descriptive] table_e1 98 degC detected / events, seasonal_naive",
+      "value": 46,
+      "source": "results/revision/e2/part3_scores_descriptive.json sets.table_e1.seasonal_naive.events.98.detected"
+    },
+    {
+      "name": "[descriptive] table_e1 98 degC forecast-only DT-days, seasonal_naive",
+      "value": 32,
+      "source": "results/revision/e2/part3_scores_descriptive.json sets.table_e1.seasonal_naive.events.98.forecast_only_dt_days"
+    },
+    {
+      "name": "[descriptive] table_e1 98 degC precision, seasonal_naive",
+      "value": {
+        "k": 46,
+        "n": 78,
+        "p": 0.5897435897435898,
+        "lo": 0.4788794806670461,
+        "hi": 0.6921826686555478
+      },
+      "source": "results/revision/e2/part3_scores_descriptive.json sets.table_e1.seasonal_naive.events.98.precision"
+    },
+    {
+      "name": "[descriptive] table_e1 98 degC recall, seasonal_naive",
+      "value": {
+        "k": 46,
+        "n": 85,
+        "p": 0.5411764705882353,
+        "lo": 0.4357614755911955,
+        "hi": 0.6430304417088081
+      },
+      "source": "results/revision/e2/part3_scores_descriptive.json sets.table_e1.seasonal_naive.events.98.recall"
+    },
+    {
+      "name": "[descriptive] table_e1 98 degC detected / events, lstm",
+      "value": 53,
+      "source": "results/revision/e2/part3_scores_descriptive.json sets.table_e1.lstm.events.98.detected"
+    },
+    {
+      "name": "[descriptive] table_e1 98 degC forecast-only DT-days, lstm",
+      "value": 24,
+      "source": "results/revision/e2/part3_scores_descriptive.json sets.table_e1.lstm.events.98.forecast_only_dt_days"
+    },
+    {
+      "name": "[descriptive] table_e1 98 degC precision, lstm",
+      "value": {
+        "k": 53,
+        "n": 77,
+        "p": 0.6883116883116883,
+        "lo": 0.5779975455912919,
+        "hi": 0.7807286547807938
+      },
+      "source": "results/revision/e2/part3_scores_descriptive.json sets.table_e1.lstm.events.98.precision"
+    },
+    {
+      "name": "[descriptive] table_e1 98 degC recall, lstm",
+      "value": {
+        "k": 53,
+        "n": 85,
+        "p": 0.6235294117647059,
+        "lo": 0.5172971118468916,
+        "hi": 0.7190786400531193
+      },
+      "source": "results/revision/e2/part3_scores_descriptive.json sets.table_e1.lstm.events.98.recall"
+    },
+    {
+      "name": "[descriptive] main 98 degC lead time median h, persistence",
+      "value": 0.0016666666666666668,
+      "source": "results/revision/e2/part3_scores_descriptive.json sets.main.persistence.events.98.lead_time_h.median"
+    },
+    {
+      "name": "[descriptive] main 98 degC lead time median h, seasonal_naive",
+      "value": 0.0016666666666666668,
+      "source": "results/revision/e2/part3_scores_descriptive.json sets.main.seasonal_naive.events.98.lead_time_h.median"
+    },
+    {
+      "name": "[descriptive] main 98 degC lead time median h, lstm",
+      "value": 0.0016666666666666668,
+      "source": "results/revision/e2/part3_scores_descriptive.json sets.main.lstm.events.98.lead_time_h.median"
+    },
+    {
+      "name": "[descriptive] table_e1 98 degC lead time median h, persistence",
+      "value": 0.0016666666666666668,
+      "source": "results/revision/e2/part3_scores_descriptive.json sets.table_e1.persistence.events.98.lead_time_h.median"
+    },
+    {
+      "name": "[descriptive] table_e1 98 degC lead time median h, seasonal_naive",
+      "value": 0.0016666666666666668,
+      "source": "results/revision/e2/part3_scores_descriptive.json sets.table_e1.seasonal_naive.events.98.lead_time_h.median"
+    },
+    {
+      "name": "[descriptive] table_e1 98 degC lead time median h, lstm",
+      "value": 0.0016666666666666668,
+      "source": "results/revision/e2/part3_scores_descriptive.json sets.table_e1.lstm.events.98.lead_time_h.median"
+    },
+    {
+      "name": "[descriptive] main 98 degC events_later_in_day, persistence",
+      "value": 4,
+      "source": "results/revision/e2/descriptive_carryover.json sets.main.persistence.events_later_in_day"
+    },
+    {
+      "name": "[descriptive] main 98 degC detected_later_in_day, persistence",
+      "value": 2,
+      "source": "results/revision/e2/descriptive_carryover.json sets.main.persistence.detected_later_in_day"
+    },
+    {
+      "name": "[descriptive] main 98 degC events_later_in_day, seasonal_naive",
+      "value": 4,
+      "source": "results/revision/e2/descriptive_carryover.json sets.main.seasonal_naive.events_later_in_day"
+    },
+    {
+      "name": "[descriptive] main 98 degC detected_later_in_day, seasonal_naive",
+      "value": 0,
+      "source": "results/revision/e2/descriptive_carryover.json sets.main.seasonal_naive.detected_later_in_day"
+    },
+    {
+      "name": "[descriptive] main 98 degC events_later_in_day, lstm",
+      "value": 4,
+      "source": "results/revision/e2/descriptive_carryover.json sets.main.lstm.events_later_in_day"
+    },
+    {
+      "name": "[descriptive] main 98 degC detected_later_in_day, lstm",
+      "value": 2,
+      "source": "results/revision/e2/descriptive_carryover.json sets.main.lstm.detected_later_in_day"
+    },
+    {
+      "name": "[descriptive] table_e1 98 degC events_later_in_day, persistence",
+      "value": 52,
+      "source": "results/revision/e2/descriptive_carryover.json sets.table_e1.persistence.events_later_in_day"
+    },
+    {
+      "name": "[descriptive] table_e1 98 degC detected_later_in_day, persistence",
+      "value": 22,
+      "source": "results/revision/e2/descriptive_carryover.json sets.table_e1.persistence.detected_later_in_day"
+    },
+    {
+      "name": "[descriptive] table_e1 98 degC events_later_in_day, seasonal_naive",
+      "value": 52,
+      "source": "results/revision/e2/descriptive_carryover.json sets.table_e1.seasonal_naive.events_later_in_day"
+    },
+    {
+      "name": "[descriptive] table_e1 98 degC detected_later_in_day, seasonal_naive",
+      "value": 16,
+      "source": "results/revision/e2/descriptive_carryover.json sets.table_e1.seasonal_naive.detected_later_in_day"
+    },
+    {
+      "name": "[descriptive] table_e1 98 degC events_later_in_day, lstm",
+      "value": 52,
+      "source": "results/revision/e2/descriptive_carryover.json sets.table_e1.lstm.events_later_in_day"
+    },
+    {
+      "name": "[descriptive] table_e1 98 degC detected_later_in_day, lstm",
+      "value": 20,
+      "source": "results/revision/e2/descriptive_carryover.json sets.table_e1.lstm.detected_later_in_day"
+    }
+  ]
+}
