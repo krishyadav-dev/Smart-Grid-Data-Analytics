@@ -1,0 +1,142 @@
+{
+ "source": "datastore_search distinct fields, resource ebd4572e-d75f-473d-8642-b1ccd758ea1c (substation 720256)",
+ "retrieved": "2026-12-28",
+ "success": true,
+ "records": [
+  {
+   "Attribute Type": "busbar",
+   "Description": "L1 Voltage THD",
+   "Units": "%"
+  },
+  {
+   "Attribute Type": "busbar",
+   "Description": "L1 Active Power",
+   "Units": "kW"
+  },
+  {
+   "Attribute Type": "feeder",
+   "Description": "N Current (RMS)",
+   "Units": "A"
+  },
+  {
+   "Attribute Type": "busbar",
+   "Description": "L3 Voltage THD",
+   "Units": "%"
+  },
+  {
+   "Attribute Type": "busbar",
+   "Description": "L2 Reactive Power",
+   "Units": "kVAR"
+  },
+  {
+   "Attribute Type": "feeder",
+   "Description": "L1 Current (RMS)",
+   "Units": "A"
+  },
+  {
+   "Attribute Type": "busbar",
+   "Description": "L2 Voltage THD",
+   "Units": "%"
+  },
+  {
+   "Attribute Type": "busbar",
+   "Description": "L2 Voltage (RMS)",
+   "Units": "V"
+  },
+  {
+   "Attribute Type": "busbar",
+   "Description": "L1 Voltage (RMS)",
+   "Units": "V"
+  },
+  {
+   "Attribute Type": "busbar",
+   "Description": "L1 Current (RMS)",
+   "Units": "A"
+  },
+  {
+   "Attribute Type": "feeder",
+   "Description": "L3 Active Power",
+   "Units": "kW"
+  },
+  {
+   "Attribute Type": "feeder",
+   "Description": "L3 Current (RMS)",
+   "Units": "A"
+  },
+  {
+   "Attribute Type": "busbar",
+   "Description": "L2 Current (RMS)",
+   "Units": "A"
+  },
+  {
+   "Attribute Type": "busbar",
+   "Description": "L1 Reactive Power",
+   "Units": "kVAR"
+  },
+  {
+   "Attribute Type": "feeder",
+   "Description": "L3 Reactive Power",
+   "Units": "kVAR"
+  },
+  {
+   "Attribute Type": "feeder",
+   "Description": "L2 Active Power",
+   "Units": "kW"
+  },
+  {
+   "Attribute Type": "busbar",
+   "Description": "L3 Current (RMS)",
+   "Units": "A"
+  },
+  {
+   "Attribute Type": "busbar",
+   "Description": "L3 Reactive Power",
+   "Units": "kVAR"
+  },
+  {
+   "Attribute Type": "feeder",
+   "Description": "L2 Reactive Power",
+   "Units": "kVAR"
+  },
+  {
+   "Attribute Type": "feeder",
+   "Description": "L1 Reactive Power",
+   "Units": "kVAR"
+  },
+  {
+   "Attribute Type": "feeder",
+   "Description": null,
+   "Units": null
+  },
+  {
+   "Attribute Type": "feeder",
+   "Description": "L1 Active Power",
+   "Units": "kW"
+  },
+  {
+   "Attribute Type": "feeder",
+   "Description": "L2 Current (RMS)",
+   "Units": "A"
+  },
+  {
+   "Attribute Type": "busbar",
+   "Description": "L2 Active Power",
+   "Units": "kW"
+  },
+  {
+   "Attribute Type": "busbar",
+   "Description": "L3 Active Power",
+   "Units": "kW"
+  },
+  {
+   "Attribute Type": "busbar",
+   "Description": "N Current (RMS)",
+   "Units": "A"
+  },
+  {
+   "Attribute Type": "busbar",
+   "Description": "L3 Voltage (RMS)",
+   "Units": "V"
+  }
+ ]
+}

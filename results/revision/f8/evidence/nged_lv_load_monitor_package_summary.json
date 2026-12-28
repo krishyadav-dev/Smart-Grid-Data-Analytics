@@ -1,0 +1,16 @@
+{
+ "source": "https://connecteddata.nationalgrid.co.uk/api/3/action/package_show?id=lv-load-monitor-data",
+ "retrieved": "2026-12-28",
+ "title": "LV Load Monitor Data",
+ "notes": "Monitoring data from a subset of individual LV substations within NGED licence areas.",
+ "rights": "WPD Open Data Licence",
+ "license_id": "",
+ "updatefrequency": "Near Real Time",
+ "num_resources": 301,
+ "restricted_level_counts": {
+  "registered": 172,
+  "public": 2,
+  "None": 127
+ },
+ "total_size_bytes": 1741225673
+}

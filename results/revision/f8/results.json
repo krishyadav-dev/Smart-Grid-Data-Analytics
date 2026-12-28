@@ -1,0 +1,143 @@
+{
+ "package": "F8",
+ "access_date": "2026-12-28",
+ "candidates_read": 15,
+ "searched_not_listed": 6,
+ "candidates_passing_all_screening_criteria": [],
+ "usable_within_revision": [],
+ "near_qualifier": "C1",
+ "near_qualifier_failed_criteria": [
+  "U5",
+  "U6"
+ ],
+ "failed_criteria_by_candidate": {
+  "C1": [
+   "U5",
+   "U6"
+  ],
+  "C2": [
+   "U2",
+   "U4",
+   "U5",
+   "U6"
+  ],
+  "C3": [
+   "U2",
+   "U3",
+   "U6"
+  ],
+  "C4": [
+   "U3",
+   "U5",
+   "U6"
+  ],
+  "C5": [
+   "U3",
+   "U4",
+   "U6"
+  ],
+  "C6": [
+   "U5",
+   "U6"
+  ],
+  "C7": [
+   "U1",
+   "U5",
+   "U6"
+  ],
+  "C8": [
+   "U3",
+   "U4",
+   "U6"
+  ],
+  "C9": [
+   "U3",
+   "U5"
+  ],
+  "C10": [
+   "U3",
+   "U4",
+   "U5",
+   "U6"
+  ],
+  "C11": [
+   "U2",
+   "U6"
+  ],
+  "C12": [
+   "U1",
+   "U2",
+   "U4",
+   "U5",
+   "U6"
+  ],
+  "C13": [
+   "U2",
+   "U4",
+   "U6"
+  ],
+  "C14": [
+   "U4",
+   "U5",
+   "U6"
+  ],
+  "C15": [
+   "U3",
+   "U4",
+   "U6"
+  ]
+ },
+ "engine_mentions": {
+  "E5-type measurement realism": 1,
+  "IS 17036 voltage band realism": 1,
+  "LV outage location": 2,
+  "fault": 5,
+  "fault type classification": 1,
+  "measurement noise model of E5": 1,
+  "none directly": 1,
+  "switching discrimination": 2,
+  "theft": 2,
+  "thermal": 5
+ },
+ "indian_candidates": [
+  "C15"
+ ],
+ "registration_or_subscription_gated": [
+  "C2",
+  "C5",
+  "C8",
+  "C10",
+  "C12",
+  "C13"
+ ],
+ "class_by_candidate": {
+  "C1": "near-qualifier; future work unless the authors confirm the data terms and decide to add a descriptive check before the freeze",
+  "C2": "future work",
+  "C3": "future work (low priority)",
+  "C4": "future work",
+  "C5": "future work",
+  "C6": "future work (low value)",
+  "C7": "future work",
+  "C8": "not useful",
+  "C9": "already used (E4)",
+  "C10": "not useful for C1; noted for the response letter",
+  "C11": "future work (low value)",
+  "C12": "future work; the only candidate with load, ambient and oil temperature together on a distribution transformer",
+  "C13": "not useful for the DT engine",
+  "C14": "future work",
+  "C15": "future work; the only Indian real distribution-level measurement found"
+ },
+ "future_work_ranked": [
+  "C1",
+  "C2",
+  "C12",
+  "C15",
+  "C4",
+  "C5",
+  "C14",
+  "C7",
+  "C3",
+  "C11",
+  "C6"
+ ]
+}
