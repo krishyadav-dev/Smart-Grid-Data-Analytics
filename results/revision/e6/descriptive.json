@@ -1,0 +1,1294 @@
+{
+  "experiment": "E6a",
+  "label": "after results, descriptive",
+  "note": "no new metric; detail of faults whose outcome changed against the paired reference, and of faults detected at or after the breaker opened",
+  "variants": {
+    "base": {
+      "variant": "base",
+      "faults_detected_at_or_after_breaker": [],
+      "faults": {}
+    },
+    "base_regulated": {
+      "variant": "base_regulated",
+      "faults_detected_at_or_after_breaker": [],
+      "faults": {}
+    },
+    "lines_x0.5": {
+      "variant": "lines_x0.5",
+      "faults_detected_at_or_after_breaker": [],
+      "faults": {
+        "20": {
+          "true_type": "SLG",
+          "true_zone": "G",
+          "bus": "611",
+          "rf_class": "20",
+          "head_min_v_pct": 98.89000684947683,
+          "head_rho_max": 5.824641777951062,
+          "facts": {
+            "head_kind": "no_dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "E",
+          "baseline_zone": "G",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 520.0
+        },
+        "34": {
+          "true_type": "LLG",
+          "true_zone": "G",
+          "bus": "611",
+          "rf_class": "50",
+          "head_min_v_pct": 60.379996378437525,
+          "head_rho_max": 19.382245776747258,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LL",
+          "pred_zone": "G",
+          "baseline_zone": "G",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 450.0
+        },
+        "52": {
+          "true_type": "SLG",
+          "true_zone": "F",
+          "bus": "675",
+          "rf_class": "5",
+          "head_min_v_pct": 85.78999661462639,
+          "head_rho_max": 14.126170307623706,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "E",
+          "baseline_zone": "F",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 330.0
+        },
+        "68": {
+          "true_type": "SLG",
+          "true_zone": "G",
+          "bus": "652",
+          "rf_class": "0",
+          "head_min_v_pct": 64.53000779423226,
+          "head_rho_max": 32.283931357254275,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "E",
+          "baseline_zone": "G",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 290.0
+        },
+        "101": {
+          "true_type": "LLG",
+          "true_zone": "E",
+          "bus": "680",
+          "rf_class": "50",
+          "head_min_v_pct": 61.90999629970791,
+          "head_rho_max": 24.66191210485738,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LL",
+          "pred_zone": "E",
+          "baseline_zone": "F",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 450.0
+        },
+        "105": {
+          "true_type": "SLG",
+          "true_zone": "G",
+          "bus": "684",
+          "rf_class": "5",
+          "head_min_v_pct": 85.32999519749325,
+          "head_rho_max": 9.982903172776597,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "E",
+          "baseline_zone": "G",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 330.0
+        },
+        "139": {
+          "true_type": "LLG",
+          "true_zone": "C",
+          "bus": "645",
+          "rf_class": "50",
+          "head_min_v_pct": 52.80000314918475,
+          "head_rho_max": 19.724870938354087,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LL",
+          "pred_zone": "C",
+          "baseline_zone": "C",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 410.0
+        },
+        "144": {
+          "true_type": "SLG",
+          "true_zone": "G",
+          "bus": "652",
+          "rf_class": "0",
+          "head_min_v_pct": 64.21000338537361,
+          "head_rho_max": 27.60309050772628,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "E",
+          "baseline_zone": "G",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 300.0
+        },
+        "145": {
+          "true_type": "SLG",
+          "true_zone": "G",
+          "bus": "652",
+          "rf_class": "50",
+          "head_min_v_pct": 100.97999480384514,
+          "head_rho_max": 2.91304347826087,
+          "facts": {
+            "head_kind": "no_dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "D",
+          "baseline_zone": "G",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 1110.0
+        },
+        "157": {
+          "true_type": "SLG",
+          "true_zone": "E",
+          "bus": "692",
+          "rf_class": "20",
+          "head_min_v_pct": 98.93000149586275,
+          "head_rho_max": 4.835600907029474,
+          "facts": {
+            "head_kind": "no_dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "A",
+          "baseline_zone": "G",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 510.0
+        },
+        "197": {
+          "true_type": "SLG",
+          "true_zone": "C",
+          "bus": "645",
+          "rf_class": "20",
+          "head_min_v_pct": 100.89000684947682,
+          "head_rho_max": 3.6469137287931654,
+          "facts": {
+            "head_kind": "no_dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "A",
+          "baseline_zone": "C",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 510.0
+        }
+      },
+      "reference_detail": {
+        "20": {
+          "true_type": "SLG",
+          "true_zone": "G",
+          "bus": "611",
+          "rf_class": "20",
+          "head_min_v_pct": 98.09000370029209,
+          "head_rho_max": 5.386288599728102,
+          "facts": {
+            "head_kind": "no_dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "G",
+          "baseline_zone": "G",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 540.0
+        },
+        "34": {
+          "true_type": "LLG",
+          "true_zone": "G",
+          "bus": "611",
+          "rf_class": "50",
+          "head_min_v_pct": 72.75999275687506,
+          "head_rho_max": 13.337846414216212,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LLG",
+          "pred_zone": "G",
+          "baseline_zone": "G",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 550.0
+        },
+        "52": {
+          "true_type": "SLG",
+          "true_zone": "F",
+          "bus": "675",
+          "rf_class": "5",
+          "head_min_v_pct": 86.9100041726698,
+          "head_rho_max": 10.792850915431554,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "F",
+          "baseline_zone": "F",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 360.0
+        },
+        "68": {
+          "true_type": "SLG",
+          "true_zone": "G",
+          "bus": "652",
+          "rf_class": "0",
+          "head_min_v_pct": 79.17999952762229,
+          "head_rho_max": 19.65194564546016,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "G",
+          "baseline_zone": "G",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 340.0
+        },
+        "101": {
+          "true_type": "LLG",
+          "true_zone": "E",
+          "bus": "680",
+          "rf_class": "50",
+          "head_min_v_pct": 73.2500059047214,
+          "head_rho_max": 17.177892449755554,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LLG",
+          "pred_zone": "E",
+          "baseline_zone": "F",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 550.0
+        },
+        "105": {
+          "true_type": "SLG",
+          "true_zone": "G",
+          "bus": "684",
+          "rf_class": "5",
+          "head_min_v_pct": 86.65000747931379,
+          "head_rho_max": 7.61339221771306,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "G",
+          "baseline_zone": "G",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 370.0
+        },
+        "139": {
+          "true_type": "LLG",
+          "true_zone": "C",
+          "bus": "645",
+          "rf_class": "50",
+          "head_min_v_pct": 62.57000244061818,
+          "head_rho_max": 14.938527519656903,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LLG",
+          "pred_zone": "C",
+          "baseline_zone": "C",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 470.0
+        },
+        "144": {
+          "true_type": "SLG",
+          "true_zone": "G",
+          "bus": "652",
+          "rf_class": "0",
+          "head_min_v_pct": 78.82000047237771,
+          "head_rho_max": 17.038573315719937,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "G",
+          "baseline_zone": "G",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 340.0
+        },
+        "145": {
+          "true_type": "SLG",
+          "true_zone": "G",
+          "bus": "652",
+          "rf_class": "50",
+          "head_min_v_pct": 100.71999811048914,
+          "head_rho_max": 2.8389362087712966,
+          "facts": {
+            "head_kind": "no_dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "G",
+          "baseline_zone": "G",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 1140.0
+        },
+        "157": {
+          "true_type": "SLG",
+          "true_zone": "E",
+          "bus": "692",
+          "rf_class": "20",
+          "head_min_v_pct": 98.06000771550265,
+          "head_rho_max": 4.562579773256244,
+          "facts": {
+            "head_kind": "no_dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "E",
+          "baseline_zone": "G",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 530.0
+        },
+        "197": {
+          "true_type": "SLG",
+          "true_zone": "C",
+          "bus": "645",
+          "rf_class": "20",
+          "head_min_v_pct": 100.20000472377711,
+          "head_rho_max": 3.4556759637591075,
+          "facts": {
+            "head_kind": "no_dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "C",
+          "baseline_zone": "C",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 520.0
+        }
+      }
+    },
+    "lines_x2": {
+      "variant": "lines_x2",
+      "faults_detected_at_or_after_breaker": [],
+      "faults": {
+        "39": {
+          "true_type": "SLG",
+          "true_zone": "C",
+          "bus": "646",
+          "rf_class": "50",
+          "head_min_v_pct": 100.51999338671202,
+          "head_rho_max": 3.680329600676105,
+          "facts": {
+            "head_kind": "no_dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "C",
+          "baseline_zone": "C",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 1160.0
+        },
+        "56": {
+          "true_type": "LLG",
+          "true_zone": "G",
+          "bus": "684",
+          "rf_class": "50",
+          "head_min_v_pct": 82.53000779423226,
+          "head_rho_max": 12.55451037144236,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LLG",
+          "pred_zone": "G",
+          "baseline_zone": "G",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 740.0
+        },
+        "77": {
+          "true_type": "LL",
+          "true_zone": "E",
+          "bus": "680",
+          "rf_class": "arc",
+          "head_min_v_pct": 84.71999811048914,
+          "head_rho_max": 6.875067487312386,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LLG",
+          "pred_zone": "E",
+          "baseline_zone": "F",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 850.0
+        },
+        "86": {
+          "true_type": "SLG",
+          "true_zone": "D",
+          "bus": "670",
+          "rf_class": "20",
+          "head_min_v_pct": 98.61999574860056,
+          "head_rho_max": 4.408174057565913,
+          "facts": {
+            "head_kind": "no_dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "D",
+          "baseline_zone": "F",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 540.0
+        },
+        "87": {
+          "true_type": "SLG",
+          "true_zone": "C",
+          "bus": "645",
+          "rf_class": "0",
+          "head_min_v_pct": 79.44999488257477,
+          "head_rho_max": 15.511910795742518,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "C",
+          "baseline_zone": "C",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 350.0
+        },
+        "127": {
+          "true_type": "SLG",
+          "true_zone": "E",
+          "bus": "680",
+          "rf_class": "5",
+          "head_min_v_pct": 91.18999818921876,
+          "head_rho_max": 5.749431766524233,
+          "facts": {
+            "head_kind": "no_dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "E",
+          "baseline_zone": "E",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 440.0
+        },
+        "129": {
+          "true_type": "SLG",
+          "true_zone": "E",
+          "bus": "671",
+          "rf_class": "50",
+          "head_min_v_pct": 100.60999708700409,
+          "head_rho_max": 2.793971647064083,
+          "facts": {
+            "head_kind": "no_dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "E",
+          "baseline_zone": "F",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 1100.0
+        },
+        "142": {
+          "true_type": "LLG",
+          "true_zone": "G",
+          "bus": "684",
+          "rf_class": "50",
+          "head_min_v_pct": 81.97000401521056,
+          "head_rho_max": 16.40116448326054,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LLG",
+          "pred_zone": "G",
+          "baseline_zone": "G",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 760.0
+        },
+        "181": {
+          "true_type": "LLG",
+          "true_zone": "C",
+          "bus": "646",
+          "rf_class": "50",
+          "head_min_v_pct": 77.87000165332199,
+          "head_rho_max": 16.916338840807768,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LLG",
+          "pred_zone": "C",
+          "baseline_zone": "C",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 660.0
+        },
+        "183": {
+          "true_type": "LL",
+          "true_zone": "E",
+          "bus": "680",
+          "rf_class": "arc",
+          "head_min_v_pct": 84.72999677208563,
+          "head_rho_max": 5.242929469273747,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LLG",
+          "pred_zone": "E",
+          "baseline_zone": "F",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 810.0
+        },
+        "187": {
+          "true_type": "SLG",
+          "true_zone": "C",
+          "bus": "645",
+          "rf_class": "0",
+          "head_min_v_pct": 80.27999401654897,
+          "head_rho_max": 14.991891891891889,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "C",
+          "baseline_zone": "C",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 350.0
+        }
+      },
+      "reference_detail": {
+        "39": {
+          "true_type": "SLG",
+          "true_zone": "C",
+          "bus": "646",
+          "rf_class": "50",
+          "head_min_v_pct": 100.74999409527858,
+          "head_rho_max": 3.8742484969939914,
+          "facts": {
+            "head_kind": "no_dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "A",
+          "baseline_zone": "C",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 1120.0
+        },
+        "56": {
+          "true_type": "LLG",
+          "true_zone": "G",
+          "bus": "684",
+          "rf_class": "50",
+          "head_min_v_pct": 70.89000684947685,
+          "head_rho_max": 20.679869186046496,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LL",
+          "pred_zone": "G",
+          "baseline_zone": "G",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 540.0
+        },
+        "77": {
+          "true_type": "LL",
+          "true_zone": "E",
+          "bus": "680",
+          "rf_class": "arc",
+          "head_min_v_pct": 72.71999811048914,
+          "head_rho_max": 11.214436992587368,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LL",
+          "pred_zone": "E",
+          "baseline_zone": "F",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 570.0
+        },
+        "86": {
+          "true_type": "SLG",
+          "true_zone": "D",
+          "bus": "670",
+          "rf_class": "20",
+          "head_min_v_pct": 99.66999692954485,
+          "head_rho_max": 4.829981578139387,
+          "facts": {
+            "head_kind": "no_dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "A",
+          "baseline_zone": "F",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 510.0
+        },
+        "87": {
+          "true_type": "SLG",
+          "true_zone": "C",
+          "bus": "645",
+          "rf_class": "0",
+          "head_min_v_pct": 65.15000354283283,
+          "head_rho_max": 25.377822580645198,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "A",
+          "baseline_zone": "C",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 300.0
+        },
+        "127": {
+          "true_type": "SLG",
+          "true_zone": "E",
+          "bus": "680",
+          "rf_class": "5",
+          "head_min_v_pct": 86.89000684947683,
+          "head_rho_max": 8.750832971171953,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "E",
+          "baseline_zone": "F",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 370.0
+        },
+        "129": {
+          "true_type": "SLG",
+          "true_zone": "E",
+          "bus": "671",
+          "rf_class": "50",
+          "head_min_v_pct": 101.07999716573372,
+          "head_rho_max": 2.90300836914725,
+          "facts": {
+            "head_kind": "no_dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "A",
+          "baseline_zone": "F",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 1080.0
+        },
+        "142": {
+          "true_type": "LLG",
+          "true_zone": "G",
+          "bus": "684",
+          "rf_class": "50",
+          "head_min_v_pct": 70.519993386712,
+          "head_rho_max": 27.42636407532592,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LL",
+          "pred_zone": "G",
+          "baseline_zone": "G",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 540.0
+        },
+        "181": {
+          "true_type": "LLG",
+          "true_zone": "C",
+          "bus": "646",
+          "rf_class": "50",
+          "head_min_v_pct": 64.45000275553666,
+          "head_rho_max": 26.181966544267652,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LL",
+          "pred_zone": "C",
+          "baseline_zone": "C",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 500.0
+        },
+        "183": {
+          "true_type": "LL",
+          "true_zone": "E",
+          "bus": "680",
+          "rf_class": "arc",
+          "head_min_v_pct": 72.5600037790217,
+          "head_rho_max": 8.738540145985398,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LL",
+          "pred_zone": "E",
+          "baseline_zone": "F",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 570.0
+        },
+        "187": {
+          "true_type": "SLG",
+          "true_zone": "C",
+          "bus": "645",
+          "rf_class": "0",
+          "head_min_v_pct": 65.64000094475543,
+          "head_rho_max": 24.67833267793944,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "A",
+          "baseline_zone": "C",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 300.0
+        }
+      }
+    },
+    "ssc_+50pct": {
+      "variant": "ssc_+50pct",
+      "faults_detected_at_or_after_breaker": [],
+      "faults": {}
+    },
+    "ssc_-50pct": {
+      "variant": "ssc_-50pct",
+      "faults_detected_at_or_after_breaker": [],
+      "faults": {}
+    },
+    "load_x0.5": {
+      "variant": "load_x0.5",
+      "faults_detected_at_or_after_breaker": [],
+      "faults": {
+        "34": {
+          "true_type": "LLG",
+          "true_zone": "G",
+          "bus": "611",
+          "rf_class": "50",
+          "head_min_v_pct": 72.04999330798239,
+          "head_rho_max": 24.350131463628372,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LL",
+          "pred_zone": "G",
+          "baseline_zone": "G",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 570.0
+        },
+        "101": {
+          "true_type": "LLG",
+          "true_zone": "E",
+          "bus": "680",
+          "rf_class": "50",
+          "head_min_v_pct": 72.94000015745924,
+          "head_rho_max": 27.37499999999999,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LL",
+          "pred_zone": "E",
+          "baseline_zone": "F",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 560.0
+        },
+        "139": {
+          "true_type": "LLG",
+          "true_zone": "C",
+          "bus": "645",
+          "rf_class": "50",
+          "head_min_v_pct": 61.93999228449734,
+          "head_rho_max": 30.539155196962504,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LL",
+          "pred_zone": "C",
+          "baseline_zone": "C",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 470.0
+        },
+        "162": {
+          "true_type": "SLG",
+          "true_zone": "E",
+          "bus": "680",
+          "rf_class": "0",
+          "head_min_v_pct": 76.72999677208561,
+          "head_rho_max": 19.904091653027834,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "E",
+          "baseline_zone": "G",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 340.0
+        }
+      },
+      "reference_detail": {
+        "34": {
+          "true_type": "LLG",
+          "true_zone": "G",
+          "bus": "611",
+          "rf_class": "50",
+          "head_min_v_pct": 72.75999275687506,
+          "head_rho_max": 13.337846414216212,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LLG",
+          "pred_zone": "G",
+          "baseline_zone": "G",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 550.0
+        },
+        "101": {
+          "true_type": "LLG",
+          "true_zone": "E",
+          "bus": "680",
+          "rf_class": "50",
+          "head_min_v_pct": 73.2500059047214,
+          "head_rho_max": 17.177892449755554,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LLG",
+          "pred_zone": "E",
+          "baseline_zone": "F",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 550.0
+        },
+        "139": {
+          "true_type": "LLG",
+          "true_zone": "C",
+          "bus": "645",
+          "rf_class": "50",
+          "head_min_v_pct": 62.57000244061818,
+          "head_rho_max": 14.938527519656903,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LLG",
+          "pred_zone": "C",
+          "baseline_zone": "C",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 470.0
+        },
+        "162": {
+          "true_type": "SLG",
+          "true_zone": "E",
+          "bus": "680",
+          "rf_class": "0",
+          "head_min_v_pct": 76.87999244195659,
+          "head_rho_max": 11.69365138993238,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "E",
+          "baseline_zone": "E",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 340.0
+        }
+      }
+    },
+    "load_x1.3": {
+      "variant": "load_x1.3",
+      "faults_detected_at_or_after_breaker": [
+        152
+      ],
+      "faults": {
+        "56": {
+          "true_type": "LLG",
+          "true_zone": "G",
+          "bus": "684",
+          "rf_class": "50",
+          "head_min_v_pct": 70.80000314918475,
+          "head_rho_max": 15.607025246981326,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LLG",
+          "pred_zone": "G",
+          "baseline_zone": "G",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 530.0
+        },
+        "152": {
+          "true_type": "SLG",
+          "true_zone": "E",
+          "bus": "692",
+          "rf_class": "50",
+          "head_min_v_pct": 103.05999984254075,
+          "head_rho_max": 1.9787882557850198,
+          "facts": {
+            "head_kind": "no_dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": false,
+            "head_rise": false
+          },
+          "detected": true,
+          "pred_type": null,
+          "pred_zone": "A",
+          "baseline_zone": "F",
+          "onset_delay_ms": 1090.0,
+          "observed_clearing_ms": 1090.0
+        },
+        "189": {
+          "true_type": "LL",
+          "true_zone": "D",
+          "bus": "670",
+          "rf_class": "arc",
+          "head_min_v_pct": 60.30000708566569,
+          "head_rho_max": 28.61590600994126,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LL",
+          "pred_zone": "D",
+          "baseline_zone": "D",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 480.0
+        }
+      },
+      "reference_detail": {
+        "56": {
+          "true_type": "LLG",
+          "true_zone": "G",
+          "bus": "684",
+          "rf_class": "50",
+          "head_min_v_pct": 70.89000684947685,
+          "head_rho_max": 20.679869186046496,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LL",
+          "pred_zone": "G",
+          "baseline_zone": "G",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 540.0
+        },
+        "152": {
+          "true_type": "SLG",
+          "true_zone": "E",
+          "bus": "692",
+          "rf_class": "50",
+          "head_min_v_pct": 102.71999811048913,
+          "head_rho_max": 2.327415187130115,
+          "facts": {
+            "head_kind": "no_dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "SLG",
+          "pred_zone": "A",
+          "baseline_zone": "F",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 1070.0
+        },
+        "189": {
+          "true_type": "LL",
+          "true_zone": "D",
+          "bus": "670",
+          "rf_class": "arc",
+          "head_min_v_pct": 60.33000307045513,
+          "head_rho_max": 34.075553157042606,
+          "facts": {
+            "head_kind": "dip",
+            "head_swell": false,
+            "dt_step1": true,
+            "rise": true,
+            "head_rise": true
+          },
+          "detected": true,
+          "pred_type": "LL",
+          "pred_zone": "D",
+          "baseline_zone": "F",
+          "onset_delay_ms": 0.0,
+          "observed_clearing_ms": 480.0
+        }
+      }
+    },
+    "tms_0.05": {
+      "variant": "tms_0.05",
+      "faults_detected_at_or_after_breaker": [],
+      "faults": {}
+    },
+    "tms_0.2": {
+      "variant": "tms_0.2",
+      "faults_detected_at_or_after_breaker": [],
+      "faults": {}
+    },
+    "relay_v2peak": {
+      "variant": "relay_v2peak",
+      "faults_detected_at_or_after_breaker": [],
+      "faults": {}
+    }
+  }
+}
