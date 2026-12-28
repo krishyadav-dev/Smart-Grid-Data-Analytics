@@ -155,7 +155,7 @@ def headline() -> dict:
     sc = json.loads((OUT / "scores.json").read_text(encoding="utf-8"))
     sw, fl = sc["switching"], sc["faults_test_half"]
     k = "results/revision/e1/scores.json"
-    out = {"experiment": "E1", "dataset": "v2", "label": "after review; pre-registered at tag revision-e1-cp1",
+    out = {"experiment": "E1", "dataset": "v2", "label": "after review; pre-registered at tag revision-e1-cp1; S3 capacitor-energising numbers and all totals are after results, correction (S3 units fix, tag revision-e1-cp-repair); cp2 values in results/revision/e1/cp2_before_s3_fix/results.json",
            "items": []}
 
     def add(name, val, key):

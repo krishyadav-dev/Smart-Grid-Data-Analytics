@@ -5,7 +5,8 @@ feeder-head current of the first post-switching sample of the S3 'on' windows.  
 record by record (switching_records.npz) and document by document (switching_bursts.jsonl.gz, samples
 only; poll/ingest timestamps differ between runs), and writes results/revision/e1/s3_fix_check.json.
 
-    python scripts/revision_e1_s3check.py
+    python scripts/revision_e1_s3check.py              # after the rebuild: s3_fix_check.json
+    python scripts/revision_e1_s3check.py --compare    # after re-scoring: s3_fix_comparison.json
 """
 
 from __future__ import annotations
@@ -93,5 +94,45 @@ def main() -> int:
     return 0 if res["pass"] else 1
 
 
+def compare() -> int:
+    """After the second scoring run: results.json items and per-window alarms, cp2 against corrected."""
+    ro = {r["name"]: r for r in json.loads((OLD / "results.json").read_text(encoding="utf-8"))["items"]}
+    rn = {r["name"]: r for r in json.loads((OUT / "results.json").read_text(encoding="utf-8"))["items"]}
+    assert ro.keys() == rn.keys()
+    items = [{"name": n, "source": rn[n]["source"], "cp2": ro[n]["value"], "corrected": rn[n]["value"]}
+             for n in rn]
+    wo = pd.read_csv(OLD / "switching_windows_scored.csv").set_index("event_id")
+    wn = pd.read_csv(OUT / "switching_windows_scored.csv").set_index("event_id")
+    cols = [c for c in wn.columns if c.startswith("alarm_")] + ["head_rho"]
+    changed = []
+    for c in cols:
+        a, b = wo[c], wn[c]
+        diff = ~((a == b) | (a.isna() & b.isna()))
+        if c == "head_rho":
+            diff = ~(np.isclose(a, b, rtol=1e-9, atol=0) | (a.isna() & b.isna()))
+        for eid in wn.index[diff]:
+            changed.append({"event_id": int(eid), "stype": wn.at[eid, "stype"], "sub": wn.at[eid, "sub"],
+                            "half": wn.at[eid, "half"], "column": c, "cp2": _py(wo.at[eid, c]),
+                            "corrected": _py(wn.at[eid, c])})
+    outside = sorted({r["event_id"] for r in changed if r["stype"] != "S3_capacitor"})
+    res = {"label": "after results, correction: S3 units fix; cp2 = results/revision/e1/cp2_before_s3_fix/",
+           "headline": items, "changed_items": [r for r in items if r["cp2"] != r["corrected"]],
+           "window_changes": changed, "windows_changed_outside_S3": outside}
+    (OUT / "s3_fix_comparison.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
+    print(json.dumps({"changed_items": res["changed_items"], "windows_changed_outside_S3": outside,
+                      "n_window_changes": len(changed)}, indent=1))
+    return 0 if not outside else 1
+
+
+def _py(x):
+    if isinstance(x, (np.bool_, bool)):
+        return bool(x)
+    if isinstance(x, (np.integer,)):
+        return int(x)
+    if isinstance(x, (np.floating, float)):
+        return None if np.isnan(x) else float(x)
+    return x
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(compare() if "--compare" in sys.argv else main())
