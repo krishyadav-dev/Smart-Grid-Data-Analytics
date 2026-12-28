@@ -1,0 +1,2630 @@
+{
+ "label": "E0 numbers sheet, dataset v2 (after review; no engine re-run). Values read by key from the files below; derived values are arithmetic on them; computed values are read-only maxima on the frozen v2 meter frames.",
+ "plan": "results/final/revision/paper_revision_plan.md sections 4 (E0) and 5",
+ "generated_by": "scripts/revision_numbers.py",
+ "code_commit_at_generation": "828846de74ae0774baf4cd06375134f36640c6a2",
+ "files": {
+  "F2": {
+   "path": "results/layer3_v2/fault/summary.json",
+   "dataset": "v2",
+   "git_tracked": true,
+   "sha256_crlf_normalised": "cdf328c81db832e76b71f42dfb417e5732087bea28ec8422c928f2decee24547"
+  },
+  "IA": {
+   "path": "results/layer3_v2/interval_addenda.json",
+   "dataset": "v2",
+   "git_tracked": true,
+   "sha256_crlf_normalised": "e2af9633da3d40d7ecd7b67e50ff13c2bdc2856fced60b7c08ec6ff136a5716f"
+  },
+  "N2": {
+   "path": "results/layer3_v2/ntl/summary.json",
+   "dataset": "v2",
+   "git_tracked": true,
+   "sha256_crlf_normalised": "35639c1c90776143b3f4effd7428a9caa93e1149a2ce6caa1c4f1505e258d3ba"
+  },
+  "P4": {
+   "path": "results/final/phase4/test_results.json",
+   "dataset": "v2",
+   "git_tracked": true,
+   "sha256_crlf_normalised": "26b54281858c6938e0282f3cc9527ff36fa7bde05a3496ae475e8969f7fa9c10"
+  },
+  "P4p": {
+   "path": "results/final/phase4/test_addendum_pooled.json",
+   "dataset": "v2",
+   "git_tracked": true,
+   "sha256_crlf_normalised": "2b57ddcfb323b1fe7980c929150dc0112482cfb315c1dceef479b6547438ab7d"
+  },
+  "T2": {
+   "path": "results/layer3_v2/thermal/summary.json",
+   "dataset": "v2",
+   "git_tracked": true,
+   "sha256_crlf_normalised": "cab5e7d225f175dcb9a2680c1fc1094c1194e21dc19cd1d8ea5c4917053344bc"
+  },
+  "CV": {
+   "path": "results/layer3_v2/checkpoint_v.json",
+   "dataset": "v2",
+   "git_tracked": true,
+   "sha256_crlf_normalised": "fd1aae2ee3418b01317fcdaaf4059d0144679b524e0880fb0d3d8b59ffa80e2e"
+  },
+  "W6": {
+   "path": "results/final/phase6/week_results.json",
+   "dataset": "v2",
+   "git_tracked": true,
+   "sha256_crlf_normalised": "eda716096deb79a90c0a2759824b467a2e0be5a07664b01fb77ea63bdd1742cb"
+  },
+  "FS2": {
+   "path": "results/faults_2024_v2/summary.json",
+   "dataset": "v2",
+   "git_tracked": false,
+   "sha256_crlf_normalised": "3250b0afb76bb362246803992f811cec71fd417c46b23a89cdf65c9ec4b0b4dc"
+  },
+  "RELAY": {
+   "path": "config/relay.yaml",
+   "dataset": "independent",
+   "git_tracked": true,
+   "sha256_crlf_normalised": "0a6315a7cfac3927480f6924a901b3e248eff2d9bfa7f86eccd5182d4751c458"
+  },
+  "ERA5": {
+   "path": "data/era5/era5_meta.json",
+   "dataset": "independent",
+   "git_tracked": false,
+   "sha256_crlf_normalised": "85194afb1114e600a9ae1b323b3a699e84100c0ff0860724eadfe5dd71786c6e"
+  },
+  "N1": {
+   "path": "results/layer3/ntl_inj2/summary.json",
+   "dataset": "v1",
+   "git_tracked": true,
+   "sha256_crlf_normalised": "93b4c282cee2312c68848753c09ba5b10124aa87c4f3a31343989980ee8b077e"
+  }
+ },
+ "entries": [
+  {
+   "id": "fault.rho_star",
+   "group": "fault",
+   "value": 2.0,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "params.rho_star",
+   "key_path": [
+    "params",
+    "rho_star"
+   ],
+   "note": "frozen v2 rho* (config/layer3_params_v2.yaml)"
+  },
+  {
+   "id": "fault.params_commit",
+   "group": "fault",
+   "value": "8298b9691acca7aebbe826448314c1983b4271f4",
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "params_commit",
+   "key_path": [
+    "params_commit"
+   ],
+   "note": ""
+  },
+  {
+   "id": "fault.detection_recall_k",
+   "group": "fault",
+   "value": 100,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "detection.recall.k",
+   "key_path": [
+    "detection",
+    "recall",
+    "k"
+   ],
+   "note": ""
+  },
+  {
+   "id": "fault.detection_recall_n",
+   "group": "fault",
+   "value": 100,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "detection.recall.n",
+   "key_path": [
+    "detection",
+    "recall",
+    "n"
+   ],
+   "note": ""
+  },
+  {
+   "id": "fault.detection_recall_lo",
+   "group": "fault",
+   "value": 0.9630051925239981,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "detection.recall.lo",
+   "key_path": [
+    "detection",
+    "recall",
+    "lo"
+   ],
+   "note": "Wilson 95 %"
+  },
+  {
+   "id": "fault.quiet_windows_with_alarm_k",
+   "group": "fault",
+   "value": 0,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "detection.quiet_windows_with_alarm.k",
+   "key_path": [
+    "detection",
+    "quiet_windows_with_alarm",
+    "k"
+   ],
+   "note": ""
+  },
+  {
+   "id": "fault.quiet_windows_with_alarm_n",
+   "group": "fault",
+   "value": 100,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "detection.quiet_windows_with_alarm.n",
+   "key_path": [
+    "detection",
+    "quiet_windows_with_alarm",
+    "n"
+   ],
+   "note": ""
+  },
+  {
+   "id": "fault.quiet_windows_with_alarm_hi",
+   "group": "fault",
+   "value": 0.03699480747600191,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "detection.quiet_windows_with_alarm.hi",
+   "key_path": [
+    "detection",
+    "quiet_windows_with_alarm",
+    "hi"
+   ],
+   "note": "Wilson 95 % upper bound"
+  },
+  {
+   "id": "fault.faults_with_more_than_one_alert",
+   "group": "fault",
+   "value": 0,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "detection.faults_with_more_than_one_alert",
+   "key_path": [
+    "detection",
+    "faults_with_more_than_one_alert"
+   ],
+   "note": ""
+  },
+  {
+   "id": "fault.zone_k",
+   "group": "fault",
+   "value": 91,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "zone.accuracy.k",
+   "key_path": [
+    "zone",
+    "accuracy",
+    "k"
+   ],
+   "note": ""
+  },
+  {
+   "id": "fault.zone_n",
+   "group": "fault",
+   "value": 100,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "zone.accuracy.n",
+   "key_path": [
+    "zone",
+    "accuracy",
+    "n"
+   ],
+   "note": ""
+  },
+  {
+   "id": "fault.zone_lo",
+   "group": "fault",
+   "value": 0.8377362530335634,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "zone.accuracy.lo",
+   "key_path": [
+    "zone",
+    "accuracy",
+    "lo"
+   ],
+   "note": "Wilson 95 %"
+  },
+  {
+   "id": "fault.zone_hi",
+   "group": "fault",
+   "value": 0.9519280048361151,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "zone.accuracy.hi",
+   "key_path": [
+    "zone",
+    "accuracy",
+    "hi"
+   ],
+   "note": "Wilson 95 %"
+  },
+  {
+   "id": "fault.zone_baseline_k",
+   "group": "fault",
+   "value": 67,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "zone.baseline_deepest_dt_accuracy.k",
+   "key_path": [
+    "zone",
+    "baseline_deepest_dt_accuracy",
+    "k"
+   ],
+   "note": "deepest-DT-that-dipped baseline"
+  },
+  {
+   "id": "fault.zone_baseline_lo",
+   "group": "fault",
+   "value": 0.5730516033971139,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "zone.baseline_deepest_dt_accuracy.lo",
+   "key_path": [
+    "zone",
+    "baseline_deepest_dt_accuracy",
+    "lo"
+   ],
+   "note": ""
+  },
+  {
+   "id": "fault.zone_baseline_hi",
+   "group": "fault",
+   "value": 0.7543701620610456,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "zone.baseline_deepest_dt_accuracy.hi",
+   "key_path": [
+    "zone",
+    "baseline_deepest_dt_accuracy",
+    "hi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "fault.zone_errors_upstream",
+   "group": "fault",
+   "value": 9,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "zone.error_direction.upstream",
+   "key_path": [
+    "zone",
+    "error_direction",
+    "upstream"
+   ],
+   "note": "all engine zone errors are upstream"
+  },
+  {
+   "id": "fault.zone_diff_point",
+   "group": "fault",
+   "value": 0.24,
+   "file": "results/layer3_v2/interval_addenda.json",
+   "file_short": "IA",
+   "key": "fault_zone.difference_engine_minus_baseline.point",
+   "key_path": [
+    "fault_zone",
+    "difference_engine_minus_baseline",
+    "point"
+   ],
+   "note": "paired bootstrap over the 100 test faults; added after results, descriptive (IA label)"
+  },
+  {
+   "id": "fault.zone_diff_ci_lo",
+   "group": "fault",
+   "value": 0.14,
+   "file": "results/layer3_v2/interval_addenda.json",
+   "file_short": "IA",
+   "key": "fault_zone.difference_engine_minus_baseline.ci95[0]",
+   "key_path": [
+    "fault_zone",
+    "difference_engine_minus_baseline",
+    "ci95",
+    0
+   ],
+   "note": ""
+  },
+  {
+   "id": "fault.zone_diff_ci_hi",
+   "group": "fault",
+   "value": 0.3400000000000001,
+   "file": "results/layer3_v2/interval_addenda.json",
+   "file_short": "IA",
+   "key": "fault_zone.difference_engine_minus_baseline.ci95[1]",
+   "key_path": [
+    "fault_zone",
+    "difference_engine_minus_baseline",
+    "ci95",
+    1
+   ],
+   "note": ""
+  },
+  {
+   "id": "fault.mcnemar_b",
+   "group": "fault",
+   "value": 29,
+   "file": "results/layer3_v2/interval_addenda.json",
+   "file_short": "IA",
+   "key": "fault_zone.difference_engine_minus_baseline.mcnemar.b",
+   "key_path": [
+    "fault_zone",
+    "difference_engine_minus_baseline",
+    "mcnemar",
+    "b"
+   ],
+   "note": "faults the engine gets right and the baseline wrong"
+  },
+  {
+   "id": "fault.mcnemar_c",
+   "group": "fault",
+   "value": 5,
+   "file": "results/layer3_v2/interval_addenda.json",
+   "file_short": "IA",
+   "key": "fault_zone.difference_engine_minus_baseline.mcnemar.c",
+   "key_path": [
+    "fault_zone",
+    "difference_engine_minus_baseline",
+    "mcnemar",
+    "c"
+   ],
+   "note": ""
+  },
+  {
+   "id": "fault.mcnemar_p",
+   "group": "fault",
+   "value": 3.8558151572942734e-05,
+   "file": "results/layer3_v2/interval_addenda.json",
+   "file_short": "IA",
+   "key": "fault_zone.difference_engine_minus_baseline.mcnemar.p_two_sided",
+   "key_path": [
+    "fault_zone",
+    "difference_engine_minus_baseline",
+    "mcnemar",
+    "p_two_sided"
+   ],
+   "note": ""
+  },
+  {
+   "id": "fault.type4_k",
+   "group": "fault",
+   "value": 90,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "type.accuracy_4class.k",
+   "key_path": [
+    "type",
+    "accuracy_4class",
+    "k"
+   ],
+   "note": ""
+  },
+  {
+   "id": "fault.type4_lo",
+   "group": "fault",
+   "value": 0.8256326956323347,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "type.accuracy_4class.lo",
+   "key_path": [
+    "type",
+    "accuracy_4class",
+    "lo"
+   ],
+   "note": ""
+  },
+  {
+   "id": "fault.type4_hi",
+   "group": "fault",
+   "value": 0.9447714583868639,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "type.accuracy_4class.hi",
+   "key_path": [
+    "type",
+    "accuracy_4class",
+    "hi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "fault.type_merged_k",
+   "group": "fault",
+   "value": 100,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "type.accuracy_merged_two_phase.k",
+   "key_path": [
+    "type",
+    "accuracy_merged_two_phase",
+    "k"
+   ],
+   "note": "LL and LLG merged"
+  },
+  {
+   "id": "fault.no_dip_detected_k",
+   "group": "fault",
+   "value": 11,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "no_dip.detected.k",
+   "key_path": [
+    "no_dip",
+    "detected",
+    "k"
+   ],
+   "note": ""
+  },
+  {
+   "id": "fault.no_dip_detected_n",
+   "group": "fault",
+   "value": 11,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "no_dip.detected.n",
+   "key_path": [
+    "no_dip",
+    "detected",
+    "n"
+   ],
+   "note": ""
+  },
+  {
+   "id": "fault.no_dip_flat_baseline_before_clearing",
+   "group": "fault",
+   "value": 3,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "addendum_g.detected_before_breaker_clears.flat_baseline_no_dip.before_breaker_clears",
+   "key_path": [
+    "addendum_g",
+    "detected_before_breaker_clears",
+    "flat_baseline_no_dip",
+    "before_breaker_clears"
+   ],
+   "note": "flat-threshold baseline, no-dip faults detected before the breaker clears"
+  },
+  {
+   "id": "fault.detected_before_breaker",
+   "group": "fault",
+   "value": 100,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "addendum_g.detected_before_breaker_clears.engine.before_breaker_clears",
+   "key_path": [
+    "addendum_g",
+    "detected_before_breaker_clears",
+    "engine",
+    "before_breaker_clears"
+   ],
+   "note": ""
+  },
+  {
+   "id": "fault.min_head_rho_no_dip",
+   "group": "fault",
+   "value": 2.327415187130115,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "addendum_g.rho_margin.min_head_rho_no_dip_faults",
+   "key_path": [
+    "addendum_g",
+    "rho_margin",
+    "min_head_rho_no_dip_faults"
+   ],
+   "note": "section 5: the smallest feeder-head rho among no-dip faults; NOT the margin"
+  },
+  {
+   "id": "fault.min_head_rho_at_event",
+   "group": "fault",
+   "value": 152,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "addendum_g.rho_margin.min_at_event",
+   "key_path": [
+    "addendum_g",
+    "rho_margin",
+    "min_at_event"
+   ],
+   "note": ""
+  },
+  {
+   "id": "fault.rho_margin_rho_star",
+   "group": "fault",
+   "value": 2.0,
+   "file": "results/layer3_v2/fault/summary.json",
+   "file_short": "F2",
+   "key": "addendum_g.rho_margin.rho_star",
+   "key_path": [
+    "addendum_g",
+    "rho_margin",
+    "rho_star"
+   ],
+   "note": ""
+  },
+  {
+   "id": "balance.annual_estimate_mwh",
+   "group": "balance",
+   "value": 171.8966587612418,
+   "file": "results/layer3_v2/ntl/summary.json",
+   "file_short": "N2",
+   "key": "balance.annual_mwh.year.bottom_up_primary",
+   "key_path": [
+    "balance",
+    "annual_mwh",
+    "year",
+    "bottom_up_primary"
+   ],
+   "note": ""
+  },
+  {
+   "id": "balance.annual_truth_h1_h4_mwh",
+   "group": "balance",
+   "value": 169.77755877288124,
+   "file": "results/layer3_v2/ntl/summary.json",
+   "file_short": "N2",
+   "key": "balance.annual_mwh.year.true_energy_theft_h1_h4",
+   "key_path": [
+    "balance",
+    "annual_mwh",
+    "year",
+    "true_energy_theft_h1_h4"
+   ],
+   "note": ""
+  },
+  {
+   "id": "balance.annual_un_netted_C_mwh",
+   "group": "balance",
+   "value": 397.5696432537502,
+   "file": "results/layer3_v2/ntl/summary.json",
+   "file_short": "N2",
+   "key": "balance.annual_mwh.year.un_netted_C",
+   "key_path": [
+    "balance",
+    "annual_mwh",
+    "year",
+    "un_netted_C"
+   ],
+   "note": ""
+  },
+  {
+   "id": "balance.dt_day_corr_lambda0",
+   "group": "balance",
+   "value": 0.9449555645594829,
+   "file": "results/layer3_v2/ntl/summary.json",
+   "file_short": "N2",
+   "key": "balance.dt.jul_dec_test.netted_lambda_0.all_dt_days.corr",
+   "key_path": [
+    "balance",
+    "dt",
+    "jul_dec_test",
+    "netted_lambda_0",
+    "all_dt_days",
+    "corr"
+   ],
+   "note": "Jul-Dec, all DT-days"
+  },
+  {
+   "id": "balance.feeder_day_bias_kwh",
+   "group": "balance",
+   "value": 5.209008443965377,
+   "file": "results/layer3_v2/interval_addenda.json",
+   "file_short": "IA",
+   "key": "balance.feeder.jul_dec_test.bottom_up_primary.bias_kwh.point",
+   "key_path": [
+    "balance",
+    "feeder",
+    "jul_dec_test",
+    "bottom_up_primary",
+    "bias_kwh",
+    "point"
+   ],
+   "note": ""
+  },
+  {
+   "id": "balance.feeder_day_bias_ci_lo",
+   "group": "balance",
+   "value": 3.3677835720553655,
+   "file": "results/layer3_v2/interval_addenda.json",
+   "file_short": "IA",
+   "key": "balance.feeder.jul_dec_test.bottom_up_primary.bias_kwh.ci95[0]",
+   "key_path": [
+    "balance",
+    "feeder",
+    "jul_dec_test",
+    "bottom_up_primary",
+    "bias_kwh",
+    "ci95",
+    0
+   ],
+   "note": ""
+  },
+  {
+   "id": "balance.feeder_day_bias_ci_hi",
+   "group": "balance",
+   "value": 7.322586214241842,
+   "file": "results/layer3_v2/interval_addenda.json",
+   "file_short": "IA",
+   "key": "balance.feeder.jul_dec_test.bottom_up_primary.bias_kwh.ci95[1]",
+   "key_path": [
+    "balance",
+    "feeder",
+    "jul_dec_test",
+    "bottom_up_primary",
+    "bias_kwh",
+    "ci95",
+    1
+   ],
+   "note": ""
+  },
+  {
+   "id": "detector.update_macro_ap_h1_h4",
+   "group": "detector",
+   "value": 0.25403803972837596,
+   "file": "results/layer3_v2/ntl/summary.json",
+   "file_short": "N2",
+   "key": "jokar.update.ungated.macro_energy_theft_h1_h4.average_precision",
+   "key_path": [
+    "jokar",
+    "update",
+    "ungated",
+    "macro_energy_theft_h1_h4",
+    "average_precision"
+   ],
+   "note": "monthly-update variant (primary)"
+  },
+  {
+   "id": "detector.update_macro_ap_ci_lo",
+   "group": "detector",
+   "value": 0.20171368949708748,
+   "file": "results/layer3_v2/interval_addenda.json",
+   "file_short": "IA",
+   "key": "detector.variants.update.energy_theft_h1_h4.ci95.macro_pre_registered.average_precision[0]",
+   "key_path": [
+    "detector",
+    "variants",
+    "update",
+    "energy_theft_h1_h4",
+    "ci95",
+    "macro_pre_registered",
+    "average_precision",
+    0
+   ],
+   "note": "cluster bootstrap, 56 source groups"
+  },
+  {
+   "id": "detector.update_macro_ap_ci_hi",
+   "group": "detector",
+   "value": 0.3425520396757683,
+   "file": "results/layer3_v2/interval_addenda.json",
+   "file_short": "IA",
+   "key": "detector.variants.update.energy_theft_h1_h4.ci95.macro_pre_registered.average_precision[1]",
+   "key_path": [
+    "detector",
+    "variants",
+    "update",
+    "energy_theft_h1_h4",
+    "ci95",
+    "macro_pre_registered",
+    "average_precision",
+    1
+   ],
+   "note": ""
+  },
+  {
+   "id": "detector.static_macro_ap_h1_h4",
+   "group": "detector",
+   "value": 0.2154826252704424,
+   "file": "results/layer3_v2/ntl/summary.json",
+   "file_short": "N2",
+   "key": "jokar.static.ungated.macro_energy_theft_h1_h4.average_precision",
+   "key_path": [
+    "jokar",
+    "static",
+    "ungated",
+    "macro_energy_theft_h1_h4",
+    "average_precision"
+   ],
+   "note": "static variant (ablation); section 5: 0.254 is the update variant"
+  },
+  {
+   "id": "detector.update_precision_at_1pct",
+   "group": "detector",
+   "value": 0.2993827160493827,
+   "file": "results/layer3_v2/ntl/summary.json",
+   "file_short": "N2",
+   "key": "jokar.update.precision_at_budgets.macro_energy_theft_h1_h4.precision_at_0.01",
+   "key_path": [
+    "jokar",
+    "update",
+    "precision_at_budgets",
+    "macro_energy_theft_h1_h4",
+    "precision_at_0.01"
+   ],
+   "note": "section 5: equals C1's value on injection 3 by coincidence (see P4 entry)"
+  },
+  {
+   "id": "detector.update_precision_at_1pct_ci_lo",
+   "group": "detector",
+   "value": 0.26465538557782636,
+   "file": "results/layer3_v2/interval_addenda.json",
+   "file_short": "IA",
+   "key": "detector.variants.update.energy_theft_h1_h4.ci95.budget_1pct.macro[0]",
+   "key_path": [
+    "detector",
+    "variants",
+    "update",
+    "energy_theft_h1_h4",
+    "ci95",
+    "budget_1pct",
+    "macro",
+    0
+   ],
+   "note": ""
+  },
+  {
+   "id": "detector.update_precision_at_1pct_ci_hi",
+   "group": "detector",
+   "value": 0.3632384819198387,
+   "file": "results/layer3_v2/interval_addenda.json",
+   "file_short": "IA",
+   "key": "detector.variants.update.energy_theft_h1_h4.ci95.budget_1pct.macro[1]",
+   "key_path": [
+    "detector",
+    "variants",
+    "update",
+    "energy_theft_h1_h4",
+    "ci95",
+    "budget_1pct",
+    "macro",
+    1
+   ],
+   "note": ""
+  },
+  {
+   "id": "detector.budget_prevalence_h1_h4",
+   "group": "detector",
+   "value": 0.012496047513866135,
+   "file": "results/layer3_v2/ntl/summary.json",
+   "file_short": "N2",
+   "key": "jokar.update.precision_at_budgets.macro_energy_theft_h1_h4.prevalence",
+   "key_path": [
+    "jokar",
+    "update",
+    "precision_at_budgets",
+    "macro_energy_theft_h1_h4",
+    "prevalence"
+   ],
+   "note": "household-month base rate behind precision at the 1 % budget"
+  },
+  {
+   "id": "detector.update_ap_h1",
+   "group": "detector",
+   "value": 0.11364835882196057,
+   "file": "results/layer3_v2/ntl/summary.json",
+   "file_short": "N2",
+   "key": "jokar.update.ungated.per_fold.h1.pr_curve.average_precision",
+   "key_path": [
+    "jokar",
+    "update",
+    "ungated",
+    "per_fold",
+    "h1",
+    "pr_curve",
+    "average_precision"
+   ],
+   "note": "held-out attack h1"
+  },
+  {
+   "id": "detector.update_ap_h2",
+   "group": "detector",
+   "value": 0.29124550054779713,
+   "file": "results/layer3_v2/ntl/summary.json",
+   "file_short": "N2",
+   "key": "jokar.update.ungated.per_fold.h2.pr_curve.average_precision",
+   "key_path": [
+    "jokar",
+    "update",
+    "ungated",
+    "per_fold",
+    "h2",
+    "pr_curve",
+    "average_precision"
+   ],
+   "note": "held-out attack h2"
+  },
+  {
+   "id": "detector.update_ap_h3",
+   "group": "detector",
+   "value": 0.3218220741037341,
+   "file": "results/layer3_v2/ntl/summary.json",
+   "file_short": "N2",
+   "key": "jokar.update.ungated.per_fold.h3.pr_curve.average_precision",
+   "key_path": [
+    "jokar",
+    "update",
+    "ungated",
+    "per_fold",
+    "h3",
+    "pr_curve",
+    "average_precision"
+   ],
+   "note": "held-out attack h3"
+  },
+  {
+   "id": "detector.update_ap_h4",
+   "group": "detector",
+   "value": 0.28943622544001196,
+   "file": "results/layer3_v2/ntl/summary.json",
+   "file_short": "N2",
+   "key": "jokar.update.ungated.per_fold.h4.pr_curve.average_precision",
+   "key_path": [
+    "jokar",
+    "update",
+    "ungated",
+    "per_fold",
+    "h4",
+    "pr_curve",
+    "average_precision"
+   ],
+   "note": "held-out attack h4"
+  },
+  {
+   "id": "detector.update_ap_h5",
+   "group": "detector",
+   "value": 0.28829657565662586,
+   "file": "results/layer3_v2/ntl/summary.json",
+   "file_short": "N2",
+   "key": "jokar.update.ungated.per_fold.h5.pr_curve.average_precision",
+   "key_path": [
+    "jokar",
+    "update",
+    "ungated",
+    "per_fold",
+    "h5",
+    "pr_curve",
+    "average_precision"
+   ],
+   "note": "held-out attack h5"
+  },
+  {
+   "id": "detector.update_ap_h6",
+   "group": "detector",
+   "value": 0.38225386151171525,
+   "file": "results/layer3_v2/ntl/summary.json",
+   "file_short": "N2",
+   "key": "jokar.update.ungated.per_fold.h6.pr_curve.average_precision",
+   "key_path": [
+    "jokar",
+    "update",
+    "ungated",
+    "per_fold",
+    "h6",
+    "pr_curve",
+    "average_precision"
+   ],
+   "note": "held-out attack h6"
+  },
+  {
+   "id": "detector.pr_prevalence_h1",
+   "group": "detector",
+   "value": 0.015705838876570583,
+   "file": "results/layer3_v2/ntl/summary.json",
+   "file_short": "N2",
+   "key": "jokar.update.ungated.per_fold.h1.pr_curve.prevalence",
+   "key_path": [
+    "jokar",
+    "update",
+    "ungated",
+    "per_fold",
+    "h1",
+    "pr_curve",
+    "prevalence"
+   ],
+   "note": "household-level base rate of the fold's PR curve"
+  },
+  {
+   "id": "detector.pr_prevalence_h2",
+   "group": "detector",
+   "value": 0.014613392526822049,
+   "file": "results/layer3_v2/ntl/summary.json",
+   "file_short": "N2",
+   "key": "jokar.update.ungated.per_fold.h2.pr_curve.prevalence",
+   "key_path": [
+    "jokar",
+    "update",
+    "ungated",
+    "per_fold",
+    "h2",
+    "pr_curve",
+    "prevalence"
+   ],
+   "note": "household-level base rate of the fold's PR curve"
+  },
+  {
+   "id": "detector.pr_prevalence_h3",
+   "group": "detector",
+   "value": 0.0178834808259587,
+   "file": "results/layer3_v2/ntl/summary.json",
+   "file_short": "N2",
+   "key": "jokar.update.ungated.per_fold.h3.pr_curve.prevalence",
+   "key_path": [
+    "jokar",
+    "update",
+    "ungated",
+    "per_fold",
+    "h3",
+    "pr_curve",
+    "prevalence"
+   ],
+   "note": "household-level base rate of the fold's PR curve"
+  },
+  {
+   "id": "detector.pr_prevalence_h4",
+   "group": "detector",
+   "value": 0.015159918654095026,
+   "file": "results/layer3_v2/ntl/summary.json",
+   "file_short": "N2",
+   "key": "jokar.update.ungated.per_fold.h4.pr_curve.prevalence",
+   "key_path": [
+    "jokar",
+    "update",
+    "ungated",
+    "per_fold",
+    "h4",
+    "pr_curve",
+    "prevalence"
+   ],
+   "note": "household-level base rate of the fold's PR curve"
+  },
+  {
+   "id": "detector.honest_day_rate_update",
+   "group": "detector",
+   "value": 0.3818464850366541,
+   "file": "results/layer3_v2/ntl/summary.json",
+   "file_short": "N2",
+   "key": "jokar.honest_day_flag_rate.update.p",
+   "key_path": [
+    "jokar",
+    "honest_day_flag_rate",
+    "update",
+    "p"
+   ],
+   "note": "honest households' online Jul-Dec days flagged, pooled over six folds"
+  },
+  {
+   "id": "detector.thieves_total",
+   "group": "detector",
+   "value": 497,
+   "file": "results/layer3_v2/ntl/summary.json",
+   "file_short": "N2",
+   "key": "injection.summary.thieves",
+   "key_path": [
+    "injection",
+    "summary",
+    "thieves"
+   ],
+   "note": ""
+  },
+  {
+   "id": "detector.households",
+   "group": "detector",
+   "value": 5824,
+   "file": "results/layer3_v2/ntl/summary.json",
+   "file_short": "N2",
+   "key": "injection.summary.households",
+   "key_path": [
+    "injection",
+    "summary",
+    "households"
+   ],
+   "note": ""
+  },
+  {
+   "id": "p4.c1_macro_ap",
+   "group": "phase4b",
+   "value": 0.4075962288635162,
+   "file": "results/final/phase4/test_results.json",
+   "file_short": "P4",
+   "key": "main_table_by_lambda_true_pct.0.method.average_precision",
+   "key_path": [
+    "main_table_by_lambda_true_pct",
+    "0",
+    "method",
+    "average_precision"
+   ],
+   "note": ""
+  },
+  {
+   "id": "p4.c1_macro_ap_ci_lo",
+   "group": "phase4b",
+   "value": 0.3282298367622917,
+   "file": "results/final/phase4/test_results.json",
+   "file_short": "P4",
+   "key": "main_table_by_lambda_true_pct.0.method.ci95.macro_average_precision[0]",
+   "key_path": [
+    "main_table_by_lambda_true_pct",
+    "0",
+    "method",
+    "ci95",
+    "macro_average_precision",
+    0
+   ],
+   "note": ""
+  },
+  {
+   "id": "p4.c1_macro_ap_ci_hi",
+   "group": "phase4b",
+   "value": 0.6400616403479616,
+   "file": "results/final/phase4/test_results.json",
+   "file_short": "P4",
+   "key": "main_table_by_lambda_true_pct.0.method.ci95.macro_average_precision[1]",
+   "key_path": [
+    "main_table_by_lambda_true_pct",
+    "0",
+    "method",
+    "ci95",
+    "macro_average_precision",
+    1
+   ],
+   "note": ""
+  },
+  {
+   "id": "p4.baseline_macro_ap",
+   "group": "phase4b",
+   "value": 0.2418617484665662,
+   "file": "results/final/phase4/test_results.json",
+   "file_short": "P4",
+   "key": "baseline.average_precision",
+   "key_path": [
+    "baseline",
+    "average_precision"
+   ],
+   "note": "frozen Stage 5 on injection 3"
+  },
+  {
+   "id": "p4.diff_macro_ap",
+   "group": "phase4b",
+   "value": 0.16573448039695002,
+   "file": "results/final/phase4/test_results.json",
+   "file_short": "P4",
+   "key": "main_table_by_lambda_true_pct.0.minus_baseline.macro_average_precision.point",
+   "key_path": [
+    "main_table_by_lambda_true_pct",
+    "0",
+    "minus_baseline",
+    "macro_average_precision",
+    "point"
+   ],
+   "note": "paired cluster bootstrap, 56 source groups"
+  },
+  {
+   "id": "p4.diff_macro_ap_ci_lo",
+   "group": "phase4b",
+   "value": 0.06167106108848873,
+   "file": "results/final/phase4/test_results.json",
+   "file_short": "P4",
+   "key": "main_table_by_lambda_true_pct.0.minus_baseline.macro_average_precision.ci95[0]",
+   "key_path": [
+    "main_table_by_lambda_true_pct",
+    "0",
+    "minus_baseline",
+    "macro_average_precision",
+    "ci95",
+    0
+   ],
+   "note": ""
+  },
+  {
+   "id": "p4.diff_macro_ap_ci_hi",
+   "group": "phase4b",
+   "value": 0.38347399323630454,
+   "file": "results/final/phase4/test_results.json",
+   "file_short": "P4",
+   "key": "main_table_by_lambda_true_pct.0.minus_baseline.macro_average_precision.ci95[1]",
+   "key_path": [
+    "main_table_by_lambda_true_pct",
+    "0",
+    "minus_baseline",
+    "macro_average_precision",
+    "ci95",
+    1
+   ],
+   "note": ""
+  },
+  {
+   "id": "p4.c1_precision_at_1pct",
+   "group": "phase4b",
+   "value": 0.2993827160493827,
+   "file": "results/final/phase4/test_results.json",
+   "file_short": "P4",
+   "key": "main_table_by_lambda_true_pct.0.method.precision_at_1pct",
+   "key_path": [
+    "main_table_by_lambda_true_pct",
+    "0",
+    "method",
+    "precision_at_1pct"
+   ],
+   "note": "section 5: same value as Stage 5 on the development draw (coincidence)"
+  },
+  {
+   "id": "p4.baseline_precision_at_1pct",
+   "group": "phase4b",
+   "value": 0.3016975308641975,
+   "file": "results/final/phase4/test_results.json",
+   "file_short": "P4",
+   "key": "baseline.precision_at_1pct",
+   "key_path": [
+    "baseline",
+    "precision_at_1pct"
+   ],
+   "note": "injection 3 baseline; keep apart from 0.29938"
+  },
+  {
+   "id": "p4.c1_thieves_found",
+   "group": "phase4b",
+   "value": 105,
+   "file": "results/final/phase4/test_results.json",
+   "file_short": "P4",
+   "key": "main_table_by_lambda_true_pct.0.method.pooled.thieves_found",
+   "key_path": [
+    "main_table_by_lambda_true_pct",
+    "0",
+    "method",
+    "pooled",
+    "thieves_found"
+   ],
+   "note": ""
+  },
+  {
+   "id": "p4.baseline_thieves_found",
+   "group": "phase4b",
+   "value": 210,
+   "file": "results/final/phase4/test_results.json",
+   "file_short": "P4",
+   "key": "baseline.pooled.thieves_found",
+   "key_path": [
+    "baseline",
+    "pooled",
+    "thieves_found"
+   ],
+   "note": ""
+  },
+  {
+   "id": "p4.c1_ap_h5",
+   "group": "phase4b",
+   "value": 0.018537956557434933,
+   "file": "results/final/phase4/test_results.json",
+   "file_short": "P4",
+   "key": "descriptive.tariff_shift_h5_h6_ap.method.h5",
+   "key_path": [
+    "descriptive",
+    "tariff_shift_h5_h6_ap",
+    "method",
+    "h5"
+   ],
+   "note": ""
+  },
+  {
+   "id": "p4.c1_ap_h6",
+   "group": "phase4b",
+   "value": 0.019177167916996682,
+   "file": "results/final/phase4/test_results.json",
+   "file_short": "P4",
+   "key": "descriptive.tariff_shift_h5_h6_ap.method.h6",
+   "key_path": [
+    "descriptive",
+    "tariff_shift_h5_h6_ap",
+    "method",
+    "h6"
+   ],
+   "note": ""
+  },
+  {
+   "id": "p4.baseline_ap_h5",
+   "group": "phase4b",
+   "value": 0.3139470556137736,
+   "file": "results/final/phase4/test_results.json",
+   "file_short": "P4",
+   "key": "descriptive.tariff_shift_h5_h6_ap.baseline.h5",
+   "key_path": [
+    "descriptive",
+    "tariff_shift_h5_h6_ap",
+    "baseline",
+    "h5"
+   ],
+   "note": ""
+  },
+  {
+   "id": "p4.baseline_ap_h6",
+   "group": "phase4b",
+   "value": 0.40392042383812765,
+   "file": "results/final/phase4/test_results.json",
+   "file_short": "P4",
+   "key": "descriptive.tariff_shift_h5_h6_ap.baseline.h6",
+   "key_path": [
+    "descriptive",
+    "tariff_shift_h5_h6_ap",
+    "baseline",
+    "h6"
+   ],
+   "note": ""
+  },
+  {
+   "id": "p4.c1_pooled_ap",
+   "group": "phase4b",
+   "value": 0.410629909206588,
+   "file": "results/final/phase4/test_addendum_pooled.json",
+   "file_short": "P4p",
+   "key": "pooled.average_precision.method.point",
+   "key_path": [
+    "pooled",
+    "average_precision",
+    "method",
+    "point"
+   ],
+   "note": "added after results, descriptive"
+  },
+  {
+   "id": "p4.baseline_pooled_ap",
+   "group": "phase4b",
+   "value": 0.1569143969929594,
+   "file": "results/final/phase4/test_addendum_pooled.json",
+   "file_short": "P4p",
+   "key": "pooled.average_precision.baseline.point",
+   "key_path": [
+    "pooled",
+    "average_precision",
+    "baseline",
+    "point"
+   ],
+   "note": "added after results, descriptive"
+  },
+  {
+   "id": "thermal.peak_theta_h_c",
+   "group": "thermal",
+   "value": 78.348370206348,
+   "file": "results/layer3_v2/thermal/summary.json",
+   "file_short": "T2",
+   "key": "reference.main.peak_theta_h.value_c",
+   "key_path": [
+    "reference",
+    "main",
+    "peak_theta_h",
+    "value_c"
+   ],
+   "note": ""
+  },
+  {
+   "id": "thermal.peak_dt",
+   "group": "thermal",
+   "value": "dt_634_1",
+   "file": "results/layer3_v2/thermal/summary.json",
+   "file_short": "T2",
+   "key": "reference.main.peak_theta_h.dt",
+   "key_path": [
+    "reference",
+    "main",
+    "peak_theta_h",
+    "dt"
+   ],
+   "note": ""
+  },
+  {
+   "id": "thermal.peak_at",
+   "group": "thermal",
+   "value": "2024-06-17 21:45:00",
+   "file": "results/layer3_v2/thermal/summary.json",
+   "file_short": "T2",
+   "key": "reference.main.peak_theta_h.at_step",
+   "key_path": [
+    "reference",
+    "main",
+    "peak_theta_h",
+    "at_step"
+   ],
+   "note": ""
+  },
+  {
+   "id": "thermal.events_98_main",
+   "group": "thermal",
+   "value": 0,
+   "file": "results/layer3_v2/thermal/summary.json",
+   "file_short": "T2",
+   "key": "reference.main.event_dt_days_total.2024.98",
+   "key_path": [
+    "reference",
+    "main",
+    "event_dt_days_total",
+    "2024",
+    "98"
+   ],
+   "note": "IS 1180 parameter set"
+  },
+  {
+   "id": "thermal.events_98_table_e1",
+   "group": "thermal",
+   "value": 0,
+   "file": "results/layer3_v2/thermal/summary.json",
+   "file_short": "T2",
+   "key": "reference.table_e1.event_dt_days_total.2024.98",
+   "key_path": [
+    "reference",
+    "table_e1",
+    "event_dt_days_total",
+    "2024",
+    "98"
+   ],
+   "note": "IS 2026-7 Table E.1 (55 K) set"
+  },
+  {
+   "id": "thermal.peak_theta_h_table_e1_c",
+   "group": "thermal",
+   "value": 86.05507285837041,
+   "file": "results/layer3_v2/thermal/summary.json",
+   "file_short": "T2",
+   "key": "reference.table_e1.peak_theta_h.value_c",
+   "key_path": [
+    "reference",
+    "table_e1",
+    "peak_theta_h",
+    "value_c"
+   ],
+   "note": ""
+  },
+  {
+   "id": "thermal.persistence_rmse_k",
+   "group": "thermal",
+   "value": 1.5309333337316757,
+   "file": "results/layer3_v2/thermal/summary.json",
+   "file_short": "T2",
+   "key": "metrics.main.models.persistence.hot_spot.pooled.all_96.rmse",
+   "key_path": [
+    "metrics",
+    "main",
+    "models",
+    "persistence",
+    "hot_spot",
+    "pooled",
+    "all_96",
+    "rmse"
+   ],
+   "note": ""
+  },
+  {
+   "id": "thermal.lstm_rmse_k",
+   "group": "thermal",
+   "value": 1.430278490252983,
+   "file": "results/layer3_v2/thermal/summary.json",
+   "file_short": "T2",
+   "key": "metrics.main.models.lstm.hot_spot.pooled.all_96.rmse",
+   "key_path": [
+    "metrics",
+    "main",
+    "models",
+    "lstm",
+    "hot_spot",
+    "pooled",
+    "all_96",
+    "rmse"
+   ],
+   "note": ""
+  },
+  {
+   "id": "thermal.persistence_minus_lstm_k",
+   "group": "thermal",
+   "value": 0.10065484347869269,
+   "file": "results/layer3_v2/thermal/summary.json",
+   "file_short": "T2",
+   "key": "metrics.main.bootstrap.rmse_persistence_minus_lstm_k.point",
+   "key_path": [
+    "metrics",
+    "main",
+    "bootstrap",
+    "rmse_persistence_minus_lstm_k",
+    "point"
+   ],
+   "note": ""
+  },
+  {
+   "id": "thermal.persistence_minus_lstm_ci_lo",
+   "group": "thermal",
+   "value": 0.07288184352129852,
+   "file": "results/layer3_v2/thermal/summary.json",
+   "file_short": "T2",
+   "key": "metrics.main.bootstrap.rmse_persistence_minus_lstm_k.ci95[0]",
+   "key_path": [
+    "metrics",
+    "main",
+    "bootstrap",
+    "rmse_persistence_minus_lstm_k",
+    "ci95",
+    0
+   ],
+   "note": ""
+  },
+  {
+   "id": "thermal.persistence_minus_lstm_ci_hi",
+   "group": "thermal",
+   "value": 0.13285614900097964,
+   "file": "results/layer3_v2/thermal/summary.json",
+   "file_short": "T2",
+   "key": "metrics.main.bootstrap.rmse_persistence_minus_lstm_k.ci95[1]",
+   "key_path": [
+    "metrics",
+    "main",
+    "bootstrap",
+    "rmse_persistence_minus_lstm_k",
+    "ci95",
+    1
+   ],
+   "note": ""
+  },
+  {
+   "id": "thermal.no_temp_minus_lstm_k",
+   "group": "thermal",
+   "value": -0.005433771991210312,
+   "file": "results/layer3_v2/thermal/summary.json",
+   "file_short": "T2",
+   "key": "metrics.main.bootstrap.rmse_lstm_no_temp_minus_lstm_k.point",
+   "key_path": [
+    "metrics",
+    "main",
+    "bootstrap",
+    "rmse_lstm_no_temp_minus_lstm_k",
+    "point"
+   ],
+   "note": "temperature ablation (null)"
+  },
+  {
+   "id": "thermal.no_temp_minus_lstm_ci_lo",
+   "group": "thermal",
+   "value": -0.015177360573269455,
+   "file": "results/layer3_v2/thermal/summary.json",
+   "file_short": "T2",
+   "key": "metrics.main.bootstrap.rmse_lstm_no_temp_minus_lstm_k.ci95[0]",
+   "key_path": [
+    "metrics",
+    "main",
+    "bootstrap",
+    "rmse_lstm_no_temp_minus_lstm_k",
+    "ci95",
+    0
+   ],
+   "note": ""
+  },
+  {
+   "id": "thermal.no_temp_minus_lstm_ci_hi",
+   "group": "thermal",
+   "value": 0.004315171188826631,
+   "file": "results/layer3_v2/thermal/summary.json",
+   "file_short": "T2",
+   "key": "metrics.main.bootstrap.rmse_lstm_no_temp_minus_lstm_k.ci95[1]",
+   "key_path": [
+    "metrics",
+    "main",
+    "bootstrap",
+    "rmse_lstm_no_temp_minus_lstm_k",
+    "ci95",
+    1
+   ],
+   "note": ""
+  },
+  {
+   "id": "thermal.load_temp_corr",
+   "group": "thermal",
+   "value": 0.5612383939204892,
+   "file": "results/layer3_v2/thermal/summary.json",
+   "file_short": "T2",
+   "key": "reference.load_temperature_correlation.pooled",
+   "key_path": [
+    "reference",
+    "load_temperature_correlation",
+    "pooled"
+   ],
+   "note": "daily mean K_oil vs ERA5 ambient"
+  },
+  {
+   "id": "cv.V1_simulated",
+   "group": "checkpoint_v",
+   "value": 0.4895,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V.V1.simulated",
+   "key_path": [
+    "V",
+    "V1",
+    "simulated"
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V1_emarc",
+   "group": "checkpoint_v",
+   "value": 0.512,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V.V1.emarc_statistic",
+   "key_path": [
+    "V",
+    "V1",
+    "emarc_statistic"
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V1_band_lo",
+   "group": "checkpoint_v",
+   "value": 0.4852,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V.V1.band[0]",
+   "key_path": [
+    "V",
+    "V1",
+    "band",
+    0
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V1_band_hi",
+   "group": "checkpoint_v",
+   "value": 0.5371,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V.V1.band[1]",
+   "key_path": [
+    "V",
+    "V1",
+    "band",
+    1
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V1_passed",
+   "group": "checkpoint_v",
+   "value": true,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V.V1.passed",
+   "key_path": [
+    "V",
+    "V1",
+    "passed"
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V2_simulated",
+   "group": "checkpoint_v",
+   "value": 0.0264,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V.V2.simulated",
+   "key_path": [
+    "V",
+    "V2",
+    "simulated"
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V2_emarc",
+   "group": "checkpoint_v",
+   "value": 0.0276,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V.V2.emarc_statistic",
+   "key_path": [
+    "V",
+    "V2",
+    "emarc_statistic"
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V2_band_lo",
+   "group": "checkpoint_v",
+   "value": 0.0131,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V.V2.band[0]",
+   "key_path": [
+    "V",
+    "V2",
+    "band",
+    0
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V2_band_hi",
+   "group": "checkpoint_v",
+   "value": 0.0452,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V.V2.band[1]",
+   "key_path": [
+    "V",
+    "V2",
+    "band",
+    1
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V2_passed",
+   "group": "checkpoint_v",
+   "value": true,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V.V2.passed",
+   "key_path": [
+    "V",
+    "V2",
+    "passed"
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V3_simulated",
+   "group": "checkpoint_v",
+   "value": 0.6326,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V.V3.simulated",
+   "key_path": [
+    "V",
+    "V3",
+    "simulated"
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V3_emarc",
+   "group": "checkpoint_v",
+   "value": 0.8053,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V.V3.emarc_statistic",
+   "key_path": [
+    "V",
+    "V3",
+    "emarc_statistic"
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V3_band_lo",
+   "group": "checkpoint_v",
+   "value": 0.7698,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V.V3.band[0]",
+   "key_path": [
+    "V",
+    "V3",
+    "band",
+    0
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V3_band_hi",
+   "group": "checkpoint_v",
+   "value": 0.8466,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V.V3.band[1]",
+   "key_path": [
+    "V",
+    "V3",
+    "band",
+    1
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V3_passed",
+   "group": "checkpoint_v",
+   "value": false,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V.V3.passed",
+   "key_path": [
+    "V",
+    "V3",
+    "passed"
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V4_simulated",
+   "group": "checkpoint_v",
+   "value": 1.0266,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V.V4.simulated",
+   "key_path": [
+    "V",
+    "V4",
+    "simulated"
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V4_emarc",
+   "group": "checkpoint_v",
+   "value": 1.0191,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V.V4.emarc_statistic",
+   "key_path": [
+    "V",
+    "V4",
+    "emarc_statistic"
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V4_band_lo",
+   "group": "checkpoint_v",
+   "value": 1.0081,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V.V4.band[0]",
+   "key_path": [
+    "V",
+    "V4",
+    "band",
+    0
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V4_band_hi",
+   "group": "checkpoint_v",
+   "value": 1.038,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V.V4.band[1]",
+   "key_path": [
+    "V",
+    "V4",
+    "band",
+    1
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V4_passed",
+   "group": "checkpoint_v",
+   "value": true,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V.V4.passed",
+   "key_path": [
+    "V",
+    "V4",
+    "passed"
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V5_simulated",
+   "group": "checkpoint_v",
+   "value": 0.1481,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V.V5.simulated",
+   "key_path": [
+    "V",
+    "V5",
+    "simulated"
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V5_emarc",
+   "group": "checkpoint_v",
+   "value": 0.154,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V.V5.emarc_statistic",
+   "key_path": [
+    "V",
+    "V5",
+    "emarc_statistic"
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V5_band_lo",
+   "group": "checkpoint_v",
+   "value": 0.098,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V.V5.band[0]",
+   "key_path": [
+    "V",
+    "V5",
+    "band",
+    0
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V5_band_hi",
+   "group": "checkpoint_v",
+   "value": 0.2133,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V.V5.band[1]",
+   "key_path": [
+    "V",
+    "V5",
+    "band",
+    1
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V5_passed",
+   "group": "checkpoint_v",
+   "value": true,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V.V5.passed",
+   "key_path": [
+    "V",
+    "V5",
+    "passed"
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V6_mean_abs_diff_pct_time",
+   "group": "checkpoint_v",
+   "value": 11.871657808718217,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V6.mean_abs_diff_pct_time",
+   "key_path": [
+    "V6",
+    "mean_abs_diff_pct_time"
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.V6_threshold_v1",
+   "group": "checkpoint_v",
+   "value": 3.3515094692716523,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V6.threshold_v1_mean_abs_diff_pct_time",
+   "key_path": [
+    "V6",
+    "threshold_v1_mean_abs_diff_pct_time"
+   ],
+   "note": "pass rule: no worse than v1's value"
+  },
+  {
+   "id": "cv.V6_passed",
+   "group": "checkpoint_v",
+   "value": false,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "V6.passed",
+   "key_path": [
+    "V6",
+    "passed"
+   ],
+   "note": ""
+  },
+  {
+   "id": "cv.twins_same_dt_share",
+   "group": "checkpoint_v",
+   "value": 0.6187,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "twins.share_household_days_with_twin_same_dt",
+   "key_path": [
+    "twins",
+    "share_household_days_with_twin_same_dt"
+   ],
+   "note": "household-days with an identical curve on the same DT"
+  },
+  {
+   "id": "cv.honest_households",
+   "group": "checkpoint_v",
+   "value": 5327,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "honest_households",
+   "key_path": [
+    "honest_households"
+   ],
+   "note": ""
+  },
+  {
+   "id": "week.telemetry_validated",
+   "group": "week",
+   "value": 15456,
+   "file": "results/final/phase6/week_results.json",
+   "file_short": "W6",
+   "key": "completeness.telemetry.validated",
+   "key_path": [
+    "completeness",
+    "telemetry",
+    "validated"
+   ],
+   "note": ""
+  },
+  {
+   "id": "week.bursts_validated",
+   "group": "week",
+   "value": 276,
+   "file": "results/final/phase6/week_results.json",
+   "file_short": "W6",
+   "key": "completeness.bursts.validated",
+   "key_path": [
+    "completeness",
+    "bursts",
+    "validated"
+   ],
+   "note": ""
+  },
+  {
+   "id": "week.ami_received",
+   "group": "week",
+   "value": 173546,
+   "file": "results/final/phase6/week_results.json",
+   "file_short": "W6",
+   "key": "completeness.listener_ami_stats.received",
+   "key_path": [
+    "completeness",
+    "listener_ami_stats",
+    "received"
+   ],
+   "note": ""
+  },
+  {
+   "id": "week.dlq_messages",
+   "group": "week",
+   "value": 0,
+   "file": "results/final/phase6/week_results.json",
+   "file_short": "W6",
+   "key": "completeness.dlq.messages",
+   "key_path": [
+    "completeness",
+    "dlq",
+    "messages"
+   ],
+   "note": ""
+  },
+  {
+   "id": "week.telemetry_rejected",
+   "group": "week",
+   "value": 0,
+   "file": "results/final/phase6/week_results.json",
+   "file_short": "W6",
+   "key": "completeness.listener_stats.rejected",
+   "key_path": [
+    "completeness",
+    "listener_stats",
+    "rejected"
+   ],
+   "note": ""
+  },
+  {
+   "id": "week.faults_alerted",
+   "group": "week",
+   "value": 11,
+   "file": "results/final/phase6/week_results.json",
+   "file_short": "W6",
+   "key": "faults.alerted",
+   "key_path": [
+    "faults",
+    "alerted"
+   ],
+   "note": ""
+  },
+  {
+   "id": "week.faults_scenario",
+   "group": "week",
+   "value": 11,
+   "file": "results/final/phase6/week_results.json",
+   "file_short": "W6",
+   "key": "faults.scenario",
+   "key_path": [
+    "faults",
+    "scenario"
+   ],
+   "note": ""
+  },
+  {
+   "id": "week.lv_alerted",
+   "group": "week",
+   "value": 21,
+   "file": "results/final/phase6/week_results.json",
+   "file_short": "W6",
+   "key": "lv_outages.scenario_outages_alerted",
+   "key_path": [
+    "lv_outages",
+    "scenario_outages_alerted"
+   ],
+   "note": ""
+  },
+  {
+   "id": "week.lv_device_correct",
+   "group": "week",
+   "value": 18,
+   "file": "results/final/phase6/week_results.json",
+   "file_short": "W6",
+   "key": "lv_outages.device_named_correctly",
+   "key_path": [
+    "lv_outages",
+    "device_named_correctly"
+   ],
+   "note": ""
+  },
+  {
+   "id": "week.fault_poll_to_alert_p50_ms",
+   "group": "week",
+   "value": 855.2770614624023,
+   "file": "results/final/phase6/week_results.json",
+   "file_short": "W6",
+   "key": "faults.alert_chain_ms.total_poll_to_alert.p50",
+   "key_path": [
+    "faults",
+    "alert_chain_ms",
+    "total_poll_to_alert",
+    "p50"
+   ],
+   "note": ""
+  },
+  {
+   "id": "week.fault_poll_to_alert_max_ms",
+   "group": "week",
+   "value": 2274.5490074157715,
+   "file": "results/final/phase6/week_results.json",
+   "file_short": "W6",
+   "key": "faults.alert_chain_ms.total_poll_to_alert.max",
+   "key_path": [
+    "faults",
+    "alert_chain_ms",
+    "total_poll_to_alert",
+    "max"
+   ],
+   "note": ""
+  },
+  {
+   "id": "relay.is_a",
+   "group": "relay",
+   "value": 261.9461032536608,
+   "file": "config/relay.yaml",
+   "file_short": "RELAY",
+   "key": "is_a",
+   "key_path": [
+    "is_a"
+   ],
+   "note": "frozen pickup used by the v2 fault results"
+  },
+  {
+   "id": "relay.ef_is_a",
+   "group": "relay",
+   "value": 65.4865258134152,
+   "file": "config/relay.yaml",
+   "file_short": "RELAY",
+   "key": "ef_is_a",
+   "key_path": [
+    "ef_is_a"
+   ],
+   "note": ""
+  },
+  {
+   "id": "relay.tms",
+   "group": "relay",
+   "value": 0.1,
+   "file": "config/relay.yaml",
+   "file_short": "RELAY",
+   "key": "tms",
+   "key_path": [
+    "tms"
+   ],
+   "note": ""
+  },
+  {
+   "id": "relay.v2_max_head_load_current_a",
+   "group": "relay",
+   "value": 177.2765903614145,
+   "file": "results/faults_2024_v2/summary.json",
+   "file_short": "FS2",
+   "key": "max_head_load_current_year_cache_a",
+   "key_path": [
+    "max_head_load_current_year_cache_a"
+   ],
+   "note": "highest feeder-head load current of the v2 year"
+  },
+  {
+   "id": "relay.v1_peak_carried_in_v2_summary_a",
+   "group": "relay",
+   "value": 218.28841937805066,
+   "file": "results/faults_2024_v2/summary.json",
+   "file_short": "FS2",
+   "key": "max_head_load_current_a",
+   "key_path": [
+    "max_head_load_current_a"
+   ],
+   "note": "v1 year's head peak, carried in the v2 fault summary: the relay's basis"
+  },
+  {
+   "id": "relay.is_over_v2_peak",
+   "group": "relay",
+   "value": 1.4776124852109929,
+   "file": "results/faults_2024_v2/summary.json",
+   "file_short": "FS2",
+   "key": "checks.pickup_margin.is_over_max_load",
+   "key_path": [
+    "checks",
+    "pickup_margin",
+    "is_over_max_load"
+   ],
+   "note": ""
+  },
+  {
+   "id": "relay.cv_v2_max_head_load_current_a",
+   "group": "relay",
+   "value": 177.28,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "feeder_head.max_head_load_current_a.v2",
+   "key_path": [
+    "feeder_head",
+    "max_head_load_current_a",
+    "v2"
+   ],
+   "note": ""
+  },
+  {
+   "id": "relay.cv_v1_max_head_load_current_a",
+   "group": "relay",
+   "value": 218.29,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "feeder_head.max_head_load_current_a.v1",
+   "key_path": [
+    "feeder_head",
+    "max_head_load_current_a",
+    "v1"
+   ],
+   "note": ""
+  },
+  {
+   "id": "era5.grid_lat",
+   "group": "era5",
+   "value": 28.5,
+   "file": "data/era5/era5_meta.json",
+   "file_short": "ERA5",
+   "key": "grid_point.grid_lat",
+   "key_path": [
+    "grid_point",
+    "grid_lat"
+   ],
+   "note": ""
+  },
+  {
+   "id": "era5.grid_lon",
+   "group": "era5",
+   "value": 77.25,
+   "file": "data/era5/era5_meta.json",
+   "file_short": "ERA5",
+   "key": "grid_point.grid_lon",
+   "key_path": [
+    "grid_point",
+    "grid_lon"
+   ],
+   "note": ""
+  },
+  {
+   "id": "era5.distance_km",
+   "group": "era5",
+   "value": 12.14,
+   "file": "data/era5/era5_meta.json",
+   "file_short": "ERA5",
+   "key": "grid_point.distance_km",
+   "key_path": [
+    "grid_point",
+    "distance_km"
+   ],
+   "note": "from the target point"
+  },
+  {
+   "id": "era5.target_lat",
+   "group": "era5",
+   "value": 28.6,
+   "file": "data/era5/era5_meta.json",
+   "file_short": "ERA5",
+   "key": "target.lat",
+   "key_path": [
+    "target",
+    "lat"
+   ],
+   "note": "target, not the grid point"
+  },
+  {
+   "id": "era5.target_lon",
+   "group": "era5",
+   "value": 77.2,
+   "file": "data/era5/era5_meta.json",
+   "file_short": "ERA5",
+   "key": "target.lon",
+   "key_path": [
+    "target",
+    "lon"
+   ],
+   "note": ""
+  },
+  {
+   "id": "era5.t2m_min_c",
+   "group": "era5",
+   "value": 4.66,
+   "file": "data/era5/era5_meta.json",
+   "file_short": "ERA5",
+   "key": "t2m_c.min",
+   "key_path": [
+    "t2m_c",
+    "min"
+   ],
+   "note": ""
+  },
+  {
+   "id": "era5.t2m_max_c",
+   "group": "era5",
+   "value": 46.46,
+   "file": "data/era5/era5_meta.json",
+   "file_short": "ERA5",
+   "key": "t2m_c.max",
+   "key_path": [
+    "t2m_c",
+    "max"
+   ],
+   "note": ""
+  },
+  {
+   "id": "loading.dt_634_1_name",
+   "group": "loading",
+   "value": "dt_634_1",
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "dt_peak_loading_vs_v1[0].dt",
+   "key_path": [
+    "dt_peak_loading_vs_v1",
+    0,
+    "dt"
+   ],
+   "note": ""
+  },
+  {
+   "id": "loading.dt_634_1_v2_max_a_pu",
+   "group": "loading",
+   "value": 1.081,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "dt_peak_loading_vs_v1[0].v2_max_a_pu",
+   "key_path": [
+    "dt_peak_loading_vs_v1",
+    0,
+    "v2_max_a_pu"
+   ],
+   "note": "power-flow DT loading (Layer 1 acceptance, rounded to 3 d.p.)"
+  },
+  {
+   "id": "loading.dt_634_1_v1_max_a_pu",
+   "group": "loading",
+   "value": 1.247,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "dt_peak_loading_vs_v1[0].v1_max_a_pu",
+   "key_path": [
+    "dt_peak_loading_vs_v1",
+    0,
+    "v1_max_a_pu"
+   ],
+   "note": ""
+  },
+  {
+   "id": "loading.dt_652_1_name",
+   "group": "loading",
+   "value": "dt_652_1",
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "dt_peak_loading_vs_v1[3].dt",
+   "key_path": [
+    "dt_peak_loading_vs_v1",
+    3,
+    "dt"
+   ],
+   "note": ""
+  },
+  {
+   "id": "loading.dt_652_1_v1_max_a_pu",
+   "group": "loading",
+   "value": 1.327,
+   "file": "results/layer3_v2/checkpoint_v.json",
+   "file_short": "CV",
+   "key": "dt_peak_loading_vs_v1[3].v1_max_a_pu",
+   "key_path": [
+    "dt_peak_loading_vs_v1",
+    3,
+    "v1_max_a_pu"
+   ],
+   "note": "v1 maximum DT loading"
+  },
+  {
+   "id": "v1.j1_simulated_within_month_corr_median",
+   "group": "v1_artefact",
+   "value": 0.9998873423889181,
+   "file": "results/layer3/ntl_inj2/summary.json",
+   "file_short": "N1",
+   "key": "addendum_j.j1_shape_similarity.simulated_honest_2024.within_month_mean_corr.median",
+   "key_path": [
+    "addendum_j",
+    "j1_shape_similarity",
+    "simulated_honest_2024",
+    "within_month_mean_corr",
+    "median"
+   ],
+   "note": "DATASET v1 (injection 2): the reason v1 was replaced"
+  },
+  {
+   "id": "v1.j1_emarc_within_month_corr_median",
+   "group": "v1_artefact",
+   "value": 0.5101782768295589,
+   "file": "results/layer3/ntl_inj2/summary.json",
+   "file_short": "N1",
+   "key": "addendum_j.j1_shape_similarity.emarc_raw_reference.within_month_mean_corr.median",
+   "key_path": [
+    "addendum_j",
+    "j1_shape_similarity",
+    "emarc_raw_reference",
+    "within_month_mean_corr",
+    "median"
+   ],
+   "note": "real eMARC, same addendum J method and block; pair 0.99989 with this, not with 0.512"
+  },
+  {
+   "id": "v2.j1_simulated_within_month_corr_median",
+   "group": "v1_artefact",
+   "value": 0.48896322225393163,
+   "file": "results/layer3_v2/ntl/summary.json",
+   "file_short": "N2",
+   "key": "addendum_j.j1_shape_similarity.simulated_honest_2024.within_month_mean_corr.median",
+   "key_path": [
+    "addendum_j",
+    "j1_shape_similarity",
+    "simulated_honest_2024",
+    "within_month_mean_corr",
+    "median"
+   ],
+   "note": "same method on dataset v2"
+  },
+  {
+   "id": "v2.j1_emarc_within_month_corr_median",
+   "group": "v1_artefact",
+   "value": 0.5101782768295589,
+   "file": "results/layer3_v2/ntl/summary.json",
+   "file_short": "N2",
+   "key": "addendum_j.j1_shape_similarity.emarc_raw_reference.within_month_mean_corr.median",
+   "key_path": [
+    "addendum_j",
+    "j1_shape_similarity",
+    "emarc_raw_reference",
+    "within_month_mean_corr",
+    "median"
+   ],
+   "note": ""
+  }
+ ],
+ "derived": [
+  {
+   "id": "derived.relay_is_over_v1_peak",
+   "group": "relay",
+   "value": 1.2,
+   "formula": "relay.is_a / relay.v1_peak_carried_in_v2_summary_a",
+   "inputs": [
+    "relay.is_a",
+    "relay.v1_peak_carried_in_v2_summary_a"
+   ],
+   "note": "1.2 x the v1 year's peak"
+  },
+  {
+   "id": "derived.relay_is_over_v2_peak",
+   "group": "relay",
+   "value": 1.4776124852109929,
+   "formula": "relay.is_a / relay.v2_max_head_load_current_a",
+   "inputs": [
+    "relay.is_a",
+    "relay.v2_max_head_load_current_a"
+   ],
+   "note": "must equal relay.is_over_v2_peak"
+  },
+  {
+   "id": "derived.relay_ef_over_v1_peak",
+   "group": "relay",
+   "value": 0.3,
+   "formula": "relay.ef_is_a / relay.v1_peak_carried_in_v2_summary_a",
+   "inputs": [
+    "relay.ef_is_a",
+    "relay.v1_peak_carried_in_v2_summary_a"
+   ],
+   "note": "0.30 x the v1 year's peak"
+  },
+  {
+   "id": "derived.relay_is_rederived_from_v2_a",
+   "group": "relay",
+   "value": 212.73190843369738,
+   "formula": "1.2 x relay.v2_max_head_load_current_a",
+   "inputs": [
+    "relay.v2_max_head_load_current_a"
+   ],
+   "note": "plan E6a variant (D1 check); not used by any result"
+  },
+  {
+   "id": "derived.relay_ef_rederived_from_v2_a",
+   "group": "relay",
+   "value": 53.182977108424346,
+   "formula": "0.30 x relay.v2_max_head_load_current_a",
+   "inputs": [
+    "relay.v2_max_head_load_current_a"
+   ],
+   "note": "plan E6a variant; not used by any result"
+  },
+  {
+   "id": "derived.rho_margin",
+   "group": "fault",
+   "value": 0.3274151871301152,
+   "formula": "fault.min_head_rho_no_dip - fault.rho_star",
+   "inputs": [
+    "fault.min_head_rho_no_dip",
+    "fault.rho_star"
+   ],
+   "note": "the margin itself"
+  },
+  {
+   "id": "derived.balance_estimate_error_pct",
+   "group": "balance",
+   "value": 1.2481625979764432,
+   "formula": "100 x (balance.annual_estimate_mwh / balance.annual_truth_h1_h4_mwh - 1)",
+   "inputs": [
+    "balance.annual_estimate_mwh",
+    "balance.annual_truth_h1_h4_mwh"
+   ],
+   "note": ""
+  },
+  {
+   "id": "derived.detector_mean_pr_prevalence_h1_h4",
+   "group": "detector",
+   "value": 0.01584065772086159,
+   "formula": "mean of detector.pr_prevalence_h1..h4",
+   "inputs": [
+    "detector.pr_prevalence_h1",
+    "detector.pr_prevalence_h2",
+    "detector.pr_prevalence_h3",
+    "detector.pr_prevalence_h4"
+   ],
+   "note": "household-level base rate matching the macro AP"
+  },
+  {
+   "id": "derived.detector_macro_ap_over_pr_prevalence",
+   "group": "detector",
+   "value": 16.037089128806613,
+   "formula": "detector.update_macro_ap_h1_h4 / derived.detector_mean_pr_prevalence_h1_h4",
+   "inputs": [
+    "detector.update_macro_ap_h1_h4",
+    "derived.detector_mean_pr_prevalence_h1_h4"
+   ],
+   "note": "AP over its own (household-level) base rate"
+  },
+  {
+   "id": "derived.detector_macro_ap_over_budget_prevalence",
+   "group": "detector",
+   "value": 20.329471334554768,
+   "formula": "detector.update_macro_ap_h1_h4 / detector.budget_prevalence_h1_h4",
+   "inputs": [
+    "detector.update_macro_ap_h1_h4",
+    "detector.budget_prevalence_h1_h4"
+   ],
+   "note": "plan's '20 times prevalence': mixes a household-level AP with a household-month base rate"
+  },
+  {
+   "id": "derived.detector_precision_1pct_over_budget_prevalence",
+   "group": "detector",
+   "value": 23.958192837949372,
+   "formula": "detector.update_precision_at_1pct / detector.budget_prevalence_h1_h4",
+   "inputs": [
+    "detector.update_precision_at_1pct",
+    "detector.budget_prevalence_h1_h4"
+   ],
+   "note": "precision at the 1 % budget over the same household-month base rate"
+  },
+  {
+   "id": "derived.precision_coincidence_abs_diff",
+   "group": "detector",
+   "value": 0.0,
+   "formula": "|detector.update_precision_at_1pct - p4.c1_precision_at_1pct|",
+   "inputs": [
+    "detector.update_precision_at_1pct",
+    "p4.c1_precision_at_1pct"
+   ],
+   "note": "0 means the two values are identical"
+  },
+  {
+   "id": "derived.thermal_k_limit_over_metered_kp_max",
+   "group": "loading",
+   "value": 1.3935071982998342,
+   "formula": "1.5 / computed.kp_max_metered",
+   "inputs": [
+    "computed.kp_max_metered"
+   ],
+   "note": "load scale at which the metered K_p reaches 1.5 pu"
+  },
+  {
+   "id": "derived.loading_max_v2_pu_all_dts",
+   "group": "loading",
+   "value": 1.081,
+   "formula": "max over DTs and phases of CV dt_peak_loading_vs_v1 v2_max_*_pu",
+   "inputs": [],
+   "note": "checks that dt_634_1 phase a is the maximum; attained at [('dt_634_1', 'a')]"
+  }
+ ],
+ "computed": [
+  {
+   "id": "computed.kp_max_metered",
+   "group": "loading",
+   "value": 1.076420704414081,
+   "file": "results/year_2024_v2/meter_frame_metered.parquet",
+   "key": "max over steps, DT meters, phases of current_a / i_rated_a (thermal.read_dt_currents, thermal.rated_current)",
+   "detail": {
+    "value": 1.076420704414081,
+    "dt": "dt_634_1",
+    "phase": "a",
+    "at_step": "2024-08-16 07:45:00",
+    "steps": 35136
+   },
+   "note": "computed in E0 (new, descriptive): metered DT currents; at dt_634_1 phase a, 2024-08-16 07:45:00"
+  },
+  {
+   "id": "computed.kp_max_true",
+   "group": "loading",
+   "value": 1.0807467736429306,
+   "file": "results/year_2024_v2/meter_frame_true.parquet",
+   "key": "max over steps, DT meters, phases of current_a / i_rated_a (thermal.read_dt_currents, thermal.rated_current)",
+   "detail": {
+    "value": 1.0807467736429306,
+    "dt": "dt_634_1",
+    "phase": "a",
+    "at_step": "2024-08-16 07:45:00",
+    "steps": 35136
+   },
+   "note": "computed in E0 (new, descriptive): true DT currents; at dt_634_1 phase a, 2024-08-16 07:45:00"
+  }
+ ]
+}

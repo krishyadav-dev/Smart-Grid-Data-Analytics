@@ -1,0 +1,234 @@
+{
+ "exp": "E0",
+ "label": "headline numbers of the E0 sheet; full list in numbers.json",
+ "headline": {
+  "fault.zone_k": {
+   "value": 91,
+   "source": "results/layer3_v2/fault/summary.json :: zone.accuracy.k"
+  },
+  "fault.zone_baseline_k": {
+   "value": 67,
+   "source": "results/layer3_v2/fault/summary.json :: zone.baseline_deepest_dt_accuracy.k"
+  },
+  "fault.zone_diff_point": {
+   "value": 0.24,
+   "source": "results/layer3_v2/interval_addenda.json :: fault_zone.difference_engine_minus_baseline.point"
+  },
+  "fault.zone_diff_ci_lo": {
+   "value": 0.14,
+   "source": "results/layer3_v2/interval_addenda.json :: fault_zone.difference_engine_minus_baseline.ci95[0]"
+  },
+  "fault.zone_diff_ci_hi": {
+   "value": 0.3400000000000001,
+   "source": "results/layer3_v2/interval_addenda.json :: fault_zone.difference_engine_minus_baseline.ci95[1]"
+  },
+  "fault.mcnemar_b": {
+   "value": 29,
+   "source": "results/layer3_v2/interval_addenda.json :: fault_zone.difference_engine_minus_baseline.mcnemar.b"
+  },
+  "fault.mcnemar_c": {
+   "value": 5,
+   "source": "results/layer3_v2/interval_addenda.json :: fault_zone.difference_engine_minus_baseline.mcnemar.c"
+  },
+  "fault.mcnemar_p": {
+   "value": 3.8558151572942734e-05,
+   "source": "results/layer3_v2/interval_addenda.json :: fault_zone.difference_engine_minus_baseline.mcnemar.p_two_sided"
+  },
+  "fault.type4_k": {
+   "value": 90,
+   "source": "results/layer3_v2/fault/summary.json :: type.accuracy_4class.k"
+  },
+  "fault.no_dip_detected_k": {
+   "value": 11,
+   "source": "results/layer3_v2/fault/summary.json :: no_dip.detected.k"
+  },
+  "fault.min_head_rho_no_dip": {
+   "value": 2.327415187130115,
+   "source": "results/layer3_v2/fault/summary.json :: addendum_g.rho_margin.min_head_rho_no_dip_faults"
+  },
+  "fault.rho_star": {
+   "value": 2.0,
+   "source": "results/layer3_v2/fault/summary.json :: params.rho_star"
+  },
+  "balance.annual_estimate_mwh": {
+   "value": 171.8966587612418,
+   "source": "results/layer3_v2/ntl/summary.json :: balance.annual_mwh.year.bottom_up_primary"
+  },
+  "balance.annual_truth_h1_h4_mwh": {
+   "value": 169.77755877288124,
+   "source": "results/layer3_v2/ntl/summary.json :: balance.annual_mwh.year.true_energy_theft_h1_h4"
+  },
+  "balance.annual_un_netted_C_mwh": {
+   "value": 397.5696432537502,
+   "source": "results/layer3_v2/ntl/summary.json :: balance.annual_mwh.year.un_netted_C"
+  },
+  "balance.dt_day_corr_lambda0": {
+   "value": 0.9449555645594829,
+   "source": "results/layer3_v2/ntl/summary.json :: balance.dt.jul_dec_test.netted_lambda_0.all_dt_days.corr"
+  },
+  "detector.update_macro_ap_h1_h4": {
+   "value": 0.25403803972837596,
+   "source": "results/layer3_v2/ntl/summary.json :: jokar.update.ungated.macro_energy_theft_h1_h4.average_precision"
+  },
+  "detector.update_macro_ap_ci_lo": {
+   "value": 0.20171368949708748,
+   "source": "results/layer3_v2/interval_addenda.json :: detector.variants.update.energy_theft_h1_h4.ci95.macro_pre_registered.average_precision[0]"
+  },
+  "detector.update_macro_ap_ci_hi": {
+   "value": 0.3425520396757683,
+   "source": "results/layer3_v2/interval_addenda.json :: detector.variants.update.energy_theft_h1_h4.ci95.macro_pre_registered.average_precision[1]"
+  },
+  "detector.static_macro_ap_h1_h4": {
+   "value": 0.2154826252704424,
+   "source": "results/layer3_v2/ntl/summary.json :: jokar.static.ungated.macro_energy_theft_h1_h4.average_precision"
+  },
+  "detector.update_precision_at_1pct": {
+   "value": 0.2993827160493827,
+   "source": "results/layer3_v2/ntl/summary.json :: jokar.update.precision_at_budgets.macro_energy_theft_h1_h4.precision_at_0.01"
+  },
+  "detector.budget_prevalence_h1_h4": {
+   "value": 0.012496047513866135,
+   "source": "results/layer3_v2/ntl/summary.json :: jokar.update.precision_at_budgets.macro_energy_theft_h1_h4.prevalence"
+  },
+  "detector.honest_day_rate_update": {
+   "value": 0.3818464850366541,
+   "source": "results/layer3_v2/ntl/summary.json :: jokar.honest_day_flag_rate.update.p"
+  },
+  "p4.c1_macro_ap": {
+   "value": 0.4075962288635162,
+   "source": "results/final/phase4/test_results.json :: main_table_by_lambda_true_pct.0.method.average_precision"
+  },
+  "p4.baseline_macro_ap": {
+   "value": 0.2418617484665662,
+   "source": "results/final/phase4/test_results.json :: baseline.average_precision"
+  },
+  "p4.diff_macro_ap": {
+   "value": 0.16573448039695002,
+   "source": "results/final/phase4/test_results.json :: main_table_by_lambda_true_pct.0.minus_baseline.macro_average_precision.point"
+  },
+  "p4.diff_macro_ap_ci_lo": {
+   "value": 0.06167106108848873,
+   "source": "results/final/phase4/test_results.json :: main_table_by_lambda_true_pct.0.minus_baseline.macro_average_precision.ci95[0]"
+  },
+  "p4.diff_macro_ap_ci_hi": {
+   "value": 0.38347399323630454,
+   "source": "results/final/phase4/test_results.json :: main_table_by_lambda_true_pct.0.minus_baseline.macro_average_precision.ci95[1]"
+  },
+  "p4.c1_precision_at_1pct": {
+   "value": 0.2993827160493827,
+   "source": "results/final/phase4/test_results.json :: main_table_by_lambda_true_pct.0.method.precision_at_1pct"
+  },
+  "p4.baseline_precision_at_1pct": {
+   "value": 0.3016975308641975,
+   "source": "results/final/phase4/test_results.json :: baseline.precision_at_1pct"
+  },
+  "p4.c1_thieves_found": {
+   "value": 105,
+   "source": "results/final/phase4/test_results.json :: main_table_by_lambda_true_pct.0.method.pooled.thieves_found"
+  },
+  "p4.baseline_thieves_found": {
+   "value": 210,
+   "source": "results/final/phase4/test_results.json :: baseline.pooled.thieves_found"
+  },
+  "thermal.peak_theta_h_c": {
+   "value": 78.348370206348,
+   "source": "results/layer3_v2/thermal/summary.json :: reference.main.peak_theta_h.value_c"
+  },
+  "thermal.events_98_main": {
+   "value": 0,
+   "source": "results/layer3_v2/thermal/summary.json :: reference.main.event_dt_days_total.2024.98"
+  },
+  "thermal.events_98_table_e1": {
+   "value": 0,
+   "source": "results/layer3_v2/thermal/summary.json :: reference.table_e1.event_dt_days_total.2024.98"
+  },
+  "thermal.persistence_minus_lstm_k": {
+   "value": 0.10065484347869269,
+   "source": "results/layer3_v2/thermal/summary.json :: metrics.main.bootstrap.rmse_persistence_minus_lstm_k.point"
+  },
+  "thermal.persistence_minus_lstm_ci_lo": {
+   "value": 0.07288184352129852,
+   "source": "results/layer3_v2/thermal/summary.json :: metrics.main.bootstrap.rmse_persistence_minus_lstm_k.ci95[0]"
+  },
+  "thermal.persistence_minus_lstm_ci_hi": {
+   "value": 0.13285614900097964,
+   "source": "results/layer3_v2/thermal/summary.json :: metrics.main.bootstrap.rmse_persistence_minus_lstm_k.ci95[1]"
+  },
+  "cv.V3_simulated": {
+   "value": 0.6326,
+   "source": "results/layer3_v2/checkpoint_v.json :: V.V3.simulated"
+  },
+  "cv.V3_emarc": {
+   "value": 0.8053,
+   "source": "results/layer3_v2/checkpoint_v.json :: V.V3.emarc_statistic"
+  },
+  "cv.V6_mean_abs_diff_pct_time": {
+   "value": 11.871657808718217,
+   "source": "results/layer3_v2/checkpoint_v.json :: V6.mean_abs_diff_pct_time"
+  },
+  "cv.twins_same_dt_share": {
+   "value": 0.6187,
+   "source": "results/layer3_v2/checkpoint_v.json :: twins.share_household_days_with_twin_same_dt"
+  },
+  "relay.is_a": {
+   "value": 261.9461032536608,
+   "source": "config/relay.yaml :: is_a"
+  },
+  "relay.v1_peak_carried_in_v2_summary_a": {
+   "value": 218.28841937805066,
+   "source": "results/faults_2024_v2/summary.json :: max_head_load_current_a"
+  },
+  "relay.v2_max_head_load_current_a": {
+   "value": 177.2765903614145,
+   "source": "results/faults_2024_v2/summary.json :: max_head_load_current_year_cache_a"
+  },
+  "era5.grid_lat": {
+   "value": 28.5,
+   "source": "data/era5/era5_meta.json :: grid_point.grid_lat"
+  },
+  "era5.grid_lon": {
+   "value": 77.25,
+   "source": "data/era5/era5_meta.json :: grid_point.grid_lon"
+  },
+  "loading.dt_634_1_v2_max_a_pu": {
+   "value": 1.081,
+   "source": "results/layer3_v2/checkpoint_v.json :: dt_peak_loading_vs_v1[0].v2_max_a_pu"
+  },
+  "v1.j1_simulated_within_month_corr_median": {
+   "value": 0.9998873423889181,
+   "source": "results/layer3/ntl_inj2/summary.json :: addendum_j.j1_shape_similarity.simulated_honest_2024.within_month_mean_corr.median"
+  },
+  "v1.j1_emarc_within_month_corr_median": {
+   "value": 0.5101782768295589,
+   "source": "results/layer3/ntl_inj2/summary.json :: addendum_j.j1_shape_similarity.emarc_raw_reference.within_month_mean_corr.median"
+  },
+  "derived.relay_is_over_v1_peak": {
+   "value": 1.2,
+   "source": "derived: relay.is_a / relay.v1_peak_carried_in_v2_summary_a"
+  },
+  "derived.relay_is_over_v2_peak": {
+   "value": 1.4776124852109929,
+   "source": "derived: relay.is_a / relay.v2_max_head_load_current_a"
+  },
+  "derived.rho_margin": {
+   "value": 0.3274151871301152,
+   "source": "derived: fault.min_head_rho_no_dip - fault.rho_star"
+  },
+  "derived.detector_macro_ap_over_pr_prevalence": {
+   "value": 16.037089128806613,
+   "source": "derived: detector.update_macro_ap_h1_h4 / derived.detector_mean_pr_prevalence_h1_h4"
+  },
+  "derived.detector_macro_ap_over_budget_prevalence": {
+   "value": 20.329471334554768,
+   "source": "derived: detector.update_macro_ap_h1_h4 / detector.budget_prevalence_h1_h4"
+  },
+  "computed.kp_max_metered": {
+   "value": 1.076420704414081,
+   "source": "computed: results/year_2024_v2/meter_frame_metered.parquet"
+  },
+  "computed.kp_max_true": {
+   "value": 1.0807467736429306,
+   "source": "computed: results/year_2024_v2/meter_frame_true.parquet"
+  }
+ }
+}
