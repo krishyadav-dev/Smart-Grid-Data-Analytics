@@ -1,0 +1,13 @@
+{
+  "opened_at": "2026-12-28T06:44:35",
+  "head_commit": "30097f5",
+  "inputs_sha256": {
+    "results/layer3_v2/ntl_inj4/jokar_test_circular.npz": "7fa5f296fa3fd1b8a81cb9a1ad6858ca5021c1737a40fc33376277529e1ae9e0",
+    "results/layer3_v2/ntl_inj4/c1_scores.npz": "8092f698ea86b50cc65e8725876a533e4be987950adda2349ca24faf1f03dde6",
+    "results/revision/e3/balance/feeder_day_real.parquet": "eb98c42d0fb6808a975b7c76bd68d90bcf5db640a8888ecbd585e8390dd83373",
+    "results/revision/e3/balance/dt_ntl_lambda0_real.parquet": "f670ff15eeed14ae8bcfc31ec414c3872961776b31cb58f396a5537b533dd814",
+    "results/revision/e3/balance/feeder_day_ideal.parquet": "3d985dec1abcdf739137ce261d4da2217e816854aee4b14a2e6b98f47ce3e184"
+  },
+  "scoring_code_sha256": "0e9f44195afcd5ae768df867686caaaf47bea6c75b807c9e389edb25885c4d34",
+  "preregistration_sha256": "f9e837bef8439998b54b13dc000df4188b568b1b604910adfd37fbcb25123277"
+}
