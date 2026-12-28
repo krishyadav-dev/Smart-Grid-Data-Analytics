@@ -1,0 +1,171 @@
+{
+ "package": "f7",
+ "shortcoming": "S18",
+ "reviewer_comment": 6,
+ "plan": "results/final/revision/revision_fix_plan.md section F7; decisions D7 (extension next to the results of record)",
+ "label": "extension designed after the results were seen, tested on fresh sealed data (D7)",
+ "dataset": "v2 only (results/year_2024_v2 load profiles); no v1 file read",
+ "primary": "frozen fault engine src/analytics/fault_engine.py with frozen parameters config/layer3_params_v2.yaml (rho* 2.0, coincidence 1, balance tol 0.1, delta 1.75 pp); F1/F6 verdicts were FAIL, so the frozen engine is primary",
+ "network": {
+  "source": "official IEEE PES DSAS 123-node package feeder123.zip and Short Circuit Test Case sc.zip (results/revision/f7/references.md)",
+  "builder": "src/revision/f7_feeder.py build_network_b (rules B1-B9 of stage_b.py; module docstring lists every simplification)",
+  "checks": {
+   "sc_check": {
+    "criterion": "short-circuit check against SCSTDS 123BUS.TXT (bolted 'Max' values, 4.16 kV model with the published 115 kV source): |relative error| median <= 5 % and max <= 15 % for 3PH (mean of the three phases, three-phase buses), SLG (each phase present) and LL (each phase pair present); written in the code before the full comparison was run (a 14-bus spot check had been seen)",
+    "passed": true,
+    "by_kind": {
+     "3PH": {
+      "n": 66,
+      "median_abs_rel_error": 0.004091302734450575,
+      "max_abs_rel_error": 0.007954868396522041,
+      "worst": {
+       "bus": "197",
+       "fault": "3PH",
+       "model_a": 3182.147118023433,
+       "published_a": 3157.0333333333333
+      }
+     },
+     "SLG": {
+      "n": 259,
+      "median_abs_rel_error": 0.004108742269559595,
+      "max_abs_rel_error": 0.011609674300897987,
+      "worst": {
+       "bus": "152",
+       "fault": "SLG_a",
+       "model_a": 4437.52699728832,
+       "published_a": 4386.6
+      }
+     },
+     "LL": {
+      "n": 201,
+      "median_abs_rel_error": 0.01538586087196192,
+      "max_abs_rel_error": 0.04972141978450595,
+      "worst": {
+       "bus": "56",
+       "fault": "LL_ca",
+       "model_a": 3442.4564240413088,
+       "published_a": 3279.4
+      }
+     }
+    }
+   },
+   "network_11kv": {
+    "state": "built network, nominal design-peak DT loads (IEEE spot loads), OLTC settled",
+    "buses_11kv": 124,
+    "lines": 118,
+    "closed_switches": 5,
+    "dts": 85,
+    "dt_ratings_kva": {
+     "25": 31,
+     "63": 47,
+     "100": 2,
+     "160": 1,
+     "315": 3,
+     "400": 1
+    },
+    "line_length_total_km": 83.64757072855029,
+    "tap": 5.0,
+    "v_11kv_pu_min": 0.9824156061979612,
+    "v_11kv_pu_max": 1.0277575038638507,
+    "v_lv_pu_min": 0.9445111711351077,
+    "v_lv_pu_max": 0.9946999816642101,
+    "p_in_mw": 3.6822583933294633,
+    "p_load_mw": 3.49,
+    "losses_mw": 0.19225839332946304,
+    "losses_pct_of_input": 0.052212086386372474,
+    "line_losses_mw": 0.09469867069013305,
+    "dt_losses_mw": 0.06469762252144261,
+    "sub_losses_mw": 0.03286210118272992,
+    "published_4p16kv_losses_kw_with_regulators": 95.611,
+    "published_4p16kv_input_kw": 3620.498,
+    "head_current_a_design_peak": 200.79522050002694,
+    "hand_3ph_head_bus_1": {
+     "bus": "1",
+     "hand_ka": 2.536902379528383,
+     "engine_no_shunt_ka": 2.5369023795283607,
+     "engine_full_ka": 2.494322776881902,
+     "rel_error": -8.770761894538737e-15,
+     "passed": true,
+     "tap": 5
+    },
+    "b5_605_identity": {
+     "9": {
+      "z": "(1.3292+1.3475j)",
+      "b": 4.5193,
+      "equal_605": true
+     },
+     "10": {
+      "z": "(1.3292+1.3475j)",
+      "b": 4.5193,
+      "equal_605": true
+     },
+     "11": {
+      "z": "(1.3292+1.3475j)",
+      "b": 4.5193,
+      "equal_605": true
+     }
+    }
+   },
+   "relay": {
+    "is_a": 209.6741834679207,
+    "ef_is_a": 52.418545866980175,
+    "tms": 0.1,
+    "ef_tms": 0.1,
+    "breaker_s": 0.06,
+    "remote_bus": "114",
+    "remote_3ph_ka": 0.7271765307240543,
+    "remote_margin": 3.4681262075133312,
+    "margin_ok": true,
+    "three_phase_ka_min": 0.7271765307240543,
+    "three_phase_ka_max": 2.494322776881902,
+    "ampacity_check": "not made: the IEEE 123 package gives no conductor ampacity (the 13-node check used 730 A from the IEEE 13 data)"
+   }
+  }
+ },
+ "rules_fixed_before_any_draw": {
+  "dt_placement": "one DT set per load bus, stage_b.size_dts (IS 1180 ratings up to 630 kVA), LV phasing as households.lv_phasing (loads with < 3 phases split equally), 85 DTs, one meter each",
+  "zones": "rule Z (f7_feeder.zone_partition), which reproduces config/zones.yaml A-G exactly on the 13-node tree (unit test); 35 zones on the 123-node feeder (build/build_checks.json zones)",
+  "relay": "config/relay.yaml rule: Is = 1.2 x year peak head load current, EF = 0.30 x peak, TMS 0.1, IEC SI, breaker 0.060 s; peak by the stated approximation (top 48 steps by complex-power proxy solved); values in build/build_checks.json relay",
+  "prefault": "per event: 123-node DT nominal (P, Q) x the per-phase load factors of 13-node DT (i mod 13) at the event's v2 step; OLTC starts from the 13-node cached tap of that step and is regulated by the frozen controller (at most 40 moves)",
+  "roster": "meter m001 feeder head (11 kV), m002-m086 one per DT (0.433 kV); build/meters.csv"
+ },
+ "draw": {
+  "generator": "faults.make_event_set(net, n_faults=100, n_quiet=100, rng=config.rng(stream)) (same generator and uniform type / bus / Rf / phase draws as the 13-node set)",
+  "stream": "revision.f7.faults",
+  "event_id_offset": 7000,
+  "dev_stream": "none: no topology-dependent quantity is set from a draw (the frozen engine has none; the F1 eps comes from the network model by F1's own procedure)",
+  "dryrun_streams": "revision.f7.dryrun.* (pipeline integrity only; no score kept or read)",
+  "triggers": "f7_run.triggers (as E6a / build_event_records)",
+  "path": "f7_run.simulate -> f7_run.burst_documents (Layer 1/2 code paths, 123-node roster) -> fault_engine.run_batch inside f7_run.Topology.bind()"
+ },
+ "metrics": "f7_run.score_frozen: detection recall, quiet windows with alarm, false-positive alerts, late and untyped first alerts (f1_score.fault_metrics definitions), 4-class and merged type, zone accuracy and the deepest-DT baseline (evaluate.zone_metrics), paired bootstrap 2000 resamples (stream revision.f7.zone.bootstrap) and exact McNemar; Wilson 95 % intervals throughout",
+ "criteria": {
+  "C1_detection": "frozen engine detects 100 / 100 sealed faults (13-node level: 100/100 on the v2 test half, results/layer3_v2/fault/summary.json; 100/100 on the F1 fresh draw, results/revision/f1/scores.json scores.faults.base.frozen.detected)",
+  "C2_quiet": "0 / 100 sealed quiet windows with an alarm and 0 false-positive alerts (13-node level: 0/100)",
+  "C3_zone_vs_baseline": "zone accuracy of the frozen engine above the deepest-single-DT baseline on the same detected faults, exact one-sided McNemar p < 0.05 (13-node test half: 91 vs 67, results/revision/e6/report.md section 3.1)",
+  "C4_type": "4-class type accuracy >= 81 / 100 (lowest frozen-engine value of the 13-node feeder on a draw of the same generator: F1 fresh draw, scores.faults.base.frozen.type_4class = 81; v2 test half 90)",
+  "C5_late_untyped": "faults whose first alert is late (at or after the breaker opens) or untyped: at most 1 (13-node: 0 on the v2 test half, 1 on the F1 fresh draw, fault 5087)",
+  "verdict": "transfer PASS if C1-C5 all pass; otherwise FAIL, reported as failed with the failing criteria"
+ },
+ "secondary_descriptive": {
+  "f1_final_rule_set": "F1 final rule set (src/revision/f1_rules.py) on the same sealed documents, parameters transferred by the F1 rules (build/build_checks.json f1_transfer); descriptive, no pass / fail (F1 / F6 pre-registered verdicts were FAIL)",
+  "load_x1.3": "the same sealed events re-simulated with every pre-fault DT load x 1.3 (OLTC regulated, relay unchanged), frozen engine; descriptive (the E6a S16 check on the second topology)",
+  "delta_sweep": "zone accuracy of the frozen engine at every delta of evaluate.GRID_DELTA (0.25-3.00 pp) on the sealed base documents; descriptive only, to show whether delta 1.75 pp transfers; never used to change delta",
+  "rho_margin": "smallest head rho among sealed faults with no head dip, and every fault with head rho <= rho*"
+ },
+ "comparison_13node": {
+  "v2_test_half": "results/layer3_v2/fault/summary.json; results/revision/e6/results.json variants[base]",
+  "e6a_variants": "results/revision/e6/results.json",
+  "f1_fresh_draw_frozen": "results/revision/f1/scores.json scores.faults.base.frozen"
+ },
+ "topology_specific_parameters": "delta 1.75 pp (tuned on the 13-node line lengths; E6a lines x0.5 lost 8 zones) and rho* 2.0 (relative to the pre-fault load; E6a load x1.3) are the frozen parameters that may not transfer; both stay frozen",
+ "code": [
+  "src/revision/f7_ieee123_data.py",
+  "src/revision/f7_feeder.py",
+  "src/revision/f7_run.py",
+  "scripts/revision_f7.py",
+  "scripts/revision_f7_transcribe.py",
+  "tests/revision/test_f7.py"
+ ],
+ "written_utc": "2026-12-28T17:14:07+00:00"
+}

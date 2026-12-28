@@ -1,0 +1,32 @@
+{
+ "started_utc": "2026-12-28T17:16:35+00:00",
+ "prereg_commit": "fce6a719a0e576451aef04252d6a82d2b4a06c57",
+ "tag": "revision-f7-cp1",
+ "head": "fce6a719a0e576451aef04252d6a82d2b4a06c57",
+ "stream": "revision.f7.faults",
+ "previous": null,
+ "built_utc": "2026-12-28T17:20:25+00:00",
+ "build_s": 229.47061252593994,
+ "events": {
+  "faults": 100,
+  "quiet": 100,
+  "type_mix": {
+   "LL": 30,
+   "LLG": 27,
+   "3PH": 25,
+   "SLG": 18
+  }
+ },
+ "runs": {
+  "base": {
+   "documents": 17200,
+   "not_cleared": 0,
+   "class_mismatches": 0
+  },
+  "load_x1.3": {
+   "documents": 17200,
+   "not_cleared": 0,
+   "class_mismatches": 0
+  }
+ }
+}
