@@ -1,0 +1,14 @@
+{
+  "scored": true,
+  "scores_written_at": "2026-12-28T19:39:00",
+  "labels_opened_at": "2026-12-28T19:39:09",
+  "preregistration_commit": "ea7e969163405d8749f2b9208f9d954393c914f0",
+  "freeze_commit": "001b17066a9b49ad0c8e704cff7cdce91d3d7b9b",
+  "design_sha256": "8b1a176363550d00ebfbf2636d6092ebb67c72659e6a82d972ac92ce768f57a0",
+  "diagnosis_sha256": "f18f6e0b4233596022899192f46aa384f7bae7c645a9a9bb8112ba17cda91442",
+  "variants": [
+    "b1_c1_imputed_zheng_eq1",
+    "c_c1_matched",
+    "d_up_t"
+  ]
+}
