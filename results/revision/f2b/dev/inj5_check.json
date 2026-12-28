@@ -1,0 +1,11 @@
+{
+  "label": "Can the frozen balance run on injection 5? Engine-side check only: no label or truth file read",
+  "household_table": "results/year_2024_v2_inj5/household_daily.parquet",
+  "same_households_and_days_as_v2": true,
+  "same_offline_mask_as_v2": true,
+  "household_days_with_a_different_reading": 121307,
+  "households_with_a_different_reading": 726,
+  "engine_ran": true,
+  "dt_days_estimated": 4758,
+  "elapsed_s": 18.9
+}
