@@ -1,0 +1,118 @@
+{
+  "sweep": "baseline",
+  "level": null,
+  "level_index": 0,
+  "seed_index": 0,
+  "records_sent": 2800,
+  "documents": 2800,
+  "counts": {
+    "detected": 100,
+    "quiet_windows_with_alarm": 0,
+    "false_positive_alerts": 0,
+    "faults_split": 0,
+    "type_correct": 90,
+    "zone_correct": 91,
+    "no_dip_detected": 11,
+    "no_dip_faults": 11,
+    "alerts": 100,
+    "n_detected": 100,
+    "rejected_documents": 0
+  },
+  "wilson": {
+    "recall": {
+      "k": 100,
+      "n": 100,
+      "p": 1.0,
+      "lo": 0.9630051925239981,
+      "hi": 0.9999999999999999
+    },
+    "quiet_windows_with_alarm": {
+      "k": 0,
+      "n": 100,
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.03699480747600191
+    },
+    "type_4class": {
+      "k": 90,
+      "n": 100,
+      "p": 0.9,
+      "lo": 0.8256326956323347,
+      "hi": 0.9447714583868639
+    },
+    "zone": {
+      "k": 91,
+      "n": 100,
+      "p": 0.91,
+      "lo": 0.8377362530335634,
+      "hi": 0.9519280048361151
+    },
+    "no_dip": {
+      "k": 11,
+      "n": 11,
+      "p": 1.0,
+      "lo": 0.7411599827511859,
+      "hi": 1.0
+    }
+  },
+  "type_undetermined": 0,
+  "zone_error_direction": {
+    "upstream": 9
+  },
+  "missed_fault_ids": [],
+  "wrong_type_ids": [
+    27,
+    56,
+    74,
+    88,
+    90,
+    102,
+    110,
+    142,
+    177,
+    181
+  ],
+  "wrong_zone_ids": [
+    39,
+    51,
+    86,
+    87,
+    114,
+    129,
+    147,
+    152,
+    187
+  ],
+  "quiet_alarm_ids": [],
+  "run_s": 22.5,
+  "reproduction": {
+    "frozen_summary": "results/layer3_v2/fault/summary.json",
+    "expected": {
+      "detected": 100,
+      "quiet_windows_with_alarm": 0,
+      "false_positive_alerts": 0,
+      "faults_split": 0,
+      "type_correct": 90,
+      "zone_correct": 91,
+      "no_dip_detected": 11,
+      "documents": 2800
+    },
+    "got": {
+      "detected": 100,
+      "quiet_windows_with_alarm": 0,
+      "false_positive_alerts": 0,
+      "faults_split": 0,
+      "type_correct": 90,
+      "zone_correct": 91,
+      "no_dip_detected": 11,
+      "documents": 2800
+    },
+    "equal": true
+  },
+  "documents_vs_stored": {
+    "checked": true,
+    "documents": 2800,
+    "samples_differ": 0,
+    "equal": true
+  }
+}
