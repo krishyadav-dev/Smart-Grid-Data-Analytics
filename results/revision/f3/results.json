@@ -2304,5 +2304,136 @@
       "source": "results/revision/f3/stress_g11.json",
       "key": "sweeps.e_shape_noise_sigma.breaking_point"
     }
+  },
+  "stress_g11_shape_after_results_descriptive": {
+    "prevalence": {
+      "value": 0.03754458419373005,
+      "source": "results/revision/f3/stress_g11_shape.json",
+      "key": "prevalence"
+    },
+    "sweeps": {
+      "a2_short_and_straddling_windows": {
+        "breaking": {
+          "value": [
+            "5+1h",
+            "9+1h",
+            "13+1h",
+            "17+1h",
+            "21+1h",
+            "3+2h",
+            "7+2h",
+            "11+2h",
+            "15+2h",
+            "19+2h"
+          ],
+          "source": "results/revision/f3/stress_g11_shape.json",
+          "key": "sweeps.a2_short_and_straddling_windows.below_2x_prevalence"
+        },
+        "ap": {
+          "value": {
+            "1+1h": 0.07945891610117574,
+            "5+1h": 0.0466094498554465,
+            "9+1h": 0.04465440689095271,
+            "13+1h": 0.04363307170825871,
+            "17+1h": 0.045463298790565224,
+            "21+1h": 0.05912900305839219,
+            "3+2h": 0.07149573002560183,
+            "7+2h": 0.05138228599018512,
+            "11+2h": 0.04281679038217954,
+            "15+2h": 0.04091125450311077,
+            "19+2h": 0.05732871628689831,
+            "23+2h": 0.07814229946984613,
+            "3+3h": 0.11551169885366618,
+            "7+3h": 0.09987988576943183,
+            "11+3h": 0.08892135987970481,
+            "15+3h": 0.08461050088708628,
+            "19+3h": 0.21844350435271023,
+            "23+3h": 0.25348512710848475
+          },
+          "source": "results/revision/f3/stress_g11_shape.json",
+          "key": "sweeps.a2_short_and_straddling_windows.ap"
+        }
+      },
+      "f_shift_delta_at_q0.2": {
+        "breaking": {
+          "value": null,
+          "source": "results/revision/f3/stress_g11_shape.json",
+          "key": "sweeps.f_shift_delta_at_q0.2.breaking_point"
+        },
+        "ap": {
+          "value": {
+            "0.0": 0.6727022971243878,
+            "0.1": 0.667222311299824,
+            "0.2": 0.5918862419450353,
+            "0.3": 0.4019814885962009,
+            "0.5": 0.14463056128530694,
+            "0.7": 0.09486958524558628,
+            "0.9": 0.07957421624490843
+          },
+          "source": "results/revision/f3/stress_g11_shape.json",
+          "key": "sweeps.f_shift_delta_at_q0.2.ap"
+        }
+      },
+      "g_shift_q_at_delta0.5": {
+        "breaking": {
+          "value": "0.8",
+          "source": "results/revision/f3/stress_g11_shape.json",
+          "key": "sweeps.g_shift_q_at_delta0.5.breaking_point"
+        },
+        "ap": {
+          "value": {
+            "0.01": 0.5168709576061772,
+            "0.02": 0.44794854861569244,
+            "0.05": 0.31656055240095105,
+            "0.1": 0.22047949069260803,
+            "0.2": 0.14449234829827673,
+            "0.4": 0.08620441266416488,
+            "0.8": 0.04837196441970146
+          },
+          "source": "results/revision/f3/stress_g11_shape.json",
+          "key": "sweeps.g_shift_q_at_delta0.5.ap"
+        }
+      },
+      "h_peak_cap_at_q0.2": {
+        "breaking": {
+          "value": null,
+          "source": "results/revision/f3/stress_g11_shape.json",
+          "key": "sweeps.h_peak_cap_at_q0.2.breaking_point"
+        },
+        "ap": {
+          "value": {
+            "1.0": 0.6563984694079357,
+            "0.95": 0.6455362853668929,
+            "0.9": 0.6261970957204928,
+            "0.8": 0.5340939801012281,
+            "0.7": 0.3356837644820714,
+            "0.6": 0.16355913116175608,
+            "0.4": 0.08580814326056367
+          },
+          "source": "results/revision/f3/stress_g11_shape.json",
+          "key": "sweeps.h_peak_cap_at_q0.2.ap"
+        }
+      },
+      "i_peak_q_at_cap0.6": {
+        "breaking": {
+          "value": "0.8",
+          "source": "results/revision/f3/stress_g11_shape.json",
+          "key": "sweeps.i_peak_q_at_cap0.6.breaking_point"
+        },
+        "ap": {
+          "value": {
+            "0.01": 0.5282080249835938,
+            "0.02": 0.46524876433962387,
+            "0.05": 0.3359067495895917,
+            "0.1": 0.23918846995232218,
+            "0.2": 0.16355913116175608,
+            "0.4": 0.09497384255549485,
+            "0.8": 0.05365034836699316
+          },
+          "source": "results/revision/f3/stress_g11_shape.json",
+          "key": "sweeps.i_peak_q_at_cap0.6.ap"
+        }
+      }
+    }
   }
 }

@@ -256,3 +256,31 @@ def test_rehearsal_reproduced_e3():
     if not p.exists():
         pytest.skip("rehearsal not run")
     assert json.loads(p.read_text(encoding="utf-8"))["reproduction_of_e3"]["passed"]
+
+
+# ---------------------------------------------------------------- stress test part 2 (after the review)
+
+def test_benign_schedule_shift_keeps_daily_energy_and_moves_the_share():
+    import revision_f3_stress_shape as SS
+    rng = np.random.default_rng(3)
+    H = rng.uniform(0.1, 1.0, size=(50, 24))
+    H[7] = np.nan
+    out = SS.schedule_shift(H, onset=20, src=22, dst=8, delta=0.5)
+    assert np.array_equal(out[:20], H[:20], equal_nan=True)                     # nothing before the onset
+    assert np.isnan(out[7]).all()                                 # a missing day stays missing
+    np.testing.assert_allclose(np.nansum(out, axis=1), np.nansum(H, axis=1))
+    s, d = SS.hour_window(22, 4), SS.hour_window(8, 4)
+    assert s[22] and s[23] and s[0] and s[1] and s.sum() == 4     # wraps past midnight
+    np.testing.assert_allclose(out[20:, s], 0.5 * H[20:, s])
+    assert (out[20:, d] > H[20:, d]).all()
+
+
+def test_benign_draw_windows_never_overlap_and_streams_are_new():
+    import revision_f3_stress as ST
+    import revision_f3_stress_shape as SS
+    bd = SS.benign_draw(np.random.default_rng(0), np.arange(5000), 300)
+    assert sorted(bd["order"].tolist()) == list(range(5000))
+    for s0, d0 in zip(bd["src"], bd["dst"]):
+        assert not (SS.hour_window(int(s0), SS.WIN_H) & SS.hour_window(int(d0), SS.WIN_H)).any()
+    assert bd["onset"].min() >= 0 and bd["onset"].max() < 300
+    assert SS.STREAM_BENIGN not in (ST.STREAM, "revision.f3.inj5.boot", "revision.f3.inj4.boot")

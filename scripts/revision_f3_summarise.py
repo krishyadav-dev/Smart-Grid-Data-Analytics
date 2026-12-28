@@ -86,6 +86,16 @@ def main() -> int:
                                    f"sweeps.{k}." + ("breaking_point" if "breaking_point" in v else
                                                      "below_2x_prevalence"))
                              for k, v in sg["sweeps"].items()}
+    if (F3 / "stress_g11_shape.json").exists():
+        ss = _load("stress_g11_shape.json")
+        out["stress_g11_shape_after_results_descriptive"] = {
+            "prevalence": _v(ss["prevalence"], "stress_g11_shape.json", "prevalence"),
+            "sweeps": {k: {"breaking": _v(v.get("breaking_point", v.get("below_2x_prevalence")),
+                                          "stress_g11_shape.json",
+                                          f"sweeps.{k}." + ("breaking_point" if "breaking_point" in v else
+                                                            "below_2x_prevalence")),
+                           "ap": _v(v["ap"], "stress_g11_shape.json", f"sweeps.{k}.ap")}
+                       for k, v in ss["sweeps"].items()}}
     (F3 / "results.json").write_text(json.dumps(out, indent=2, default=float), encoding="utf-8")
     print("results.json written; verdict", st["verdict"]["value"])
     return 0

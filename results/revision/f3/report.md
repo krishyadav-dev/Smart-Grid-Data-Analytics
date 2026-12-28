@@ -15,6 +15,8 @@ Abbreviations for sources (every number below is quoted with its file and key):
 - `RH` = `results/revision/f3/rehearsal_inj4.json` (scoring code on injection 4: E3 reproduction and development
   values with intervals).
 - `SG` = `results/revision/f3/stress_g11.json` (G11 stress test, development data).
+- `S2` = `results/revision/f3/stress_g11_shape.json` (second G11 stress test, development data; added after the
+  sealed results in response to the review, descriptive; section 8, item 7a).
 - `RC` = `results/revision/f3/resume_check.json` (identity check after the interrupted engine run).
 - `SJ` = `results/layer3_v2/ntl_inj5/sealed.json` (draw record); `AJ` = `results/layer3_v2/ntl_inj5/hes_archive/archive.json`.
 - `HL` = `results/revision/f3/results.json` (headline values copied by key by `scripts/revision_f3_summarise.py`).
@@ -31,6 +33,7 @@ Tables round for display; the files hold full precision.
 | 4 | Identity check (no label read), then the same driver resumed in one heavy job `f3-inj5-resume` (3515 s): archive 2024-11 and 2024-12, Jokar update and static, C1, the three F3 scores | `63c8c13` (`RC`, `SJ`), `2e3ebea` (engine records) |
 | 5 | Labels opened once (`revision_f3_score.py open`, heavy job `f3-open`); `TR` committed unedited | `labels_opened.json`, `scored_once.json` |
 | 6 | This report and `HL` | tag `revision-f3-cp2` |
+| 7 | Review repair (after the sealed results; no sealed set re-scored): second stress test on development data (`scripts/revision_f3_stress_shape.py`, heavy job `f3-stress-shape`, 378 s); report tables regenerated with single rounding (`scripts/revision_f3_tables.py`); wrong statements corrected (section 9a) | tag `revision-f3-cp-repair`; `S2` |
 
 ## 2. Interruption of the engine run and the identity check
 
@@ -112,10 +115,10 @@ Development values with intervals (injection 4, N1-N4; `RH inj4_development.dete
 | Detector | Macro AP [95 % CI] | Macro precision at 1 % | Pooled thieves found at 1 % |
 |---|---|---|---|
 | fuse6_max | 0.426 [0.363, 0.517] | 0.460 | 183 |
-| fuse3_mean | 0.165 [0.128, 0.317] | 0.196 | 113 |
+| fuse3_mean | 0.165 [0.128, 0.317] | 0.195 | 113 |
 | Jokar update | 0.156 [0.127, 0.209] | 0.219 | 117 |
 | Jokar static | 0.098 [0.073, 0.138] | 0.172 | 128 |
-| C1 | 0.163 [0.135, 0.242] | 0.165 | 61 |
+| C1 | 0.162 [0.135, 0.242] | 0.165 | 61 |
 
 The scoring code reproduces E3's committed Jokar update and C1 numbers on injection 4 exactly
 (`RH reproduction_of_e3.passed` = true). On the development draw (h1-h6), Jokar was trained on h1-h6 and C1 was
@@ -203,7 +206,10 @@ Thieves found at the 1 % monthly budget / precision at 1 % / honest-day rate (a)
 | C1 | 34 / 0.420 / 0.0059 | 5 / 0.031 / 0.0098 | 1 / 0.012 / 0.0100 | 2 / 0.025 / 0.0099 | 19 / 0.145 / 0.0087 | 1 / 0.012 / 0.0100 |
 
 Jokar honest-day flag rate (b) (`TR detectors.<d>.honest_day_flag_rate_b.p`): update 0.2280, static 0.5337 (E3 on
-injection 4: 0.2290 and 0.5337; the honest households are the same, as expected).
+injection 4, `results/revision/e3/test_results.json` same keys: 0.2290 and 0.5337). The rates are close, but the
+honest sets are **not** the same: injection 5 drew its thieves again, so a different set of households is honest
+and the scored honest days differ (`.n` 973,304 here vs 973,291 in E3; update `.k` 221,913 vs 222,891). (Corrected
+after the review; the first version of this report said the honest households were the same.)
 
 ### 6.2 Macro values over the three family sets
 
@@ -212,13 +218,13 @@ Keys: `TR detectors.<d>.family_sets.<set>.macro_average_precision`, `.macro_aver
 
 | Detector | Macro AP N1-N6 | Macro P@1 % N1-N6 | Thieves found N1-N6 | Macro AP re-drawn N1-N4 | Macro AP new N5-N6 | Thieves found N5-N6 |
 |---|---|---|---|---|---|---|
-| **fuse6_max** | **0.415** [0.371, 0.497] | 0.347 [0.298, 0.412] | 221 | 0.387 [0.339, 0.476] | 0.470 [0.406, 0.562] | 78 |
-| fuse3_mean | 0.149 [0.114, 0.308] | 0.155 [0.131, 0.231] | 130 | 0.149 [0.116, 0.288] | 0.150 [0.091, 0.368] | 45 |
-| block | 0.214 [0.178, 0.286] | 0.160 [0.123, 0.236] | 91 | 0.153 [0.127, 0.195] | 0.336 [0.254, 0.489] | 49 |
-| peak | 0.115 [0.100, 0.149] | 0.121 [0.094, 0.155] | 66 | 0.166 [0.142, 0.214] | 0.015 [0.013, 0.032] | 8 |
-| frac | 0.204 [0.172, 0.255] | 0.136 [0.114, 0.186] | 122 | 0.171 [0.138, 0.227] | 0.270 [0.202, 0.337] | 44 |
-| Jokar update | 0.126 [0.107, 0.198] | 0.170 [0.139, 0.208] | 142 | 0.137 [0.114, 0.205] | 0.103 [0.077, 0.202] | 51 |
-| Jokar static | 0.122 [0.100, 0.166] | 0.150 [0.129, 0.198] | 159 | 0.087 [0.066, 0.123] | 0.193 [0.142, 0.280] | 73 |
+| **fuse6_max** | **0.415** [0.371, 0.497] | 0.347 [0.298, 0.412] | 221 | 0.387 [0.339, 0.475] | 0.470 [0.406, 0.562] | 78 |
+| fuse3_mean | 0.149 [0.114, 0.308] | 0.155 [0.131, 0.231] | 130 | 0.149 [0.115, 0.288] | 0.150 [0.091, 0.368] | 45 |
+| block | 0.214 [0.178, 0.285] | 0.160 [0.123, 0.236] | 91 | 0.153 [0.127, 0.194] | 0.336 [0.254, 0.489] | 49 |
+| peak | 0.115 [0.099, 0.149] | 0.121 [0.094, 0.155] | 66 | 0.165 [0.142, 0.214] | 0.015 [0.013, 0.032] | 8 |
+| frac | 0.204 [0.172, 0.255] | 0.136 [0.114, 0.186] | 122 | 0.171 [0.138, 0.227] | 0.270 [0.201, 0.337] | 44 |
+| Jokar update | 0.126 [0.107, 0.198] | 0.170 [0.139, 0.208] | 142 | 0.137 [0.114, 0.204] | 0.103 [0.077, 0.201] | 51 |
+| Jokar static | 0.122 [0.100, 0.166] | 0.150 [0.129, 0.198] | 159 | 0.087 [0.066, 0.123] | 0.193 [0.141, 0.280] | 73 |
 | C1 | 0.150 [0.121, 0.231] | 0.108 [0.083, 0.191] | 62 | 0.152 [0.123, 0.227] | 0.148 [0.092, 0.259] | 20 |
 
 All six families as one target (pre-registered, descriptive; `TR detectors.<d>.all_families_one_target.average_precision`,
@@ -233,13 +239,13 @@ Keys: `TR paired_differences.<a>_minus_<b>.family_sets.<set>.macro_ap` (`point`,
 | Pair | Macro AP N1-N6 | Macro AP N1-N4 | Macro AP N5-N6 | Macro P@1 % N1-N6 | Thieves found N1-N6 |
 |---|---|---|---|---|---|
 | fuse6_max - Jokar update | **+0.289 [0.224, 0.351]** | +0.250 [0.188, 0.321] | **+0.367 [0.274, 0.434]** | +0.177 [0.136, 0.225] | +79 |
-| fuse6_max - Jokar static | +0.293 [0.245, 0.360] | +0.300 [0.247, 0.379] | +0.278 [0.193, 0.361] | +0.198 [0.144, 0.248] | +62 |
-| fuse6_max - C1 | +0.264 [0.214, 0.301] | +0.235 [0.183, 0.285] | +0.323 [0.240, 0.386] | +0.240 [0.172, 0.274] | +159 |
+| fuse6_max - Jokar static | +0.293 [0.245, 0.360] | +0.300 [0.247, 0.379] | +0.278 [0.193, 0.361] | +0.198 [0.143, 0.248] | +62 |
+| fuse6_max - C1 | +0.264 [0.214, 0.301] | +0.235 [0.182, 0.285] | +0.323 [0.240, 0.386] | +0.240 [0.172, 0.274] | +159 |
 | fuse3_mean - Jokar update | +0.023 [-0.043, 0.166] | +0.011 [-0.047, 0.132] | +0.047 [-0.048, 0.236] | -0.015 [-0.040, 0.050] | -12 |
 | fuse3_mean - Jokar static | +0.027 [-0.022, 0.183] | +0.062 [0.029, 0.197] | -0.043 [-0.138, 0.178] | +0.005 [-0.033, 0.072] | -29 |
 | fuse3_mean - C1 | -0.001 [-0.073, 0.143] | -0.003 [-0.066, 0.117] | +0.002 [-0.099, 0.202] | +0.047 [-0.014, 0.105] | +68 |
-| block - Jokar update | +0.088 [0.010, 0.158] | +0.016 [-0.054, 0.065] | +0.233 [0.117, 0.376] | -0.010 [-0.061, 0.066] | -51 |
-| peak - Jokar update | -0.011 [-0.078, 0.020] | +0.028 [-0.033, 0.069] | -0.088 [-0.186, -0.056] | -0.048 [-0.092, -0.008] | -76 |
+| block - Jokar update | +0.088 [0.010, 0.158] | +0.016 [-0.054, 0.065] | +0.232 [0.117, 0.376] | -0.010 [-0.061, 0.066] | -51 |
+| peak - Jokar update | -0.010 [-0.078, 0.020] | +0.028 [-0.033, 0.069] | -0.088 [-0.186, -0.056] | -0.048 [-0.092, -0.008] | -76 |
 | frac - Jokar update | +0.078 [0.009, 0.120] | +0.034 [-0.033, 0.083] | +0.167 [0.067, 0.229] | -0.034 [-0.058, 0.010] | -20 |
 
 The single scores against Jokar static and C1 are in `TR paired_differences.{block,peak,frac}_minus_{jokar_static,c1}`.
@@ -254,8 +260,8 @@ Each tercile's positives against all honest households; ~25-31 positives per ter
 | Family, parameter (tercile ranges) | fuse6_max | Jokar update | Jokar static | C1 |
 |---|---|---|---|---|
 | N1 s_max (0.20-0.46 / 0.47-0.71 / 0.72-0.90) | 0.099 / 0.668 / 0.872 | 0.035 / 0.321 / 0.566 | 0.051 / 0.171 / 0.370 | 0.035 / 0.594 / 0.612 |
-| N2 clip fraction c (0.20-0.41 / 0.41-0.56 / 0.57-0.80; larger c = milder) | 0.867 / 0.363 / 0.114 | 0.150 / 0.015 / 0.009 | 0.024 / 0.012 / 0.007 | 0.094 / 0.008 / 0.008 |
-| N3 ON share (0.30-0.35 / 0.35-0.41 / 0.41-0.50) | 0.013 / 0.015 / 0.102 | 0.014 / 0.014 / 0.099 | 0.012 / 0.012 / 0.020 | 0.007 / 0.010 / 0.016 |
+| N2 clip fraction c (0.20-0.41 / 0.41-0.56 / 0.56-0.80; larger c = milder) | 0.867 / 0.363 / 0.114 | 0.150 / 0.015 / 0.009 | 0.024 / 0.012 / 0.007 | 0.094 / 0.008 / 0.008 |
+| N3 ON share (0.30-0.34 / 0.35-0.40 / 0.41-0.50) | 0.013 / 0.015 / 0.102 | 0.014 / 0.014 / 0.099 | 0.012 / 0.012 / 0.020 | 0.007 / 0.010 / 0.016 |
 | N4 mean alpha (0.39-0.44 / 0.44-0.46 / 0.46-0.56) | 0.199 / 0.236 / 0.227 | 0.005 / 0.004 / 0.005 | 0.045 / 0.009 / 0.009 | 0.019 / 0.008 / 0.014 |
 | N5 offset fraction g (0.21-0.36 / 0.36-0.55 / 0.55-0.79) | 0.248 / 0.519 / 0.707 | 0.009 / 0.015 / 0.037 | 0.215 / 0.287 / 0.202 | 0.055 / 0.174 / 0.451 |
 | N6 shift share s (0.20-0.41 / 0.42-0.66 / 0.67-0.90) | 0.084 / 0.368 / 0.488 | 0.082 / 0.155 / 0.116 | 0.009 / 0.116 / 0.093 | 0.005 / 0.006 / 0.006 |
@@ -272,7 +278,7 @@ Keys: `TR criteria.<id>.value`, `TR criteria.<id>.passed`, `TR criteria.verdict.
 | H4 N2; N3; N4 | +0.449 [0.331, 0.552]; **+0.001 [-0.057, 0.034]**; +0.312 [0.199, 0.506] | N2 pass, **N3 fail**, N4 pass (criterion as a whole: **fail**) |
 | H5 above chance on N1-N6 | all six true | pass |
 | H6 fuse6_max - Jokar update, macro precision at 1 % N1-N6 | +0.177 [0.136, 0.225] | pass |
-| H7 fuse6_max macro AP re-drawn N1-N4, upper bound >= 0.4257 | 0.387 [0.339, 0.475] | pass (point value below the development value; see 8.3) |
+| H7 fuse6_max macro AP re-drawn N1-N4, upper bound >= 0.4257 | 0.387 [0.339, 0.475] | pass (point value below the development value; see section 8, item 8) |
 
 **Verdict (pre-registered rule): pass** (`TR criteria.verdict.value` = "pass"; `TR criteria.verdict.secondary_all_passed`
 = false because H4 fails on N3).
@@ -283,7 +289,7 @@ Keys: `TR criteria.<id>.value`, `TR criteria.<id>.passed`, `TR criteria.verdict.
    the paired difference covers zero (H4 fails on N3). The `frac` score designed for N3 reaches 0.114 [0.071, 0.220]
    alone (`TR detectors.frac.per_family.N3`), lower than on injection 4 (0.192, `DD frac_selection.inj4.N3`), and the
    max fusion dilutes it (as anticipated in the pre-registration, section 2.3). By ON-share tercile, fuse6_max AP is 0.013
-   and 0.015 for the two lower terciles (0.30-0.41 of days attacked) and 0.102 for the top one (0.41-0.50) (section
+   and 0.015 for the two lower terciles (0.30-0.40 of days attacked) and 0.102 for the top one (0.41-0.50) (section
    6.4). The stress test (d) puts the `frac` breaking
    point at ON share 0.1 on development data (`SG sweeps.d_on_share.breaking_point`), but at the injection's ON shares
    of 0.30-0.50 its AP is already low.
@@ -308,10 +314,62 @@ Keys: `TR criteria.<id>.value`, `TR criteria.<id>.passed`, `TR criteria.verdict.
    **not** reach a breaking point within the swept range: window position and length (a), where 2-h windows that do
    not align with the 4-h blocks fall to AP 0.113-0.296 but stay above 2 x prevalence (0.075; `SG
    sweeps.a_window_position_length.ap`), and day-to-day hourly shape noise up to lognormal sigma 0.8 (e), where AP did
-   not fall (`SG sweeps.e_shape_noise_sigma.ap`, 0.672 at sigma 0 to 0.729 at 0.8). G11 asks to sweep until the fix
-   breaks: for (a) and (e) the breaking point lies beyond the swept range and is not known. In (e) the noise is added
-   to every household, peers included, so the peer ratio partly cancels it; noise that affects a household and not its
-   DT peers was not swept.
+   not fall (`SG sweeps.e_shape_noise_sigma.ap`, 0.672 at sigma 0 to 0.729 at 0.8).
+   **Correction (after the review):** the first version of this item said that in (e) the noise is shared with the DT
+   peers so that the peer ratio cancels it, and that noise hitting one household but not its peers was not swept.
+   Both statements were wrong. `scripts/revision_f3_stress.py` draws the noise independently for every
+   household-day-hour (`H * r.lognormal(0, sigma, size=H.shape)`), so the one-household case *was* swept. (e) cannot
+   break the scores for a different reason: the noise is stationary in time, and `block` and `peak` are step scans
+   (largest Welch t of a downward mean shift), which a stationary disturbance does not produce. What (e) left untested
+   is a **lasting** change in an honest household's daily shape (a new or retired appliance, a changed routine), which
+   is exactly what a step scan on shape flags. That case and the short windows missing from (a) are covered by the
+   second stress test, item 7a.
+7a. **Second stress test (G11, development data, `S2` = `results/revision/f3/stress_g11_shape.json`; added after the
+   sealed results in response to the review, descriptive; it changes no design element and no sealed result).**
+   Same draw, same 200 synthetic thieves and onsets as `SG` (stream `revision.f3.g11`); benign changers are honest
+   households drawn from the new stream `revision.f3.g11.shape` (one random order, so a larger share contains every
+   smaller one; 5,127 candidates, `S2 honest_candidates_for_benign_change`). They stay negatives. Each gets its own
+   onset (uniform over days 0-300) and windows. 2 x prevalence = 0.075 (`S2 prevalence` = 0.0375). The schedule-shift
+   model, the 4-h windows, q = 0.2, delta = 0.5, cap 0.6 and the attack clip 0.6 are [our choice]
+   (`S2 assumptions_our_choice`); no source gives the rate or size of lasting shape changes in Indian households.
+
+   - **(a2) short and block-straddling attack windows, `block`** (`S2 sweeps.a2_short_and_straddling_windows.ap`,
+     key `<start>+<length>h`): **breaks.** 1-h windows: 0.079 (1+1h), 0.047, 0.045, 0.044, 0.045, 0.059 (5, 9, 13,
+     17, 21 h); five of six are below 0.075. 2-h windows with 1 h on each side of a block edge: 0.071, 0.051, 0.043,
+     0.041, 0.057, 0.078 (start 3, 7, 11, 15, 19, 23 h); five of six below. 3-h windows across an edge: 0.085-0.253,
+     none below. Together with `SG` (a), the breaking point in window length is between 2 h and 3 h when the window
+     straddles a block edge, and between 1 h and 2 h when it lies inside one block (`SG` 2-h cells 0.113-0.296).
+   - **(f) benign schedule shift, share delta of a 4-h window's energy moved to another 4-h window, q = 0.2 of the
+     honest households (1,025), attack = (b)'s night window at alpha ~ U(0.1, 0.8), `block`**
+     (`S2 sweeps.f_shift_delta_at_q0.2.runs.<delta>`):
+
+     | delta | 0 | 0.1 | 0.2 | 0.3 | 0.5 | 0.7 | 0.9 |
+     |---|---|---|---|---|---|---|---|
+     | AP (`.ap`) | 0.673 | 0.667 | 0.592 | 0.402 | 0.145 | 0.095 | 0.080 |
+     | share of changers above the honest 99th percentile (`.benign_above_p99`) | 0.01 | 0.01 | 0.04 | 0.13 | 0.46 | 0.70 | 0.84 |
+
+     The formal rule is not met (0.080 > 0.075 at delta 0.9; `breaking_point` null), but AP falls 8-fold, and from
+     delta 0.5 on, the changers clear the honest 99th percentile about as often as the thieves (`.thieves_above_p99`
+     0.56 at every delta) or more often. The score cannot tell a lasting benign shift from theft that has the same
+     shape.
+   - **(g) the same shift at delta 0.5, share q swept, `block`** (`S2 sweeps.g_shift_q_at_delta0.5.runs.<q>.ap`):
+     q 0.01 (51 changers) 0.517, 0.02 0.448, 0.05 (256) 0.317, 0.1 0.220, 0.2 0.144, 0.4 (2,051) 0.086, 0.8 (4,102)
+     0.048. **Breaking point q = 0.8** (`S2 sweeps.g_shift_q_at_delta0.5.breaking_point`). AP halves (0.673 to 0.317)
+     when there are about 1.3 benign changers per thief (q 0.05).
+   - **(h) benign lasting peak reduction, each day capped at c_b x its own maximum from the onset, q = 0.2, attack =
+     clipping at c = 0.6, `peak`** (`S2 sweeps.h_peak_cap_at_q0.2.runs.<c_b>`): c_b 1.0 (none) 0.656, 0.95 0.646, 0.9
+     0.626, 0.8 0.534, 0.7 0.336, 0.6 0.164, 0.4 0.086; `breaking_point` null (0.086 > 0.075 at c_b 0.4); changers
+     above the honest 99th percentile 0.51 at c_b 0.6 and 0.84 at 0.4 (thieves 0.52).
+   - **(i) the same cap at c_b 0.6, q swept, `peak`** (`S2 sweeps.i_peak_q_at_cap0.6.runs.<q>.ap`): 0.528, 0.465, 0.336,
+     0.239, 0.164, 0.095, 0.054 for q 0.01 ... 0.8. **Breaking point q = 0.8.**
+
+   Reading: the step scans behind `block` and `peak` are robust to stationary noise but not to lasting honest shape
+   changes. Their usefulness on real data depends on how many honest households change their daily shape for good
+   within the scored window, relative to the number of thieves. That rate is unknown for this population, and the v2
+   simulation's honest households were not examined for such changes. The sealed injection 5 result says nothing
+   about it. The breaking rule (2 x prevalence) is lax: AP is already 4-5 times lower at delta 0.5, q 0.2.
+   Sweeps (f) and (h) stop just above the rule at their largest magnitude; their formal breaking points lie beyond
+   the swept range.
 8. **In-family drop**: fuse6_max macro AP over the re-drawn N1-N4 is 0.387 against 0.426 on injection 4 (H7 passes
    because the interval reaches 0.475). The design was selected on injection 4; some of the development value was
    selection on that draw.
@@ -325,17 +383,55 @@ Keys: `TR criteria.<id>.value`, `TR criteria.<id>.passed`, `TR criteria.verdict.
   require that.
 - **The F3 stress script** (`a4599cb`) was committed after the cp1 tag but before injection 5 existed; it implements
   pre-registration section 5 as written and changes no design element.
-- **Nothing was computed after the opening** other than `results.json` (copied by key by the committed summariser) and
-  this report. The comparisons of sealed values with the development values in section 8 juxtapose two committed
-  files; they are descriptive.
+- **After the opening**, only these were computed: `results.json` (copied by key by the committed summariser), this
+  report, and, after the review, the second stress test `S2` on **development data only** (section 9a). No sealed
+  label or score was read again and nothing was re-scored. The comparisons of sealed values with the development
+  values in section 8 juxtapose two committed files; they are descriptive.
 - **Task scope covered**: (1) LOFO on injection 4 (section 3.1); (2) design on development data with a fixed
   weight-free fusion (section 3.2); (3) injection 5 with N5 (Zheng FDI3), N6 (F-DETA class 3A) and re-drawn N1-N4
   (section 4); (4) one scoring with the E3 metrics and paired differences (sections 6-7). Not done: E3's energy
   balance and lambda sweep on injection 5 (the balance is not part of F3, pre-registration section 3), and the
   leave-one-attack-out Jokar folds (only the circular fold, as in E3).
 
+## 9a. Review repair (after the sealed results; tag `revision-f3-cp-repair`)
+
+An independent review found one major and three minor issues. None required re-scoring the opened injection 5; the
+sealed result of record (`TR`, sha256 in `scored_once.json`) is unchanged.
+
+- **Major: G11 on the shape-stability assumption had no breaking point, and the report explained sweep (e) wrongly.**
+  Corrected in section 8, item 7, and a second stress test was run on development data (`S2`, item 7a;
+  `scripts/revision_f3_stress_shape.py`, new stream `revision.f3.g11.shape`, heavy job `f3-stress-shape`, 378 s).
+  It is labelled "after results, descriptive". It found breaking points for short and block-straddling windows and
+  for the share of honest households with a lasting shape change (q = 0.8 for both `block` and `peak` at the fixed
+  change size). It also showed that a lasting benign change of the same size as an attack is flagged as often as the
+  attack. This is a new limitation (section 10). The design and the pre-registered verdict are unchanged.
+- **Minor: double rounding.** Some table values had been rounded to 4 decimals and then to 3, so a few cells were
+  0.001 too high. All tables in sections 3.2 and 6 are now printed once from the full-precision files by
+  `scripts/revision_f3_tables.py`, and every row was checked against that output. Cells changed: development C1
+  0.163 -> 0.162, fuse3_mean P@1 0.196 -> 0.195; 6.2 fuse6_max N1-N4 upper 0.476 -> 0.475 (now equal to section 7),
+  fuse3_mean N1-N4 lower 0.116 -> 0.115, block N1-N6 upper 0.286 -> 0.285 and N1-N4 upper 0.195 -> 0.194, peak N1-N6
+  lower 0.100 -> 0.099 and N1-N4 0.166 -> 0.165, frac N5-N6 lower 0.202 -> 0.201, Jokar update N1-N4 upper 0.205 ->
+  0.204 and N5-N6 upper 0.202 -> 0.201, Jokar static N5-N6 lower 0.142 -> 0.141; 6.3 fuse6_max - Jokar static P@1
+  lower 0.144 -> 0.143, fuse6_max - C1 N1-N4 lower 0.183 -> 0.182, block - Jokar update N5-N6 +0.233 -> +0.232, peak -
+  Jokar update N1-N6 -0.011 -> -0.010; 6.4 tercile ranges N2 0.57 -> 0.56 and N3 0.30-0.35 / 0.35-0.41 -> 0.30-0.34 /
+  0.35-0.40 (and the N3 range quoted in section 8, item 1). No conclusion changes.
+  **Erratum to the pre-registration** (not edited, because its sha256 is recorded in
+  `results/layer3_v2/ntl_inj5/labels_opened.json`): section 2.3 gives the development C1 macro AP as 0.163; the file
+  value is 0.16248 (`RH inj4_development.detectors.c1.family_sets.all_six.macro_average_precision`), i.e. 0.162. It
+  was for orientation only and enters no criterion (H7 uses fuse6_max's 0.4257).
+- **Minor: section 6.1 said the honest households were the same as in E3.** They are not (the thieves were drawn
+  again); corrected with the `.n` and `.k` values.
+- **Minor: wrong cross-reference** in the H7 row of section 7 ("see 8.3"); it now points to section 8, item 8.
+
 ## 10. Limitations that remain
 
+- **Lasting honest shape changes (G11, `S2`)**: `block` and `peak` flag a lasting benign change in an honest
+  household's daily shape as readily as theft of the same shape. With 20 % of honest households shifting half of a
+  4-h window's energy, `block` AP on the synthetic night attack falls from 0.673 to 0.145
+  (`S2 sweeps.f_shift_delta_at_q0.2.ap`). How often such changes happen in real Indian households was not measured
+  and no source was found; the field value of the two scores depends on it.
+- Attack windows of 1 h, or of 2 h across a 4-h block edge, push `block` below 2 x prevalence in 10 of 12 cells
+  (`S2 sweeps.a2_short_and_straddling_windows.below_2x_prevalence`).
 - Injection 5 is synthetic (the plan's "What it cannot claim"): reviewer comment 4 stays partly open. No field theft
   data were used.
 - One draw of 497 thieves, 75-91 per family; per-family intervals are wide (e.g. fuse6_max N4 [0.212, 0.519]).
@@ -353,6 +449,8 @@ Keys: `TR criteria.<id>.value`, `TR criteria.<id>.passed`, `TR criteria.verdict.
 python scripts/revision_f3_dev.py design | lofo            # development records (DD, LO)
 python scripts/revision_f3_score.py rehearse              # RH (E3 reproduction on injection 4)
 python scripts/revision_heavy.py --label f3-stress -- python scripts/revision_f3_stress.py      # SG
+python scripts/revision_heavy.py --label f3-stress-shape -- python scripts/revision_f3_stress_shape.py   # S2 (after the review)
+python scripts/revision_f3_tables.py                     # report tables from TR and RH, rounded once (prints only)
 python scripts/revision_heavy.py --label f3-inj5 -- python scripts/revision_f3_engines.py all  # draw (once), archive, engines
 python scripts/revision_f3_resume.py --scratch <dir outside the repo> [--check-only]          # RC (identity check)
 python scripts/revision_f3_score.py open                  # once; refuses a second opening
@@ -361,3 +459,5 @@ python scripts/revision_f3_summarise.py                   # HL
 
 Tests: `tests/revision/test_f3_theft_general.py` (18 passed after the scoring), plus `tests/revision/test_e3_families.py`,
 `tests/analytics/test_leakage.py`, `tests/revision/test_revision_infra.py` (84 passed, 2 skipped). No full suite.
+After the review repair: the F3 test file has 20 tests (two new ones for the stress-test helpers); with the three
+other files, 104 passed, 2 skipped. No full suite.
