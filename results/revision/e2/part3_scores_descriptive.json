@@ -1,0 +1,582 @@
+{
+  "alert_scale_f": 1.387,
+  "n_origins": 244,
+  "sets": {
+    "main": {
+      "persistence": {
+        "events": {
+          "98": {
+            "event_dt_days": 8,
+            "detected": 6,
+            "forecast_crossing_dt_days": 8,
+            "forecast_only_dt_days": 2,
+            "lead_time_h": {
+              "mean": 7.865277777777777,
+              "median": 0.0016666666666666668,
+              "min": 0.0016666666666666668,
+              "max": 23.621666666666666
+            },
+            "crossing_time_error_min": {
+              "mean": -2.4833333333333107,
+              "median": 0.0,
+              "mae": 4.683333333333356
+            },
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          },
+          "120": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          },
+          "140": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          }
+        },
+        "hot_spot_rmse_all_96_k": 2.6214305526443367
+      },
+      "seasonal_naive": {
+        "events": {
+          "98": {
+            "event_dt_days": 8,
+            "detected": 4,
+            "forecast_crossing_dt_days": 5,
+            "forecast_only_dt_days": 1,
+            "lead_time_h": {
+              "mean": 0.0016666666666666668,
+              "median": 0.0016666666666666668,
+              "min": 0.0016666666666666668,
+              "max": 0.0016666666666666668
+            },
+            "crossing_time_error_min": {
+              "mean": 0.0,
+              "median": 0.0,
+              "mae": 0.0
+            },
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          },
+          "120": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          },
+          "140": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          }
+        },
+        "hot_spot_rmse_all_96_k": 3.794463157491801
+      },
+      "lstm": {
+        "events": {
+          "98": {
+            "event_dt_days": 8,
+            "detected": 6,
+            "forecast_crossing_dt_days": 8,
+            "forecast_only_dt_days": 2,
+            "lead_time_h": {
+              "mean": 7.865277777777777,
+              "median": 0.0016666666666666668,
+              "min": 0.0016666666666666668,
+              "max": 23.621666666666666
+            },
+            "crossing_time_error_min": {
+              "mean": -2.7666666666666515,
+              "median": 0.0,
+              "mae": 4.4000000000000155
+            },
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          },
+          "120": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          },
+          "140": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          }
+        },
+        "hot_spot_rmse_all_96_k": 2.456158681386735
+      },
+      "lstm_seed_20261028": {
+        "events": {
+          "98": {
+            "event_dt_days": 8,
+            "detected": 6,
+            "forecast_crossing_dt_days": 8,
+            "forecast_only_dt_days": 2,
+            "lead_time_h": {
+              "mean": 7.865277777777777,
+              "median": 0.0016666666666666668,
+              "min": 0.0016666666666666668,
+              "max": 23.621666666666666
+            },
+            "crossing_time_error_min": {
+              "mean": -2.066666666666644,
+              "median": 0.0,
+              "mae": 4.533333333333341
+            },
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          },
+          "120": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          },
+          "140": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          }
+        },
+        "hot_spot_rmse_all_96_k": 2.4598839754932302
+      },
+      "lstm_seed_20261029": {
+        "events": {
+          "98": {
+            "event_dt_days": 8,
+            "detected": 6,
+            "forecast_crossing_dt_days": 8,
+            "forecast_only_dt_days": 2,
+            "lead_time_h": {
+              "mean": 7.865277777777777,
+              "median": 0.0016666666666666668,
+              "min": 0.0016666666666666668,
+              "max": 23.621666666666666
+            },
+            "crossing_time_error_min": {
+              "mean": -4.0999999999999845,
+              "median": 0.0,
+              "mae": 4.4333333333333185
+            },
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          },
+          "120": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          },
+          "140": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          }
+        },
+        "hot_spot_rmse_all_96_k": 2.501098070213173
+      },
+      "lstm_seed_20261030": {
+        "events": {
+          "98": {
+            "event_dt_days": 8,
+            "detected": 6,
+            "forecast_crossing_dt_days": 8,
+            "forecast_only_dt_days": 2,
+            "lead_time_h": {
+              "mean": 7.865277777777777,
+              "median": 0.0016666666666666668,
+              "min": 0.0016666666666666668,
+              "max": 23.621666666666666
+            },
+            "crossing_time_error_min": {
+              "mean": -1.9833333333333485,
+              "median": 0.0,
+              "mae": 5.083333333333333
+            },
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          },
+          "120": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          },
+          "140": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          }
+        },
+        "hot_spot_rmse_all_96_k": 2.445498024441892
+      }
+    },
+    "table_e1": {
+      "persistence": {
+        "events": {
+          "98": {
+            "event_dt_days": 85,
+            "detected": 54,
+            "forecast_crossing_dt_days": 81,
+            "forecast_only_dt_days": 27,
+            "lead_time_h": {
+              "mean": 4.583888888888888,
+              "median": 0.0016666666666666668,
+              "min": 0.0016666666666666668,
+              "max": 23.16
+            },
+            "crossing_time_error_min": {
+              "mean": -47.83888888888888,
+              "median": 0.0,
+              "mae": 78.58333333333333
+            },
+            "precision": {
+              "k": 54,
+              "n": 81,
+              "p": 0.6666666666666666,
+              "lo": 0.5585263111530069,
+              "hi": 0.7597137974729501
+            },
+            "recall": {
+              "k": 54,
+              "n": 85,
+              "p": 0.6352941176470588,
+              "lo": 0.5291793557946364,
+              "hi": 0.729708372476804
+            }
+          },
+          "120": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          },
+          "140": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          }
+        },
+        "hot_spot_rmse_all_96_k": 2.9434590510612244
+      },
+      "seasonal_naive": {
+        "events": {
+          "98": {
+            "event_dt_days": 85,
+            "detected": 46,
+            "forecast_crossing_dt_days": 78,
+            "forecast_only_dt_days": 32,
+            "lead_time_h": {
+              "mean": 3.2410869565217384,
+              "median": 0.0016666666666666668,
+              "min": 0.0016666666666666668,
+              "max": 11.463333333333333
+            },
+            "crossing_time_error_min": {
+              "mean": -1.5456521739130427,
+              "median": 0.0,
+              "mae": 11.984782608695653
+            },
+            "precision": {
+              "k": 46,
+              "n": 78,
+              "p": 0.5897435897435898,
+              "lo": 0.4788794806670461,
+              "hi": 0.6921826686555478
+            },
+            "recall": {
+              "k": 46,
+              "n": 85,
+              "p": 0.5411764705882353,
+              "lo": 0.4357614755911955,
+              "hi": 0.6430304417088081
+            }
+          },
+          "120": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          },
+          "140": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          }
+        },
+        "hot_spot_rmse_all_96_k": 4.41519723101227
+      },
+      "lstm": {
+        "events": {
+          "98": {
+            "event_dt_days": 85,
+            "detected": 53,
+            "forecast_crossing_dt_days": 77,
+            "forecast_only_dt_days": 24,
+            "lead_time_h": {
+              "mean": 4.08751572327044,
+              "median": 0.0016666666666666668,
+              "min": 0.0016666666666666668,
+              "max": 23.16
+            },
+            "crossing_time_error_min": {
+              "mean": -25.520754716981134,
+              "median": 0.0,
+              "mae": 92.94339622641508
+            },
+            "precision": {
+              "k": 53,
+              "n": 77,
+              "p": 0.6883116883116883,
+              "lo": 0.5779975455912919,
+              "hi": 0.7807286547807938
+            },
+            "recall": {
+              "k": 53,
+              "n": 85,
+              "p": 0.6235294117647059,
+              "lo": 0.5172971118468916,
+              "hi": 0.7190786400531193
+            }
+          },
+          "120": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          },
+          "140": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          }
+        },
+        "hot_spot_rmse_all_96_k": 2.7476655692526735
+      },
+      "lstm_seed_20261028": {
+        "events": {
+          "98": {
+            "event_dt_days": 85,
+            "detected": 55,
+            "forecast_crossing_dt_days": 80,
+            "forecast_only_dt_days": 25,
+            "lead_time_h": {
+              "mean": 4.244848484848484,
+              "median": 0.0016666666666666668,
+              "min": 0.0016666666666666668,
+              "max": 23.16
+            },
+            "crossing_time_error_min": {
+              "mean": -21.187272727272717,
+              "median": 0.0,
+              "mae": 92.94363636363634
+            },
+            "precision": {
+              "k": 55,
+              "n": 80,
+              "p": 0.6875,
+              "lo": 0.5793201821792608,
+              "hi": 0.7784974167215235
+            },
+            "recall": {
+              "k": 55,
+              "n": 85,
+              "p": 0.6470588235294118,
+              "lo": 0.5411230239742643,
+              "hi": 0.7402766806686057
+            }
+          },
+          "120": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          },
+          "140": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          }
+        },
+        "hot_spot_rmse_all_96_k": 2.7518773111441694
+      },
+      "lstm_seed_20261029": {
+        "events": {
+          "98": {
+            "event_dt_days": 85,
+            "detected": 50,
+            "forecast_crossing_dt_days": 69,
+            "forecast_only_dt_days": 19,
+            "lead_time_h": {
+              "mean": 3.846399999999999,
+              "median": 0.0016666666666666668,
+              "min": 0.0016666666666666668,
+              "max": 23.16
+            },
+            "crossing_time_error_min": {
+              "mean": -29.427999999999997,
+              "median": 0.0,
+              "mae": 96.13599999999998
+            },
+            "precision": {
+              "k": 50,
+              "n": 69,
+              "p": 0.7246376811594203,
+              "lo": 0.6095247943146683,
+              "hi": 0.8160561923742568
+            },
+            "recall": {
+              "k": 50,
+              "n": 85,
+              "p": 0.5882352941176471,
+              "lo": 0.48200820902440994,
+              "hi": 0.6868316137613121
+            }
+          },
+          "120": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          },
+          "140": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          }
+        },
+        "hot_spot_rmse_all_96_k": 2.803771210771429
+      },
+      "lstm_seed_20261030": {
+        "events": {
+          "98": {
+            "event_dt_days": 85,
+            "detected": 55,
+            "forecast_crossing_dt_days": 78,
+            "forecast_only_dt_days": 23,
+            "lead_time_h": {
+              "mean": 4.244848484848484,
+              "median": 0.0016666666666666668,
+              "min": 0.0016666666666666668,
+              "max": 23.16
+            },
+            "crossing_time_error_min": {
+              "mean": -23.063636363636355,
+              "median": 0.0,
+              "mae": 91.09999999999997
+            },
+            "precision": {
+              "k": 55,
+              "n": 78,
+              "p": 0.7051282051282052,
+              "lo": 0.5962399656958182,
+              "hi": 0.794759232755825
+            },
+            "recall": {
+              "k": 55,
+              "n": 85,
+              "p": 0.6470588235294118,
+              "lo": 0.5411230239742643,
+              "hi": 0.7402766806686057
+            }
+          },
+          "120": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          },
+          "140": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+          }
+        },
+        "hot_spot_rmse_all_96_k": 2.7339868909897467
+      }
+    }
+  },
+  "elapsed_s": 22.5,
+  "label": "after results, descriptive: the pre-registered gate failed (main set, 98 degC: fewer than 20 event DT-days at the alert scale), so part 3 reports the count only; this run was decided after that count was known, to show what the same forecasters do on the table_e1 sensitivity set (85 event DT-days) and on the 8 main-set events.  Not a pre-registered result."
+}

@@ -154,3 +154,12 @@ def test_growth_rates_are_the_cited_cagrs():
     assert r["central_cea_20th_eps"] == pytest.approx((12222 / 7329) ** (1 / 10) - 1)
     assert r["high_realised_since_eps_base"] == pytest.approx((8656 / 7323) ** (1 / 3) - 1)
     assert r["low_historical_10y"] < r["central_cea_20th_eps"] < r["high_realised_since_eps_base"]
+
+
+def test_split_carryover_counts_first_step_and_later_events():
+    e2 = _e2()
+    ref = np.array([[0.0, np.nan, 300.0], [10.0, 20.0, np.nan]])
+    fc = np.array([[np.nan, 5.0, 320.0], [0.0, np.nan, np.nan]])
+    out = e2.split_carryover(fc, ref)
+    assert out == {"events_first_step": 2, "detected_first_step": 1,
+                   "events_later_in_day": 2, "detected_later_in_day": 1}

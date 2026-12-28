@@ -1,0 +1,5 @@
+[heavy] e2-score-desc: queued behind: e2-limits (e2) since 2026-12-28T05:42:31
+[heavy] e2-score-desc: running (waited 255 s)
+main {'persistence': (6, 2), 'seasonal_naive': (4, 1), 'lstm': (6, 2), 'lstm_seed_20261028': (6, 2), 'lstm_seed_20261029': (6, 2), 'lstm_seed_20261030': (6, 2)}
+table_e1 {'persistence': (54, 27), 'seasonal_naive': (46, 32), 'lstm': (53, 24), 'lstm_seed_20261028': (55, 25), 'lstm_seed_20261029': (50, 19), 'lstm_seed_20261030': (55, 23)}
+[heavy] e2-score-desc: exit 0 after 25 s

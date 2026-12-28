@@ -50,7 +50,8 @@ PART_FILES = {"limits": OUT / "part1_limits.json", "growth": OUT / "part2_growth
               "count": OUT / "part3_events.json", "lstm": OUT / "part3_lstm_run.json",
               "score": OUT / "part3_scores.json", "d3": OUT / "part4_rated_load.json",
               "lstm_desc": OUT / "part3_lstm_run_descriptive.json",
-              "score_desc": OUT / "part3_scores_descriptive.json"}
+              "score_desc": OUT / "part3_scores_descriptive.json",
+              "describe": OUT / "descriptive_event_days.json", "carryover": OUT / "descriptive_carryover.json"}
 DESCRIPTIVE_LABEL = ("after results, descriptive: the pre-registered gate failed (main set, 98 degC: fewer than 20 "
                      "event DT-days at the alert scale), so part 3 reports the count only; this run was decided "
                      "after that count was known, to show what the same forecasters do on the table_e1 "
@@ -722,14 +723,58 @@ def cmd_describe(args) -> int:
          "k_hs_max_pu": float(kh_day[i, j]), "ambient_max_c": float(ta_day[i]),
          "k_hs_max_previous_day_pu": float(kh_day[i - 1, j]), "k_hs_max_day_minus_7_pu": float(kh_day[i - 7, j])}
         for i, j in zip(*np.nonzero(~np.isnan(rf)))]
-    _write(OUT / "descriptive_event_days.json", out)
+    _write(PART_FILES["describe"], out)
     print(json.dumps(out, indent=1))
+    return 0
+
+
+CARRYOVER_MIN = 15.0     # an event whose reference first crossing is in the first 15-min step of the day
+
+
+def split_carryover(fc_first: np.ndarray, ref_first: np.ndarray, cut: float = CARRYOVER_MIN) -> dict:
+    """Events split by when the reference first crosses: in the first step of the day (the hot spot is
+    already near or above the threshold at 00:00, carried over from the previous evening) or later.
+    Detected = forecast also crosses that DT-day (as evaluate.event_metrics)."""
+    ev = ~np.isnan(ref_first)
+    fc = ~np.isnan(fc_first)
+    early = ev & (ref_first < cut)
+    late = ev & (ref_first >= cut)
+    return {"events_first_step": int(early.sum()), "detected_first_step": int((early & fc).sum()),
+            "events_later_in_day": int(late.sum()), "detected_later_in_day": int((late & fc).sum())}
+
+
+def cmd_carryover(args) -> int:
+    """After results, descriptive: how many part 3 events (and their detections) start in the first
+    15-min step of the day, where the forecast trajectory starts from the scaled reference state at
+    00:00 and so inherits a hot spot that is already high."""
+    pre = _prereg()
+    f = pre["part3"]["alert_scale_f"]
+    m = thermal_helpers()
+    inp = scaled_inputs(load_inputs(m), f)
+    z = np.load(FC_SCALED)
+    origins = z["origins"]
+    assert float(z["scale"]) == f
+    kd = F.daily_series(inp["k"])
+    fcs = {"persistence": F.persistence(kd, origins), "seasonal_naive": F.seasonal_naive(kd, origins),
+           "lstm": z["lstm"]}
+    out = {"label": "after results, descriptive", "alert_scale_f": f, "first_step_cut_min": CARRYOVER_MIN,
+           "sets": {}}
+    for ps in T.PARAM_SETS:
+        ref = _load_ref(ps)
+        ref_first = T.day_summary(ref)["first_cross_min"][98.0][origins]
+        res = {}
+        for name, fc in fcs.items():
+            ds, _ = _forecast_day_summary(m, fc, origins, inp, ref, ps)
+            res[name] = split_carryover(ds["first_cross_min"][98.0], ref_first)
+        out["sets"][ps] = res
+    _write(PART_FILES["carryover"], out)
+    print(json.dumps(out["sets"]))
     return 0
 
 
 def _get(d: dict, path: str):
     for k in path.split("."):
-        d = d[k]
+        d = d[int(k)] if isinstance(d, list) else d[k]
     return d
 
 
@@ -781,6 +826,17 @@ def cmd_collect(args) -> int:
                 if "precision" in e:
                     add(f"[descriptive] {ps} 98 degC precision, {mdl}", "score_desc", f"sets.{ps}.{mdl}.events.98.precision")
                     add(f"[descriptive] {ps} 98 degC recall, {mdl}", "score_desc", f"sets.{ps}.{mdl}.events.98.recall")
+    if sd:
+        for ps in sd["sets"]:
+            for mdl in ("persistence", "seasonal_naive", "lstm"):
+                add(f"[descriptive] {ps} 98 degC lead time median h, {mdl}", "score_desc",
+                    f"sets.{ps}.{mdl}.events.98.lead_time_h.median")
+    co = parts.get("carryover")
+    if co:
+        for ps in co["sets"]:
+            for mdl in ("persistence", "seasonal_naive", "lstm"):
+                for k in ("events_later_in_day", "detected_later_in_day"):
+                    add(f"[descriptive] {ps} 98 degC {k}, {mdl}", "carryover", f"sets.{ps}.{mdl}.{k}")
     _write(RESULTS, {"experiment": "E2", "files": rel, "headline": head})
     print("collected", list(parts), len(head), "headline values")
     return 0
@@ -793,7 +849,8 @@ def main() -> int:
     r.add_argument("--force", action="store_true")
     r.set_defaults(fn=cmd_register)
     for name, fn in (("limits", cmd_limits), ("growth", cmd_growth), ("count", cmd_count), ("lstm", cmd_lstm),
-                     ("score", cmd_score), ("d3", cmd_d3), ("describe", cmd_describe), ("collect", cmd_collect)):
+                     ("score", cmd_score), ("d3", cmd_d3), ("describe", cmd_describe), ("carryover", cmd_carryover),
+                     ("collect", cmd_collect)):
         sp = sub.add_parser(name)
         sp.set_defaults(fn=fn)
         if name in ("lstm", "score"):

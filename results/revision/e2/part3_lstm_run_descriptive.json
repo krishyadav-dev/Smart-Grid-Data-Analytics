@@ -1,0 +1,387 @@
+{
+  "alert_scale_f": 1.387,
+  "frozen": {
+    "variant": "residual",
+    "layers": 2,
+    "units": 64,
+    "dropout": 0.1,
+    "n_parameters": 63584,
+    "lookback_steps": 672,
+    "horizon_steps": 96,
+    "april_mean_hot_spot_rmse_k": 0.778492
+  },
+  "device": "cuda",
+  "rounds": {
+    "2024-05": {
+      "first_origin": "2024-05-01",
+      "last_origin": "2024-05-31",
+      "origins": 31,
+      "temperature_stats": {
+        "mean_c": 18.410861447922088,
+        "sd_k": 7.55494042561591
+      },
+      "train_target_days": [
+        "2024-01-02",
+        "2024-04-16"
+      ],
+      "early_stopping_days": [
+        "2024-04-17",
+        "2024-04-30"
+      ],
+      "seeds": {
+        "20261028": {
+          "best_val_mse": 0.0020305110592645148,
+          "best_epoch": 5,
+          "epochs": 10,
+          "seconds": 5.8,
+          "clipped": 3,
+          "n_train": 3861,
+          "n_val": 546
+        },
+        "20261029": {
+          "best_val_mse": 0.0020217858853216375,
+          "best_epoch": 6,
+          "epochs": 11,
+          "seconds": 5.7,
+          "clipped": 2,
+          "n_train": 3861,
+          "n_val": 546
+        },
+        "20261030": {
+          "best_val_mse": 0.0020299419353987692,
+          "best_epoch": 6,
+          "epochs": 11,
+          "seconds": 5.6,
+          "clipped": 1,
+          "n_train": 3861,
+          "n_val": 546
+        }
+      }
+    },
+    "2024-06": {
+      "first_origin": "2024-06-01",
+      "last_origin": "2024-06-30",
+      "origins": 30,
+      "temperature_stats": {
+        "mean_c": 21.445165603990393,
+        "sd_k": 9.025857176908817
+      },
+      "train_target_days": [
+        "2024-01-02",
+        "2024-05-17"
+      ],
+      "early_stopping_days": [
+        "2024-05-18",
+        "2024-05-31"
+      ],
+      "seeds": {
+        "20261028": {
+          "best_val_mse": 0.003314937458530502,
+          "best_epoch": 11,
+          "epochs": 16,
+          "seconds": 10.7,
+          "clipped": 0,
+          "n_train": 5070,
+          "n_val": 546
+        },
+        "20261029": {
+          "best_val_mse": 0.0033179754030884896,
+          "best_epoch": 5,
+          "epochs": 10,
+          "seconds": 6.7,
+          "clipped": 0,
+          "n_train": 5070,
+          "n_val": 546
+        },
+        "20261030": {
+          "best_val_mse": 0.003328223684993211,
+          "best_epoch": 6,
+          "epochs": 11,
+          "seconds": 7.4,
+          "clipped": 0,
+          "n_train": 5070,
+          "n_val": 546
+        }
+      }
+    },
+    "2024-07": {
+      "first_origin": "2024-07-01",
+      "last_origin": "2024-07-31",
+      "origins": 31,
+      "temperature_stats": {
+        "mean_c": 24.26406676374272,
+        "sd_k": 10.340328289783008
+      },
+      "train_target_days": [
+        "2024-01-02",
+        "2024-06-16"
+      ],
+      "early_stopping_days": [
+        "2024-06-17",
+        "2024-06-30"
+      ],
+      "seeds": {
+        "20261028": {
+          "best_val_mse": 0.005580621847765231,
+          "best_epoch": 16,
+          "epochs": 21,
+          "seconds": 17.2,
+          "clipped": 0,
+          "n_train": 6240,
+          "n_val": 546
+        },
+        "20261029": {
+          "best_val_mse": 0.005727644618813707,
+          "best_epoch": 16,
+          "epochs": 21,
+          "seconds": 17.2,
+          "clipped": 0,
+          "n_train": 6240,
+          "n_val": 546
+        },
+        "20261030": {
+          "best_val_mse": 0.005520625324087244,
+          "best_epoch": 13,
+          "epochs": 18,
+          "seconds": 14.7,
+          "clipped": 0,
+          "n_train": 6240,
+          "n_val": 546
+        }
+      }
+    },
+    "2024-08": {
+      "first_origin": "2024-08-01",
+      "last_origin": "2024-08-31",
+      "origins": 31,
+      "temperature_stats": {
+        "mean_c": 25.47800713235682,
+        "sd_k": 10.009812703742385
+      },
+      "train_target_days": [
+        "2024-01-02",
+        "2024-07-17"
+      ],
+      "early_stopping_days": [
+        "2024-07-18",
+        "2024-07-31"
+      ],
+      "seeds": {
+        "20261028": {
+          "best_val_mse": 0.006169021736689139,
+          "best_epoch": 3,
+          "epochs": 8,
+          "seconds": 7.8,
+          "clipped": 1,
+          "n_train": 7449,
+          "n_val": 546
+        },
+        "20261029": {
+          "best_val_mse": 0.006173822868070158,
+          "best_epoch": 6,
+          "epochs": 11,
+          "seconds": 10.7,
+          "clipped": 0,
+          "n_train": 7449,
+          "n_val": 546
+        },
+        "20261030": {
+          "best_val_mse": 0.006169162252769199,
+          "best_epoch": 6,
+          "epochs": 11,
+          "seconds": 10.7,
+          "clipped": 0,
+          "n_train": 7449,
+          "n_val": 546
+        }
+      }
+    },
+    "2024-09": {
+      "first_origin": "2024-09-01",
+      "last_origin": "2024-09-30",
+      "origins": 30,
+      "temperature_stats": {
+        "mean_c": 26.169938093016068,
+        "sd_k": 9.50706269904214
+      },
+      "train_target_days": [
+        "2024-01-02",
+        "2024-08-17"
+      ],
+      "early_stopping_days": [
+        "2024-08-18",
+        "2024-08-31"
+      ],
+      "seeds": {
+        "20261028": {
+          "best_val_mse": 0.007559538697425889,
+          "best_epoch": 13,
+          "epochs": 18,
+          "seconds": 20.2,
+          "clipped": 0,
+          "n_train": 8658,
+          "n_val": 546
+        },
+        "20261029": {
+          "best_val_mse": 0.007635934100964637,
+          "best_epoch": 8,
+          "epochs": 13,
+          "seconds": 14.7,
+          "clipped": 0,
+          "n_train": 8658,
+          "n_val": 546
+        },
+        "20261030": {
+          "best_val_mse": 0.007505541669983183,
+          "best_epoch": 12,
+          "epochs": 17,
+          "seconds": 19.1,
+          "clipped": 0,
+          "n_train": 8658,
+          "n_val": 546
+        }
+      }
+    },
+    "2024-10": {
+      "first_origin": "2024-10-01",
+      "last_origin": "2024-10-31",
+      "origins": 31,
+      "temperature_stats": {
+        "mean_c": 26.501454535291614,
+        "sd_k": 9.021032121991771
+      },
+      "train_target_days": [
+        "2024-01-02",
+        "2024-09-16"
+      ],
+      "early_stopping_days": [
+        "2024-09-17",
+        "2024-09-30"
+      ],
+      "seeds": {
+        "20261028": {
+          "best_val_mse": 0.005458329799306161,
+          "best_epoch": 24,
+          "epochs": 29,
+          "seconds": 36.9,
+          "clipped": 0,
+          "n_train": 9828,
+          "n_val": 546
+        },
+        "20261029": {
+          "best_val_mse": 0.005473834927941745,
+          "best_epoch": 28,
+          "epochs": 33,
+          "seconds": 42.0,
+          "clipped": 0,
+          "n_train": 9828,
+          "n_val": 546
+        },
+        "20261030": {
+          "best_val_mse": 0.005445527739508662,
+          "best_epoch": 22,
+          "epochs": 27,
+          "seconds": 34.4,
+          "clipped": 0,
+          "n_train": 9828,
+          "n_val": 546
+        }
+      }
+    },
+    "2024-11": {
+      "first_origin": "2024-11-01",
+      "last_origin": "2024-11-30",
+      "origins": 30,
+      "temperature_stats": {
+        "mean_c": 26.702937914585245,
+        "sd_k": 8.621072245782617
+      },
+      "train_target_days": [
+        "2024-01-02",
+        "2024-10-17"
+      ],
+      "early_stopping_days": [
+        "2024-10-18",
+        "2024-10-31"
+      ],
+      "seeds": {
+        "20261028": {
+          "best_val_mse": 0.002244292600589611,
+          "best_epoch": 9,
+          "epochs": 14,
+          "seconds": 20.0,
+          "clipped": 48,
+          "n_train": 11037,
+          "n_val": 546
+        },
+        "20261029": {
+          "best_val_mse": 0.0022682032982747524,
+          "best_epoch": 5,
+          "epochs": 10,
+          "seconds": 14.3,
+          "clipped": 119,
+          "n_train": 11037,
+          "n_val": 546
+        },
+        "20261030": {
+          "best_val_mse": 0.002238917734505869,
+          "best_epoch": 11,
+          "epochs": 16,
+          "seconds": 22.9,
+          "clipped": 15,
+          "n_train": 11037,
+          "n_val": 546
+        }
+      }
+    },
+    "2024-12": {
+      "first_origin": "2024-12-01",
+      "last_origin": "2024-12-30",
+      "origins": 30,
+      "temperature_stats": {
+        "mean_c": 26.514605922997,
+        "sd_k": 8.3385925555794
+      },
+      "train_target_days": [
+        "2024-01-02",
+        "2024-11-16"
+      ],
+      "early_stopping_days": [
+        "2024-11-17",
+        "2024-11-30"
+      ],
+      "seeds": {
+        "20261028": {
+          "best_val_mse": 0.0017353952660267233,
+          "best_epoch": 4,
+          "epochs": 9,
+          "seconds": 14.2,
+          "clipped": 40,
+          "n_train": 12207,
+          "n_val": 546
+        },
+        "20261029": {
+          "best_val_mse": 0.0017419401804721834,
+          "best_epoch": 3,
+          "epochs": 8,
+          "seconds": 12.6,
+          "clipped": 104,
+          "n_train": 12207,
+          "n_val": 546
+        },
+        "20261030": {
+          "best_val_mse": 0.0017305453436591612,
+          "best_epoch": 7,
+          "epochs": 12,
+          "seconds": 18.9,
+          "clipped": 33,
+          "n_train": 12207,
+          "n_val": 546
+        }
+      }
+    }
+  },
+  "diverged_seeds": [],
+  "elapsed_s": 401.7,
+  "label": "after results, descriptive: the pre-registered gate failed (main set, 98 degC: fewer than 20 event DT-days at the alert scale), so part 3 reports the count only; this run was decided after that count was known, to show what the same forecasters do on the table_e1 sensitivity set (85 event DT-days) and on the 8 main-set events.  Not a pre-registered result."
+}

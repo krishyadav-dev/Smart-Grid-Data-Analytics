@@ -1,0 +1,9 @@
+[heavy] e2-limits: queued behind: e6-ssc_+50pct (e6) since 2026-12-28T05:29:18
+[heavy] e2-limits: running (waited 780 s)
+round 1: main+0K [1.30000, 1.37500], main+2K [1.30000, 1.37500], table_e1+0K [1.15000, 1.22500], table_e1+2K [1.15000, 1.22500]
+round 2: main+0K [1.32812, 1.33750], main+2K [1.30000, 1.30937], table_e1+0K [1.17813, 1.18750], table_e1+2K [1.15000, 1.15937]
+round 3: main+0K [1.33516, 1.33633], main+2K [1.30820, 1.30937], table_e1+0K [1.18281, 1.18398], table_e1+2K [1.15352, 1.15469]
+round 4: main+0K [1.33545, 1.33560], main+2K [1.30835, 1.30850], table_e1+0K [1.18325, 1.18340], table_e1+2K [1.15396, 1.15410]
+round 5: main+0K [1.33558, 1.33560], main+2K [1.30840, 1.30842], table_e1+0K [1.18325, 1.18327], table_e1+2K [1.15397, 1.15399]
+{"main+0K": 1.3356, "main+2K": 1.3084, "table_e1+0K": 1.1833, "table_e1+2K": 1.154}
+[heavy] e2-limits: exit 0 after 267 s
