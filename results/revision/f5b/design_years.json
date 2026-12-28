@@ -1,0 +1,346 @@
+{
+  "label": "round 2 design (development data only: per-year counts of the round-1 weather years 2015-2023 at f = 1.387, already seen as counts in round 1; no forecaster result exists)",
+  "rule": "the smallest N such that the N contiguous ERA5 years ending 2014 give, with probability >= 0.95 under both a year bootstrap and a Poisson model of the development per-year counts with the ambient shifted by -1 K (allowance for older years being cooler) [our choice], a pooled main-set 98 degC count >= 20 for all events and for events starting >= 15 min, ON THE NEW YEARS ALONE; years not before 1979",
+  "allowance_k": -1.0,
+  "per_year_dev_counts_at_allowance": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "stream": "revision.f5b.design-year-bootstrap",
+  "seed": 15858452108788735582,
+  "result": {
+    "gate": 20,
+    "prob": 0.95,
+    "n_draws": 200000,
+    "mean_after_cut_per_year": 1.2222222222222223,
+    "table": [
+      {
+        "n_years": 1,
+        "p_bootstrap": 0.0,
+        "p_poisson": 0.0,
+        "expected_after_cut": 1.2222222222222223,
+        "meets_rule": false
+      },
+      {
+        "n_years": 2,
+        "p_bootstrap": 0.0,
+        "p_poisson": 2.3402391136073675e-12,
+        "expected_after_cut": 2.4444444444444446,
+        "meets_rule": false
+      },
+      {
+        "n_years": 3,
+        "p_bootstrap": 0.0,
+        "p_poisson": 2.451202574249578e-09,
+        "expected_after_cut": 3.666666666666667,
+        "meets_rule": false
+      },
+      {
+        "n_years": 4,
+        "p_bootstrap": 0.0,
+        "p_poisson": 2.4447862490006855e-07,
+        "expected_after_cut": 4.888888888888889,
+        "meets_rule": false
+      },
+      {
+        "n_years": 5,
+        "p_bootstrap": 0.0,
+        "p_poisson": 6.738281376761357e-06,
+        "expected_after_cut": 6.111111111111112,
+        "meets_rule": false
+      },
+      {
+        "n_years": 6,
+        "p_bootstrap": 0.0,
+        "p_poisson": 8.251661798908128e-05,
+        "expected_after_cut": 7.333333333333334,
+        "meets_rule": false
+      },
+      {
+        "n_years": 7,
+        "p_bootstrap": 0.0,
+        "p_poisson": 0.0005786004119132659,
+        "expected_after_cut": 8.555555555555557,
+        "meets_rule": false
+      },
+      {
+        "n_years": 8,
+        "p_bootstrap": 0.0,
+        "p_poisson": 0.0027037740935177412,
+        "expected_after_cut": 9.777777777777779,
+        "meets_rule": false
+      },
+      {
+        "n_years": 9,
+        "p_bootstrap": 0.0,
+        "p_poisson": 0.009289457968100878,
+        "expected_after_cut": 11.0,
+        "meets_rule": false
+      },
+      {
+        "n_years": 10,
+        "p_bootstrap": 0.0,
+        "p_poisson": 0.025104256692977778,
+        "expected_after_cut": 12.222222222222223,
+        "meets_rule": false
+      },
+      {
+        "n_years": 11,
+        "p_bootstrap": 4.5e-05,
+        "p_poisson": 0.05601813779074627,
+        "expected_after_cut": 13.444444444444446,
+        "meets_rule": false
+      },
+      {
+        "n_years": 12,
+        "p_bootstrap": 0.00127,
+        "p_poisson": 0.1070282581905021,
+        "expected_after_cut": 14.666666666666668,
+        "meets_rule": false
+      },
+      {
+        "n_years": 13,
+        "p_bootstrap": 0.013015,
+        "p_poisson": 0.18006638836227895,
+        "expected_after_cut": 15.88888888888889,
+        "meets_rule": false
+      },
+      {
+        "n_years": 14,
+        "p_bootstrap": 0.0702,
+        "p_poisson": 0.2727767650907824,
+        "expected_after_cut": 17.111111111111114,
+        "meets_rule": false
+      },
+      {
+        "n_years": 15,
+        "p_bootstrap": 0.22622,
+        "p_poisson": 0.37888407545545566,
+        "expected_after_cut": 18.333333333333336,
+        "meets_rule": false
+      },
+      {
+        "n_years": 16,
+        "p_bootstrap": 0.48951,
+        "p_poisson": 0.4898818065817666,
+        "expected_after_cut": 19.555555555555557,
+        "meets_rule": false
+      },
+      {
+        "n_years": 17,
+        "p_bootstrap": 0.76293,
+        "p_poisson": 0.5971966381786936,
+        "expected_after_cut": 20.77777777777778,
+        "meets_rule": false
+      },
+      {
+        "n_years": 18,
+        "p_bootstrap": 0.932665,
+        "p_poisson": 0.6939729794378253,
+        "expected_after_cut": 22.0,
+        "meets_rule": false
+      },
+      {
+        "n_years": 19,
+        "p_bootstrap": 0.99155,
+        "p_poisson": 0.7760032216798117,
+        "expected_after_cut": 23.222222222222225,
+        "meets_rule": false
+      },
+      {
+        "n_years": 20,
+        "p_bootstrap": 1.0,
+        "p_poisson": 0.8417820159634306,
+        "expected_after_cut": 24.444444444444446,
+        "meets_rule": false
+      },
+      {
+        "n_years": 21,
+        "p_bootstrap": 1.0,
+        "p_poisson": 0.8919583991896308,
+        "expected_after_cut": 25.666666666666668,
+        "meets_rule": false
+      },
+      {
+        "n_years": 22,
+        "p_bootstrap": 1.0,
+        "p_poisson": 0.9285405992743212,
+        "expected_after_cut": 26.888888888888893,
+        "meets_rule": false
+      },
+      {
+        "n_years": 23,
+        "p_bootstrap": 1.0,
+        "p_poisson": 0.9541367570515066,
+        "expected_after_cut": 28.111111111111114,
+        "meets_rule": true
+      },
+      {
+        "n_years": 24,
+        "p_bootstrap": 1.0,
+        "p_poisson": 0.9713856614610686,
+        "expected_after_cut": 29.333333333333336,
+        "meets_rule": true
+      },
+      {
+        "n_years": 25,
+        "p_bootstrap": 1.0,
+        "p_poisson": 0.9826158007146953,
+        "expected_after_cut": 30.555555555555557,
+        "meets_rule": true
+      },
+      {
+        "n_years": 26,
+        "p_bootstrap": 1.0,
+        "p_poisson": 0.9896991568368301,
+        "expected_after_cut": 31.77777777777778,
+        "meets_rule": true
+      },
+      {
+        "n_years": 27,
+        "p_bootstrap": 1.0,
+        "p_poisson": 0.9940380577944384,
+        "expected_after_cut": 33.0,
+        "meets_rule": true
+      },
+      {
+        "n_years": 28,
+        "p_bootstrap": 1.0,
+        "p_poisson": 0.9966247615216117,
+        "expected_after_cut": 34.22222222222223,
+        "meets_rule": true
+      },
+      {
+        "n_years": 29,
+        "p_bootstrap": 1.0,
+        "p_poisson": 0.9981285239906612,
+        "expected_after_cut": 35.44444444444445,
+        "meets_rule": true
+      },
+      {
+        "n_years": 30,
+        "p_bootstrap": 1.0,
+        "p_poisson": 0.9989824695691625,
+        "expected_after_cut": 36.66666666666667,
+        "meets_rule": true
+      },
+      {
+        "n_years": 31,
+        "p_bootstrap": 1.0,
+        "p_poisson": 0.999456905216486,
+        "expected_after_cut": 37.88888888888889,
+        "meets_rule": true
+      },
+      {
+        "n_years": 32,
+        "p_bootstrap": 1.0,
+        "p_poisson": 0.9997151508373712,
+        "expected_after_cut": 39.111111111111114,
+        "meets_rule": true
+      },
+      {
+        "n_years": 33,
+        "p_bootstrap": 1.0,
+        "p_poisson": 0.9998530470264148,
+        "expected_after_cut": 40.333333333333336,
+        "meets_rule": true
+      },
+      {
+        "n_years": 34,
+        "p_bootstrap": 1.0,
+        "p_poisson": 0.9999253639551537,
+        "expected_after_cut": 41.55555555555556,
+        "meets_rule": true
+      },
+      {
+        "n_years": 35,
+        "p_bootstrap": 1.0,
+        "p_poisson": 0.999962650867192,
+        "expected_after_cut": 42.77777777777778,
+        "meets_rule": true
+      },
+      {
+        "n_years": 36,
+        "p_bootstrap": 1.0,
+        "p_poisson": 0.999981570928579,
+        "expected_after_cut": 44.0,
+        "meets_rule": true
+      }
+    ],
+    "chosen_n_years": 23
+  },
+  "n_by_shift_sensitivity": {
+    "-3": 32,
+    "-2": 26,
+    "-1.5": 26,
+    "-1": 23,
+    "-0.5": 21,
+    "0": 17,
+    "0.5": 14,
+    "1": 11
+  },
+  "chosen_years": [
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014
+  ],
+  "download_range_utc": [
+    "1991-12-31",
+    "2015-12-31"
+  ],
+  "why_through_2015": "2015 (round-1 year) is included in the download only to check that the new file reproduces the round-1 values; it is not part of the new sealed set"
+}

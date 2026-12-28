@@ -1,0 +1,3 @@
+[cds] submitted 58b01a09-b605-4792-b848-f693bbd479a7
+819dffc1352b56135a791efdc63860be.zip:   0%|          | 0.00/2.42M [00:00<?, ?B/s]819dffc1352b56135a791efdc63860be.zip:  41%|####1     | 1.00M/2.42M [00:02<00:04, 353kB/s]819dffc1352b56135a791efdc63860be.zip:  83%|########2 | 2.00M/2.42M [00:03<00:00, 759kB/s]                                                                                         downloaded D:\Projects\SmartGrid-wt\e2\data\era5_years_f5b\timeseries\unzipped\reanalysis-era5-single-levels-timeseries-sfcyioym9r8.nc
+rc=0

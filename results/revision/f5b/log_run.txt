@@ -1,0 +1,55 @@
+[heavy] f5b-run: queued behind: f7b-dev-noise (e6) since 2026-12-29T00:14:55
+[heavy] f5b-run: running (waited 4785 s)
+R0 {'passed': True, 'y2024': {'main': [8, 8], 'table_e1': [85, 85]}, 'y2015_from_new_file': {'main': [1, 1], 'table_e1': [61, 61]}, 'format': '[f5b, reference]'}
+1992 {'main': 1, 'table_e1': 59}
+1993 {'main': 4, 'table_e1': 73}
+1994 {'main': 1, 'table_e1': 57}
+1995 {'main': 8, 'table_e1': 66}
+1996 {'main': 1, 'table_e1': 44}
+1997 {'main': 1, 'table_e1': 53}
+1998 {'main': 1, 'table_e1': 52}
+1999 {'main': 2, 'table_e1': 57}
+2000 {'main': 1, 'table_e1': 57}
+2001 {'main': 1, 'table_e1': 54}
+2002 {'main': 2, 'table_e1': 71}
+2003 {'main': 2, 'table_e1': 61}
+2004 {'main': 1, 'table_e1': 57}
+2005 {'main': 2, 'table_e1': 74}
+2006 {'main': 1, 'table_e1': 52}
+2007 {'main': 1, 'table_e1': 56}
+2008 {'main': 1, 'table_e1': 38}
+2009 {'main': 1, 'table_e1': 75}
+2010 {'main': 1, 'table_e1': 61}
+2011 {'main': 1, 'table_e1': 50}
+2012 {'main': 6, 'table_e1': 69}
+2013 {'main': 1, 'table_e1': 39}
+2014 {'main': 3, 'table_e1': 70}
+pooled new {'main': 44, 'table_e1': 1345} P1 {'pooled_main_98': 44, 'gate': 20, 'passed': True} P2 {'pooled_main_98_start_after_15min': 38, 'gate': 20, 'passed': True} units 8
+scored 2024
+scored 1992
+scored 1993
+scored 1994
+scored 1995
+scored 1996
+scored 1997
+scored 1998
+scored 1999
+scored 2000
+scored 2001
+scored 2002
+scored 2003
+scored 2004
+scored 2005
+scored 2006
+scored 2007
+scored 2008
+scored 2009
+scored 2010
+scored 2011
+scored 2012
+scored 2013
+scored 2014
+primary (main 98, carry-over free): 38 {'persistence': (3, 30), 'seasonal_naive': (4, 32), 'lstm': (3, 12)}
+total 1583.1 s
+[heavy] f5b-run: exit 0 after 1588 s
+rc=0
