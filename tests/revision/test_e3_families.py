@@ -175,3 +175,23 @@ def test_e3_headline_numbers_are_copies_of_the_scored_file():
         for k in F.FAMILIES:
             assert h["detectors"][name]["per_family"][k]["average_precision"] == d["per_family"][k]["average_precision"]
     assert h["balance"]["year"]["truth_mwh"] == t["balance"]["annual_mwh"]["year"]["true_theft_all_thieves_mwh"]
+
+
+def test_e3_static_intervals_are_descriptive_and_match_the_record():
+    """The after-results static intervals keep test_results.json's point values and are labelled descriptive."""
+    import json
+    from pathlib import Path
+    e3 = Path(__file__).resolve().parents[2] / "results" / "revision" / "e3"
+    if not (e3 / "static_ci_descriptive.json").exists():
+        pytest.skip("static intervals not computed")
+    t = json.loads((e3 / "test_results.json").read_text(encoding="utf-8"))["detectors"]["jokar_static"]
+    s = json.loads((e3 / "static_ci_descriptive.json").read_text(encoding="utf-8"))
+    assert s["label"].startswith("after results, descriptive")
+    assert "ci95" not in t                     # the result of record stays as scored
+    st = s["jokar_static"]
+    assert st["macro"]["average_precision"] == t["macro"]["average_precision"]
+    for k in F.FAMILIES:
+        lo, hi = st["ci95"]["per_family_average_precision"][k]
+        assert st["per_family_average_precision"][k] == t["per_family"][k]["average_precision"]
+        assert lo <= t["per_family"][k]["average_precision"] <= hi
+        assert st["above_chance_rule"][k]["above_chance"] == (lo > t["per_family"][k]["prevalence"])

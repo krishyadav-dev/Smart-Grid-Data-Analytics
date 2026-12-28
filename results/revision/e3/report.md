@@ -12,6 +12,8 @@ Every number below is quoted with its file and JSON key. Abbreviations:
   thieves, written and committed before the opening).
 - `HL` = `results/revision/e3/results.json` (headline values copied by key from TR and RD by
   `scripts/revision_e3_summarise.py`; nothing recomputed).
+- `SC` = `results/revision/e3/static_ci_descriptive.json` (after results, descriptive: Jokar static bootstrap
+  intervals, written after `TR`; see section 6).
 
 Tables round to 3-4 decimals for display only; the files hold full precision. Values marked *derived* are simple
 arithmetic on values in TR (stated how); they are not in any file.
@@ -28,6 +30,7 @@ arithmetic on values in TR (stated how); they are not in any file.
 | 6 | Engine steps, no labels: Jokar circular fold (update and static), C1, balance (real and ideal meters) | `30097f5`, tag `revision-e3-engines`; `results/layer3_v2/ntl_inj4/jokar_run.json`, `c1_run.json`; `results/revision/e3/balance/balance_run.json` |
 | 7 | Labels opened once (`scripts/revision_e3_score.py open`); `test_results.json` committed unedited | `5ac98e3` |
 | 8 | This report and `results.json` | tag `revision-e3-cp2` |
+| 9 | After an independent review: report rounding fixes; Jokar static intervals (after results, descriptive) | `scripts/revision_e3_static_ci.py`, `results/revision/e3/static_ci_descriptive.json`; tag `revision-e3-cp-repair` |
 
 ## 2. Design (frozen before the opening; full text in `results/revision/e3/preregistration.md`)
 
@@ -113,26 +116,36 @@ Prevalence (the chance level of AP) is `per_family.<k>.prevalence`: N1 0.0236, N
 | N3 intermittent | 0.0545 | 0.0424-0.1056 | yes | 0.0185 (6/324) | 2 of 121 | 0.0100 |
 | N4 night-only | 0.0407 | 0.0326-0.0971 | yes | 0.0432 (14/324) | 3 of 121 | 0.0097 |
 
-**Jokar, circular fold, static (ablation; the committed scoring code computes no interval for it, so the above-chance
-rule does not apply).** Keys under `TR detectors.jokar_static`.
+**Jokar, circular fold, static (ablation).** Point values: keys under `TR detectors.jokar_static`. The committed
+scoring code computed no interval for static (it passed `counts=None`), so the result of record has none. The interval
+and the above-chance column below are **after results, descriptive**: added by `scripts/revision_e3_static_ci.py`
+after `TR` was written, with the committed scoring functions unchanged and the same bootstrap draw (stream
+`revision.e3.inj4.boot`). They are in `SC` = `results/revision/e3/static_ci_descriptive.json`; that script stops
+unless its recomputed point values equal `TR` and its Jokar update macro AP interval equals the recorded one.
 
-| Family | AP | Precision at 1 % | Thieves found at 1 % | Honest-day rate (a) |
-|---|---|---|---|---|
-| N1 | 0.1936 | 0.3938 (128/325) | 62 of 129 | 0.0062 |
-| N2 | 0.1231 | 0.1692 (55/325) | 33 of 126 | 0.0084 |
-| N3 | 0.0346 | 0.0432 (14/324) | 13 of 121 | 0.0097 |
-| N4 | 0.0408 | 0.0833 (27/324) | 20 of 121 | 0.0093 |
+| Family | AP | AP 95 % CI (SC, descriptive) | Above chance (rule, SC, descriptive) | Precision at 1 % | Thieves found at 1 % | Honest-day rate (a) |
+|---|---|---|---|---|---|---|
+| N1 | 0.1936 | 0.1223-0.2945 | yes | 0.3938 (128/325) | 62 of 129 | 0.0062 |
+| N2 | 0.1231 | 0.0606-0.2151 | yes | 0.1692 (55/325) | 33 of 126 | 0.0084 |
+| N3 | 0.0346 | 0.0286-0.0509 | yes | 0.0432 (14/324) | 13 of 121 | 0.0097 |
+| N4 | 0.0408 | 0.0288-0.0707 | yes | 0.0833 (27/324) | 20 of 121 | 0.0093 |
+
+SC keys: `jokar_static.ci95.per_family_average_precision.<k>`, `jokar_static.above_chance_rule.<k>` (lower bound
+against `TR detectors.jokar_static.per_family.<k>.prevalence`).
 
 ### 3.2 Macro, pooled, and the seen-attack reference
 
 | Detector | Macro AP N1-N4 [95 % CI] | Macro precision at 1 % [95 % CI] | Pooled thieves found at 1 % (four family lists) | Seen-attack reference: macro AP h1-h6, development draw (RD) |
 |---|---|---|---|---|
 | Jokar update | 0.1560 [0.1268, 0.2095] | 0.2193 [0.1833, 0.2698] | 117 | 0.5045 |
-| Jokar static | 0.0981 [-] | 0.1724 [-] | 128 | 0.3631 |
+| Jokar static | 0.0981 [0.0728, 0.1392]* | 0.1724 [0.1481, 0.2208]* | 128 | 0.3631 |
 | C1 | 0.1625 [0.1362, 0.2472] | 0.1654 [0.1264, 0.3021] | 61 | 0.2978 |
 
 Sources: `TR detectors.<d>.macro.average_precision`, `.ci95.macro_average_precision`, `.macro.precision_at_1pct`,
 `.ci95.macro_precision_at_1pct`, `.pooled.thieves_found_at_1pct`; `RD detectors.<d>.macro.average_precision`.
+\* Jokar static intervals: after results, descriptive, `SC jokar_static.ci95.macro_average_precision`,
+`.macro_precision_at_1pct`. Paired static minus update macro AP: -0.0579 [-0.1104, -0.0196]
+(`SC static_minus_update_macro_ap`, descriptive).
 
 The RD reference is an upper bound, not a like-for-like baseline. The circular fold was trained on h1-h6, so h1-h6 are
 seen attacks for it. C1 was selected on the development draw, so its RD value is in sample (`RD label`).
@@ -206,11 +219,12 @@ values are noisy.
 | N1 s_max (0.20-0.41 / 0.41-0.67 / 0.68-0.89) | 0.063 / 0.330 / 0.562 | 0.088 / 0.382 / 0.655 | 0.016 / 0.075 / 0.332 |
 | N1 ramp days (28-49 / 50-69 / 70-91) | 0.361 / 0.265 / 0.341 | 0.454 / 0.427 / 0.246 | 0.200 / 0.094 / 0.131 |
 | N2 clip fraction c (0.21-0.38 / 0.38-0.58 / 0.58-0.79) | 0.251 / 0.069 / 0.010 | 0.170 / 0.015 / 0.011 | 0.177 / 0.053 / 0.025 |
-| N3 ON share pi (0.30-0.37 / 0.37-0.43 / 0.43-0.50) | 0.015 / 0.019 / 0.044 | 0.013 / 0.022 / 0.041 | 0.013 / 0.015 / 0.011 |
+| N3 ON share pi (0.30-0.37 / 0.37-0.43 / 0.43-0.50) | 0.015 / 0.019 / 0.043 | 0.013 / 0.022 / 0.041 | 0.012 / 0.015 / 0.011 |
 | N4 mean alpha (0.34-0.44 / 0.44-0.46 / 0.46-0.51) | 0.008 / 0.006 / 0.008 | 0.020 / 0.018 / 0.012 | 0.017 / 0.007 / 0.034 |
 
 What the terciles show:
-- More aggressive theft is found more often: larger final share for N1, lower clip level for N2, more ON days for N3.
+- For Jokar update and C1, more aggressive theft is found more often: larger final share for N1, lower clip level for
+  N2, more ON days for N3. Jokar static follows this for N1 and N2 but not for N3 (0.012 / 0.015 / 0.011).
 - **N2:** in the top tercile (c 0.58-0.79) both detectors are about at chance (0.010 and 0.011, against about 0.008).
   In the middle tercile Jokar update keeps 0.069 and C1 falls to 0.015.
 - **N4:** the per-thief mean of a per-day alpha drawn from U(0.1, 0.8) spans only 0.34-0.51, so its terciles separate
@@ -251,7 +265,9 @@ What the terciles show:
    - On N4, C1 passes the above-chance rule (lower bound 0.0326 > 0.0222) but finds only 3 thieves at 1 %.
 6. **The static ablation is worse than update on macro AP (0.098 against 0.156)**, but static finds more distinct
    thieves at 1 % (128 against 117) and more N4 thieves (20 against 4). The budget lists rank households differently
-   from the AP score, so the two metrics need not agree.
+   from the AP score, so the two metrics need not agree. After results, descriptive (`SC`): the paired difference
+   static minus update is -0.0579 [-0.1104, -0.0196], and static passes the above-chance rule on all four families,
+   including N4 (AP 0.0408, lower bound 0.0288 against prevalence 0.0222), where update fails.
 7. **The balance is the only engine whose accuracy carries over unchanged** (section 3.3), and it gives a feeder/DT
    amount, not a list of thieves.
 
@@ -272,6 +288,14 @@ What the terciles show:
   opening they were run once on the development draw, with h1-h6 relabelled as N1-N4 and synthetic parameter values,
   only to confirm they run. Nothing from that check is reported or saved, and no injection 4 file was read.
 - **Not scoreable as planned.** Per-family balance amount error: see section 3.3.
+- **Jokar static intervals added after results (descriptive).** The pre-registration lists bootstrap intervals for
+  per-family AP, macro AP and macro precision at 1 % without naming detectors; the committed scoring code computed
+  them for Jokar update and C1 only. After an independent review, `scripts/revision_e3_static_ci.py` computed them for
+  static with the same functions and draw (`SC`). The labels were read again for this, `TR` was not changed, and no
+  result of record changed. Static's intervals are descriptive, not pre-registered results.
+- **Review corrections (report only).** Two display-rounding slips in the tercile table of section 3.4 were corrected
+  (Jokar update N3 tercile 3: 0.043, was 0.044; Jokar static N3 tercile 1: 0.012, was 0.013), and the sentence below
+  that table now names the detectors it holds for. No file value changed.
 - **Pooled thieves found** sums the four per-family lists (each list ranks one family's positives against honest
   households). The single list over all families is under `all_families_one_target`.
 - **Kept from the interrupted session after review:** `results/revision/e3/progress.json` (written by the archive
@@ -297,6 +321,7 @@ python scripts/revision_heavy.py --label e3-engines -- python scripts/revision_e
 python scripts/revision_e3_score.py rehearse               # development draw, before opening
 python scripts/revision_e3_score.py open                   # once (refuses if labels_opened.json exists)
 python scripts/revision_e3_summarise.py                    # results.json
+python scripts/revision_e3_static_ci.py                    # after results, descriptive: static intervals (SC)
 ```
 
 Tests: `tests/revision/test_e3_families.py` (families, draw rules, sealing, rehearsal reproduction).
