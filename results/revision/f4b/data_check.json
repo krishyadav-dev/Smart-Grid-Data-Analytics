@@ -1,0 +1,27 @@
+{
+  "label": "F4b data check (label-free): can any labelled SGCC row still be unopened?",
+  "at": "2026-12-28T23:53:58",
+  "main_file": {
+    "path": "data/fallback/SGCC_theft_detecton_data/data set.csv",
+    "rows": 42372,
+    "unique_cons_no": 42372,
+    "date_columns": 1034
+  },
+  "zheng_split": {
+    "training_rows": 33898,
+    "test_rows": 8474,
+    "union_is_every_row": true,
+    "test_rows_equal_cnn_npz": true
+  },
+  "second_file": {
+    "path": "data/fallback/SGCC_theft_detecton_data/datasetsmall.csv",
+    "rows": 25863,
+    "unique_cons_no": 25863,
+    "date_columns": 26,
+    "first_date_column": "01/01/2014",
+    "last_date_column": "1/26/2014",
+    "cons_no_also_in_main_file": 25863,
+    "cons_no_not_in_main_file": 0
+  },
+  "reading": "Every row of the main file is in the Zheng split (training or test); E4 opened the test labels and the F4 diagnosis read the training labels.  The second file holds 25863 consumers, 25863 of them also in the main file, over 26 days: it adds no labelled consumer."
+}

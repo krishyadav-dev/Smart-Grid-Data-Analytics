@@ -1,0 +1,12 @@
+{
+  "scored": true,
+  "scores_written_at": "2026-12-29T00:59:59",
+  "h_labels_opened_at": "2026-12-29T00:59:59",
+  "preregistration_commit": "07dc9cd48650797b0a828fe408ca8da9dfff7453",
+  "head_at_scoring": "07dc9cd48650797b0a828fe408ca8da9dfff7453",
+  "design_sha256": "0efac785dbb79bf8735dc630f2821fcc63b49c23961745659d238ba16d05b7c1",
+  "h_sha256": "0e3ce5d459644c3b9ed951edc595dec3deb1e9b501abd92d25e7498d9b38d466",
+  "h_rows": 13559,
+  "note": "H = held-out training rows; not fresh (F4 diagnosis read them in aggregate)",
+  "training_labels_opened_for_robustness_at": "2026-12-29T01:02:02"
+}
