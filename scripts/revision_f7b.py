@@ -325,6 +325,8 @@ def rule_answers(tab: pd.DataFrame, geo, mm, f6: dict, scale_ref_hi_min: float) 
 
 
 def _rel_dir(geo, node_or_bus: str, true_bus: str) -> str:
+    if node_or_bus is None or (isinstance(node_or_bus, float) and math.isnan(node_or_bus)):
+        return "no_dt_detection"
     if node_or_bus == true_bus:
         return "same_node"
     if node_or_bus in geo.path(true_bus):
@@ -533,15 +535,20 @@ def zone_compare(tab: pd.DataFrame, geo, mm, eps_f6: float, boot: str) -> dict:
     against each other; paired bootstrap (2000) and exact McNemar (one-sided: rule better)."""
     from src.analytics import evaluate as V
     from src.revision import f7b_zone as ZR
-    det = tab[tab.detected & (tab.n_dt > 0)].copy()
-    f7 = [ZR.answer_f7b(json.loads(d), geo, mm) for d in det.dips]
+    # every detected fault counts (round-1 definition: first alert of each detected fault); a first alert
+    # without DT members has no zone answer and counts as wrong for every rule and the baseline
+    det = tab[tab.detected].copy()
+    none = {"zone": None, "node": None, "fallback": False}
+    f7 = [ZR.answer_f7b(json.loads(d), geo, mm) if n else none for d, n in zip(det.dips, det.n_dt)]
     det["z_f7b"] = [a["zone"] for a in f7]
     det["f7b_node"] = [a["node"] for a in f7]
     det["f7b_fallback"] = [a["fallback"] for a in f7]
-    det["z_f6"] = [ZR.answer_rel(json.loads(d), geo, eps_f6)[0] for d in det.dips]
-    det["zset_f7b"] = [",".join(ZR.zone_set_f7b(json.loads(d), geo, mm)) for d in det.dips]
+    det["z_f6"] = [ZR.answer_rel(json.loads(d), geo, eps_f6)[0] if n else None for d, n in zip(det.dips, det.n_dt)]
+    det["zset_f7b"] = [",".join(ZR.zone_set_f7b(json.loads(d), geo, mm)) if n else "" for d, n in
+                       zip(det.dips, det.n_dt)]
     base = (det.baseline_zone == det.zone).to_numpy()
-    out = {"n": int(len(det)), "baseline": V.wilson(int(base.sum()), len(det)), "rules": {}}
+    out = {"n": int(len(det)), "n_without_dt_members": int((det.n_dt == 0).sum()),
+           "baseline": V.wilson(int(base.sum()), len(det)), "rules": {}}
     for r, col in (("frozen", "zone_frozen"), ("f6_eps", "z_f6"), ("f7b", "z_f7b")):
         ok = (det[col] == det.zone).to_numpy()
         pb = V.paired_accuracy_bootstrap(ok, base, config.rng(f"{boot}.{r}"), 2000)
@@ -563,7 +570,8 @@ def zone_compare(tab: pd.DataFrame, geo, mm, eps_f6: float, boot: str) -> dict:
     out["f7b_zone_set_descriptive"] = {"single_zone": int((ns == 1).sum()), "mean_set_size": float(ns.mean()),
                                        "set_contains_true": int(sum(z in s.split(",") for z, s in zip(det.zone, det.zset_f7b)))}
     out["per_fault"] = {int(r.event_id): {"bus": r.bus, "zone": r.zone, "ftype": r.ftype, "rf_class": r.rf_class,
-                                          "D_pp": max(json.loads(r.dips).values()), "frozen": r.zone_frozen,
+                                          "D_pp": max(json.loads(r.dips).values()) if r.n_dt else None,
+                                          "frozen": r.zone_frozen,
                                           "baseline": r.baseline_zone, "f6_eps": r.z_f6, "f7b": r.z_f7b,
                                           "f7b_set": r.zset_f7b} for r in det.itertuples()}
     return out
@@ -672,9 +680,12 @@ def cmd_prereg(a) -> int:
                                 "path": "f7b_data.draw_13 / build_13 (F1 fresh-draw path, E6a base variant)"},
                         "streams_used_before": "revision.f7.faults, revision.f7.zone.bootstrap*, revision.f7.dryrun.* "
                                                "(round 1); revision.f7b.dev, revision.f7b.dev13, "
-                                               "revision.f7b.dev.noise.*, revision.f7b.smoke.* (this round, "
-                                               "development / smoke only)",
-                        "bootstrap_streams": f"{BOOT}.<rule>, {BOOT}.n13.<rule>"},
+                                               "revision.f7b.dev.noise.*, revision.f7b.smoke.*, revision.f7b.dryrun.* "
+                                               "(this round, development / smoke / pipeline dry run only; the dry "
+                                               "run wrote outside the repository and no score of it was used)",
+                        "bootstrap_streams": f"{BOOT}.<rule>, {BOOT}.n13.<rule>, {BOOT}.frozen_engine, "
+                                             f"{BOOT}.n13.frozen_engine, {BOOT}.g11.<rule>, {BOOT}.g11.n13.<rule>, "
+                                             f"{BOOT}.round1.<rule>"},
         "criteria_primary": CRITERIA_PRIMARY,
         "comparisons": COMPARISONS,
         "g11": G11,
@@ -877,7 +888,12 @@ def cmd_seal_and_score(a) -> int:
         evs, _ = D.engine_events(docs_l, R.engine_relay(relay))
         tb = D.fault_table(evs, V.load_labels(lab_l), f123)
     g11["load_x1.3"] = short(zone_compare(tb, geo, mm, eps_f6, f"{BOOT}.g11"))
-    # round-1 sealed draw re-scored (seen data; descriptive only)
+    # round-1 sealed draw re-scored (seen data; descriptive only; skipped in the dry run)
+    if a.dryrun:
+        g11["written_utc"] = _now()
+        dump(OUT / "g11.json", g11)
+        print("dryrun done", time.time() - t0)
+        return 0
     b = D.noisy_bursts(F7 / "sealed" / "base" / "events.npz", 0.0, None)
     docs_r1 = R.burst_documents(b, SEALED / "round1_rescored" / "events.npz", topo.meters_file, "f7b-round1-rescore")
     r1ev = pd.read_csv(F7 / "sealed" / "events.csv")
