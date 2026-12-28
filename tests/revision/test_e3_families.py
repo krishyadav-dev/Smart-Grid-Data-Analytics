@@ -155,3 +155,23 @@ def test_e3_scoring_code_reproduced_stage5_before_opening():
     r = json.loads(p.read_text(encoding="utf-8"))["reproduction_checks"]
     assert r["passed"] and r["jokar_circular_update_all_six_ap"]["equal_1e-9"]
     assert abs(r["balance_bottom_up_year_mwh"]["this_code"] - 171.8966587612418) < 1e-6
+
+
+def test_e3_headline_numbers_are_copies_of_the_scored_file():
+    """results.json only copies values from test_results.json (scored once); the opening record exists."""
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    e3 = root / "results" / "revision" / "e3"
+    if not (e3 / "test_results.json").exists():
+        pytest.skip("injection 4 not scored yet")
+    assert (root / "results" / "layer3_v2" / "ntl_inj4" / "labels_opened.json").exists()
+    t = json.loads((e3 / "test_results.json").read_text(encoding="utf-8"))
+    h = json.loads((e3 / "results.json").read_text(encoding="utf-8"))
+    assert h["thieves_per_family"]["value"] == t["thieves_per_family"]
+    assert sum(t["thieves_per_family"].values()) == 497
+    for name, d in t["detectors"].items():
+        assert h["detectors"][name]["macro_average_precision"]["value"] == d["macro"]["average_precision"]
+        for k in F.FAMILIES:
+            assert h["detectors"][name]["per_family"][k]["average_precision"] == d["per_family"][k]["average_precision"]
+    assert h["balance"]["year"]["truth_mwh"] == t["balance"]["annual_mwh"]["year"]["true_theft_all_thieves_mwh"]

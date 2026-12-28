@@ -1,0 +1,347 @@
+{
+  "label": "E3 headline numbers (copied by key; see the source of each)",
+  "thieves_per_family": {
+    "value": {
+      "N1": 129,
+      "N2": 126,
+      "N3": 121,
+      "N4": 121
+    },
+    "source": "results/revision/e3/test_results.json thieves_per_family"
+  },
+  "detectors": {
+    "jokar_update": {
+      "macro_average_precision": {
+        "value": 0.1559606992966315,
+        "ci95": [
+          0.12679784891237053,
+          0.20952394021878543
+        ],
+        "source": "results/revision/e3/test_results.json detectors.jokar_update.macro.average_precision"
+      },
+      "macro_precision_at_1pct": {
+        "value": 0.2192877492877493,
+        "ci95": [
+          0.18332902270804866,
+          0.26980368081876954
+        ],
+        "source": "results/revision/e3/test_results.json detectors.jokar_update.macro.precision_at_1pct"
+      },
+      "thieves_found_at_1pct": {
+        "value": 117,
+        "source": "results/revision/e3/test_results.json detectors.jokar_update.pooled.thieves_found_at_1pct"
+      },
+      "per_family": {
+        "N1": {
+          "average_precision": 0.3926994727321819,
+          "ap_ci95": [
+            0.29851250915972877,
+            0.5164434848174191
+          ],
+          "prevalence": 0.023643695014662756,
+          "above_chance_rule": true,
+          "precision_at_1pct": 0.5815384615384616,
+          "thieves_found_at_1pct": 66,
+          "honest_day_rate_a": 0.004272103615465467,
+          "positives": 129,
+          "source": "results/revision/e3/test_results.json detectors.jokar_update.per_family.N1"
+        },
+        "N2": {
+          "average_precision": 0.15491492259354694,
+          "ap_ci95": [
+            0.085931884776284,
+            0.2644802842870281
+          ],
+          "prevalence": 0.023106546854942234,
+          "above_chance_rule": true,
+          "precision_at_1pct": 0.22153846153846155,
+          "thieves_found_at_1pct": 32,
+          "honest_day_rate_a": 0.007947263459746366,
+          "positives": 126,
+          "source": "results/revision/e3/test_results.json detectors.jokar_update.per_family.N2"
+        },
+        "N3": {
+          "average_precision": 0.05673504401008944,
+          "ap_ci95": [
+            0.04284590292180652,
+            0.10916818976415757
+          ],
+          "prevalence": 0.022209985315712187,
+          "above_chance_rule": true,
+          "precision_at_1pct": 0.05555555555555555,
+          "thieves_found_at_1pct": 15,
+          "honest_day_rate_a": 0.009595280342672438,
+          "positives": 121,
+          "source": "results/revision/e3/test_results.json detectors.jokar_update.per_family.N3"
+        },
+        "N4": {
+          "average_precision": 0.019493357850707764,
+          "ap_ci95": [
+            0.015746922872380397,
+            0.02550565191436169
+          ],
+          "prevalence": 0.022209985315712187,
+          "above_chance_rule": false,
+          "precision_at_1pct": 0.018518518518518517,
+          "thieves_found_at_1pct": 4,
+          "honest_day_rate_a": 0.009967214327472463,
+          "positives": 121,
+          "source": "results/revision/e3/test_results.json detectors.jokar_update.per_family.N4"
+        }
+      },
+      "honest_day_flag_rate_b": {
+        "value": 0.22900756300017158,
+        "source": "results/revision/e3/test_results.json detectors.jokar_update.honest_day_flag_rate_b.p"
+      },
+      "seen_attack_reference_dev_h1_h6_macro_ap": {
+        "value": 0.504472616122047,
+        "source": "results/revision/e3/rehearsal_dev.json detectors.jokar_update.macro.average_precision"
+      }
+    },
+    "jokar_static": {
+      "macro_average_precision": {
+        "value": 0.09805558925363224,
+        "ci95": null,
+        "source": "results/revision/e3/test_results.json detectors.jokar_static.macro.average_precision"
+      },
+      "macro_precision_at_1pct": {
+        "value": 0.17240503323836656,
+        "ci95": null,
+        "source": "results/revision/e3/test_results.json detectors.jokar_static.macro.precision_at_1pct"
+      },
+      "thieves_found_at_1pct": {
+        "value": 128,
+        "source": "results/revision/e3/test_results.json detectors.jokar_static.pooled.thieves_found_at_1pct"
+      },
+      "per_family": {
+        "N1": {
+          "average_precision": 0.19362874736647948,
+          "ap_ci95": null,
+          "prevalence": 0.023643695014662756,
+          "above_chance_rule": null,
+          "precision_at_1pct": 0.39384615384615385,
+          "thieves_found_at_1pct": 62,
+          "honest_day_rate_a": 0.006156432146192659,
+          "positives": 129,
+          "source": "results/revision/e3/test_results.json detectors.jokar_static.per_family.N1"
+        },
+        "N2": {
+          "average_precision": 0.1231161539012859,
+          "ap_ci95": null,
+          "prevalence": 0.023106546854942234,
+          "above_chance_rule": null,
+          "precision_at_1pct": 0.16923076923076924,
+          "thieves_found_at_1pct": 33,
+          "honest_day_rate_a": 0.008431188616765182,
+          "positives": 126,
+          "source": "results/revision/e3/test_results.json detectors.jokar_static.per_family.N2"
+        },
+        "N3": {
+          "average_precision": 0.034649228595644205,
+          "ap_ci95": null,
+          "prevalence": 0.022209985315712187,
+          "above_chance_rule": null,
+          "precision_at_1pct": 0.043209876543209874,
+          "thieves_found_at_1pct": 13,
+          "honest_day_rate_a": 0.00969288732763377,
+          "positives": 121,
+          "source": "results/revision/e3/test_results.json detectors.jokar_static.per_family.N3"
+        },
+        "N4": {
+          "average_precision": 0.0408282271511194,
+          "ap_ci95": null,
+          "prevalence": 0.022209985315712187,
+          "above_chance_rule": null,
+          "precision_at_1pct": 0.08333333333333333,
+          "thieves_found_at_1pct": 20,
+          "honest_day_rate_a": 0.009282937990796176,
+          "positives": 121,
+          "source": "results/revision/e3/test_results.json detectors.jokar_static.per_family.N4"
+        }
+      },
+      "honest_day_flag_rate_b": {
+        "value": 0.5336872528359966,
+        "source": "results/revision/e3/test_results.json detectors.jokar_static.honest_day_flag_rate_b.p"
+      },
+      "seen_attack_reference_dev_h1_h6_macro_ap": {
+        "value": 0.3631343095309552,
+        "source": "results/revision/e3/rehearsal_dev.json detectors.jokar_static.macro.average_precision"
+      }
+    },
+    "c1": {
+      "macro_average_precision": {
+        "value": 0.16248295306295843,
+        "ci95": [
+          0.13623475260507006,
+          0.247236620527761
+        ],
+        "source": "results/revision/e3/test_results.json detectors.c1.macro.average_precision"
+      },
+      "macro_precision_at_1pct": {
+        "value": 0.1654320987654321,
+        "ci95": [
+          0.12639151281757374,
+          0.3020853901221166
+        ],
+        "source": "results/revision/e3/test_results.json detectors.c1.macro.precision_at_1pct"
+      },
+      "thieves_found_at_1pct": {
+        "value": 61,
+        "source": "results/revision/e3/test_results.json detectors.c1.pooled.thieves_found_at_1pct"
+      },
+      "per_family": {
+        "N1": {
+          "average_precision": 0.4604717876322721,
+          "ap_ci95": [
+            0.3598253182730011,
+            0.6469287058916189
+          ],
+          "prevalence": 0.023643695014662756,
+          "above_chance_rule": true,
+          "precision_at_1pct": 0.5230769230769231,
+          "thieves_found_at_1pct": 47,
+          "honest_day_rate_a": 0.004858772967180422,
+          "positives": 129,
+          "source": "results/revision/e3/test_results.json detectors.c1.per_family.N1"
+        },
+        "N2": {
+          "average_precision": 0.0942631021065573,
+          "ap_ci95": [
+            0.06592703532274723,
+            0.1931344165038741
+          ],
+          "prevalence": 0.023106546854942234,
+          "above_chance_rule": true,
+          "precision_at_1pct": 0.07692307692307693,
+          "thieves_found_at_1pct": 9,
+          "honest_day_rate_a": 0.00940417614053762,
+          "positives": 126,
+          "source": "results/revision/e3/test_results.json detectors.c1.per_family.N2"
+        },
+        "N3": {
+          "average_precision": 0.054520509463712924,
+          "ap_ci95": [
+            0.04244596059203459,
+            0.10559665067025878
+          ],
+          "prevalence": 0.022209985315712187,
+          "above_chance_rule": true,
+          "precision_at_1pct": 0.018518518518518517,
+          "thieves_found_at_1pct": 2,
+          "honest_day_rate_a": 0.009956939908002848,
+          "positives": 121,
+          "source": "results/revision/e3/test_results.json detectors.c1.per_family.N3"
+        },
+        "N4": {
+          "average_precision": 0.040676413049291524,
+          "ap_ci95": [
+            0.03263993930709521,
+            0.09711412044198388
+          ],
+          "prevalence": 0.022209985315712187,
+          "above_chance_rule": true,
+          "precision_at_1pct": 0.043209876543209874,
+          "thieves_found_at_1pct": 3,
+          "honest_day_rate_a": 0.009704189189050345,
+          "positives": 121,
+          "source": "results/revision/e3/test_results.json detectors.c1.per_family.N4"
+        }
+      },
+      "seen_attack_reference_dev_h1_h6_macro_ap": {
+        "value": 0.29784391235245705,
+        "source": "results/revision/e3/rehearsal_dev.json detectors.c1.macro.average_precision"
+      }
+    }
+  },
+  "c1_minus_jokar_update_macro_ap": {
+    "point": 0.006522253766326924,
+    "ci95": [
+      -0.043414431017400314,
+      0.0926354641494825
+    ],
+    "source": "results/revision/e3/test_results.json c1_minus_jokar_update_macro_ap"
+  },
+  "balance": {
+    "year": {
+      "truth_mwh": 101.72847570897662,
+      "bottom_up_primary": {
+        "estimate_mwh": 103.70677993775656,
+        "error_mwh": 1.9783042287799475,
+        "error_pct": 1.944690722034853
+      },
+      "ideal_bottom_up": {
+        "estimate_mwh": 101.96699714836532,
+        "error_mwh": 0.2385214393887054,
+        "error_pct": 0.2344687047814067
+      },
+      "head_netted_corrected": {
+        "estimate_mwh": 103.69336731572206,
+        "error_mwh": 1.9648916067454394,
+        "error_pct": 1.9315059948077602
+      },
+      "un_netted_C": {
+        "estimate_mwh": 329.71417736691046,
+        "error_mwh": 227.98570165793384,
+        "error_pct": 224.11198051384562
+      },
+      "source": "results/revision/e3/test_results.json balance.annual_mwh.year"
+    },
+    "jul_dec_test": {
+      "truth_mwh": 78.11893967218505,
+      "bottom_up_primary": {
+        "estimate_mwh": 78.93388381550508,
+        "error_mwh": 0.8149441433200337,
+        "error_pct": 1.0432094274958545
+      },
+      "ideal_bottom_up": {
+        "estimate_mwh": 77.97607777273566,
+        "error_mwh": -0.142861899449386,
+        "error_pct": -0.18287741749809394
+      },
+      "head_netted_corrected": {
+        "estimate_mwh": 78.92047119347102,
+        "error_mwh": 0.8015315212859662,
+        "error_pct": 1.0260399394173532
+      },
+      "un_netted_C": {
+        "estimate_mwh": 205.86239006027338,
+        "error_mwh": 127.74345038808833,
+        "error_pct": 163.52430143591994
+      },
+      "source": "results/revision/e3/test_results.json balance.annual_mwh.jul_dec_test"
+    },
+    "jan_jun_reference": {
+      "truth_mwh": 23.609536036791578,
+      "bottom_up_primary": {
+        "estimate_mwh": 24.772896122251485,
+        "error_mwh": 1.1633600854599067,
+        "error_pct": 4.927500835454798
+      },
+      "ideal_bottom_up": {
+        "estimate_mwh": 23.99091937562966,
+        "error_mwh": 0.38138333883808073,
+        "error_pct": 1.615378371873795
+      },
+      "head_netted_corrected": {
+        "estimate_mwh": 24.772896122251048,
+        "error_mwh": 1.1633600854594697,
+        "error_pct": 4.927500835452947
+      },
+      "un_netted_C": {
+        "estimate_mwh": 123.85178730663704,
+        "error_mwh": 100.24225126984545,
+        "error_pct": 424.5837407123732
+      },
+      "source": "results/revision/e3/test_results.json balance.annual_mwh.jan_jun_reference"
+    },
+    "dt_day_jul_dec": {
+      "n": 2392,
+      "bias_kwh": 0.3406957120903102,
+      "mae_kwh": 7.88313927445007,
+      "corr": 0.8719642771078353,
+      "mean_truth_kwh": 32.6584195953951,
+      "mean_estimate_kwh": 32.999115307485404,
+      "source": "results/revision/e3/test_results.json balance.dt_day.jul_dec_test.netted_lambda_0.all_dt_days"
+    }
+  }
+}
