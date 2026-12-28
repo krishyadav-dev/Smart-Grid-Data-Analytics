@@ -1,0 +1,96 @@
+{
+  "noise_0.1_s0": {
+    "documents": 2800,
+    "rejected": 0,
+    "stream": "revision.f1.dev.noise.0.1.0"
+  },
+  "noise_0.1_s1": {
+    "documents": 2800,
+    "rejected": 0,
+    "stream": "revision.f1.dev.noise.0.1.1"
+  },
+  "noise_0.1_s2": {
+    "documents": 2800,
+    "rejected": 0,
+    "stream": "revision.f1.dev.noise.0.1.2"
+  },
+  "noise_0.5_s0": {
+    "documents": 2800,
+    "rejected": 0,
+    "stream": "revision.f1.dev.noise.0.5.0"
+  },
+  "noise_0.5_s1": {
+    "documents": 2800,
+    "rejected": 0,
+    "stream": "revision.f1.dev.noise.0.5.1"
+  },
+  "noise_0.5_s2": {
+    "documents": 2800,
+    "rejected": 0,
+    "stream": "revision.f1.dev.noise.0.5.2"
+  },
+  "noise_1_s0": {
+    "documents": 2800,
+    "rejected": 0,
+    "stream": "revision.f1.dev.noise.1.0"
+  },
+  "noise_1_s1": {
+    "documents": 2800,
+    "rejected": 0,
+    "stream": "revision.f1.dev.noise.1.1"
+  },
+  "noise_1_s2": {
+    "documents": 2800,
+    "rejected": 0,
+    "stream": "revision.f1.dev.noise.1.2"
+  },
+  "noise_2_s0": {
+    "documents": 2800,
+    "rejected": 0,
+    "stream": "revision.f1.dev.noise.2.0"
+  },
+  "noise_2_s1": {
+    "documents": 2800,
+    "rejected": 0,
+    "stream": "revision.f1.dev.noise.2.1"
+  },
+  "noise_2_s2": {
+    "documents": 2800,
+    "rejected": 0,
+    "stream": "revision.f1.dev.noise.2.2"
+  },
+  "noise_5_s0": {
+    "documents": 2800,
+    "rejected": 0,
+    "stream": "revision.f1.dev.noise.5.0"
+  },
+  "noise_5_s1": {
+    "documents": 2800,
+    "rejected": 0,
+    "stream": "revision.f1.dev.noise.5.1"
+  },
+  "noise_5_s2": {
+    "documents": 2800,
+    "rejected": 0,
+    "stream": "revision.f1.dev.noise.5.2"
+  },
+  "missing_dt_1_s0": {
+    "documents": 2600,
+    "rejected": 0,
+    "stream": "revision.f1.dev.missing_dt.1.0"
+  },
+  "missing_dt_1_s1": {
+    "documents": 2600,
+    "rejected": 0,
+    "stream": "revision.f1.dev.missing_dt.1.1"
+  },
+  "missing_dt_1_s2": {
+    "documents": 2600,
+    "rejected": 0,
+    "stream": "revision.f1.dev.missing_dt.1.2"
+  },
+  "clean": {
+    "documents": 2800,
+    "rejected": 0
+  }
+}

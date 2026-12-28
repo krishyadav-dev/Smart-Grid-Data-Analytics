@@ -1,0 +1,454 @@
+{
+  "package": "f1 (F1 + F6), paper revision 1010, after review; extension designed after the results were seen",
+  "plan": "results/final/revision/revision_fix_plan.md sections 0, F1, F6",
+  "dataset": "v2",
+  "rules": {
+    "code": "src/revision/f1_rules.py",
+    "docstring": "F1 + F6 (paper revision fix package f1): time-shape rules and zone / type robustness around the frozen\nv2 fault engine.  Plan: ``results/final/revision/revision_fix_plan.md`` sections F1 and F6.\n\nThe frozen engine (:mod:`src.analytics.fault_engine`, parameters ``config/layer3_params_v2.yaml``) is\ncalled unchanged: every burst is first analysed by ``fault_engine.analyse``; this layer then rebuilds the\nthree detection signals of the burst (IS 17036 dip / interruption, swell, current rise) as sample masks,\napplies the rules below, writes the result back into a copy of the engine's ``Analysis`` and calls the\nengine's own ``merge`` and ``finalise``.  The rules never read labels or record identifiers; bursts are\nassociated by time only, as in the engine.\n\nPer burst\n- **R1** (E1): a current rise counts only at the feeder-head meter.\n- **R2** (E1, burst level): a burst whose 50 pre-trigger samples are all below 5 % of V_ref is an\n  energisation (restoration), not a detection.\n- **R2x** (new, switch-onto-fault exception to R2): a dead-pre burst whose meter loses supply again later\n  in the record (every phase below 5 % for at least m consecutive samples after it was energised) is kept\n  as a detection: a feeder or DT that is energised and then de-energised within one record was switched\n  onto a fault and tripped.  For such a burst the dip depth (F6) is taken against 100 % of V_ref, since its\n  pre-window carries no voltage.\n- **R4 persistence**: each signal counts only on runs that start with at least ``m`` consecutive 10 ms\n  samples; a recovery (signal absent) must also hold for ``m`` samples to end a started run (shorter gaps\n  inside a started run are bridged; see :func:`persistent`).  The depth quantities use the same persistence: the lowest voltage held for m samples\n  (minimum of the m-sample moving maximum) and the highest current held for m samples (maximum of the\n  m-sample moving minimum).  With ``m = 1`` and every other rule off, the engine's own analysis is\n  reproduced exactly (unit test).\n- **R7 load-aware current criterion** (head only): a phase rises if I > rho* x I_pre (frozen) **or**\n  I - I_pre >= dI*, with I_pre > 0.  dI* is a stated fraction of the relay pickup (see :func:`dI_star`).\n  Type phases: the rho* phases as frozen; only if no phase passes rho*, the dI* phases.\n- **R5 decay** (head only): every persistent head rise run is tested in consecutive windows of T ms from\n  its onset: the excess current (max over phases of I - I_pre, mean of the first m samples of a window)\n  must fall to at most q times its value at the previous window start, window after window, until the run\n  ends.  If it does, at least one full window of decay was seen while the run continued, and the breaker\n  never opens (all head phases 0 A) during the run or within m samples after it, the run is an\n  energising transient (a rise that simply ends, e.g. a fuse-cleared fault, is not): it is removed, and every dip or swell run of any meter that lies entirely inside\n  that interval (plus one coincidence window on each side) is removed too.  If the excess stops decaying\n  while still above the threshold, or the breaker opens, or the record ends first, the run is a fault\n  rise and stays (no delay to its onset; the decision needs up to T ms of samples, reported as latency).\n\nPer merged event (after the engine's merge and finalise)\n- **R3** (E1): no IS 17036 dip / interruption at any member and no head current rise -> power-quality event.\n- **R6 single-DT event**: exactly one member, a DT meter, detected by an IS 17036 dip (not an\n  interruption), whose own current rose above rho* x its pre-event current -> LV / PQ event.\n- **F6 zone**: DT set = DTs whose (persistent) dip is at least (1 - eps) x the deepest dip, eps from the\n  network model's impedances (:func:`zone_eps`); zone = zone of the set's most upstream common node.\n  Ambiguity: the zone set over every inclusion threshold within +/- b_zone pp of the threshold, plus, when\n  the breaker tripped and DT meters are absent from the event, the zone with each absent DT included.\n- **F6 type**: LL / LLG decided by the frozen balance tolerance; if |balance - tol| < b_type the answer is\n  the set {LL, LLG}.\n"
+  },
+  "final_rule_set": {
+    "config_base_network": {
+      "dI_star_a": 43.65768387561013,
+      "r2x": true,
+      "r5": true,
+      "r6": true,
+      "eps": 0.027622854972492006,
+      "b_zone_pp": 1.744965798631823,
+      "b_type": 0.006098877131277987,
+      "m": 2,
+      "T_ms": 20,
+      "q": 0.95,
+      "missing_dt_ambiguity": true
+    },
+    "kappa": 0.5,
+    "eps_per_network": {
+      "base": 0.027622854972492006,
+      "lines_x0.5": 0.01857001026962124,
+      "lines_x2": 0.03613863385841054,
+      "load_x1.3": 0.027622854972492006,
+      "load_x0.5": 0.027622854972492006
+    },
+    "eps_detail": {
+      "base": {
+        "eps": 0.027622854972492006,
+        "s_min": 0.05524570994498401,
+        "s_min_bus": "675",
+        "separations": {
+          "633": 0.10670643835690274,
+          "645": 0.14160933466879566,
+          "646": 0.21713273005929423,
+          "670": 0.10893062790368613,
+          "671": 0.17916223496511352,
+          "684": 0.07038488137084731,
+          "611": 0.13486501107635773,
+          "652": 0.20611809108129675,
+          "692": 0.17916223496511352,
+          "675": 0.05524570994498401
+        }
+      },
+      "lines_x0.5": {
+        "eps": 0.01857001026962124,
+        "s_min": 0.03714002053924248,
+        "s_min_bus": "675",
+        "separations": {
+          "633": 0.06778714303313682,
+          "645": 0.0887866523897769,
+          "646": 0.13970081445274574,
+          "670": 0.0692171024599193,
+          "671": 0.1218227774905688,
+          "684": 0.04764647555136958,
+          "611": 0.09294209342810189,
+          "652": 0.14143352809112275,
+          "692": 0.1218227774905688,
+          "675": 0.03714002053924248
+        }
+      },
+      "lines_x2": {
+        "eps": 0.03613863385841054,
+        "s_min": 0.07227726771682108,
+        "s_min_bus": "675",
+        "separations": {
+          "633": 0.14619939843477592,
+          "645": 0.19653741865509422,
+          "646": 0.29329349871824806,
+          "670": 0.15230433076159766,
+          "671": 0.23364837559092488,
+          "684": 0.09094997571270547,
+          "611": 0.17139547874092198,
+          "652": 0.2608435347971204,
+          "692": 0.23364837559092488,
+          "675": 0.07227726771682108
+        }
+      },
+      "load_x1.3": {
+        "eps": 0.027622854972492006,
+        "s_min": 0.05524570994498401,
+        "s_min_bus": "675",
+        "separations": {
+          "633": 0.10670643835690274,
+          "645": 0.14160933466879566,
+          "646": 0.21713273005929423,
+          "670": 0.10893062790368613,
+          "671": 0.17916223496511352,
+          "684": 0.07038488137084731,
+          "611": 0.13486501107635773,
+          "652": 0.20611809108129675,
+          "692": 0.17916223496511352,
+          "675": 0.05524570994498401
+        }
+      },
+      "load_x0.5": {
+        "eps": 0.027622854972492006,
+        "s_min": 0.05524570994498401,
+        "s_min_bus": "675",
+        "separations": {
+          "633": 0.10670643835690274,
+          "645": 0.14160933466879566,
+          "646": 0.21713273005929423,
+          "670": 0.10893062790368613,
+          "671": 0.17916223496511352,
+          "684": 0.07038488137084731,
+          "611": 0.13486501107635773,
+          "652": 0.20611809108129675,
+          "692": 0.17916223496511352,
+          "675": 0.05524570994498401
+        }
+      }
+    },
+    "dI_star_rule": "Is / 6 (config/relay.yaml Is = 1.2 x max head load current)",
+    "sigma_ref_pct": 0.5,
+    "R2": "burst level (E1 primary) + R2x",
+    "frozen_engine_params": {
+      "rho_star": 2.0,
+      "coincidence_samples": 1,
+      "balance_tol": 0.1,
+      "delta_pp": 1.75
+    },
+    "relay": {
+      "is_a": 261.9461032536608,
+      "ef_is_a": 65.4865258134152,
+      "tms": 0.1,
+      "ef_tms": 0.1,
+      "breaker_s": 0.06,
+      "k": 0.14,
+      "alpha": 0.02
+    }
+  },
+  "comparisons": {
+    "frozen": "fault_engine.run_batch, config/layer3_params_v2.yaml, config/relay.yaml",
+    "r1r3": "src/revision/fault_rules.run_batch_rules (E1, burst-level R2)"
+  },
+  "development": {
+    "curves": "results/revision/f1/dev/curves.json",
+    "selection_rules": {
+      "m_selection_rule": "smallest m with zero quiet alarms on the dev noise runs at <= 2 % noise and with one missing DT, zero dev faults lost vs the frozen engine on the tune half and those runs, zero dev switch-onto-fault windows lost, zero S3 capacitor alarms on the switching tune half",
+      "Tq_selection_rule": "at m*: among (T, q) with zero dev faults / switch-onto-fault windows lost vs the frozen engine and zero quiet alarms (tune, noise 2 %, variants), the fewest S1 + S3 switching alarms (tune half clean + 0.5 % noise draws); ties: largest tau_break = T / ln(1/q), then smallest T",
+      "kappa_selection_rule": "largest minimum zone accuracy over the tune half and the four dev variants (no ambiguity); ties: closest to 0.5",
+      "sigma_ref_rule": "fixed before the curves: 0.5 % (class 0.5S, IS 14697 Table 11, as E5); curves for other levels are reported only"
+    },
+    "chosen": {
+      "dI_star_a": 43.65768387561013,
+      "r2x": true,
+      "r5": true,
+      "r6": true,
+      "eps": null,
+      "b_zone_pp": 1.744965798631823,
+      "b_type": 0.006098877131277987,
+      "m": 2,
+      "T_ms": 20,
+      "q": 0.95,
+      "kappa": 0.5
+    }
+  },
+  "sealed_sets": {
+    "streams": {
+      "switching": "revision.f1.switching",
+      "sotf": "revision.f1.sotf",
+      "faults": "revision.f1.faults",
+      "noise": "revision.f1.noise.<level>.<seed>",
+      "missing_dt": "revision.f1.missing_dt.1.<seed>",
+      "stress": "revision.f1.stress"
+    },
+    "switching": "src/revision/switching.draw_events with config.rng('revision.f1.switching'), 300 windows (60 per type), the E1 generator unchanged; ids + 10000; all 300 scored",
+    "sotf": "src/revision/f1_sets.draw_sotf, 50 per sub-type (SOF_DT, SOF_LINE, FMS), config.rng('revision.f1.sotf'), ids from 3001",
+    "faults": "faults.make_event_set(net, n_faults=100, n_quiet=100, rng=config.rng('revision.f1.faults')); ids + 5000; simulated on ['base', 'lines_x0.5', 'lines_x2', 'load_x1.3', 'load_x0.5'] (E6a definitions, src/revision/e6_perturb.VARIANTS) with f1_sets.simulate_events",
+    "noise": "on the base-network records of the fresh draw: E5 noise model at [0.1, 0.5, 1.0, 2.0, 5.0] % x seeds [0, 1, 2, 3, 4], and 1 missing DT burst per event x the same seeds",
+    "stress": {
+      "inrush_tau_s": [
+        0.1,
+        0.2,
+        0.3,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "inrush_severity": [
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ],
+      "sof_tau_s": [
+        0.1,
+        0.3,
+        0.5,
+        1.0
+      ],
+      "sof_severity": [
+        0.5,
+        1.0,
+        1.5
+      ],
+      "cap_transient_samples": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        12
+      ],
+      "repeats": 3,
+      "breaking_point": "smallest tau (per severity) at which any S1 window alarms under the final rule set; smallest L at which any capacitor window alarms; any SOF_DT window lost or late"
+    },
+    "order": "generated only after this file is committed and tagged revision-f1-cp1; scored once, jointly"
+  },
+  "criteria": {
+    "C1_no_fault_lost": "every sealed fault run (fresh draw on base, lines x0.5, lines x2, load x1.3, load x0.5; noise 0.1/0.5/1/2/5 % x 5 seeds; 1 missing DT burst x 5 seeds): no fault detected by the frozen engine is missed by the final rule set (lost = 0); Wilson interval of lost / frozen-detected reported",
+    "C2_no_sotf_lost": "sealed switch-onto-fault set (150 windows): no window detected by the frozen engine is missed by the final rule set (lost = 0); Wilson interval reported, per sub-type",
+    "C3_quiet_not_worse": "every sealed fault run: quiet windows with an alarm, final rule set <= frozen engine",
+    "C4_switching_better": "sealed switching set (300 windows): for every switching type the final rule set has no more false-alarm windows than engine + R1-R3, and S1 + S3 together strictly fewer with an exact one-sided McNemar p < 0.05 (windows paired); Wilson intervals per type reported",
+    "C5_zone": "every sealed fault run: (a) zone set accuracy of the final rule set (true zone in the returned set, over its detected faults) >= frozen zone accuracy (count); (c) zone accuracy on single-zone answers >= frozen zone accuracy (proportion); (b) fresh draw on the base network: zone coverage (single-zone answers / detected) >= the threshold thresholds.zone_coverage_base (rule: COVERAGE_RULE); (d) S17: single-answer zone accuracy of the final rule set (eps rule, no ambiguity) >= frozen zone accuracy (count) on base, lines x0.5, lines x2, load x1.3 and load x0.5",
+    "C6_type": "every sealed fault run: (a) type set accuracy >= frozen 4-class type accuracy (count); (c) type accuracy on single-type answers >= frozen (proportion); (b) base: type coverage >= the threshold thresholds.type_coverage_base (rule: COVERAGE_RULE)",
+    "C7_late_untyped": "every sealed fault run: late detections (first alert at or after breaker opening) and untyped detections of the final rule set <= frozen engine",
+    "verdict": "F1 rules pass = C1 and C2 and C3 and C4 (and C7); F6 passes = C5 and C6.  A failed criterion is reported as failed.  Everything added after the scoring is labelled 'after results, descriptive'.",
+    "secondary_descriptive": "no pass / fail: (i) lines x0.5 and x2 also scored with the zone margin eps of the BASE network model (a model wrong by the line factor), key final_eps_from_base_model; (ii) G11 stress breaking points; (iii) per sub-type switching rates"
+  },
+  "thresholds": {
+    "zone_coverage_base": 0.55,
+    "type_coverage_base": 0.85
+  },
+  "coverage_rule": "coverage of the final rule set on the development tune half (base network, the network of the sealed base run; eps from the base network model, bounds at sigma_ref), minus 0.10, rounded down to a multiple of 0.05; coverage on the four development variants is reported with it",
+  "dev_coverage": {
+    "tune": {
+      "zone_coverage": {
+        "k": 69,
+        "n": 100,
+        "p": 0.69,
+        "lo": 0.5937376052204429,
+        "hi": 0.7722043679386762
+      },
+      "type_coverage": {
+        "k": 99,
+        "n": 100,
+        "p": 0.99,
+        "lo": 0.9455124752390653,
+        "hi": 0.9982326134344526
+      },
+      "zone_set_accuracy": {
+        "k": 100,
+        "n": 100,
+        "p": 1.0,
+        "lo": 0.9630051925239981,
+        "hi": 0.9999999999999999
+      },
+      "zone": {
+        "k": 99,
+        "n": 100,
+        "p": 0.99,
+        "lo": 0.9455124752390653,
+        "hi": 0.9982326134344526
+      },
+      "type_set_accuracy": {
+        "k": 91,
+        "n": 100,
+        "p": 0.91,
+        "lo": 0.8377362530335634,
+        "hi": 0.9519280048361151
+      },
+      "type_4class": {
+        "k": 90,
+        "n": 100,
+        "p": 0.9,
+        "lo": 0.8256326956323347,
+        "hi": 0.9447714583868639
+      }
+    },
+    "variant/lines_x0.5": {
+      "zone_coverage": {
+        "k": 47,
+        "n": 100,
+        "p": 0.47,
+        "lo": 0.3751065198210374,
+        "hi": 0.5671131686275227
+      },
+      "type_coverage": {
+        "k": 97,
+        "n": 100,
+        "p": 0.97,
+        "lo": 0.915479219195973,
+        "hi": 0.9897456617765851
+      },
+      "zone_set_accuracy": {
+        "k": 100,
+        "n": 100,
+        "p": 1.0,
+        "lo": 0.9630051925239981,
+        "hi": 0.9999999999999999
+      },
+      "zone": {
+        "k": 98,
+        "n": 100,
+        "p": 0.98,
+        "lo": 0.9299868370580063,
+        "hi": 0.9944981477650318
+      },
+      "type_set_accuracy": {
+        "k": 88,
+        "n": 100,
+        "p": 0.88,
+        "lo": 0.8018773199709163,
+        "hi": 0.9300066263473222
+      },
+      "type_4class": {
+        "k": 86,
+        "n": 100,
+        "p": 0.86,
+        "lo": 0.7786263961619276,
+        "hi": 0.914737342455351
+      }
+    },
+    "variant/lines_x2": {
+      "zone_coverage": {
+        "k": 80,
+        "n": 100,
+        "p": 0.8,
+        "lo": 0.7111690380734977,
+        "hi": 0.8666340774409013
+      },
+      "type_coverage": {
+        "k": 100,
+        "n": 100,
+        "p": 1.0,
+        "lo": 0.9630051925239981,
+        "hi": 0.9999999999999999
+      },
+      "zone_set_accuracy": {
+        "k": 100,
+        "n": 100,
+        "p": 1.0,
+        "lo": 0.9630051925239981,
+        "hi": 0.9999999999999999
+      },
+      "zone": {
+        "k": 100,
+        "n": 100,
+        "p": 1.0,
+        "lo": 0.9630051925239981,
+        "hi": 0.9999999999999999
+      },
+      "type_set_accuracy": {
+        "k": 92,
+        "n": 100,
+        "p": 0.92,
+        "lo": 0.8500173312059693,
+        "hi": 0.9589070305141891
+      },
+      "type_4class": {
+        "k": 92,
+        "n": 100,
+        "p": 0.92,
+        "lo": 0.8500173312059693,
+        "hi": 0.9589070305141891
+      }
+    },
+    "variant/load_x1.3": {
+      "zone_coverage": {
+        "k": 65,
+        "n": 100,
+        "p": 0.65,
+        "lo": 0.5525426042919797,
+        "hi": 0.7363589534652197
+      },
+      "type_coverage": {
+        "k": 99,
+        "n": 100,
+        "p": 0.99,
+        "lo": 0.9455124752390653,
+        "hi": 0.9982326134344526
+      },
+      "zone_set_accuracy": {
+        "k": 100,
+        "n": 100,
+        "p": 1.0,
+        "lo": 0.9630051925239981,
+        "hi": 0.9999999999999999
+      },
+      "zone": {
+        "k": 99,
+        "n": 100,
+        "p": 0.99,
+        "lo": 0.9455124752390653,
+        "hi": 0.9982326134344526
+      },
+      "type_set_accuracy": {
+        "k": 92,
+        "n": 100,
+        "p": 0.92,
+        "lo": 0.8500173312059693,
+        "hi": 0.9589070305141891
+      },
+      "type_4class": {
+        "k": 92,
+        "n": 100,
+        "p": 0.92,
+        "lo": 0.8500173312059693,
+        "hi": 0.9589070305141891
+      }
+    },
+    "variant/load_x0.5": {
+      "zone_coverage": {
+        "k": 72,
+        "n": 100,
+        "p": 0.72,
+        "lo": 0.6251178763865427,
+        "hi": 0.7986044083240164
+      },
+      "type_coverage": {
+        "k": 98,
+        "n": 100,
+        "p": 0.98,
+        "lo": 0.9299868370580063,
+        "hi": 0.9944981477650318
+      },
+      "zone_set_accuracy": {
+        "k": 100,
+        "n": 100,
+        "p": 1.0,
+        "lo": 0.9630051925239981,
+        "hi": 0.9999999999999999
+      },
+      "zone": {
+        "k": 99,
+        "n": 100,
+        "p": 0.99,
+        "lo": 0.9455124752390653,
+        "hi": 0.9982326134344526
+      },
+      "type_set_accuracy": {
+        "k": 89,
+        "n": 100,
+        "p": 0.89,
+        "lo": 0.8136853697209698,
+        "hi": 0.9374586804477487
+      },
+      "type_4class": {
+        "k": 89,
+        "n": 100,
+        "p": 0.89,
+        "lo": 0.8136853697209698,
+        "hi": 0.9374586804477487
+      }
+    }
+  },
+  "metrics_code": "src/revision/f1_score.py"
+}
