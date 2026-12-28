@@ -203,4 +203,203 @@ the tune half and the four variants (it gave 0.35, driven by lines ×0.5, a diff
 it was replaced by the tune-half rule before cp1 because the criterion is about the base network. The secondary,
 descriptive model-mismatch score (§0 item 4) was added.
 
-(Sections 6–9 follow.)
+## 6. Sealed sets (generated after cp1, scored once)
+
+Order of events (all from the marker files):
+
+| Step | When (UTC) | Record |
+|---|---|---|
+| Pre-registration commit `e6b7313`, tag `revision-f1-cp1` | before 15:33 | `git show revision-f1-cp1` |
+| Sealed generation started (heavy queue job `f1-seal-build-and-score`, one job for build, scoring and tables) | 15:33:32 | `sealed/generated.json` `started_utc`, `prereg_commit` = `e6b7313…`, `previous` = null |
+| Labels opened and scoring run, once | 16:05:00 | `scored_once.json` (`previous_attempt` = null, `correction` = null), `labels_opened.json` |
+
+`check_prereg()` refused to run unless every frozen file was committed and unchanged against HEAD; HEAD was the
+cp1 commit for both steps (`generated.json` `head`, `scored_once.json` `head`). There was **one** sealed draw and
+**one** scoring.
+
+| Set | Size (`sealed/build_info.json`) | Stream |
+|---|---|---|
+| Switching (E1 generator unchanged, ids + 10000) | 300 windows (60 per type), 4200 documents | `revision.f1.switching` |
+| Switch-onto-fault | 150 windows (50 SOF_DT, 50 SOF_LINE, 50 FMS), 0 not cleared | `revision.f1.sotf` |
+| Fresh fault draw (`make_event_set`, ids + 5000) | 100 faults + 100 quiet windows on base, lines ×0.5, lines ×2, load ×1.3, load ×0.5; 0 not cleared, 0 class mismatches each | `revision.f1.faults` |
+| Noise / missing DT on the base-network records | 25 noise runs (5 levels × 5 seeds) + 5 missing-DT runs, 0 rejected | `revision.f1.noise.<level>.<seed>`, `revision.f1.missing_dt.1.<seed>` |
+| G11 stress | 96 switching windows (72 inrush τ × severity, 24 capacitor L), 36 SOF_DT windows | `revision.f1.stress` |
+
+## 7. Sealed results
+
+All per-run numbers, with Wilson intervals, are in `RT` (generated from `SC` and `CR`). The headline rows:
+
+**7.1 Faults lost (C1).** Final rule set, pooled over the 35 fault runs: 0 lost of 3500 frozen-detected faults,
+Wilson [0.000, 0.0011] (`CR` `criteria.C1_no_fault_lost.pooled_lost_over_frozen_detected`); 0 in every run
+(`lost_per_run`). Every rule set detected 100 / 100 faults in every run (`SC`
+`scores.faults.<run>.<ruleset>.detected`).
+
+**7.2 Switch-onto-fault (C2)** (`SC` `scores.sotf.sotf.<ruleset>`):
+
+| Rule set | Detected | SOF_DT | SOF_LINE | FMS | Lost vs frozen | Late | Untyped | Type 4-class | Zone |
+|---|---|---|---|---|---|---|---|---|---|
+| Frozen engine | 150/150 [0.975, 1.000] | 50/50 | 50/50 | 50/50 | – | 0 | 0 | 73/150 [0.408, 0.566] | 76/150 [0.427, 0.586] |
+| Engine + R1–R3 | 150/150 | 50/50 | 50/50 | 50/50 | 0 | 0 | 0 | 73/150 | 67/150 [0.369, 0.527] |
+| Final rule set | 150/150 | 50/50 | 50/50 | 50/50 | 0, Wilson [0, 0.025] | 0 | 0 | 74/150 [0.414, 0.573] | 82/150 [0.467, 0.624] |
+
+Negative / limiting: the switch-onto-fault set **did not make any rule set lose a fault**, so it does not show the
+NPAG §16.9.1 trade-off in this model; the reason is in §10. Type and zone accuracy on these windows is low for every
+rule set (inrush, cold-load pickup and the motor start distort the phase currents and the dip pattern); the first
+alert precedes the fault inception in 141 (frozen), 2 (R1–R3) and 102 (final) of the 150 windows
+(`first_alert_before_fault_inception`; dead-pre DT bursts kept by R2x and the motor-start dip in FMS start the event).
+
+**7.3 Switching false alarms (C4)** (`SC` `scores.switching.switching.<ruleset>.per_stype`; windows with an alarm):
+
+| Type | Frozen engine | Engine + R1–R3 | Final rule set |
+|---|---|---|---|
+| S1 inrush | 60/60 [0.940, 1.000] | 58/60 [0.886, 0.991] | **1/60 [0.003, 0.089]** |
+| S2 motor | 51/60 [0.739, 0.919] | 0/60 [0.000, 0.060] | 0/60 [0.000, 0.060] |
+| S3 capacitor | 31/60 [0.393, 0.638] | 26/60 [0.316, 0.559] | **0/60 [0.000, 0.060]** |
+| S4 cold load | 60/60 [0.940, 1.000] | 0/60 [0.000, 0.060] | 0/60 [0.000, 0.060] |
+| S5 step | 0/60 [0.000, 0.060] | 0/60 [0.000, 0.060] | 0/60 [0.000, 0.060] |
+| All | 202/300 [0.618, 0.724] | 84/300 [0.232, 0.333] | 1/300 [0.001, 0.019] |
+
+S1 + S3: 84 (R1–R3) → 1 (final); discordant 83 / 0, exact one-sided McNemar p = 1.0 × 10⁻²⁵ (`CR`
+`criteria.C4_switching_better.s1_s3`). The one remaining alarm is window 11035, an inrush with severity 0.272 and
+τ 0.096 s (`sealed/switching/switching_events.csv`): a low-severity rise that ends inside the first R5 window is kept
+by design (§4). For comparison, the results of record (E1, test half, engine + R1–R3): S1 30/30, S3 13/30
+(`results/revision/e1/report.md` §2.3, keys `switching.rules.R1_R3.test.per_type.*`; re-reported, not re-scored).
+
+**7.4 Quiet windows (C3).** Final ≤ frozen in every run. Noise 2 %: frozen 8, 13, 10, 7, 14 quiet windows with an
+alarm, final 0 in all five seeds; noise 5 %: frozen 100 in all seeds, final 96, 98, 95, 98, 94 (`CR`
+`criteria.C3_quiet_not_worse.final_vs_frozen_per_run`). At 5 % noise the rules do not prevent false alarms (m = 2;
+the development curve in §4 shows m = 5 would, at a cost not taken).
+
+**7.5 Zone (C5) and S17** (`SC` `scores.faults.<run>.<ruleset>.zone` and `.final.f6.*`):
+
+| Run | Frozen zone | Final single answer | Final coverage | Accuracy on covered | Zone set accuracy |
+|---|---|---|---|---|---|
+| base | 89/100 | **99/100** | 73/100 [0.636, 0.807] | 73/73 | 100/100 |
+| lines ×0.5 | 81/100 | **99/100** | 46/100 [0.366, 0.557] | 46/46 | 100/100 |
+| lines ×2 | 96/100 | 100/100 | 81/100 | 81/81 | 100/100 |
+| load ×1.3 | 89/100 | 99/100 | 73/100 | 73/73 | 100/100 |
+| load ×0.5 | 89/100 | 99/100 | 73/100 | 73/73 | 100/100 |
+| noise 0.5 % (5 seeds) | 87–88 | 96–99 | 66–71 | all correct | 100 |
+| noise 2 % (5 seeds) | 80–85 | 89–92 | 62–73 | 62/62 … 70/73 | 96–97 |
+| noise 5 % (5 seeds) | 72–78 | 71–76 | 55–63 | 51/58 … 59/60 | 79–85 |
+| missing DT (5 seeds) | 85–88 | 95–98 | 14–26 | 14/14 … 18/19 | 98–100 |
+
+E6a result of record for comparison: lines ×0.5 zone 91 → 83 on the old test half (`results/revision/e6/report.md` §3.2,
+table, re-reported). Model mismatch (secondary, descriptive, pre-registered): with ε from the **base** network
+applied to the line variants, the single answer is 99/100 (lines ×0.5) and 98/100 (lines ×2), coverage 65 and 75
+(`SC` `scores.faults.lines_x0.5.final_eps_from_base_model`, `…lines_x2…`). C5 passes on all four parts (`CR`
+`criteria.C5_zone`: (a), (b) 0.73 ≥ 0.55, (c), (d) final / frozen single-answer zone: base 99 / 89, lines ×0.5 99 / 81, lines ×2 100 / 96, load ×1.3 99 / 89, load ×0.5 99 / 89, `d_per_variant`).
+
+**7.6 Type (C6)** (`CR` `criteria.C6_type.per_run`): on the base draw, type set accuracy 83 vs frozen 81, coverage
+0.99, accuracy on covered 0.828 vs frozen 0.81; the same pattern holds for the variants, 0.1–2 % noise and missing
+DT. **Fails on all five 5 % noise runs**: type set accuracy 74, 78, 74, 70, 73 vs frozen 84, 85, 80, 87, 87
+(`per_run.noise_5_s<k>.set_k`, `frozen_k`); accuracy on covered below frozen as well. Merged two-phase type on the
+base draw: frozen 99, final 100 (`SC` `scores.faults.base.<ruleset>.type_merged_two_phase`). The 4-class type
+accuracy of every rule set on the fresh draw (81–83 on base) is below the frozen v2 test-half figure of 90 (`results/revision/e1/report.md` §1, detection / type / zone 100 / 90 / 91): the LL / LLG split is the weak point on this draw for every rule set.
+
+**7.7 Late and untyped (C7)** (`CR` `criteria.C7_late_untyped.per_run`): the final rule set removes the frozen
+engine's late and untyped detections on the base draw (fault 5087: late and untyped under frozen and R1–R3, typed
+in time under the final set) and on load ×1.3 (faults 5025 and 5087) (`SC`
+`scores.faults.<run>.<ruleset>.late_detections.ids`, `untyped_detections.ids`). After results, descriptive
+(`after_results_descriptive.json` `frozen_late_or_untyped_head.<run>.<id>`): every fault the frozen engine detects
+late or untyped on the base draw and the variants (5087 on every network except load ×0.5, plus 5025 on load ×1.3) has
+a head ρ below ρ* = 2.0 (1.61–1.91) and a head current increment of 114.5–127.5 A, above ΔI* = 43.66 A; none is late
+or untyped under the final set. This is the S16 pattern (E6a fault 152); R7 is the only rule of the final set that adds a current criterion below ρ* (no ablation was run to isolate it).
+**Fails on all five 5 % noise runs**: untyped 14, 8, 12, 13, 11 (final) vs 0 (frozen).
+
+## 8. Pass / fail against the pre-registered criteria (`CR` `criteria`)
+
+| Criterion | Result |
+|---|---|
+| C1 no fault lost | **PASS** (0 / 3500) |
+| C2 no switch-onto-fault lost | **PASS** (0 / 150) |
+| C3 quiet windows not worse | **PASS** |
+| C4 switching better | **PASS** (S1 + S3: 84 → 1, p = 1.0 × 10⁻²⁵) |
+| C5 zone | **PASS** |
+| C6 type | **FAIL** (all five 5 % noise runs; passes on the other 30 runs) |
+| C7 late / untyped | **FAIL** (all five 5 % noise runs; passes on the other 30 runs) |
+| Verdict F1 rules (C1–C4, C7) | **FAIL** (because of C7) |
+| Verdict F6 zone / type (C5, C6) | **FAIL** (because of C6) |
+
+Both failures come from the 5 % noise level only. The pre-registered verdict is FAIL for both packages and is
+reported as such.
+
+**After results, descriptive (not pre-registered;** `scripts/revision_f1_describe.py`,
+`results/revision/f1/after_results_descriptive.json`**).** At 5 % noise every first alert of every rule set starts
+in the pre-window (median −500 ms frozen, −470 to −480 ms final; `runs.noise_5_s<k>.<ruleset>.first_onset_rel_ms_median`),
+i.e. it is triggered by noise, not by the fault. The frozen engine merges the noise and the fault into one event, so
+its first alert carries the fault type. The final rule set suppresses part of the noise with R4, so in 8–14 faults
+per seed the noise alarm and the fault form **separate** events, and the first (scored) one is a noise-only event
+with no head current rise: untyped (`first_alert_untyped` = 14, 8, 12, 13, 11). Counting a correct type in any alert
+of the fault window instead of the first, the final set reaches 84, 86, 83, 81, 83 vs frozen 84, 85, 80, 87, 87
+(`type_correct_in_any_alert_of_the_window`): the type loss is mostly, but not entirely (seeds 3 and 4), this
+splitting effect. This does not change the verdict.
+
+## 9. G11 stress test: where R4 and R5 break (`CR` `stress`; sealed stress set, 3 windows per cell)
+
+| Assumption swept | Frozen engine | Engine + R1–R3 | Final rule set |
+|---|---|---|---|
+| Inrush τ 0.1–1.0 s × severity 0.25–1.5 (`stress.inrush.<ruleset>`) | alarms at every τ (breaking τ 0.1 s) | alarms at every τ | **0 alarms for τ ≤ 0.3 s at every severity; breaks at τ = 0.5 s** (1/3 windows at severity 0.25, 3/3 at the others; 3/3 at 0.75 and 1.0 s) |
+| Capacitor transient held L samples (`stress.capacitor.<ruleset>.alarms_by_L`) | breaks at L = 1 | breaks at L = 1 | L = 1: 0/4; **L = 2: 4/4 (breaks)**; L = 3: 0/4; L = 5, 8, 12: 4/4 each |
+| SOF_DT τ 0.1–1.0 s × severity 0.5–1.5 (`stress.sof`) | 36/36 detected | 36/36 | 36/36, none lost, none late |
+
+Reading: R5 recognises an exponential inrush envelope as decaying only up to about τ_break = 0.39 s (T = 20 ms,
+q = 0.95); NPAG §16.3 (p. 275) gives τ from 0.1 s (100 kVA) to 1.0 s (large units), so R5 covers the small-DT end
+of that range only. R4 with m = 2 removes a capacitor transient only when it lasts one 10 ms sample, the E1 model's
+assumption; a transient of 2 samples, or of 5 or more, alarms. L = 3 does not alarm only because R5's window means
+mix in the post-transient sample (an artefact of the window definition, not a property to rely on). Switching onto a
+fault was detected under every τ and severity of the grid.
+
+## 10. Negative and limiting results, deviations, remaining limitations
+
+**Negative / limiting results.**
+1. Pre-registered verdict: **F1 rules FAIL, F6 zone / type FAIL**, both only through the 5 % noise runs (C7 untyped,
+   C6 type). Below 5 % noise every criterion holds on every run.
+2. At 5 % noise the final rule set still alarms in 94–98 of 100 quiet windows (frozen: 100); the rules do not make
+   the detector usable at that noise level. On development data m = 5 would have removed those alarms (§4); the
+   pre-written selection rule chose m = 2.
+3. The switch-onto-fault set did not produce a single lost or late fault under any rule set, in the sealed set
+   (150 windows) or the stress set (36 windows). Reason, read from the rule definitions: R5 calls a rise a transient
+   only if it ends **without the breaker opening**, and every fault in this model is cleared by the feeder breaker
+   (0 not cleared in every sealed set); R2x keeps dead-pre bursts that trip again. So in this RMS model R5 cannot lose
+   a breaker-cleared fault "by construction"; the set confirms there is no other path to a loss, but it cannot test
+   a fault cleared by a downstream fuse, a fault whose current decays by itself, or a fault below both relay pickups
+   that runs to the 60 s cap (none was drawn).
+4. G11: R5 breaks for inrush τ ≥ 0.5 s (τ_break ≈ 0.39 s); NPAG §16.3 gives τ up to 1.0 s for large units. R4 with
+   m = 2 breaks for a capacitor transient of 2 samples, and of 5 or more; it relies on the E1 one-sample model.
+5. A low-severity inrush whose rise ends inside the first 20 ms window stays an alarm by design (sealed window 11035).
+6. Zone ambiguity at σ_ref = 0.5 % is conservative: coverage 73 / 100 on the base draw, 46 / 100 on lines ×0.5,
+   14–26 / 100 with one missing DT burst; the zone set contains the true zone in 96–100 / 100 below 5 % noise and in 79–85 / 100 at 5 % (`RT` fault-run table, `final.f6.zone_set_accuracy`).
+7. 4-class type accuracy on the fresh draw is 81–83 / 100 for every rule set (LL vs LLG); the type ambiguity bound
+   (b_type = 0.0061) is too narrow to help (type coverage 0.97–1.00).
+
+**Deviations from the plan / task.**
+1. Interruption and continuation (§0). The R4 persistence function was corrected on development data before cp1
+   (§4); the C5(b) / C6(b) thresholds were set by a rule from development coverage before cp1, replacing 0.80 / 0.90
+   written before any coverage was known; C5(d) and the secondary model-mismatch score were added before cp1 (§5).
+2. Sealed build, scoring and tables ran as **one** heavy-queue job (`f1-seal-build-and-score`, 2167 s) to avoid a
+   second queue wait; the build was not inspected before scoring.
+3. The task named "E5 noise levels and 1 missing DT burst on the fresh faults/quiet windows": done on the base
+   network only (5 seeds per level), not on the line / load variants.
+4. Comparison "engine + R1–R3" uses the burst-level R2 of E1 (primary); R2e is not scored.
+
+**Remaining limitations (state in the paper if used).** RMS 10 ms model, not EMT; no harmonics, so R5 is not
+protection-grade inrush restraint (NPAG §16.9.2); the inrush envelope is exponential by construction while NPAG
+§16.3 notes it is not strictly exponential; the switch-onto-fault set superposes inrush on the fault linearly and
+computes the relay time from the fault current alone; one feeder topology; no field data. IEEE C37.91, IEEE 242,
+IEEE 399, IEC 60034-12 and IEEE 1036 were not read (as E1).
+
+## 11. Files
+
+| File | What |
+|---|---|
+| `src/revision/f1_rules.py`, `f1_sets.py`, `f1_score.py`, `scripts/revision_f1.py` | Rules, sets, scoring, commands (frozen at cp1) |
+| `scripts/revision_f1_describe.py` | After results, descriptive (§8, §7.7) |
+| `tests/revision/test_f1_rules.py` | 14 unit tests |
+| `preregistration.json` / `.md` | Pre-registration (cp1) |
+| `dev/curves.json`, `dev/curves_before_r4_fix.json`, `dev/checks.json`, `dev/*/build_info.json` | Development data records |
+| `sealed/generated.json`, `scored_once.json`, `labels_opened.json` | Integrity markers |
+| `sealed/build_info.json`, `sealed/switching/switching_events.csv`, `sealed/sotf/windows.csv` | Sealed set records (records and documents are git-ignored) |
+| `scores.json`, `criteria.json`, `results_tables.md`, `results.json` | Sealed results |
+| `after_results_descriptive.json` | After results, descriptive |
+| `references.md` | Sources read |
