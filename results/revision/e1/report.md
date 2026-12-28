@@ -283,8 +283,9 @@ documents reproduces `F2` exactly (`faults_test_half.frozen_rerun_equals_referen
   1 failed (`test_injection3_is_sealed_and_unchanged`): the injection-3 cache `results/year_2024_v2_inj3` is not present
   in this worktree (E1 does not use it). It should pass in the main checkout. No full suite (the integration step runs it).
   The S3 correction touched only `src/revision/switching.py` (no frozen engine file; guard PASS). A re-run of the same
-  pinning tests after the correction was queued (`results/revision/e1/g6_pinning_repair.log`, git-ignored); its result
-  is in the commit message of the commit that records it, if it finished before hand-over.
+  pinning tests after the correction was queued but did not start within about 55 min (another experiment's long job
+  held the heavy queue) and was cancelled at hand-over, so the pinning tests were **not** re-run after the correction.
+  They must be confirmed in the integration full-suite run, together with `test_injection3_is_sealed_and_unchanged`.
 - `scripts/revision_guard.py check`: PASS before each commit.
 
 ## 7. Files
