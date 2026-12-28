@@ -1,0 +1,6 @@
+[heavy] e2-growth: queued behind: e6-ssc_-50pct (e6) since 2026-12-28T05:30:10
+[heavy] e2-growth: running (waited 4350 s)
+low_historical_10y 0.04457547798185191 {'main_ambient+0K': {'formula_year': 7, 'curve_year': 7}, 'main_ambient+2K': {'formula_year': 7, 'curve_year': 7}, 'table_e1_ambient+0K': {'formula_year': 4, 'curve_year': 4}, 'table_e1_ambient+2K': {'formula_year': 4, 'curve_year': 4}} stop 8
+central_cea_20th_eps 0.05247007361783873 {'main_ambient+0K': {'formula_year': 6, 'curve_year': 6}, 'main_ambient+2K': {'formula_year': 6, 'curve_year': 6}, 'table_e1_ambient+0K': {'formula_year': 4, 'curve_year': 4}, 'table_e1_ambient+2K': {'formula_year': 3, 'curve_year': 3}} stop 7
+high_realised_since_eps_base 0.05732719965885402 {'main_ambient+0K': {'formula_year': 6, 'curve_year': None}, 'main_ambient+2K': {'formula_year': 5, 'curve_year': 5}, 'table_e1_ambient+0K': {'formula_year': 4, 'curve_year': 4}, 'table_e1_ambient+2K': {'formula_year': 3, 'curve_year': 3}} stop 6
+[heavy] e2-growth: exit 0 after 150 s

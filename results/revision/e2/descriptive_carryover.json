@@ -1,0 +1,47 @@
+{
+  "label": "after results, descriptive",
+  "alert_scale_f": 1.387,
+  "first_step_cut_min": 15.0,
+  "sets": {
+    "main": {
+      "persistence": {
+        "events_first_step": 4,
+        "detected_first_step": 4,
+        "events_later_in_day": 4,
+        "detected_later_in_day": 2
+      },
+      "seasonal_naive": {
+        "events_first_step": 4,
+        "detected_first_step": 4,
+        "events_later_in_day": 4,
+        "detected_later_in_day": 0
+      },
+      "lstm": {
+        "events_first_step": 4,
+        "detected_first_step": 4,
+        "events_later_in_day": 4,
+        "detected_later_in_day": 2
+      }
+    },
+    "table_e1": {
+      "persistence": {
+        "events_first_step": 33,
+        "detected_first_step": 32,
+        "events_later_in_day": 52,
+        "detected_later_in_day": 22
+      },
+      "seasonal_naive": {
+        "events_first_step": 33,
+        "detected_first_step": 30,
+        "events_later_in_day": 52,
+        "detected_later_in_day": 16
+      },
+      "lstm": {
+        "events_first_step": 33,
+        "detected_first_step": 33,
+        "events_later_in_day": 52,
+        "detected_later_in_day": 20
+      }
+    }
+  }
+}
