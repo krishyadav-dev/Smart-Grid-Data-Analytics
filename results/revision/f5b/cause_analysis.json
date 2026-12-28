@@ -1,0 +1,900 @@
+{
+  "label": "round 2 cause analysis of the round-1 (f5) FAIL; inputs: round-1 committed results (part1_counts.json, part1_f_sweep.json, descriptive_event_days.json), the 2015-2023 weather files of round 1 and dev_sweep.json (development runs on the same, already-seen years)",
+  "years": {
+    "2024": {
+      "annual_max_c": 46.46,
+      "test_window_max_c": 46.46,
+      "days_max_ge_40c_test_window": 41,
+      "days_max_ge_42c_test_window": 29,
+      "days_max_ge_44c_test_window": 17,
+      "june_mean_c": 35.37,
+      "june_mean_daily_max_c": 40.61,
+      "last_day_max_ge_40c_apr_sep": "06-19",
+      "jun13_evening_mean_c": 39.36,
+      "jun13_max_c": 44.79,
+      "aug16_max_c": 32.41,
+      "jun13_18_mean_daily_max_c": 44.66,
+      "main_98_events": 8,
+      "main_98_events_start_after_15min": 4,
+      "table_e1_98_events": 85,
+      "event_dates": [
+        "06-13",
+        "06-14",
+        "06-15",
+        "06-16",
+        "06-16",
+        "06-17",
+        "06-18",
+        "08-16"
+      ],
+      "events_without_aug16": 7
+    },
+    "2015": {
+      "annual_max_c": 44.44,
+      "test_window_max_c": 44.44,
+      "days_max_ge_40c_test_window": 28,
+      "days_max_ge_42c_test_window": 13,
+      "days_max_ge_44c_test_window": 2,
+      "june_mean_c": 32.49,
+      "june_mean_daily_max_c": 37.47,
+      "last_day_max_ge_40c_apr_sep": "06-19",
+      "jun13_evening_mean_c": 28.78,
+      "jun13_max_c": 38.65,
+      "aug16_max_c": 30.5,
+      "jun13_18_mean_daily_max_c": 36.77,
+      "main_98_events": 1,
+      "main_98_events_start_after_15min": 1,
+      "table_e1_98_events": 61,
+      "event_dates": [
+        "08-16"
+      ],
+      "events_without_aug16": 0
+    },
+    "2016": {
+      "annual_max_c": 44.11,
+      "test_window_max_c": 44.11,
+      "days_max_ge_40c_test_window": 25,
+      "days_max_ge_42c_test_window": 10,
+      "days_max_ge_44c_test_window": 1,
+      "june_mean_c": 33.6,
+      "june_mean_daily_max_c": 38.68,
+      "last_day_max_ge_40c_apr_sep": "06-24",
+      "jun13_evening_mean_c": 32.6,
+      "jun13_max_c": 40.07,
+      "aug16_max_c": 35.06,
+      "jun13_18_mean_daily_max_c": 37.63,
+      "main_98_events": 1,
+      "main_98_events_start_after_15min": 1,
+      "table_e1_98_events": 59,
+      "event_dates": [
+        "08-16"
+      ],
+      "events_without_aug16": 0
+    },
+    "2017": {
+      "annual_max_c": 44.91,
+      "test_window_max_c": 44.91,
+      "days_max_ge_40c_test_window": 23,
+      "days_max_ge_42c_test_window": 10,
+      "days_max_ge_44c_test_window": 1,
+      "june_mean_c": 32.56,
+      "june_mean_daily_max_c": 37.35,
+      "last_day_max_ge_40c_apr_sep": "06-14",
+      "jun13_evening_mean_c": 35.19,
+      "jun13_max_c": 41.21,
+      "aug16_max_c": 35.68,
+      "jun13_18_mean_daily_max_c": 37.88,
+      "main_98_events": 1,
+      "main_98_events_start_after_15min": 1,
+      "table_e1_98_events": 60,
+      "event_dates": [
+        "08-16"
+      ],
+      "events_without_aug16": 0
+    },
+    "2018": {
+      "annual_max_c": 44.34,
+      "test_window_max_c": 44.34,
+      "days_max_ge_40c_test_window": 28,
+      "days_max_ge_42c_test_window": 11,
+      "days_max_ge_44c_test_window": 2,
+      "june_mean_c": 33.73,
+      "june_mean_daily_max_c": 38.32,
+      "last_day_max_ge_40c_apr_sep": "06-25",
+      "jun13_evening_mean_c": 37.66,
+      "jun13_max_c": 40.31,
+      "aug16_max_c": 34.93,
+      "jun13_18_mean_daily_max_c": 38.25,
+      "main_98_events": 2,
+      "main_98_events_start_after_15min": 2,
+      "table_e1_98_events": 67,
+      "event_dates": [
+        "06-13",
+        "08-16"
+      ],
+      "events_without_aug16": 1
+    },
+    "2019": {
+      "annual_max_c": 45.72,
+      "test_window_max_c": 45.72,
+      "days_max_ge_40c_test_window": 39,
+      "days_max_ge_42c_test_window": 20,
+      "days_max_ge_44c_test_window": 5,
+      "june_mean_c": 34.74,
+      "june_mean_daily_max_c": 40.56,
+      "last_day_max_ge_40c_apr_sep": "07-01",
+      "jun13_evening_mean_c": 36.51,
+      "jun13_max_c": 40.54,
+      "aug16_max_c": 30.76,
+      "jun13_18_mean_daily_max_c": 38.67,
+      "main_98_events": 3,
+      "main_98_events_start_after_15min": 3,
+      "table_e1_98_events": 66,
+      "event_dates": [
+        "06-13",
+        "08-16",
+        "08-27"
+      ],
+      "events_without_aug16": 2
+    },
+    "2020": {
+      "annual_max_c": 44.76,
+      "test_window_max_c": 44.76,
+      "days_max_ge_40c_test_window": 13,
+      "days_max_ge_42c_test_window": 6,
+      "days_max_ge_44c_test_window": 2,
+      "june_mean_c": 32.4,
+      "june_mean_daily_max_c": 37.18,
+      "last_day_max_ge_40c_apr_sep": "07-03",
+      "jun13_evening_mean_c": 31.29,
+      "jun13_max_c": 37.47,
+      "aug16_max_c": 34.52,
+      "jun13_18_mean_daily_max_c": 39.61,
+      "main_98_events": 1,
+      "main_98_events_start_after_15min": 1,
+      "table_e1_98_events": 66,
+      "event_dates": [
+        "08-16"
+      ],
+      "events_without_aug16": 0
+    },
+    "2021": {
+      "annual_max_c": 43.07,
+      "test_window_max_c": 43.07,
+      "days_max_ge_40c_test_window": 14,
+      "days_max_ge_42c_test_window": 4,
+      "days_max_ge_44c_test_window": 0,
+      "june_mean_c": 32.54,
+      "june_mean_daily_max_c": 37.74,
+      "last_day_max_ge_40c_apr_sep": "07-08",
+      "jun13_evening_mean_c": 31.34,
+      "jun13_max_c": 34.79,
+      "aug16_max_c": 36.68,
+      "jun13_18_mean_daily_max_c": 35.74,
+      "main_98_events": 1,
+      "main_98_events_start_after_15min": 1,
+      "table_e1_98_events": 60,
+      "event_dates": [
+        "08-16"
+      ],
+      "events_without_aug16": 0
+    },
+    "2022": {
+      "annual_max_c": 44.67,
+      "test_window_max_c": 44.67,
+      "days_max_ge_40c_test_window": 33,
+      "days_max_ge_42c_test_window": 21,
+      "days_max_ge_44c_test_window": 7,
+      "june_mean_c": 34.37,
+      "june_mean_daily_max_c": 39.99,
+      "last_day_max_ge_40c_apr_sep": "06-28",
+      "jun13_evening_mean_c": 39.27,
+      "jun13_max_c": 43.6,
+      "aug16_max_c": 31.33,
+      "jun13_18_mean_daily_max_c": 38.46,
+      "main_98_events": 4,
+      "main_98_events_start_after_15min": 3,
+      "table_e1_98_events": 74,
+      "event_dates": [
+        "06-13",
+        "06-14",
+        "08-16",
+        "08-23"
+      ],
+      "events_without_aug16": 3
+    },
+    "2023": {
+      "annual_max_c": 43.83,
+      "test_window_max_c": 43.83,
+      "days_max_ge_40c_test_window": 17,
+      "days_max_ge_42c_test_window": 4,
+      "days_max_ge_44c_test_window": 0,
+      "june_mean_c": 32.15,
+      "june_mean_daily_max_c": 37.04,
+      "last_day_max_ge_40c_apr_sep": "06-14",
+      "jun13_evening_mean_c": 37.12,
+      "jun13_max_c": 42.27,
+      "aug16_max_c": 35.55,
+      "jun13_18_mean_daily_max_c": 39.58,
+      "main_98_events": 2,
+      "main_98_events_start_after_15min": 2,
+      "table_e1_98_events": 71,
+      "event_dates": [
+        "06-13",
+        "08-16"
+      ],
+      "events_without_aug16": 1
+    }
+  },
+  "spearman_2015_2023_n9": {
+    "note": "9 years, descriptive; p = exact two-sided permutation p-value (all 9! orderings); 16 August is an event in every year, so the counts with and without it have the same ranks",
+    "main_98_events": {
+      "annual_max_c": {
+        "rho": 0.2201927530252721,
+        "p_exact_permutation_two_sided": 0.5687830687830688
+      },
+      "test_window_max_c": {
+        "rho": 0.2201927530252721,
+        "p_exact_permutation_two_sided": 0.5687830687830688
+      },
+      "days_max_ge_40c_test_window": {
+        "rho": 0.6679545746608617,
+        "p_exact_permutation_two_sided": 0.05489417989417989
+      },
+      "days_max_ge_42c_test_window": {
+        "rho": 0.559753443167147,
+        "p_exact_permutation_two_sided": 0.11441798941798942
+      },
+      "june_mean_c": {
+        "rho": 0.5688312786486197,
+        "p_exact_permutation_two_sided": 0.11243386243386243
+      },
+      "june_mean_daily_max_c": {
+        "rho": 0.504608392349582,
+        "p_exact_permutation_two_sided": 0.17063492063492064
+      },
+      "jun13_evening_mean_c": {
+        "rho": 0.8532469179729295,
+        "p_exact_permutation_two_sided": 0.005291005291005291
+      },
+      "jun13_18_mean_daily_max_c": {
+        "rho": 0.4862589962641426,
+        "p_exact_permutation_two_sided": 0.18915343915343916
+      }
+    },
+    "main_98_events_without_aug16": {
+      "annual_max_c": {
+        "rho": 0.2201927530252721,
+        "p_exact_permutation_two_sided": 0.5687830687830688
+      },
+      "test_window_max_c": {
+        "rho": 0.2201927530252721,
+        "p_exact_permutation_two_sided": 0.5687830687830688
+      },
+      "days_max_ge_40c_test_window": {
+        "rho": 0.6679545746608617,
+        "p_exact_permutation_two_sided": 0.05489417989417989
+      },
+      "days_max_ge_42c_test_window": {
+        "rho": 0.559753443167147,
+        "p_exact_permutation_two_sided": 0.11441798941798942
+      },
+      "june_mean_c": {
+        "rho": 0.5688312786486197,
+        "p_exact_permutation_two_sided": 0.11243386243386243
+      },
+      "june_mean_daily_max_c": {
+        "rho": 0.504608392349582,
+        "p_exact_permutation_two_sided": 0.17063492063492064
+      },
+      "jun13_evening_mean_c": {
+        "rho": 0.8532469179729295,
+        "p_exact_permutation_two_sided": 0.005291005291005291
+      },
+      "jun13_18_mean_daily_max_c": {
+        "rho": 0.4862589962641426,
+        "p_exact_permutation_two_sided": 0.18915343915343916
+      }
+    },
+    "table_e1_98_events": {
+      "annual_max_c": {
+        "rho": 0.10924755488608233,
+        "p_exact_permutation_two_sided": 0.7847001763668431
+      },
+      "test_window_max_c": {
+        "rho": 0.10924755488608233,
+        "p_exact_permutation_two_sided": 0.7847001763668431
+      },
+      "days_max_ge_40c_test_window": {
+        "rho": 0.29536127902039955,
+        "p_exact_permutation_two_sided": 0.43386243386243384
+      },
+      "days_max_ge_42c_test_window": {
+        "rho": 0.3050847457627119,
+        "p_exact_permutation_two_sided": 0.42072310405643737
+      },
+      "june_mean_c": {
+        "rho": 0.0840365806816018,
+        "p_exact_permutation_two_sided": 0.8356701940035274
+      },
+      "june_mean_daily_max_c": {
+        "rho": 0.008403658068160179,
+        "p_exact_permutation_two_sided": 0.9917328042328042
+      },
+      "jun13_evening_mean_c": {
+        "rho": 0.6722926454528144,
+        "p_exact_permutation_two_sided": 0.05412257495590829
+      },
+      "jun13_18_mean_daily_max_c": {
+        "rho": 0.6638889873846542,
+        "p_exact_permutation_two_sided": 0.05864197530864197
+      }
+    }
+  },
+  "pooled_2015_2023_events_by_day": {
+    "06-13": 4,
+    "06-14": 1,
+    "08-16": 9,
+    "08-23": 1,
+    "08-27": 1
+  },
+  "load_scarcity": {
+    "what": "load-only rise R_max (ambient 0) of each test-origin DT-day at f = 1.387, main set; a DT-day can be an event in a weather year only if R_max > 98 - (largest ambient up to that day)",
+    "rise_max_k": 73.66707704014208,
+    "ceiling_constant_ambient": {
+      "30": {
+        "dt_days": 3,
+        "distinct_days": 3,
+        "distinct_dts": 1
+      },
+      "32": {
+        "dt_days": 5,
+        "distinct_days": 4,
+        "distinct_dts": 2
+      },
+      "35": {
+        "dt_days": 7,
+        "distinct_days": 5,
+        "distinct_dts": 2
+      },
+      "38": {
+        "dt_days": 28,
+        "distinct_days": 22,
+        "distinct_dts": 5
+      },
+      "40": {
+        "dt_days": 51,
+        "distinct_days": 34,
+        "distinct_dts": 7
+      },
+      "42": {
+        "dt_days": 90,
+        "distinct_days": 47,
+        "distinct_dts": 7
+      },
+      "44": {
+        "dt_days": 139,
+        "distinct_days": 62,
+        "distinct_dts": 7
+      },
+      "45": {
+        "dt_days": 167,
+        "distinct_days": 67,
+        "distinct_dts": 7
+      },
+      "46.46": {
+        "dt_days": 212,
+        "distinct_days": 74,
+        "distinct_dts": 8
+      }
+    },
+    "top_dt_days": [
+      {
+        "date": "08-16",
+        "dt": "dt_634_1",
+        "rise_max_k": 73.667,
+        "ambient_needed_c": 24.333
+      },
+      {
+        "date": "08-27",
+        "dt": "dt_634_1",
+        "rise_max_k": 68.913,
+        "ambient_needed_c": 29.087
+      },
+      {
+        "date": "08-23",
+        "dt": "dt_634_1",
+        "rise_max_k": 68.733,
+        "ambient_needed_c": 29.267
+      },
+      {
+        "date": "08-16",
+        "dt": "dt_611_1",
+        "rise_max_k": 67.464,
+        "ambient_needed_c": 30.536
+      },
+      {
+        "date": "08-13",
+        "dt": "dt_634_1",
+        "rise_max_k": 66.086,
+        "ambient_needed_c": 31.914
+      },
+      {
+        "date": "08-20",
+        "dt": "dt_634_1",
+        "rise_max_k": 65.586,
+        "ambient_needed_c": 32.414
+      },
+      {
+        "date": "08-23",
+        "dt": "dt_611_1",
+        "rise_max_k": 63.982,
+        "ambient_needed_c": 34.018
+      },
+      {
+        "date": "08-04",
+        "dt": "dt_634_1",
+        "rise_max_k": 62.689,
+        "ambient_needed_c": 35.311
+      },
+      {
+        "date": "08-06",
+        "dt": "dt_671_2",
+        "rise_max_k": 62.474,
+        "ambient_needed_c": 35.526
+      },
+      {
+        "date": "08-06",
+        "dt": "dt_611_1",
+        "rise_max_k": 61.968,
+        "ambient_needed_c": 36.032
+      },
+      {
+        "date": "08-18",
+        "dt": "dt_634_1",
+        "rise_max_k": 61.846,
+        "ambient_needed_c": 36.154
+      },
+      {
+        "date": "06-13",
+        "dt": "dt_634_1",
+        "rise_max_k": 61.742,
+        "ambient_needed_c": 36.258
+      }
+    ]
+  },
+  "feasible_by_calendar_day": {
+    "what": "test-origin DT-days with R_max > 98 - (warmest daily maximum on that calendar day or the day before, over the ten years 2015-2024); a necessary condition for an event in any weather year no warmer than the warmest of the ten on that day (bound; not every feasible DT-day becomes an event, because the filtered ambient at the crossing time is below the daily maximum)",
+    "dt_days": 32,
+    "distinct_days": 18,
+    "distinct_dts": 6,
+    "by_month": {
+      "5": 0,
+      "6": 20,
+      "7": 0,
+      "8": 11,
+      "9": 1,
+      "10": 0,
+      "11": 0,
+      "12": 0
+    },
+    "list": [
+      {
+        "date": "06-12",
+        "dt": "dt_634_1",
+        "rise_max_k": 55.85,
+        "warmest_ambient_c": 44.9
+      },
+      {
+        "date": "06-13",
+        "dt": "dt_634_1",
+        "rise_max_k": 61.74,
+        "warmest_ambient_c": 44.9
+      },
+      {
+        "date": "06-14",
+        "dt": "dt_634_1",
+        "rise_max_k": 61.34,
+        "warmest_ambient_c": 44.79
+      },
+      {
+        "date": "06-14",
+        "dt": "dt_671_3",
+        "rise_max_k": 54.96,
+        "warmest_ambient_c": 44.79
+      },
+      {
+        "date": "06-15",
+        "dt": "dt_634_1",
+        "rise_max_k": 59.53,
+        "warmest_ambient_c": 44.28
+      },
+      {
+        "date": "06-15",
+        "dt": "dt_671_3",
+        "rise_max_k": 56.1,
+        "warmest_ambient_c": 44.28
+      },
+      {
+        "date": "06-15",
+        "dt": "dt_692_1",
+        "rise_max_k": 58.28,
+        "warmest_ambient_c": 44.28
+      },
+      {
+        "date": "06-16",
+        "dt": "dt_634_1",
+        "rise_max_k": 61.68,
+        "warmest_ambient_c": 44.99
+      },
+      {
+        "date": "06-16",
+        "dt": "dt_671_3",
+        "rise_max_k": 56.05,
+        "warmest_ambient_c": 44.99
+      },
+      {
+        "date": "06-16",
+        "dt": "dt_692_1",
+        "rise_max_k": 59.09,
+        "warmest_ambient_c": 44.99
+      },
+      {
+        "date": "06-17",
+        "dt": "dt_634_1",
+        "rise_max_k": 60.43,
+        "warmest_ambient_c": 45.6
+      },
+      {
+        "date": "06-17",
+        "dt": "dt_671_1",
+        "rise_max_k": 53.81,
+        "warmest_ambient_c": 45.6
+      },
+      {
+        "date": "06-17",
+        "dt": "dt_671_3",
+        "rise_max_k": 56.93,
+        "warmest_ambient_c": 45.6
+      },
+      {
+        "date": "06-17",
+        "dt": "dt_692_1",
+        "rise_max_k": 57.68,
+        "warmest_ambient_c": 45.6
+      },
+      {
+        "date": "06-18",
+        "dt": "dt_634_1",
+        "rise_max_k": 60.4,
+        "warmest_ambient_c": 45.6
+      },
+      {
+        "date": "06-18",
+        "dt": "dt_671_1",
+        "rise_max_k": 53.79,
+        "warmest_ambient_c": 45.6
+      },
+      {
+        "date": "06-18",
+        "dt": "dt_671_3",
+        "rise_max_k": 56.79,
+        "warmest_ambient_c": 45.6
+      },
+      {
+        "date": "06-18",
+        "dt": "dt_692_1",
+        "rise_max_k": 53.7,
+        "warmest_ambient_c": 45.6
+      },
+      {
+        "date": "06-19",
+        "dt": "dt_634_1",
+        "rise_max_k": 56.41,
+        "warmest_ambient_c": 44.39
+      },
+      {
+        "date": "06-20",
+        "dt": "dt_634_1",
+        "rise_max_k": 54.62,
+        "warmest_ambient_c": 43.5
+      },
+      {
+        "date": "08-04",
+        "dt": "dt_634_1",
+        "rise_max_k": 62.69,
+        "warmest_ambient_c": 36.54
+      },
+      {
+        "date": "08-06",
+        "dt": "dt_671_2",
+        "rise_max_k": 62.47,
+        "warmest_ambient_c": 36.09
+      },
+      {
+        "date": "08-06",
+        "dt": "dt_611_1",
+        "rise_max_k": 61.97,
+        "warmest_ambient_c": 36.09
+      },
+      {
+        "date": "08-13",
+        "dt": "dt_634_1",
+        "rise_max_k": 66.09,
+        "warmest_ambient_c": 35.77
+      },
+      {
+        "date": "08-16",
+        "dt": "dt_634_1",
+        "rise_max_k": 73.67,
+        "warmest_ambient_c": 36.68
+      },
+      {
+        "date": "08-16",
+        "dt": "dt_611_1",
+        "rise_max_k": 67.46,
+        "warmest_ambient_c": 36.68
+      },
+      {
+        "date": "08-18",
+        "dt": "dt_634_1",
+        "rise_max_k": 61.85,
+        "warmest_ambient_c": 37.38
+      },
+      {
+        "date": "08-20",
+        "dt": "dt_634_1",
+        "rise_max_k": 65.59,
+        "warmest_ambient_c": 36.24
+      },
+      {
+        "date": "08-23",
+        "dt": "dt_634_1",
+        "rise_max_k": 68.73,
+        "warmest_ambient_c": 35.59
+      },
+      {
+        "date": "08-23",
+        "dt": "dt_611_1",
+        "rise_max_k": 63.98,
+        "warmest_ambient_c": 35.59
+      },
+      {
+        "date": "08-27",
+        "dt": "dt_634_1",
+        "rise_max_k": 68.91,
+        "warmest_ambient_c": 35.85
+      },
+      {
+        "date": "09-04",
+        "dt": "dt_671_2",
+        "rise_max_k": 60.62,
+        "warmest_ambient_c": 37.58
+      }
+    ]
+  },
+  "load_vs_heat_by_month": {
+    "5": {
+      "rise_max_k_any_dt": 48.51,
+      "dt_days_rise_ge_60k": 0,
+      "mean_daily_max_ambient_2015_2024_c": 39.24,
+      "ambient_needed_for_best_dt_day_c": 49.49
+    },
+    "6": {
+      "rise_max_k_any_dt": 61.74,
+      "dt_days_rise_ge_60k": 5,
+      "mean_daily_max_ambient_2015_2024_c": 38.49,
+      "ambient_needed_for_best_dt_day_c": 36.26
+    },
+    "7": {
+      "rise_max_k_any_dt": 61.15,
+      "dt_days_rise_ge_60k": 1,
+      "mean_daily_max_ambient_2015_2024_c": 34.13,
+      "ambient_needed_for_best_dt_day_c": 36.85
+    },
+    "8": {
+      "rise_max_k_any_dt": 73.67,
+      "dt_days_rise_ge_60k": 20,
+      "mean_daily_max_ambient_2015_2024_c": 33.38,
+      "ambient_needed_for_best_dt_day_c": 24.33
+    },
+    "9": {
+      "rise_max_k_any_dt": 60.62,
+      "dt_days_rise_ge_60k": 2,
+      "mean_daily_max_ambient_2015_2024_c": 33.5,
+      "ambient_needed_for_best_dt_day_c": 37.38
+    },
+    "10": {
+      "rise_max_k_any_dt": 50.57,
+      "dt_days_rise_ge_60k": 0,
+      "mean_daily_max_ambient_2015_2024_c": 32.91,
+      "ambient_needed_for_best_dt_day_c": 47.43
+    },
+    "11": {
+      "rise_max_k_any_dt": 28.93,
+      "dt_days_rise_ge_60k": 0,
+      "mean_daily_max_ambient_2015_2024_c": 27.89,
+      "ambient_needed_for_best_dt_day_c": 69.07
+    },
+    "12": {
+      "rise_max_k_any_dt": 37.67,
+      "dt_days_rise_ge_60k": 0,
+      "mean_daily_max_ambient_2015_2024_c": 22.31,
+      "ambient_needed_for_best_dt_day_c": 60.33
+    }
+  },
+  "per_year_shift_counts": {
+    "2024": {
+      "-3": 2,
+      "-2": 5,
+      "-1.5": 6,
+      "-1": 7,
+      "-0.5": 8,
+      "0": 8,
+      "0.5": 10,
+      "1": 11
+    },
+    "2015": {
+      "-3": 0,
+      "-2": 1,
+      "-1.5": 1,
+      "-1": 1,
+      "-0.5": 1,
+      "0": 1,
+      "0.5": 2,
+      "1": 2
+    },
+    "2016": {
+      "-3": 1,
+      "-2": 1,
+      "-1.5": 1,
+      "-1": 1,
+      "-0.5": 1,
+      "0": 1,
+      "0.5": 1,
+      "1": 1
+    },
+    "2017": {
+      "-3": 1,
+      "-2": 1,
+      "-1.5": 1,
+      "-1": 1,
+      "-0.5": 1,
+      "0": 1,
+      "0.5": 1,
+      "1": 1
+    },
+    "2018": {
+      "-3": 1,
+      "-2": 1,
+      "-1.5": 1,
+      "-1": 2,
+      "-0.5": 2,
+      "0": 2,
+      "0.5": 3,
+      "1": 4
+    },
+    "2019": {
+      "-3": 1,
+      "-2": 1,
+      "-1.5": 1,
+      "-1": 1,
+      "-0.5": 1,
+      "0": 3,
+      "0.5": 4,
+      "1": 6
+    },
+    "2020": {
+      "-3": 1,
+      "-2": 1,
+      "-1.5": 1,
+      "-1": 1,
+      "-0.5": 1,
+      "0": 1,
+      "0.5": 1,
+      "1": 1
+    },
+    "2021": {
+      "-3": 1,
+      "-2": 1,
+      "-1.5": 1,
+      "-1": 1,
+      "-0.5": 1,
+      "0": 1,
+      "0.5": 1,
+      "1": 4
+    },
+    "2022": {
+      "-3": 1,
+      "-2": 2,
+      "-1.5": 2,
+      "-1": 3,
+      "-0.5": 3,
+      "0": 4,
+      "0.5": 5,
+      "1": 6
+    },
+    "2023": {
+      "-3": 1,
+      "-2": 1,
+      "-1.5": 1,
+      "-1": 1,
+      "-0.5": 2,
+      "0": 2,
+      "0.5": 3,
+      "1": 5
+    }
+  },
+  "near_misses": {
+    "2024": {
+      "within_0.5K": 2,
+      "within_1K": 3,
+      "within_2K": 7,
+      "within_3K": 10,
+      "within_5K": 15
+    },
+    "2015": {
+      "within_0.5K": 1,
+      "within_1K": 1,
+      "within_2K": 1,
+      "within_3K": 3,
+      "within_5K": 8
+    },
+    "2016": {
+      "within_0.5K": 0,
+      "within_1K": 0,
+      "within_2K": 2,
+      "within_3K": 3,
+      "within_5K": 10
+    },
+    "2017": {
+      "within_0.5K": 0,
+      "within_1K": 0,
+      "within_2K": 3,
+      "within_3K": 5,
+      "within_5K": 10
+    },
+    "2018": {
+      "within_0.5K": 1,
+      "within_1K": 2,
+      "within_2K": 5,
+      "within_3K": 6,
+      "within_5K": 11
+    },
+    "2019": {
+      "within_0.5K": 1,
+      "within_1K": 3,
+      "within_2K": 4,
+      "within_3K": 8,
+      "within_5K": 11
+    },
+    "2020": {
+      "within_0.5K": 0,
+      "within_1K": 0,
+      "within_2K": 4,
+      "within_3K": 6,
+      "within_5K": 12
+    },
+    "2021": {
+      "within_0.5K": 0,
+      "within_1K": 3,
+      "within_2K": 3,
+      "within_3K": 4,
+      "within_5K": 7
+    },
+    "2022": {
+      "within_0.5K": 1,
+      "within_1K": 2,
+      "within_2K": 4,
+      "within_3K": 7,
+      "within_5K": 11
+    },
+    "2023": {
+      "within_0.5K": 1,
+      "within_1K": 3,
+      "within_2K": 4,
+      "within_3K": 5,
+      "within_5K": 12
+    }
+  }
+}
