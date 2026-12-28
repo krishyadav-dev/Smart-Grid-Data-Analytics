@@ -694,11 +694,95 @@ def cmd_d3(args) -> int:
     return 0
 
 
+def cmd_describe(args) -> int:
+    """After results, descriptive: the dates, DTs and peaks of the few event DT-days (part 3 main set at
+    the alert scale, part 4 rated-load exceedances), so the report can say when they occur."""
+    m = thermal_helpers()
+    inp = load_inputs(m)
+    names, days = inp["names"], inp["days"]
+    origins = m.origin_days(inp, F.TEST_ORIGINS)
+    out = {"label": "after results, descriptive"}
+    f = _prereg()["part3"]["alert_scale_f"]
+    ref = _load_ref("main")
+    ds = T.day_summary(ref)
+    fc98 = ds["first_cross_min"][98.0]
+    ta_day = T.per_day(inp["ta"]).max(axis=1)
+    kh_day = T.per_day(T.k_hs(inp["k"])).max(axis=1)
+    out["part3_main_98c_events_at_alert_scale"] = [
+        {"day": str(days[i].date()), "dt": names[j], "first_cross_hhmm": f"{int(fc98[i, j]) // 60:02d}:{int(fc98[i, j]) % 60:02d}",
+         "theta_h_max_c": float(ds["theta_h_max"][i, j]), "lol_h": float(ds["lol_h"][i, j]),
+         "ambient_max_c": float(ta_day[i]), "k_hs_max_scaled_pu": float(kh_day[i, j] * f)}
+        for i, j in zip(*np.nonzero(~np.isnan(fc98))) if i in set(origins.tolist())]
+    kd = F.daily_series(inp["k"])
+    rf = rated_first_cross_min(kd)
+    rf[~_keep(inp)] = np.nan                                               # 2024 without the warm-up day
+    assert np.flatnonzero(~np.isnan(rf).all(axis=1)).min() >= 7            # day - 7 exists for every event
+    out["part4_rated_load_events"] = [
+        {"day": str(days[i].date()), "dt": names[j], "first_step_hhmm": f"{int(rf[i, j]) // 60:02d}:{int(rf[i, j]) % 60:02d}",
+         "k_hs_max_pu": float(kh_day[i, j]), "ambient_max_c": float(ta_day[i]),
+         "k_hs_max_previous_day_pu": float(kh_day[i - 1, j]), "k_hs_max_day_minus_7_pu": float(kh_day[i - 7, j])}
+        for i, j in zip(*np.nonzero(~np.isnan(rf)))]
+    _write(OUT / "descriptive_event_days.json", out)
+    print(json.dumps(out, indent=1))
+    return 0
+
+
+def _get(d: dict, path: str):
+    for k in path.split("."):
+        d = d[k]
+    return d
+
+
 def cmd_collect(args) -> int:
+    """results.json: headline numbers, each with the part file and key it comes from."""
     parts = {k: _read(p) for k, p in PART_FILES.items() if p.exists()}
-    _write(RESULTS, {"files": {k: str(p.relative_to(ROOT)).replace("\\", "/") for k, p in PART_FILES.items()
-                               if p.exists()}, **parts.get("_headline", {})})
-    print("collected", list(parts))
+    rel = {k: str(p.relative_to(ROOT)).replace("\\", "/") for k, p in PART_FILES.items() if p.exists()}
+    head = []
+
+    def add(name, part, key, value=None):
+        if part in parts:
+            head.append({"name": name, "value": _get(parts[part], key) if value is None else value,
+                         "source": f"{rel[part]} {key}"})
+    lim = parts.get("limits")
+    if lim:
+        for i, r in enumerate(lim["f_star"]):
+            add(f"f* first 98 degC DT-day, {r['param_set']} ambient +{r['ambient_shift_k']:g} K", "limits",
+                f"f_star.{i}.f_hi_event")
+            add(f"K_p max at f*, {r['param_set']} ambient +{r['ambient_shift_k']:g} K", "limits",
+                f"f_star.{i}.kp_max_at_f_star_pu")
+        add("factor at which metered K_p max reaches 1.5 pu", "limits", "f_1p5_pu_metered")
+        add("factor at which true loading max reaches 1.5 pu", "limits", "f_1p5_pu_true")
+    gr = parts.get("growth")
+    if gr:
+        for name, c in gr["curves"].items():
+            add(f"growth rate {name}", "growth", f"curves.{name}.rate")
+            for k in c["first_98c_event_year"]:
+                add(f"first 98 degC event year, {name}, {k}", "growth", f"curves.{name}.first_98c_event_year.{k}.curve_year")
+            add(f"first year over 1.5 pu, {name}", "growth", f"curves.{name}.stop_year_over_1p5_pu")
+    add("alert scale f", "count", "alert_scale_f")
+    add("main-set 98 degC event DT-days at the alert scale (test origins)", "count", "sets.main.98.test_origins")
+    add("table_e1 98 degC event DT-days at the alert scale (test origins)", "count", "sets.table_e1.98.test_origins")
+    add("part 3 gate passed (main, 98 degC, >= 20)", "count", "gate_passed_main_98")
+    add("rated-load (K_hs > 1.0 pu) event DT-days, test origins", "d3", "events_test_origins")
+    add("rated-load event DT-days, 2024 without 2024-01-01", "d3", "events_year_2024")
+    add("part 4 gate passed (>= 20)", "d3", "gate_passed")
+    for mdl in ("persistence", "seasonal_naive", "lstm"):
+        add(f"rated-load events detected by {mdl}", "d3", f"models.{mdl}.detected")
+        add(f"rated-load forecast-only DT-days, {mdl}", "d3", f"models.{mdl}.forecast_only_dt_days")
+    sd = parts.get("score_desc")
+    if sd:
+        for ps in sd["sets"]:
+            for mdl in ("persistence", "seasonal_naive", "lstm"):
+                e = sd["sets"][ps][mdl]["events"]["98"]
+                add(f"[descriptive] {ps} 98 degC detected / events, {mdl}", "score_desc",
+                    f"sets.{ps}.{mdl}.events.98.detected")
+                add(f"[descriptive] {ps} 98 degC forecast-only DT-days, {mdl}", "score_desc",
+                    f"sets.{ps}.{mdl}.events.98.forecast_only_dt_days")
+                if "precision" in e:
+                    add(f"[descriptive] {ps} 98 degC precision, {mdl}", "score_desc", f"sets.{ps}.{mdl}.events.98.precision")
+                    add(f"[descriptive] {ps} 98 degC recall, {mdl}", "score_desc", f"sets.{ps}.{mdl}.events.98.recall")
+    _write(RESULTS, {"experiment": "E2", "files": rel, "headline": head})
+    print("collected", list(parts), len(head), "headline values")
     return 0
 
 
@@ -709,7 +793,7 @@ def main() -> int:
     r.add_argument("--force", action="store_true")
     r.set_defaults(fn=cmd_register)
     for name, fn in (("limits", cmd_limits), ("growth", cmd_growth), ("count", cmd_count), ("lstm", cmd_lstm),
-                     ("score", cmd_score), ("d3", cmd_d3), ("collect", cmd_collect)):
+                     ("score", cmd_score), ("d3", cmd_d3), ("describe", cmd_describe), ("collect", cmd_collect)):
         sp = sub.add_parser(name)
         sp.set_defaults(fn=fn)
         if name in ("lstm", "score"):
