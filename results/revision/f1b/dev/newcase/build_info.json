@@ -1,0 +1,18 @@
+{
+  "stream": "revision.f1b.dev.newcase",
+  "windows": 60,
+  "records": 840,
+  "documents": 840,
+  "per_stype": {
+    "FUSE_DT": 15,
+    "SOF_FUSE": 15,
+    "ARC_SELF": 15,
+    "SOF_ARC": 15
+  },
+  "t_dev_s": {
+    "min": 0.03,
+    "median": 0.08499999999999999,
+    "max": 0.3
+  },
+  "t_dev_capped_by_relay": 13
+}
