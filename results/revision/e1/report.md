@@ -5,9 +5,74 @@ Plan: `results/final/revision/paper_revision_plan.md` §4 E1. Branch `revision/e
 Everything here is **after review**. Design, set, rules and scoring code were committed before any scoring
 (tag `revision-e1-cp1`, commit `b2474ad`; `results/revision/e1/preregistration.md`).
 
+**Correction after review (read §0 first).** The cp1 model code for capacitor energising (S3 'on') did not implement
+the pre-registered design text: it mixed per-unit and ampere head currents. The code was corrected (commit `cac711d`),
+the switching set was rebuilt, and the switching windows were scored a second time (tag `revision-e1-cp-repair`). All
+numbers below are the corrected run. S3 numbers and every total that contains S3 are **after results, correction**;
+the cp2 values are kept in `results/revision/e1/cp2_before_s3_fix/` and compared in §0.
+
 Short names used below: `SC` = `results/revision/e1/scores.json`, `DS` = `results/revision/e1/descriptive.json`
 (after results, descriptive), `F2` = `results/layer3_v2/fault/summary.json`. Proportions carry Wilson 95 % intervals
 (`evaluate.wilson`). This is a technical record, not paper text.
+
+---
+
+## 0. Repair after review (S3 units correction; after results, correction)
+
+**What was wrong.** In `src/revision/switching.py` (`build_window`, S3 'on', first post-switching sample) the cp1 code
+computed the feeder-head current as `np.abs(F.A @ ih0) + k * i_cap`, where `ih0` is the head current **in per unit**
+and `k * i_cap` is the capacitor inrush **in A**. The pre-registered design text (`design.json` S3; table in §1:
+|I_head| + k_cap·I_cap,rated, A per phase) was not changed; only the code did not follow it. The result: the first
+post-switching head sample carried the inrush term plus a fraction of an ampere instead of the head load current plus
+the inrush term. In 7 of the 31 energising windows (1134, 1138, 1142, 1143, 1150, 1152, 1178) the first sample was
+even below the head load current, which is not physical (`results/revision/e1/s3_fix_check.json`
+`s3_on_head_first_sample`: `first_sample_old_a` below `next_sample_a`; counted after results, descriptive).
+The bug was found by an independent review of cp2, not by the scoring.
+
+**What was done.**
+1. Code corrected to the design text (commit `cac711d`, tag `revision-e1-cp-repair-pre`): both terms in A. A unit test
+   (`test_s3_energising_head_current_in_amperes`, both capacitors) checks first sample = |I_head| + k_cap·I_cap,rated
+   per phase in A; it fails on the cp1 code. The cp2 outputs were copied unchanged to `cp2_before_s3_fix/`.
+2. The set was rebuilt with `scripts/revision_e1.py build` through the heavy-job queue (2026-12-28 05:47–05:49;
+   `build_info.json`: 300 windows, 4,200 records, 4,200 documents). An earlier rebuild job (queued 01:25, started
+   02:04) was killed before it wrote anything; its outputs were not used.
+3. `scripts/revision_e1_s3check.py` compared the rebuild with the cp2 build record by record and document by document
+   (`s3_fix_check.json`, `pass` = true): the only change is the head current of the first post-switching sample of the
+   31 S3 'on' windows (`records_changed_outside_s3_on_head_first_sample` = [],
+   `documents_changed_outside_s3_on_head_current` = [], `s3_on_head_documents_changed` = 31). The first-sample head
+   current rose by 34.2–106.0 A per window (mean over phases; same file, `first_sample_new_a` − `first_sample_old_a`).
+4. `scripts/revision_e1.py score --again --correction "..."` re-scored the switching windows **and** re-ran the fault
+   test half (the scoring command does both). The switching test half was therefore scored twice because of this bug
+   (three runs in total, counting the crashed first attempt of cp2: `scored.json` keeps all three, the correction text
+   and the commit of each run). No rule, threshold, parameter, window, metric or scoring code changed between the
+   second and third run (`git diff a991038 cf753af -- src/revision/fault_rules.py scripts/revision_e1.py` shows only
+   the `--correction` flag); the only model change is the S3 line above.
+5. `plot`, `revision_e1_describe.py` and `--headline` were re-run; `revision_e1_s3check.py --compare` wrote
+   `s3_fix_comparison.json` (every headline item and every per-window alarm and ρ, cp2 against corrected).
+
+**What changed** (`results/revision/e1/s3_fix_comparison.json`; `windows_changed_outside_S3` = []):
+
+| Item (key in `SC`) | cp2 (bug) | Corrected (of record) |
+|---|---|---|
+| Frozen engine, all types (`switching.frozen_engine.false_alarm_windows_all`) | 194/300 [0.591, 0.699] | **198/300 [0.605, 0.711]** |
+| Frozen engine, S3 (`switching.frozen_engine.per_type.S3_capacitor`) | 25/60 [0.301, 0.543] | **29/60 [0.362, 0.607]** |
+| Frozen engine, S3 energising (`...per_type_sub.S3_capacitor/Cap_611_on`, `.../Cap_675_on`) | 25/31 (12/17, 13/14) | **29/31 (15/17, 14/14)** |
+| Engine + R1–R3, test half, all (`switching.rules.R1_R3.test.false_alarm_windows`) | 42/150 [0.214, 0.357] | **46/150 [0.238, 0.385]** |
+| Engine + R1–R3, test half, S3 (`switching.rules.R1_R3.test.per_type.S3_capacitor`) | 9/30 [0.167, 0.479] | **13/30 [0.274, 0.608]** |
+| Engine + R1–R3 with R2e, test half, all (`switching.rules.R1_R3_R2e.test.false_alarm_windows`) | 12/150 [0.046, 0.135] | **16/150 [0.067, 0.166]** |
+| Head ρ max, S3 (`switching.rho_separation.per_type.S3_capacitor.head_rho_max`) | 9.99 | **11.26** |
+| S3 windows with head ρ > 2.0 / ≥ 2.327 (`...S3_capacitor.head_rho_above_rho_star`, `head_rho_at_or_above_2327`) | 15 / 15 | **25 / 20** |
+| Tune half, R1–R3 / R2e (`switching.rules.R1_R3.tune`, `...R1_R3_R2e.tune`) | 37/150 / 7/150 | **43/150 / 13/150** |
+
+Per window: the frozen alarm changed in 4 windows (1128, 1133, 1149, 1168, all tune half, all no alarm → alarm); the
+R1–R3 alarm in 10 (test half: 1145, 1160, 1167, 1178; tune half: 1128, 1133, 1149, 1163, 1168, 1171), all no alarm →
+alarm; no alarm disappeared. The frozen engine on the S3 test half stays 15/30. The fault test half is unchanged
+(100 / 90 / 91, 0 quiet alarms; `faults_test_half.frozen_rerun_equals_reference` = true): its documents are the
+stored v2 fault documents and do not depend on the switching model. The cp2 reading "for Cap_611 the head rise needs
+k_cap ≥ 14.0, and some windows up to 19.8 still do not rise" was an artefact of the bug and is withdrawn (window 1133:
+k_cap 19.845, head ρ 1.22 at cp2, 2.20 corrected; `switching_windows_scored.csv` and `cp2_before_s3_fix/`).
+
+Every S3 change goes in the same direction: the bug made capacitor energising look **less** harmful to the engine.
 
 ---
 
@@ -59,23 +124,23 @@ flow (measured during development: 1.9 V on 250 V; head current within 1.4 A).
 
 | Type | Windows with a false alarm | Source (`SC`) |
 |---|---|---|
-| **All** | **194/300 [0.591, 0.699]** | `switching.frozen_engine.false_alarm_windows_all` |
+| **All** | **198/300 [0.605, 0.711]** | `switching.frozen_engine.false_alarm_windows_all` |
 | S1 inrush | 60/60 [0.940, 1.000] | `switching.frozen_engine.per_type.S1_inrush` |
 | S2 motor start | 47/60 [0.664, 0.869] (DOL 28/30, star-delta 19/30) | `...per_type.S2_motor`; `...per_type_sub` |
-| S3 capacitor | 25/60 [0.301, 0.543] (energising 25/31, de-energising 0/29) | `...per_type.S3_capacitor`; `...per_type_sub` |
+| S3 capacitor | 29/60 [0.362, 0.607] (energising 29/31: Cap_611 15/17, Cap_675 14/14; de-energising 0/29) | `...per_type.S3_capacitor`; `...per_type_sub` |
 | S4 cold-load pickup | 60/60 [0.940, 1.000] | `...per_type.S4_cold_load` |
 | S5 tap / block step | 2/60 [0.009, 0.114] (tap 0/30, block 2/30) | `...per_type.S5_step`; `...per_type_sub` |
 
 Each alarmed window gave exactly one engine event (`switching.frozen_engine.events_per_window_max` = 1); no engine event
-fell outside a window (`events_outside_any_window` = 0). Predicted types: 74 3PH, 1 LL, 119 undetermined (no head
-detection) (`predicted_type_counts`).
+fell outside a window (`events_outside_any_window` = 0). Predicted types: 83 3PH, 1 SLG, 1 LL, 113 undetermined (no
+head detection) (`predicted_type_counts`).
 
 **What raised the alarms** (`switching.frozen_engine.signals`):
 - S1: head current rise in 60/60 windows, DT IS 17036 detection in 60/60 (the energised DT's dead pre-window is
   classified as an interruption; other DTs dip with the inrush). DT voltage minimum 37.8–93.9 % of V_ref, head minimum
   74.5–98.6 % (`DS` `S1.dt_u_min_pct_range`, `S1.head_u_min_pct_range`).
 - S2: DT current rise at the motor's DT in 47/60; DT IS 17036 dip in 4/60; head never.
-- S3: head current rise in 15/60, swell at some meter in 18/60, no dip anywhere.
+- S3: head current rise in 25/60, swell at some meter in 18/60, no dip anywhere (all in energising windows).
 - S4: every DT meter (dead pre-window → interruption) in 60/60; the head never detects (pre-window current 0 A, so ρ is
   undefined; head voltage minimum 97.2–102.2 %, `DS` `S4.head_u_min_pct_range`).
 - S5: DT current rise in the 2 block-step windows (dt_611_1 and dt_645_1, share 0.25, m 3.09 and 3.33, DT ρ 2.03 and
@@ -91,31 +156,33 @@ the 11 no-dip faults span 2.327–5.657 (`F2` `addendum_g.rho_margin.head_rho_no
 |---|---|---|---|---|---|
 | S1 inrush | 17.84 (median 6.05; min 2.20, `DS` `S1.head_rho_min`) | 60/60 | 59/60 | 1.00 | `head_rho_max`, `head_rho_p50`, `head_rho_above_rho_star`, `head_rho_at_or_above_2327`, `dt_rho_max` |
 | S2 motor | 1.40 | 0/60 | 0/60 | 26.81 (47 windows > 2.0) | same keys; `dt_rho_above_rho_star_windows` |
-| S3 capacitor | 9.99 | 15/60 | 15/60 | 1.03 | same keys |
+| S3 capacitor | 11.26 (energising: Cap_675 2.47–11.26, Cap_611 1.22–4.65; de-energising ≤ 1.21) | 25/60 | 20/60 | 1.03 | same keys; ranges by sub-type from `switching_windows_scored.csv` (after results, descriptive) |
 | S4 cold load | undefined in 60/60 (i_pre = 0) | – | – | undefined (dead pre-window) | `head_rho_n_undefined_i_pre_0` |
 | S5 step | 1.08 | 0/60 | 0/60 | 2.11 (2 windows > 2.0) | same keys |
 
 **Reading.** At the feeder head, motor starts, tap steps and block steps stay far below ρ\* (≤ 1.40). Inrush overlaps the
 no-dip fault range completely (2.20–17.84 against 2.327–5.657), and capacitor energising does when the first-sample
-inrush is large: for Cap_675 the head rise appears between k_cap 3.6 (no rise) and 6.7 (rise); for Cap_611 the head rise
-needs k_cap ≥ 14.0, and some windows up to 19.8 still do not rise, depending on the pre-event load (`DS`
-`S3.energising`). ρ alone cannot separate inrush from a no-dip fault at the head. At the DT meters, motor starts reach
-ρ 26.8, which is why R1 exists.
+inrush is large relative to the pre-event head load: for Cap_675 (0.6 Mvar) every energising window gave a head rise
+(smallest k_cap 2.91); for Cap_611 (0.1 Mvar) 11 of 17 did, from k_cap 6.62 upwards, while some windows up to k_cap
+10.84 did not, depending on the pre-event load (`DS` `S3.energising.<cap>.smallest_k_cap_with_head_rise`,
+`largest_k_cap_without_head_rise`, `head_current_rise`). ρ alone cannot separate inrush from a no-dip fault at the
+head. At the DT meters, motor starts reach ρ 26.8, which is why R1 exists.
 
 ### 2.3 Engine + R1–R3 on the switching test half (primary)
 
 | Type | Frozen engine, test half | Engine + R1–R3, test half | Engine + R1–R3 with R2e (secondary) | Source (`SC`) |
 |---|---|---|---|---|
-| **All** | 98/150 (sum of the rows) | **42/150 [0.214, 0.357]** | **12/150 [0.046, 0.135]** | `switching.rules.R1_R3.test.false_alarm_windows`; `switching.rules.R1_R3_R2e.test.false_alarm_windows` |
+| **All** | 98/150 (sum of the rows) | **46/150 [0.238, 0.385]** | **16/150 [0.067, 0.166]** | `switching.rules.R1_R3.test.false_alarm_windows`; `switching.rules.R1_R3_R2e.test.false_alarm_windows` |
 | S1 inrush | 30/30 | 30/30 [0.886, 1.000] | 0/30 [0.000, 0.114] | `...test.per_type.S1_inrush` |
 | S2 motor | 22/30 | 3/30 [0.035, 0.256] | 3/30 | `...test.per_type.S2_motor` |
-| S3 capacitor | 15/30 | 9/30 [0.167, 0.479] | 9/30 | `...test.per_type.S3_capacitor` |
+| S3 capacitor | 15/30 | 13/30 [0.274, 0.608] (Cap_675_on 8/8, Cap_611_on 5/7) | 13/30 | `...test.per_type.S3_capacitor`; `...test.per_type_sub` |
 | S4 cold load | 30/30 | 0/30 [0.000, 0.114] | 0/30 | `...test.per_type.S4_cold_load` |
 | S5 step | 1/30 | 0/30 [0.000, 0.114] | 0/30 | `...test.per_type.S5_step` |
 
 Frozen engine test-half counts: `SC` `switching.frozen_engine.per_type_half.<type>/test`. Tune half, same rules
-(reported, nothing chosen on it): R1–R3 37/150, R2e 7/150 (`switching.rules.R1_R3.tune`, `...R1_R3_R2e.tune`).
-Six test-half windows became power-quality events under R3 (`switching.rules.R1_R3.test.pq_event_windows`).
+(reported, nothing chosen on it): R1–R3 43/150, R2e 13/150 (`switching.rules.R1_R3.tune`, `...R1_R3_R2e.tune`).
+Two test-half windows became power-quality events under R3 (`switching.rules.R1_R3.test.pq_event_windows`; 6 at cp2,
+`cp2_before_s3_fix/scores.json`, same key).
 
 **What remains under R1–R3** (all halves; `DS` `rules_residual_events`, `S2.rules_alarms_all_halves`):
 - S1: all 60 windows, every residual event includes the head (38 by current rise only, the rest with a head dip);
@@ -124,7 +191,8 @@ Six test-half windows became power-quality events under R3 (`switching.rules.R1_
 - S2: 4 windows (3 test, 1 tune): IS 17036 dips at the motor's own DT (84.5–89.8 % of V_ref) for DOL starts of 44–73 kW
   at k 6.0–7.9 on dt_692_1, dt_645_1 and dt_652_1 (250, 250 and 160 kVA). No head detection; type undetermined. These
   are real voltage dips by the IS 17036 definition.
-- S3: 15 windows, all Cap energising with a head current rise (types 3PH); 7 by head current rise only.
+- S3: 25 windows (13 test, 12 tune), all capacitor energising with a head current rise (types 24 3PH, 1 SLG); 11 by
+  head current rise only (`DS` `rules_residual_events.S3_capacitor`).
 
 ### 2.4 Engine + R1–R3 on the fault test half and quiet windows (primary)
 
@@ -149,14 +217,15 @@ documents reproduces `F2` exactly (`faults_test_half.frozen_rerun_equals_referen
 
 ## 3. Negative and limiting results (plainly)
 
-1. **The frozen engine alarms on normal switching.** 194/300 windows. Transformer energising and cold-load pickup alarm
-   in every window; motor starts in 78 %; capacitor energising in 25 of 31 energising windows.
+1. **The frozen engine alarms on normal switching.** 198/300 windows. Transformer energising and cold-load pickup alarm
+   in every window; motor starts in 78 %; capacitor energising in 29 of 31 energising windows.
 2. **R1–R3 do not fix transformer energising.** With the primary (burst-level) R2, inrush still alarms in 30/30 test
    windows, through the head current rise (ρ up to 17.8, inside and above the no-dip fault range) and the dips at the
    other DTs. Only the secondary R2e removes them, and R2e would also suppress a genuine switch-onto-fault (a fault during
    energisation), which this event set does not contain.
 3. **Capacitor energising stays a false alarm** whenever the first-sample head current exceeds ρ\* = 2.0 times its
-   pre-event value: 9/30 test windows under R1–R3. R3 removes only swell-only events.
+   pre-event value: 13/30 test windows under R1–R3 (every Cap_675 energising window, 8/8). R3 removes only
+   swell-only events. At cp2 this was 9/30; the bug had hidden four of them (§0).
 4. **Motor starts on small DTs produce real IS 17036 dips** (3/30 test windows under R1–R3); no ρ or rule here separates
    them from a fault dip seen at one DT meter.
 5. **The rules cannot lose a fault in this data set by construction:** DT current is flat during faults (R1), no fault
@@ -193,22 +262,29 @@ documents reproduces `F2` exactly (`faults_test_half.frozen_rerun_equals_referen
 
 | Plan | Done | Why | Before / after results |
 |---|---|---|---|
-| S1 "k 6–12, τ by size" (IEEE C37.91 / Std 242) | Two-point envelope 25× at 0.01 s and 8–12× at 0.1 s with severity s 0.25–1.0 | The cited IEEE standards were not available; the Mersen paper states the Buff Book points; the implied τ matches NPAG's small-unit value | Before (cp1) |
+| S1 "k 6–12, τ by size" (IEEE C37.91 / Std 242) | Two-point envelope 25× at 0.01 s and 8–12× at 0.1 s with severity s 0.25–1.0 | The cited IEEE standards were not available; the Mersen paper states the Buff Book points; the implied τ matches NPAG's small-unit value | Before cp1, but after the smoke outputs had been seen (see the smoke row) |
 | S2 "5–7 × FLC" (IEC 60034-12 / IEEE 399) | 4–8 × FLC (DOL), star-delta at 1/3 | NPAG §19.4 p. 353 is the source in the library; IEC 60034-12 not available | Before |
 | S4 "load × 1.5–3, decaying" | m 1.28–3.50, constant over 60 s | Bu et al. 2019 Table II range; decay is over hours | Before |
 | ~300 windows | Exactly 300 (60 per type; S5 30 tap + 30 block) | – | Before |
-| R2 | Burst level as written (primary); event-level R2e added as a pre-registered secondary | The burst-level reading leaves the head and other DTs of an energising event untouched | Before |
-| ρ separation "plot" | SVG written by a separate `plot` subcommand | matplotlib is not installed; the first scoring run crashed at the figure step before writing or printing any result; the figure code was moved out, committed (`E1 scoring: move the rho figure...`), and `score --again` was run. No metric, rule, parameter or window changed; `scored.json` keeps both attempts | After the first (crashed, unread) run; before any result was seen |
-| – | `descriptive.json` (breakpoints, residual-event breakdown) | Explains where alarms begin | **After results, descriptive** |
+| R2 | Burst level as written (primary); event-level R2e added as a pre-registered secondary | The burst-level reading leaves the head and other DTs of an energising event untouched | Before cp1, but after the smoke outputs had been seen (see the smoke row) |
+| – | Smoke check before cp1 ran the frozen engine and R1–R3 on 10 smoke windows (stream `switching.smoke/v2`, ids 9001–9010, not part of the set) and printed engine events, rule faults, power-quality events and restorations (`scripts/revision_e1.py` `cmd_smoke`) | Pipeline debugging. The S1 envelope and R2e were decided after these outputs were seen, so they may have been influenced by them. R2 at burst level stays primary; R2e is reported as secondary only. The paper should state this | Before cp1; disclosed after review (`preregistration.md`, addendum item 1) |
+| S3 model as pre-registered (\|I_head\| + k_cap·I_cap,rated, A) | cp1 code mixed per unit and A; corrected, set rebuilt, switching windows scored a second time (§0) | Bug in the frozen model code found by the review of cp2; the design text was not changed | **After results, correction** (tag `revision-e1-cp-repair`) |
+| ρ separation "plot" | SVG written by a separate `plot` subcommand | matplotlib is not installed; the first scoring run crashed at the figure step before writing or printing any result; the figure code was moved out, committed (`E1 scoring: move the rho figure...`), and `score --again` was run. No metric, rule, parameter or window changed; `scored.json` keeps every attempt | After the first (crashed, unread) run; before any result was seen |
+| – | `descriptive.json` (breakpoints, residual-event breakdown), regenerated after the correction; cp2 version in `cp2_before_s3_fix/` | Explains where alarms begin | **After results, descriptive** |
 
 ## 6. Tests and checks
 
-- New tests: `tests/revision/test_e1_switching.py`, 9 passed (rules on synthetic bursts; superposition against power
-  flow; physics directions of S1, S2, S4, S5; reproducible, disjoint draw).
+- New tests: `tests/revision/test_e1_switching.py`, 11 passed at the repair commit (9 at cp1/cp2: rules on synthetic
+  bursts; superposition against power flow; physics directions of S1, S2, S4, S5; reproducible, disjoint draw; plus
+  `test_s3_energising_head_current_in_amperes` for both capacitors, added with the S3 correction, which fails on the
+  cp1 code).
 - Fault-related G6 pinning tests run on this branch before cp1: `test_fault_engine`, `test_stage5_fault`,
   `test_stage5_intervals`, `test_leakage`, `test_live_alerts`, `tests/dashboard/test_results_v2`: 116 passed, 5 skipped,
   1 failed (`test_injection3_is_sealed_and_unchanged`): the injection-3 cache `results/year_2024_v2_inj3` is not present
   in this worktree (E1 does not use it). It should pass in the main checkout. No full suite (the integration step runs it).
+  The S3 correction touched only `src/revision/switching.py` (no frozen engine file; guard PASS). A re-run of the same
+  pinning tests after the correction was queued (`results/revision/e1/g6_pinning_repair.log`, git-ignored); its result
+  is in the commit message of the commit that records it, if it finished before hand-over.
 - `scripts/revision_guard.py check`: PASS before each commit.
 
 ## 7. Files
@@ -221,8 +297,11 @@ documents reproduces `F2` exactly (`faults_test_half.frozen_rerun_equals_referen
 | `descriptive.json` | After results, descriptive breakdown |
 | `switching_windows_scored.csv` | One row per window: labels, alarms (frozen, R1–R3, R2e), head ρ, max DT ρ, minimum voltages |
 | `rho_separation.svg` | ρ separation figure |
-| `build_info.json`, `scored.json` | Build counts; scoring-run marker |
+| `build_info.json`, `scored.json` | Build counts; scoring-run marker (all three scoring runs, with the correction reason) |
+| `s3_fix_check.json`, `s3_fix_comparison.json` | Rebuild check (only the S3 'on' head first sample changed) and cp2-against-corrected comparison (§0) |
+| `cp2_before_s3_fix/` | The cp2 outputs (bug), kept unchanged for comparison |
 | `switching_records.npz`, `switching_bursts.jsonl.gz` | Regenerable records and validated documents (git-ignored) |
 
 Reproduce: `python scripts/revision_e1.py build` (about 3.5 min), `score` (about 1 min; runs once, `--again` after a
-crash), `plot`; `python scripts/revision_e1_describe.py` and `--headline`.
+crash; `--again --correction "reason"` after a bug fix), `plot`; `python scripts/revision_e1_describe.py` and `--headline`;
+`python scripts/revision_e1_s3check.py` (after a rebuild) and `--compare` (after re-scoring).

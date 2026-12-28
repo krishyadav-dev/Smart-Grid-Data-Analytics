@@ -86,25 +86,25 @@
     "energising": {
       "Cap_611": {
         "energising_windows": 17,
-        "frozen_alarms": 12,
-        "head_current_rise": 3,
+        "frozen_alarms": 15,
+        "head_current_rise": 11,
         "swell_windows": 11,
-        "smallest_k_cap_with_head_rise": 14.032,
-        "largest_k_cap_without_head_rise": 19.845,
+        "smallest_k_cap_with_head_rise": 6.621,
+        "largest_k_cap_without_head_rise": 10.842,
         "smallest_overshoot_with_swell": 0.0815,
         "largest_overshoot_without_swell": 0.0621,
-        "alarms_R1_R3": 3
+        "alarms_R1_R3": 11
       },
       "Cap_675": {
         "energising_windows": 14,
-        "frozen_alarms": 13,
-        "head_current_rise": 12,
+        "frozen_alarms": 14,
+        "head_current_rise": 14,
         "swell_windows": 7,
-        "smallest_k_cap_with_head_rise": 6.66,
-        "largest_k_cap_without_head_rise": 3.606,
+        "smallest_k_cap_with_head_rise": 2.913,
+        "largest_k_cap_without_head_rise": null,
         "smallest_overshoot_with_swell": 0.1125,
         "largest_overshoot_without_swell": 0.0742,
-        "alarms_R1_R3": 12
+        "alarms_R1_R3": 14
       }
     }
   },
@@ -160,11 +160,12 @@
       }
     },
     "S3_capacitor": {
-      "events": 15,
-      "with_head_detection": 15,
-      "head_by_current_rise_only": 7,
+      "events": 25,
+      "with_head_detection": 25,
+      "head_by_current_rise_only": 11,
       "types": {
-        "3PH": 15
+        "3PH": 24,
+        "SLG": 1
       }
     }
   }

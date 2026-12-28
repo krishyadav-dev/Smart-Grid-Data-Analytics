@@ -43,5 +43,6 @@ section 4, E1 (decision D4: R1–R3 pre-registered). Everything here is "after r
 2. **S3 units bug (after results, correction).** The cp1 code for capacitor energising (S3 'on') added the
    feeder-head current in per unit to `k_cap * I_cap,rated` in A, so the first post-switching head sample lost the
    head load current. The design text above (|I_head| + k_cap · I_cap,rated, A per phase) was not changed; the code
-   was corrected to match it, the set was rebuilt, and the switching windows were scored a second time. See
-   `report.md`, section "Repair after review".
+   was corrected to match it (commit `cac711d`), the set was rebuilt (2026-12-28 05:47, `s3_fix_check.json`), and
+   the switching windows were scored a second time (at commit `cf753af`; `scored.json`). See `report.md`, section
+   "0. Repair after review".

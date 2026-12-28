@@ -1,16 +1,16 @@
 {
   "experiment": "E1",
   "dataset": "v2",
-  "label": "after review; pre-registered at tag revision-e1-cp1",
+  "label": "after review; pre-registered at tag revision-e1-cp1; S3 capacitor-energising numbers and all totals are after results, correction (S3 units fix, tag revision-e1-cp-repair); cp2 values in results/revision/e1/cp2_before_s3_fix/results.json",
   "items": [
     {
       "name": "frozen engine: switching windows with a false alarm, all types",
       "value": {
-        "k": 194,
+        "k": 198,
         "n": 300,
-        "p": 0.6466666666666666,
-        "lo": 0.5910319849316535,
-        "hi": 0.6985926089356772
+        "p": 0.66,
+        "lo": 0.6046734114246599,
+        "hi": 0.7112806909760647
       },
       "source": "results/revision/e1/scores.json switching.frozen_engine.false_alarm_windows_all"
     },
@@ -39,11 +39,11 @@
     {
       "name": "frozen engine: false-alarm windows S3_capacitor",
       "value": {
-        "k": 25,
+        "k": 29,
         "n": 60,
-        "p": 0.4166666666666667,
-        "lo": 0.30064086487871833,
-        "hi": 0.5427214568676039
+        "p": 0.48333333333333334,
+        "lo": 0.3617484128577001,
+        "hi": 0.6069240514915643
       },
       "source": "results/revision/e1/scores.json switching.frozen_engine.per_type.S3_capacitor"
     },
@@ -94,11 +94,11 @@
     {
       "name": "engine + R1-R3: false-alarm windows S3_capacitor, test half",
       "value": {
-        "k": 9,
+        "k": 13,
         "n": 30,
-        "p": 0.3,
-        "lo": 0.16664562643958933,
-        "hi": 0.4787612101166018
+        "p": 0.43333333333333335,
+        "lo": 0.2737723743061511,
+        "hi": 0.6080299045459127
       },
       "source": "results/revision/e1/scores.json switching.rules.R1_R3.test.per_type.S3_capacitor"
     },
@@ -127,22 +127,22 @@
     {
       "name": "engine + R1-R3: all types, test half",
       "value": {
-        "k": 42,
+        "k": 46,
         "n": 150,
-        "p": 0.28,
-        "lo": 0.21432932072113417,
-        "hi": 0.35665798050298214
+        "p": 0.30666666666666664,
+        "lo": 0.2384689020846879,
+        "hi": 0.38451993838498993
       },
       "source": "results/revision/e1/scores.json switching.rules.R1_R3.test.false_alarm_windows"
     },
     {
       "name": "engine + R1-R3 with R2e (secondary): all types, test half",
       "value": {
-        "k": 12,
+        "k": 16,
         "n": 150,
-        "p": 0.08,
-        "lo": 0.0463531819392169,
-        "hi": 0.13462257494318683
+        "p": 0.10666666666666667,
+        "lo": 0.06672979536363804,
+        "hi": 0.16624750076432737
       },
       "source": "results/revision/e1/scores.json switching.rules.R1_R3_R2e.test.false_alarm_windows"
     },
@@ -158,7 +158,7 @@
     },
     {
       "name": "head rho max S3_capacitor",
-      "value": 9.985739436619715,
+      "value": 11.261795774647881,
       "source": "results/revision/e1/scores.json switching.rho_separation.per_type.S3_capacitor.head_rho_max"
     },
     {

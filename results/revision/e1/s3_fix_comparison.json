@@ -1,0 +1,963 @@
+{
+  "label": "after results, correction: S3 units fix; cp2 = results/revision/e1/cp2_before_s3_fix/",
+  "headline": [
+    {
+      "name": "frozen engine: switching windows with a false alarm, all types",
+      "source": "results/revision/e1/scores.json switching.frozen_engine.false_alarm_windows_all",
+      "cp2": {
+        "k": 194,
+        "n": 300,
+        "p": 0.6466666666666666,
+        "lo": 0.5910319849316535,
+        "hi": 0.6985926089356772
+      },
+      "corrected": {
+        "k": 198,
+        "n": 300,
+        "p": 0.66,
+        "lo": 0.6046734114246599,
+        "hi": 0.7112806909760647
+      }
+    },
+    {
+      "name": "frozen engine: false-alarm windows S1_inrush",
+      "source": "results/revision/e1/scores.json switching.frozen_engine.per_type.S1_inrush",
+      "cp2": {
+        "k": 60,
+        "n": 60,
+        "p": 1.0,
+        "lo": 0.9398260695220669,
+        "hi": 0.9999999999999999
+      },
+      "corrected": {
+        "k": 60,
+        "n": 60,
+        "p": 1.0,
+        "lo": 0.9398260695220669,
+        "hi": 0.9999999999999999
+      }
+    },
+    {
+      "name": "frozen engine: false-alarm windows S2_motor",
+      "source": "results/revision/e1/scores.json switching.frozen_engine.per_type.S2_motor",
+      "cp2": {
+        "k": 47,
+        "n": 60,
+        "p": 0.7833333333333333,
+        "lo": 0.6637973165265748,
+        "hi": 0.8687707895359299
+      },
+      "corrected": {
+        "k": 47,
+        "n": 60,
+        "p": 0.7833333333333333,
+        "lo": 0.6637973165265748,
+        "hi": 0.8687707895359299
+      }
+    },
+    {
+      "name": "frozen engine: false-alarm windows S3_capacitor",
+      "source": "results/revision/e1/scores.json switching.frozen_engine.per_type.S3_capacitor",
+      "cp2": {
+        "k": 25,
+        "n": 60,
+        "p": 0.4166666666666667,
+        "lo": 0.30064086487871833,
+        "hi": 0.5427214568676039
+      },
+      "corrected": {
+        "k": 29,
+        "n": 60,
+        "p": 0.48333333333333334,
+        "lo": 0.3617484128577001,
+        "hi": 0.6069240514915643
+      }
+    },
+    {
+      "name": "frozen engine: false-alarm windows S4_cold_load",
+      "source": "results/revision/e1/scores.json switching.frozen_engine.per_type.S4_cold_load",
+      "cp2": {
+        "k": 60,
+        "n": 60,
+        "p": 1.0,
+        "lo": 0.9398260695220669,
+        "hi": 0.9999999999999999
+      },
+      "corrected": {
+        "k": 60,
+        "n": 60,
+        "p": 1.0,
+        "lo": 0.9398260695220669,
+        "hi": 0.9999999999999999
+      }
+    },
+    {
+      "name": "frozen engine: false-alarm windows S5_step",
+      "source": "results/revision/e1/scores.json switching.frozen_engine.per_type.S5_step",
+      "cp2": {
+        "k": 2,
+        "n": 60,
+        "p": 0.03333333333333333,
+        "lo": 0.009189126490150246,
+        "hi": 0.11363987528925378
+      },
+      "corrected": {
+        "k": 2,
+        "n": 60,
+        "p": 0.03333333333333333,
+        "lo": 0.009189126490150246,
+        "hi": 0.11363987528925378
+      }
+    },
+    {
+      "name": "engine + R1-R3: false-alarm windows S1_inrush, test half",
+      "source": "results/revision/e1/scores.json switching.rules.R1_R3.test.per_type.S1_inrush",
+      "cp2": {
+        "k": 30,
+        "n": 30,
+        "p": 1.0,
+        "lo": 0.8864829086095221,
+        "hi": 1.0
+      },
+      "corrected": {
+        "k": 30,
+        "n": 30,
+        "p": 1.0,
+        "lo": 0.8864829086095221,
+        "hi": 1.0
+      }
+    },
+    {
+      "name": "engine + R1-R3: false-alarm windows S2_motor, test half",
+      "source": "results/revision/e1/scores.json switching.rules.R1_R3.test.per_type.S2_motor",
+      "cp2": {
+        "k": 3,
+        "n": 30,
+        "p": 0.1,
+        "lo": 0.03459925995971615,
+        "hi": 0.25621441315266624
+      },
+      "corrected": {
+        "k": 3,
+        "n": 30,
+        "p": 0.1,
+        "lo": 0.03459925995971615,
+        "hi": 0.25621441315266624
+      }
+    },
+    {
+      "name": "engine + R1-R3: false-alarm windows S3_capacitor, test half",
+      "source": "results/revision/e1/scores.json switching.rules.R1_R3.test.per_type.S3_capacitor",
+      "cp2": {
+        "k": 9,
+        "n": 30,
+        "p": 0.3,
+        "lo": 0.16664562643958933,
+        "hi": 0.4787612101166018
+      },
+      "corrected": {
+        "k": 13,
+        "n": 30,
+        "p": 0.43333333333333335,
+        "lo": 0.2737723743061511,
+        "hi": 0.6080299045459127
+      }
+    },
+    {
+      "name": "engine + R1-R3: false-alarm windows S4_cold_load, test half",
+      "source": "results/revision/e1/scores.json switching.rules.R1_R3.test.per_type.S4_cold_load",
+      "cp2": {
+        "k": 0,
+        "n": 30,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.113517091390478
+      },
+      "corrected": {
+        "k": 0,
+        "n": 30,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.113517091390478
+      }
+    },
+    {
+      "name": "engine + R1-R3: false-alarm windows S5_step, test half",
+      "source": "results/revision/e1/scores.json switching.rules.R1_R3.test.per_type.S5_step",
+      "cp2": {
+        "k": 0,
+        "n": 30,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.113517091390478
+      },
+      "corrected": {
+        "k": 0,
+        "n": 30,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.113517091390478
+      }
+    },
+    {
+      "name": "engine + R1-R3: all types, test half",
+      "source": "results/revision/e1/scores.json switching.rules.R1_R3.test.false_alarm_windows",
+      "cp2": {
+        "k": 42,
+        "n": 150,
+        "p": 0.28,
+        "lo": 0.21432932072113417,
+        "hi": 0.35665798050298214
+      },
+      "corrected": {
+        "k": 46,
+        "n": 150,
+        "p": 0.30666666666666664,
+        "lo": 0.2384689020846879,
+        "hi": 0.38451993838498993
+      }
+    },
+    {
+      "name": "engine + R1-R3 with R2e (secondary): all types, test half",
+      "source": "results/revision/e1/scores.json switching.rules.R1_R3_R2e.test.false_alarm_windows",
+      "cp2": {
+        "k": 12,
+        "n": 150,
+        "p": 0.08,
+        "lo": 0.0463531819392169,
+        "hi": 0.13462257494318683
+      },
+      "corrected": {
+        "k": 16,
+        "n": 150,
+        "p": 0.10666666666666667,
+        "lo": 0.06672979536363804,
+        "hi": 0.16624750076432737
+      }
+    },
+    {
+      "name": "head rho max S1_inrush",
+      "source": "results/revision/e1/scores.json switching.rho_separation.per_type.S1_inrush.head_rho_max",
+      "cp2": 17.843257443082294,
+      "corrected": 17.843257443082294
+    },
+    {
+      "name": "head rho max S2_motor",
+      "source": "results/revision/e1/scores.json switching.rho_separation.per_type.S2_motor.head_rho_max",
+      "cp2": 1.3987872435993423,
+      "corrected": 1.3987872435993423
+    },
+    {
+      "name": "head rho max S3_capacitor",
+      "source": "results/revision/e1/scores.json switching.rho_separation.per_type.S3_capacitor.head_rho_max",
+      "cp2": 9.985739436619715,
+      "corrected": 11.261795774647881
+    },
+    {
+      "name": "head rho max S4_cold_load",
+      "source": "results/revision/e1/scores.json switching.rho_separation.per_type.S4_cold_load.head_rho_max",
+      "cp2": null,
+      "corrected": null
+    },
+    {
+      "name": "head rho max S5_step",
+      "source": "results/revision/e1/scores.json switching.rho_separation.per_type.S5_step.head_rho_max",
+      "cp2": 1.0752062811239147,
+      "corrected": 1.0752062811239147
+    },
+    {
+      "name": "fault test half, engine + R1-R3: recall",
+      "source": "results/revision/e1/scores.json faults_test_half.R1_R3.recall",
+      "cp2": {
+        "k": 100,
+        "n": 100,
+        "p": 1.0,
+        "lo": 0.9630051925239981,
+        "hi": 0.9999999999999999
+      },
+      "corrected": {
+        "k": 100,
+        "n": 100,
+        "p": 1.0,
+        "lo": 0.9630051925239981,
+        "hi": 0.9999999999999999
+      }
+    },
+    {
+      "name": "fault test half, engine + R1-R3: type 4-class",
+      "source": "results/revision/e1/scores.json faults_test_half.R1_R3.type_4class",
+      "cp2": {
+        "k": 90,
+        "n": 100,
+        "p": 0.9,
+        "lo": 0.8256326956323347,
+        "hi": 0.9447714583868639
+      },
+      "corrected": {
+        "k": 90,
+        "n": 100,
+        "p": 0.9,
+        "lo": 0.8256326956323347,
+        "hi": 0.9447714583868639
+      }
+    },
+    {
+      "name": "fault test half, engine + R1-R3: zone",
+      "source": "results/revision/e1/scores.json faults_test_half.R1_R3.zone",
+      "cp2": {
+        "k": 91,
+        "n": 100,
+        "p": 0.91,
+        "lo": 0.8377362530335634,
+        "hi": 0.9519280048361151
+      },
+      "corrected": {
+        "k": 91,
+        "n": 100,
+        "p": 0.91,
+        "lo": 0.8377362530335634,
+        "hi": 0.9519280048361151
+      }
+    },
+    {
+      "name": "quiet test windows with an alarm, engine + R1-R3",
+      "source": "results/revision/e1/scores.json faults_test_half.R1_R3.quiet_windows_with_alarm",
+      "cp2": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.03699480747600191
+      },
+      "corrected": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.03699480747600191
+      }
+    },
+    {
+      "name": "changes against the frozen engine on the fault test half",
+      "source": "results/revision/e1/scores.json faults_test_half.R1_R3.changes_vs_frozen",
+      "cp2": {
+        "lost_faults": [],
+        "type_changed": [],
+        "zone_changed": [],
+        "pq_events": 0,
+        "restorations": 0,
+        "pq_or_restoration_matching_a_fault": []
+      },
+      "corrected": {
+        "lost_faults": [],
+        "type_changed": [],
+        "zone_changed": [],
+        "pq_events": 0,
+        "restorations": 0,
+        "pq_or_restoration_matching_a_fault": []
+      }
+    },
+    {
+      "name": "frozen engine re-run reproduces F2 (100/90/91, 0 quiet)",
+      "source": "results/revision/e1/scores.json faults_test_half.frozen_rerun_equals_reference",
+      "cp2": true,
+      "corrected": true
+    }
+  ],
+  "changed_items": [
+    {
+      "name": "frozen engine: switching windows with a false alarm, all types",
+      "source": "results/revision/e1/scores.json switching.frozen_engine.false_alarm_windows_all",
+      "cp2": {
+        "k": 194,
+        "n": 300,
+        "p": 0.6466666666666666,
+        "lo": 0.5910319849316535,
+        "hi": 0.6985926089356772
+      },
+      "corrected": {
+        "k": 198,
+        "n": 300,
+        "p": 0.66,
+        "lo": 0.6046734114246599,
+        "hi": 0.7112806909760647
+      }
+    },
+    {
+      "name": "frozen engine: false-alarm windows S3_capacitor",
+      "source": "results/revision/e1/scores.json switching.frozen_engine.per_type.S3_capacitor",
+      "cp2": {
+        "k": 25,
+        "n": 60,
+        "p": 0.4166666666666667,
+        "lo": 0.30064086487871833,
+        "hi": 0.5427214568676039
+      },
+      "corrected": {
+        "k": 29,
+        "n": 60,
+        "p": 0.48333333333333334,
+        "lo": 0.3617484128577001,
+        "hi": 0.6069240514915643
+      }
+    },
+    {
+      "name": "engine + R1-R3: false-alarm windows S3_capacitor, test half",
+      "source": "results/revision/e1/scores.json switching.rules.R1_R3.test.per_type.S3_capacitor",
+      "cp2": {
+        "k": 9,
+        "n": 30,
+        "p": 0.3,
+        "lo": 0.16664562643958933,
+        "hi": 0.4787612101166018
+      },
+      "corrected": {
+        "k": 13,
+        "n": 30,
+        "p": 0.43333333333333335,
+        "lo": 0.2737723743061511,
+        "hi": 0.6080299045459127
+      }
+    },
+    {
+      "name": "engine + R1-R3: all types, test half",
+      "source": "results/revision/e1/scores.json switching.rules.R1_R3.test.false_alarm_windows",
+      "cp2": {
+        "k": 42,
+        "n": 150,
+        "p": 0.28,
+        "lo": 0.21432932072113417,
+        "hi": 0.35665798050298214
+      },
+      "corrected": {
+        "k": 46,
+        "n": 150,
+        "p": 0.30666666666666664,
+        "lo": 0.2384689020846879,
+        "hi": 0.38451993838498993
+      }
+    },
+    {
+      "name": "engine + R1-R3 with R2e (secondary): all types, test half",
+      "source": "results/revision/e1/scores.json switching.rules.R1_R3_R2e.test.false_alarm_windows",
+      "cp2": {
+        "k": 12,
+        "n": 150,
+        "p": 0.08,
+        "lo": 0.0463531819392169,
+        "hi": 0.13462257494318683
+      },
+      "corrected": {
+        "k": 16,
+        "n": 150,
+        "p": 0.10666666666666667,
+        "lo": 0.06672979536363804,
+        "hi": 0.16624750076432737
+      }
+    },
+    {
+      "name": "head rho max S3_capacitor",
+      "source": "results/revision/e1/scores.json switching.rho_separation.per_type.S3_capacitor.head_rho_max",
+      "cp2": 9.985739436619715,
+      "corrected": 11.261795774647881
+    }
+  ],
+  "window_changes": [
+    {
+      "event_id": 1128,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "tune",
+      "column": "alarm_R1_R3",
+      "cp2": false,
+      "corrected": true
+    },
+    {
+      "event_id": 1133,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "tune",
+      "column": "alarm_R1_R3",
+      "cp2": false,
+      "corrected": true
+    },
+    {
+      "event_id": 1145,
+      "stype": "S3_capacitor",
+      "sub": "Cap_675_on",
+      "half": "test",
+      "column": "alarm_R1_R3",
+      "cp2": false,
+      "corrected": true
+    },
+    {
+      "event_id": 1149,
+      "stype": "S3_capacitor",
+      "sub": "Cap_675_on",
+      "half": "tune",
+      "column": "alarm_R1_R3",
+      "cp2": false,
+      "corrected": true
+    },
+    {
+      "event_id": 1160,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "test",
+      "column": "alarm_R1_R3",
+      "cp2": false,
+      "corrected": true
+    },
+    {
+      "event_id": 1163,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "tune",
+      "column": "alarm_R1_R3",
+      "cp2": false,
+      "corrected": true
+    },
+    {
+      "event_id": 1167,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "test",
+      "column": "alarm_R1_R3",
+      "cp2": false,
+      "corrected": true
+    },
+    {
+      "event_id": 1168,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "tune",
+      "column": "alarm_R1_R3",
+      "cp2": false,
+      "corrected": true
+    },
+    {
+      "event_id": 1171,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "tune",
+      "column": "alarm_R1_R3",
+      "cp2": false,
+      "corrected": true
+    },
+    {
+      "event_id": 1178,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "test",
+      "column": "alarm_R1_R3",
+      "cp2": false,
+      "corrected": true
+    },
+    {
+      "event_id": 1128,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "tune",
+      "column": "alarm_R1_R3_R2e",
+      "cp2": false,
+      "corrected": true
+    },
+    {
+      "event_id": 1133,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "tune",
+      "column": "alarm_R1_R3_R2e",
+      "cp2": false,
+      "corrected": true
+    },
+    {
+      "event_id": 1145,
+      "stype": "S3_capacitor",
+      "sub": "Cap_675_on",
+      "half": "test",
+      "column": "alarm_R1_R3_R2e",
+      "cp2": false,
+      "corrected": true
+    },
+    {
+      "event_id": 1149,
+      "stype": "S3_capacitor",
+      "sub": "Cap_675_on",
+      "half": "tune",
+      "column": "alarm_R1_R3_R2e",
+      "cp2": false,
+      "corrected": true
+    },
+    {
+      "event_id": 1160,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "test",
+      "column": "alarm_R1_R3_R2e",
+      "cp2": false,
+      "corrected": true
+    },
+    {
+      "event_id": 1163,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "tune",
+      "column": "alarm_R1_R3_R2e",
+      "cp2": false,
+      "corrected": true
+    },
+    {
+      "event_id": 1167,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "test",
+      "column": "alarm_R1_R3_R2e",
+      "cp2": false,
+      "corrected": true
+    },
+    {
+      "event_id": 1168,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "tune",
+      "column": "alarm_R1_R3_R2e",
+      "cp2": false,
+      "corrected": true
+    },
+    {
+      "event_id": 1171,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "tune",
+      "column": "alarm_R1_R3_R2e",
+      "cp2": false,
+      "corrected": true
+    },
+    {
+      "event_id": 1178,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "test",
+      "column": "alarm_R1_R3_R2e",
+      "cp2": false,
+      "corrected": true
+    },
+    {
+      "event_id": 1128,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "tune",
+      "column": "alarm_frozen",
+      "cp2": false,
+      "corrected": true
+    },
+    {
+      "event_id": 1133,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "tune",
+      "column": "alarm_frozen",
+      "cp2": false,
+      "corrected": true
+    },
+    {
+      "event_id": 1149,
+      "stype": "S3_capacitor",
+      "sub": "Cap_675_on",
+      "half": "tune",
+      "column": "alarm_frozen",
+      "cp2": false,
+      "corrected": true
+    },
+    {
+      "event_id": 1168,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "tune",
+      "column": "alarm_frozen",
+      "cp2": false,
+      "corrected": true
+    },
+    {
+      "event_id": 1122,
+      "stype": "S3_capacitor",
+      "sub": "Cap_675_on",
+      "half": "test",
+      "column": "head_rho",
+      "cp2": 7.409486564904757,
+      "corrected": 8.452013321223134
+    },
+    {
+      "event_id": 1123,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "tune",
+      "column": "head_rho",
+      "cp2": 3.536259804596121,
+      "corrected": 4.650531530601713
+    },
+    {
+      "event_id": 1125,
+      "stype": "S3_capacitor",
+      "sub": "Cap_675_on",
+      "half": "test",
+      "column": "head_rho",
+      "cp2": 5.804511278195492,
+      "corrected": 6.884232640424595
+    },
+    {
+      "event_id": 1128,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "tune",
+      "column": "head_rho",
+      "cp2": 1.154567482910109,
+      "corrected": 2.1432624113475165
+    },
+    {
+      "event_id": 1131,
+      "stype": "S3_capacitor",
+      "sub": "Cap_675_on",
+      "half": "test",
+      "column": "head_rho",
+      "cp2": 5.671640399142036,
+      "corrected": 6.588518352730529
+    },
+    {
+      "event_id": 1132,
+      "stype": "S3_capacitor",
+      "sub": "Cap_675_on",
+      "half": "tune",
+      "column": "head_rho",
+      "cp2": 5.8370950127411785,
+      "corrected": 6.7293480569123
+    },
+    {
+      "event_id": 1133,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "tune",
+      "column": "head_rho",
+      "cp2": 1.219176487027806,
+      "corrected": 2.200055894545621
+    },
+    {
+      "event_id": 1134,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "tune",
+      "column": "head_rho",
+      "cp2": 1.0000000000000009,
+      "corrected": 1.3540751743735462
+    },
+    {
+      "event_id": 1135,
+      "stype": "S3_capacitor",
+      "sub": "Cap_675_on",
+      "half": "test",
+      "column": "head_rho",
+      "cp2": 5.409296549277038,
+      "corrected": 6.298275494996803
+    },
+    {
+      "event_id": 1138,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "tune",
+      "column": "head_rho",
+      "cp2": 1.0000000000000009,
+      "corrected": 1.615096537949401
+    },
+    {
+      "event_id": 1140,
+      "stype": "S3_capacitor",
+      "sub": "Cap_675_on",
+      "half": "tune",
+      "column": "head_rho",
+      "cp2": 3.662521653056172,
+      "corrected": 4.543429844097993
+    },
+    {
+      "event_id": 1142,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "tune",
+      "column": "head_rho",
+      "cp2": 1.0000000000000009,
+      "corrected": 1.6119832116064636
+    },
+    {
+      "event_id": 1143,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "tune",
+      "column": "head_rho",
+      "cp2": 1.0000000000000009,
+      "corrected": 1.2216231759039615
+    },
+    {
+      "event_id": 1145,
+      "stype": "S3_capacitor",
+      "sub": "Cap_675_on",
+      "half": "test",
+      "column": "head_rho",
+      "cp2": 1.581132075471699,
+      "corrected": 2.467723810712947
+    },
+    {
+      "event_id": 1146,
+      "stype": "S3_capacitor",
+      "sub": "Cap_675_on",
+      "half": "test",
+      "column": "head_rho",
+      "cp2": 9.199277638190964,
+      "corrected": 10.114290699703377
+    },
+    {
+      "event_id": 1148,
+      "stype": "S3_capacitor",
+      "sub": "Cap_675_on",
+      "half": "tune",
+      "column": "head_rho",
+      "cp2": 2.368229331643965,
+      "corrected": 3.251455042166529
+    },
+    {
+      "event_id": 1149,
+      "stype": "S3_capacitor",
+      "sub": "Cap_675_on",
+      "half": "tune",
+      "column": "head_rho",
+      "cp2": 1.571726068551141,
+      "corrected": 2.4869418271200336
+    },
+    {
+      "event_id": 1150,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "test",
+      "column": "head_rho",
+      "cp2": 1.0000000000000009,
+      "corrected": 1.5107019712445506
+    },
+    {
+      "event_id": 1152,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "test",
+      "column": "head_rho",
+      "cp2": 1.0018800712448055,
+      "corrected": 1.607856718780923
+    },
+    {
+      "event_id": 1153,
+      "stype": "S3_capacitor",
+      "sub": "Cap_675_on",
+      "half": "tune",
+      "column": "head_rho",
+      "cp2": 2.9762476508665725,
+      "corrected": 3.851615008156607
+    },
+    {
+      "event_id": 1158,
+      "stype": "S3_capacitor",
+      "sub": "Cap_675_on",
+      "half": "test",
+      "column": "head_rho",
+      "cp2": 9.634267413931152,
+      "corrected": 10.533556455874567
+    },
+    {
+      "event_id": 1159,
+      "stype": "S3_capacitor",
+      "sub": "Cap_675_on",
+      "half": "test",
+      "column": "head_rho",
+      "cp2": 9.985739436619715,
+      "corrected": 11.26179577464788
+    },
+    {
+      "event_id": 1160,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "test",
+      "column": "head_rho",
+      "cp2": 1.507548963681308,
+      "corrected": 2.4944666286366224
+    },
+    {
+      "event_id": 1163,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "tune",
+      "column": "head_rho",
+      "cp2": 1.7209681528662422,
+      "corrected": 2.736050955414013
+    },
+    {
+      "event_id": 1165,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "test",
+      "column": "head_rho",
+      "cp2": 2.440200872208271,
+      "corrected": 3.534557948989028
+    },
+    {
+      "event_id": 1167,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "test",
+      "column": "head_rho",
+      "cp2": 1.7450416195663352,
+      "corrected": 2.7265440345288265
+    },
+    {
+      "event_id": 1168,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "tune",
+      "column": "head_rho",
+      "cp2": 1.235457942607347,
+      "corrected": 2.218074136745809
+    },
+    {
+      "event_id": 1169,
+      "stype": "S3_capacitor",
+      "sub": "Cap_675_on",
+      "half": "tune",
+      "column": "head_rho",
+      "cp2": 6.17154606873592,
+      "corrected": 7.055569155446763
+    },
+    {
+      "event_id": 1171,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "tune",
+      "column": "head_rho",
+      "cp2": 1.2517234358183786,
+      "corrected": 2.298039443830358
+    },
+    {
+      "event_id": 1176,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "test",
+      "column": "head_rho",
+      "cp2": 2.492283480556404,
+      "corrected": 3.509137983551632
+    },
+    {
+      "event_id": 1178,
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "test",
+      "column": "head_rho",
+      "cp2": 1.0618341396357098,
+      "corrected": 2.033108452860138
+    }
+  ],
+  "windows_changed_outside_S3": []
+}

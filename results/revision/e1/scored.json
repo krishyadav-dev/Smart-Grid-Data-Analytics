@@ -1,8 +1,13 @@
 {
-  "scored_utc": "2026-12-27T19:32:51.465361+00:00",
-  "head": "a991038f0007e90a5aafd777cb38095687fe1015",
+  "scored_utc": "2026-12-28T00:20:16.667133+00:00",
+  "head": "cf753afa999452261d90dfa0af97e0b18b871dee",
+  "correction": "S3 units fix (commit cac711d, after results, correction): cp1 code added the per-unit head current to k_cap*I_cap in A; set rebuilt 2026-12-28 05:47 and verified by scripts/revision_e1_s3check.py (s3_fix_check.json pass); cp2 outputs kept in cp2_before_s3_fix/",
   "previous_attempt": {
-    "scored_utc": "2026-12-27T19:31:23.149007+00:00",
-    "head": "b2474ad97638f8a82e239b0b85de0a74620643db"
+    "scored_utc": "2026-12-27T19:32:51.465361+00:00",
+    "head": "a991038f0007e90a5aafd777cb38095687fe1015",
+    "previous_attempt": {
+      "scored_utc": "2026-12-27T19:31:23.149007+00:00",
+      "head": "b2474ad97638f8a82e239b0b85de0a74620643db"
+    }
   }
 }
