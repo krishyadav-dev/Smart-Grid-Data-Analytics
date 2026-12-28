@@ -1,0 +1,420 @@
+{
+ "label": "after results, descriptive (not pre-registered)",
+ "runs": {
+  "base": {
+   "faults_by_true_zone_kind": {
+    "lateral": 78,
+    "trunk": 22
+   },
+   "zone_wrong_by_true_zone_kind": {
+    "lateral": 6,
+    "trunk": 7
+   },
+   "faults_in_dt_less_zones": 12,
+   "zone_wrong_in_dt_less_zones": 4,
+   "baseline_correct_in_dt_less_zones": 0,
+   "engine_only_correct": [
+    7006,
+    7009,
+    7015,
+    7021,
+    7028,
+    7033,
+    7036,
+    7041,
+    7047,
+    7051,
+    7058,
+    7079,
+    7080,
+    7084
+   ],
+   "baseline_only_correct": [
+    7004,
+    7005,
+    7014,
+    7053,
+    7055,
+    7083,
+    7091
+   ],
+   "zone_wrong_by_type": {
+    "SLG": 5,
+    "LL": 3,
+    "3PH": 3,
+    "LLG": 2
+   },
+   "zone_wrong": [
+    {
+     "event_id": 7004,
+     "true_bus": "69",
+     "true_zone": "Z20",
+     "zone": "Z17",
+     "zone_node": "60",
+     "baseline_zone": "Z20",
+     "ftype_true": "SLG",
+     "rf_class": "50",
+     "true_zone_kind": "lateral",
+     "true_zone_dts": 4
+    },
+    {
+     "event_id": 7005,
+     "true_bus": "197",
+     "true_zone": "Z22",
+     "zone": "Z19",
+     "zone_node": "67",
+     "baseline_zone": "Z22",
+     "ftype_true": "LL",
+     "rf_class": "arc",
+     "true_zone_kind": "lateral",
+     "true_zone_dts": 13
+    },
+    {
+     "event_id": 7014,
+     "true_bus": "95",
+     "true_zone": "Z35",
+     "zone": "Z33",
+     "zone_node": "93",
+     "baseline_zone": "Z35",
+     "ftype_true": "3PH",
+     "rf_class": "arc",
+     "true_zone_kind": "lateral",
+     "true_zone_dts": 2
+    },
+    {
+     "event_id": 7045,
+     "true_bus": "76",
+     "true_zone": "Z24",
+     "zone": "Z21",
+     "zone_node": "72",
+     "baseline_zone": "Z25",
+     "ftype_true": "SLG",
+     "rf_class": "5",
+     "true_zone_kind": "trunk",
+     "true_zone_dts": 1
+    },
+    {
+     "event_id": 7053,
+     "true_bus": "94",
+     "true_zone": "Z34",
+     "zone": "Z26",
+     "zone_node": "86",
+     "baseline_zone": "Z34",
+     "ftype_true": "SLG",
+     "rf_class": "50",
+     "true_zone_kind": "trunk",
+     "true_zone_dts": 1
+    },
+    {
+     "event_id": 7054,
+     "true_bus": "54",
+     "true_zone": "Z13",
+     "zone": "Z12",
+     "zone_node": "53",
+     "baseline_zone": "Z25",
+     "ftype_true": "3PH",
+     "rf_class": "arc",
+     "true_zone_kind": "trunk",
+     "true_zone_dts": 0
+    },
+    {
+     "event_id": 7055,
+     "true_bus": "3",
+     "true_zone": "Z03",
+     "zone": "Z01",
+     "zone_node": "1",
+     "baseline_zone": "Z03",
+     "ftype_true": "SLG",
+     "rf_class": "20",
+     "true_zone_kind": "lateral",
+     "true_zone_dts": 3
+    },
+    {
+     "event_id": 7059,
+     "true_bus": "89",
+     "true_zone": "Z29",
+     "zone": "Z27",
+     "zone_node": "87",
+     "baseline_zone": "Z32",
+     "ftype_true": "3PH",
+     "rf_class": "arc",
+     "true_zone_kind": "trunk",
+     "true_zone_dts": 0
+    },
+    {
+     "event_id": 7068,
+     "true_bus": "91",
+     "true_zone": "Z31",
+     "zone": "Z29",
+     "zone_node": "89",
+     "baseline_zone": "Z32",
+     "ftype_true": "LL",
+     "rf_class": "arc",
+     "true_zone_kind": "trunk",
+     "true_zone_dts": 0
+    },
+    {
+     "event_id": 7074,
+     "true_bus": "93",
+     "true_zone": "Z33",
+     "zone": "Z31",
+     "zone_node": "91",
+     "baseline_zone": "Z34",
+     "ftype_true": "LLG",
+     "rf_class": "5",
+     "true_zone_kind": "trunk",
+     "true_zone_dts": 0
+    },
+    {
+     "event_id": 7083,
+     "true_bus": "88",
+     "true_zone": "Z28",
+     "zone": "Z19",
+     "zone_node": "67",
+     "baseline_zone": "Z28",
+     "ftype_true": "SLG",
+     "rf_class": "50",
+     "true_zone_kind": "lateral",
+     "true_zone_dts": 1
+    },
+    {
+     "event_id": 7089,
+     "true_bus": "76",
+     "true_zone": "Z24",
+     "zone": "Z21",
+     "zone_node": "72",
+     "baseline_zone": "Z25",
+     "ftype_true": "LL",
+     "rf_class": "arc",
+     "true_zone_kind": "trunk",
+     "true_zone_dts": 1
+    },
+    {
+     "event_id": 7091,
+     "true_bus": "55",
+     "true_zone": "Z14",
+     "zone": "Z13",
+     "zone_node": "54",
+     "baseline_zone": "Z14",
+     "ftype_true": "LLG",
+     "rf_class": "0",
+     "true_zone_kind": "lateral",
+     "true_zone_dts": 2
+    }
+   ]
+  },
+  "load_x1.3": {
+   "faults_by_true_zone_kind": {
+    "lateral": 78,
+    "trunk": 22
+   },
+   "zone_wrong_by_true_zone_kind": {
+    "lateral": 6,
+    "trunk": 8
+   },
+   "faults_in_dt_less_zones": 12,
+   "zone_wrong_in_dt_less_zones": 5,
+   "baseline_correct_in_dt_less_zones": 0,
+   "engine_only_correct": [
+    7006,
+    7009,
+    7015,
+    7021,
+    7033,
+    7036,
+    7041,
+    7047,
+    7051,
+    7058,
+    7079,
+    7080,
+    7084
+   ],
+   "baseline_only_correct": [
+    7004,
+    7005,
+    7014,
+    7053,
+    7055,
+    7083,
+    7091
+   ],
+   "zone_wrong_by_type": {
+    "SLG": 5,
+    "LL": 3,
+    "3PH": 4,
+    "LLG": 2
+   },
+   "zone_wrong": [
+    {
+     "event_id": 7004,
+     "true_bus": "69",
+     "true_zone": "Z20",
+     "zone": "Z17",
+     "zone_node": "60",
+     "baseline_zone": "Z20",
+     "ftype_true": "SLG",
+     "rf_class": "50",
+     "true_zone_kind": "lateral",
+     "true_zone_dts": 4
+    },
+    {
+     "event_id": 7005,
+     "true_bus": "197",
+     "true_zone": "Z22",
+     "zone": "Z19",
+     "zone_node": "67",
+     "baseline_zone": "Z22",
+     "ftype_true": "LL",
+     "rf_class": "arc",
+     "true_zone_kind": "lateral",
+     "true_zone_dts": 13
+    },
+    {
+     "event_id": 7014,
+     "true_bus": "95",
+     "true_zone": "Z35",
+     "zone": "Z33",
+     "zone_node": "93",
+     "baseline_zone": "Z35",
+     "ftype_true": "3PH",
+     "rf_class": "arc",
+     "true_zone_kind": "lateral",
+     "true_zone_dts": 2
+    },
+    {
+     "event_id": 7028,
+     "true_bus": "54",
+     "true_zone": "Z13",
+     "zone": "Z12",
+     "zone_node": "53",
+     "baseline_zone": "Z25",
+     "ftype_true": "3PH",
+     "rf_class": "arc",
+     "true_zone_kind": "trunk",
+     "true_zone_dts": 0
+    },
+    {
+     "event_id": 7045,
+     "true_bus": "76",
+     "true_zone": "Z24",
+     "zone": "Z21",
+     "zone_node": "72",
+     "baseline_zone": "Z25",
+     "ftype_true": "SLG",
+     "rf_class": "5",
+     "true_zone_kind": "trunk",
+     "true_zone_dts": 1
+    },
+    {
+     "event_id": 7053,
+     "true_bus": "94",
+     "true_zone": "Z34",
+     "zone": "Z26",
+     "zone_node": "86",
+     "baseline_zone": "Z34",
+     "ftype_true": "SLG",
+     "rf_class": "50",
+     "true_zone_kind": "trunk",
+     "true_zone_dts": 1
+    },
+    {
+     "event_id": 7054,
+     "true_bus": "54",
+     "true_zone": "Z13",
+     "zone": "Z12",
+     "zone_node": "53",
+     "baseline_zone": "Z18",
+     "ftype_true": "3PH",
+     "rf_class": "arc",
+     "true_zone_kind": "trunk",
+     "true_zone_dts": 0
+    },
+    {
+     "event_id": 7055,
+     "true_bus": "3",
+     "true_zone": "Z03",
+     "zone": "Z01",
+     "zone_node": "1",
+     "baseline_zone": "Z03",
+     "ftype_true": "SLG",
+     "rf_class": "20",
+     "true_zone_kind": "lateral",
+     "true_zone_dts": 3
+    },
+    {
+     "event_id": 7059,
+     "true_bus": "89",
+     "true_zone": "Z29",
+     "zone": "Z27",
+     "zone_node": "87",
+     "baseline_zone": "Z32",
+     "ftype_true": "3PH",
+     "rf_class": "arc",
+     "true_zone_kind": "trunk",
+     "true_zone_dts": 0
+    },
+    {
+     "event_id": 7068,
+     "true_bus": "91",
+     "true_zone": "Z31",
+     "zone": "Z29",
+     "zone_node": "89",
+     "baseline_zone": "Z32",
+     "ftype_true": "LL",
+     "rf_class": "arc",
+     "true_zone_kind": "trunk",
+     "true_zone_dts": 0
+    },
+    {
+     "event_id": 7074,
+     "true_bus": "93",
+     "true_zone": "Z33",
+     "zone": "Z31",
+     "zone_node": "91",
+     "baseline_zone": "Z34",
+     "ftype_true": "LLG",
+     "rf_class": "5",
+     "true_zone_kind": "trunk",
+     "true_zone_dts": 0
+    },
+    {
+     "event_id": 7083,
+     "true_bus": "88",
+     "true_zone": "Z28",
+     "zone": "Z19",
+     "zone_node": "67",
+     "baseline_zone": "Z28",
+     "ftype_true": "SLG",
+     "rf_class": "50",
+     "true_zone_kind": "lateral",
+     "true_zone_dts": 1
+    },
+    {
+     "event_id": 7089,
+     "true_bus": "76",
+     "true_zone": "Z24",
+     "zone": "Z21",
+     "zone_node": "72",
+     "baseline_zone": "Z25",
+     "ftype_true": "LL",
+     "rf_class": "arc",
+     "true_zone_kind": "trunk",
+     "true_zone_dts": 1
+    },
+    {
+     "event_id": 7091,
+     "true_bus": "55",
+     "true_zone": "Z14",
+     "zone": "Z13",
+     "zone_node": "54",
+     "baseline_zone": "Z14",
+     "ftype_true": "LLG",
+     "rf_class": "0",
+     "true_zone_kind": "lateral",
+     "true_zone_dts": 2
+    }
+   ]
+  }
+ }
+}
