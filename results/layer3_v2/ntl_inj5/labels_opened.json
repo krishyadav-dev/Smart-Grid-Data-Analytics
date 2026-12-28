@@ -1,0 +1,15 @@
+{
+  "opened_at": "2026-12-28T19:46:33",
+  "preregistration_commit": "5930548",
+  "preregistration_tag": "revision-f3-cp1",
+  "head_commit": "2e3ebea",
+  "inputs_sha256": {
+    "results/layer3_v2/ntl_inj5/jokar_test_circular.npz": "65643f4387d013c8e93205f778be964914ad0a518d1d878ceda6fefd26fb3d32",
+    "results/layer3_v2/ntl_inj5/c1_scores.npz": "4a5d28cfc0db54dd1c1eb862e2413c93628a169cf36c67fe1aff0c50e1037369",
+    "results/layer3_v2/ntl_inj5/new_scores.npz": "987bec00bd1d01cbe96314a96e794abebcbeedbe1bc247ceeebe8f98c671368a",
+    "results/layer3_v2/ntl_inj5/sealed.json": "91f268bc94d296de6b71d667404ca7c271b47df82cc8fd2cda5d4c27c71e2c1c",
+    "results/layer3_v2/ntl_inj5/hes_archive/household_daily.parquet": "6737bec793e36e2bcdf7cb0820548ce2f26e20b03378fa309850ba3121e6896f"
+  },
+  "scoring_code_sha256": "850b5eafcd74411ce01ddfa2892d87600adef54628c1385b5ce0cfddb664bd61",
+  "preregistration_sha256": "6787bacf3c159c302e99af562b62f39e7da13769738c1de176d7837098cd5b9f"
+}
