@@ -4,6 +4,8 @@
     python scripts/revision_f2_dev.py grid        # pass 1: every scenario, 3 dev seeds, gap-rule windows, linear drift
     python scripts/revision_f2_dev.py candidates  # pass 2: household imputation, coverage rule, drift track
     python scripts/revision_f2_dev.py final       # the frozen pipeline (revision_f2_score.RULES) on dev draws
+    python scripts/revision_f2_dev.py imputation-bias   # diagnostic: household imputation on extra offline days
+    python scripts/revision_f2_dev.py context     # context numbers quoted in the report (unperturbed year)
 
 Writes ``results/revision/f2/dev/``.  The candidates compared here (local-fill window and minimum days,
 household-coverage rule, drift threshold) are fixed in the pre-registration from these runs only (plan G7).
@@ -263,6 +265,67 @@ def cmd_final(args) -> int:
     return 0
 
 
+def cmd_imputation_bias(args) -> int:
+    """Diagnostic of the household imputation on the extra offline days of hh_episodes dev draws: what the
+    meters would have read (the unperturbed metered kWh) against the frozen E^_offline (median of daily
+    ratios) and the ratio-of-sums estimate.  Dev streams only; no engine call (imputation functions only)."""
+    from src.analytics import ntl_engine as N
+    t0 = time.perf_counter()
+    inp = R.load_inputs()
+    hh0 = inp["hh"]
+    x0 = hh0.to_numpy(float)
+    rows = []
+    for li, lvl in enumerate(C.SCENARIOS["hh_episodes"]["levels"]):
+        for si in range(2):
+            hh1 = C.household_episodes(hh0, lvl, C.stream("dev", "hh_episodes", li, si))
+            extra = hh1.isna().to_numpy() & ~hh0.isna().to_numpy()
+            med_rule, _ = N.offline_estimate(hh1)
+            frozen, _ = N.offline_estimate_neighbour(hh1, inp["idx"])
+            ros = G.offline_estimate_ratio_of_sums(hh1, inp["idx"], med_rule)
+            would = float(np.where(extra, x0, 0.0).sum() / 1e3)
+            fz = float(frozen.to_numpy()[extra].sum() / 1e3)
+            rs = float(ros.to_numpy()[extra].sum() / 1e3)
+            rows.append({"level_pct": lvl, "seed": si, "extra_household_days": int(extra.sum()),
+                         "would_have_metered_mwh": would, "frozen_median_of_ratios_mwh": fz,
+                         "ratio_of_sums_mwh": rs, "frozen_bias_pct_of_offline": 100.0 * (fz - would) / would,
+                         "ratio_of_sums_bias_pct_of_offline": 100.0 * (rs - would) / would,
+                         "frozen_bias_pct_of_theft": 100.0 * (would - fz) / R.truth_mwh(inp["truth"]),
+                         "ratio_of_sums_bias_pct_of_theft": 100.0 * (would - rs) / R.truth_mwh(inp["truth"])})
+            logging.info("%s", rows[-1])
+    R.write_json(DEV / "imputation_bias.json", {
+        "label": "F2 development diagnostic (streams revision.f2.dev/hh_episodes/*): imputed vs would-have-metered "
+                 "energy on the extra offline household-days; *_bias_pct_of_theft = the shift this causes in the "
+                 "annual theft estimate, in % of the h1-h4 truth (positive = estimate too high)",
+        "truth_mwh": R.truth_mwh(inp["truth"]), "rows": rows, "elapsed_s": round(time.perf_counter() - t0, 1)})
+    return 0
+
+
+def cmd_context(args) -> int:
+    """Context numbers quoted in the report: monthly h1-h4 theft truth and metered DT energy, the unperturbed
+    monthly bottom-up estimate, the peak months, and the energies behind the drift threshold."""
+    inp = R.load_inputs()
+    est0 = R.engine(inp, inp["dt15"], inp["hh"])
+    ft = inp["truth"]["feeder_theft"]
+    dt_day = est0["dt_day"]
+    from src.revision.balance_gaps import year_fraction
+    w = year_fraction(dt_day.index)
+    out = {"label": "F2 context (unperturbed v2 year; no perturbation)",
+           "monthly_theft_truth_mwh": {int(k): float(v) / 1e3 for k, v in ft.groupby(ft.index.month).sum().items()},
+           "monthly_bottom_up_mwh": {int(k): float(v) / 1e3 for k, v in
+                                     est0["bottom_up"].groupby(est0["bottom_up"].index.month).sum().items()},
+           "monthly_dt_energy_mwh": {int(k): float(v) / 1e3 for k, v in
+                                     dt_day.sum(axis=1).groupby(dt_day.index.month).sum().items()},
+           "peak_months": inp["peak_months"],
+           "annual_dt_energy_mwh": float(dt_day.to_numpy().sum() / 1e3),
+           "time_weighted_dt_energy_mwh": float((dt_day.sum(axis=1).to_numpy() * w).sum() / 1e3),
+           "truth_mwh": R.truth_mwh(inp["truth"]),
+           "offline_household_days_v2": int(inp["hh"].isna().to_numpy().sum()),
+           "household_days_v2": int(inp["hh"].size)}
+    R.write_json(DEV / "context.json", out)
+    print(_json.dumps(out, indent=1, default=R._json))
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -272,6 +335,8 @@ def main(argv=None) -> int:
     g.set_defaults(fn=cmd_grid)
     sub.add_parser("candidates").set_defaults(fn=cmd_candidates)
     sub.add_parser("final").set_defaults(fn=cmd_final)
+    sub.add_parser("imputation-bias").set_defaults(fn=cmd_imputation_bias)
+    sub.add_parser("context").set_defaults(fn=cmd_context)
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     warnings.simplefilter("ignore", FutureWarning)
