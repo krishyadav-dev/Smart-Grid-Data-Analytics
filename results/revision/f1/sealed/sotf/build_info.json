@@ -1,0 +1,12 @@
+{
+  "stream": "revision.f1.sotf",
+  "windows": 150,
+  "records": 2100,
+  "documents": 2100,
+  "per_stype": {
+    "SOF_DT": 50,
+    "SOF_LINE": 50,
+    "FMS": 50
+  },
+  "not_cleared": 0
+}

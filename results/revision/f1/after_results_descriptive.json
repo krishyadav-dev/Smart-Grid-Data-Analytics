@@ -1,0 +1,989 @@
+{
+  "what": "AFTER RESULTS, DESCRIPTIVE (not pre-registered): sealed 5 % noise runs; 'first' = the alert the pre-registered metrics score (first onset in the fault window); 'at_or_after' = first alert with onset at or after the fault inception",
+  "prereg_commit": "e6b7313b2bfe5a81c905aa52b21770ec77610e17",
+  "runs": {
+    "noise_5_s0": {
+      "frozen": {
+        "faults_with_more_than_one_alert": 0,
+        "first_alert_before_inception": 100,
+        "first_alert_untyped": 0,
+        "type_correct_first_alert": 84,
+        "type_correct_first_alert_at_or_after_inception": 0,
+        "untyped_at_or_after_inception": 100,
+        "first_onset_rel_ms_median": -500.0,
+        "type_correct_in_any_alert_of_the_window": 84
+      },
+      "final": {
+        "faults_with_more_than_one_alert": 14,
+        "first_alert_before_inception": 100,
+        "first_alert_untyped": 14,
+        "type_correct_first_alert": 73,
+        "type_correct_first_alert_at_or_after_inception": 0,
+        "untyped_at_or_after_inception": 100,
+        "first_onset_rel_ms_median": -470.0,
+        "type_correct_in_any_alert_of_the_window": 84,
+        "untyped_first_alert_events": [
+          {
+            "event": 5001,
+            "true": "LL",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -470.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "LL"
+            ]
+          },
+          {
+            "event": 5008,
+            "true": "SLG",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -350.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "SLG"
+            ]
+          },
+          {
+            "event": 5023,
+            "true": "LL",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -500.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "LL"
+            ]
+          },
+          {
+            "event": 5026,
+            "true": "LLG",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -340.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": false,
+            "types_of_all_alerts": [
+              null,
+              "LL"
+            ]
+          },
+          {
+            "event": 5031,
+            "true": "LLG",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -460.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "LLG"
+            ]
+          },
+          {
+            "event": 5038,
+            "true": "LLG",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -480.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "LLG"
+            ]
+          },
+          {
+            "event": 5046,
+            "true": "3PH",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -490.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "3PH"
+            ]
+          },
+          {
+            "event": 5062,
+            "true": "LL",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -380.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "LL"
+            ]
+          },
+          {
+            "event": 5072,
+            "true": "LLG",
+            "n_alerts": 3,
+            "first_onset_rel_ms": -420.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": false,
+            "types_of_all_alerts": [
+              null,
+              null,
+              "LL"
+            ]
+          },
+          {
+            "event": 5074,
+            "true": "LL",
+            "n_alerts": 3,
+            "first_onset_rel_ms": -300.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              null,
+              "LL"
+            ]
+          },
+          {
+            "event": 5080,
+            "true": "LL",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -420.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "LL"
+            ]
+          },
+          {
+            "event": 5081,
+            "true": "LLG",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -490.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "LLG"
+            ]
+          },
+          {
+            "event": 5086,
+            "true": "3PH",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -500.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "3PH"
+            ]
+          },
+          {
+            "event": 5097,
+            "true": "LLG",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -470.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": false,
+            "types_of_all_alerts": [
+              null,
+              "LL"
+            ]
+          }
+        ]
+      }
+    },
+    "noise_5_s1": {
+      "frozen": {
+        "faults_with_more_than_one_alert": 0,
+        "first_alert_before_inception": 100,
+        "first_alert_untyped": 0,
+        "type_correct_first_alert": 85,
+        "type_correct_first_alert_at_or_after_inception": 0,
+        "untyped_at_or_after_inception": 100,
+        "first_onset_rel_ms_median": -500.0,
+        "type_correct_in_any_alert_of_the_window": 85
+      },
+      "final": {
+        "faults_with_more_than_one_alert": 8,
+        "first_alert_before_inception": 100,
+        "first_alert_untyped": 8,
+        "type_correct_first_alert": 78,
+        "type_correct_first_alert_at_or_after_inception": 0,
+        "untyped_at_or_after_inception": 100,
+        "first_onset_rel_ms_median": -470.0,
+        "type_correct_in_any_alert_of_the_window": 86,
+        "untyped_first_alert_events": [
+          {
+            "event": 5010,
+            "true": "SLG",
+            "n_alerts": 5,
+            "first_onset_rel_ms": -440.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              null,
+              null,
+              null,
+              "SLG"
+            ]
+          },
+          {
+            "event": 5016,
+            "true": "LLG",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -500.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "LLG"
+            ]
+          },
+          {
+            "event": 5036,
+            "true": "3PH",
+            "n_alerts": 3,
+            "first_onset_rel_ms": -500.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              null,
+              "3PH"
+            ]
+          },
+          {
+            "event": 5052,
+            "true": "3PH",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -470.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "3PH"
+            ]
+          },
+          {
+            "event": 5061,
+            "true": "LL",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -410.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "LL"
+            ]
+          },
+          {
+            "event": 5068,
+            "true": "SLG",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -460.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "SLG"
+            ]
+          },
+          {
+            "event": 5085,
+            "true": "3PH",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -350.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "3PH"
+            ]
+          },
+          {
+            "event": 5095,
+            "true": "3PH",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -460.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "3PH"
+            ]
+          }
+        ]
+      }
+    },
+    "noise_5_s2": {
+      "frozen": {
+        "faults_with_more_than_one_alert": 0,
+        "first_alert_before_inception": 100,
+        "first_alert_untyped": 0,
+        "type_correct_first_alert": 80,
+        "type_correct_first_alert_at_or_after_inception": 0,
+        "untyped_at_or_after_inception": 100,
+        "first_onset_rel_ms_median": -500.0,
+        "type_correct_in_any_alert_of_the_window": 80
+      },
+      "final": {
+        "faults_with_more_than_one_alert": 12,
+        "first_alert_before_inception": 100,
+        "first_alert_untyped": 12,
+        "type_correct_first_alert": 74,
+        "type_correct_first_alert_at_or_after_inception": 0,
+        "untyped_at_or_after_inception": 100,
+        "first_onset_rel_ms_median": -470.0,
+        "type_correct_in_any_alert_of_the_window": 83,
+        "untyped_first_alert_events": [
+          {
+            "event": 5008,
+            "true": "SLG",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -500.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "SLG"
+            ]
+          },
+          {
+            "event": 5018,
+            "true": "3PH",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -500.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "3PH"
+            ]
+          },
+          {
+            "event": 5024,
+            "true": "SLG",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -500.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "SLG"
+            ]
+          },
+          {
+            "event": 5025,
+            "true": "SLG",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -400.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "SLG"
+            ]
+          },
+          {
+            "event": 5031,
+            "true": "LLG",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -470.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "LLG"
+            ]
+          },
+          {
+            "event": 5034,
+            "true": "LL",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -500.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": false,
+            "types_of_all_alerts": [
+              null,
+              "LLG"
+            ]
+          },
+          {
+            "event": 5038,
+            "true": "LLG",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -470.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": false,
+            "types_of_all_alerts": [
+              null,
+              "LL"
+            ]
+          },
+          {
+            "event": 5039,
+            "true": "SLG",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -370.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "SLG"
+            ]
+          },
+          {
+            "event": 5055,
+            "true": "LL",
+            "n_alerts": 3,
+            "first_onset_rel_ms": -450.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              null,
+              "LL"
+            ]
+          },
+          {
+            "event": 5067,
+            "true": "LL",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -460.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "LL"
+            ]
+          },
+          {
+            "event": 5072,
+            "true": "LLG",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -370.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": false,
+            "types_of_all_alerts": [
+              null,
+              "LL"
+            ]
+          },
+          {
+            "event": 5085,
+            "true": "3PH",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -470.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "3PH"
+            ]
+          }
+        ]
+      }
+    },
+    "noise_5_s3": {
+      "frozen": {
+        "faults_with_more_than_one_alert": 0,
+        "first_alert_before_inception": 100,
+        "first_alert_untyped": 0,
+        "type_correct_first_alert": 87,
+        "type_correct_first_alert_at_or_after_inception": 0,
+        "untyped_at_or_after_inception": 100,
+        "first_onset_rel_ms_median": -500.0,
+        "type_correct_in_any_alert_of_the_window": 87
+      },
+      "final": {
+        "faults_with_more_than_one_alert": 13,
+        "first_alert_before_inception": 100,
+        "first_alert_untyped": 13,
+        "type_correct_first_alert": 70,
+        "type_correct_first_alert_at_or_after_inception": 0,
+        "untyped_at_or_after_inception": 100,
+        "first_onset_rel_ms_median": -475.0,
+        "type_correct_in_any_alert_of_the_window": 81,
+        "untyped_first_alert_events": [
+          {
+            "event": 5003,
+            "true": "LLG",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -500.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "LLG"
+            ]
+          },
+          {
+            "event": 5006,
+            "true": "3PH",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -490.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "3PH"
+            ]
+          },
+          {
+            "event": 5023,
+            "true": "LL",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -420.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "LL"
+            ]
+          },
+          {
+            "event": 5040,
+            "true": "LLG",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -500.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": false,
+            "types_of_all_alerts": [
+              null,
+              "LL"
+            ]
+          },
+          {
+            "event": 5041,
+            "true": "SLG",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -500.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "SLG"
+            ]
+          },
+          {
+            "event": 5052,
+            "true": "3PH",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -450.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "3PH"
+            ]
+          },
+          {
+            "event": 5061,
+            "true": "LL",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -420.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "LL"
+            ]
+          },
+          {
+            "event": 5069,
+            "true": "LLG",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -500.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "LLG"
+            ]
+          },
+          {
+            "event": 5072,
+            "true": "LLG",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -410.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": false,
+            "types_of_all_alerts": [
+              null,
+              "LL"
+            ]
+          },
+          {
+            "event": 5074,
+            "true": "LL",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -300.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "LL"
+            ]
+          },
+          {
+            "event": 5075,
+            "true": "SLG",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -460.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "SLG"
+            ]
+          },
+          {
+            "event": 5079,
+            "true": "SLG",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -460.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "SLG"
+            ]
+          },
+          {
+            "event": 5086,
+            "true": "3PH",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -320.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": null,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "3PH"
+            ]
+          }
+        ]
+      }
+    },
+    "noise_5_s4": {
+      "frozen": {
+        "faults_with_more_than_one_alert": 0,
+        "first_alert_before_inception": 100,
+        "first_alert_untyped": 0,
+        "type_correct_first_alert": 87,
+        "type_correct_first_alert_at_or_after_inception": 0,
+        "untyped_at_or_after_inception": 100,
+        "first_onset_rel_ms_median": -500.0,
+        "type_correct_in_any_alert_of_the_window": 87
+      },
+      "final": {
+        "faults_with_more_than_one_alert": 11,
+        "first_alert_before_inception": 100,
+        "first_alert_untyped": 11,
+        "type_correct_first_alert": 72,
+        "type_correct_first_alert_at_or_after_inception": 1,
+        "untyped_at_or_after_inception": 99,
+        "first_onset_rel_ms_median": -480.0,
+        "type_correct_in_any_alert_of_the_window": 83,
+        "untyped_first_alert_events": [
+          {
+            "event": 5001,
+            "true": "LL",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -430.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": NaN,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "LL"
+            ]
+          },
+          {
+            "event": 5006,
+            "true": "3PH",
+            "n_alerts": 4,
+            "first_onset_rel_ms": -420.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": NaN,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              null,
+              null,
+              "3PH"
+            ]
+          },
+          {
+            "event": 5027,
+            "true": "3PH",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -500.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": NaN,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "3PH"
+            ]
+          },
+          {
+            "event": 5034,
+            "true": "LL",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -460.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": NaN,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "LL"
+            ]
+          },
+          {
+            "event": 5041,
+            "true": "SLG",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -480.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": NaN,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "SLG"
+            ]
+          },
+          {
+            "event": 5046,
+            "true": "3PH",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -400.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": 0.0,
+            "at_or_after_type": "3PH",
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "3PH"
+            ]
+          },
+          {
+            "event": 5058,
+            "true": "3PH",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -430.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": NaN,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "3PH"
+            ]
+          },
+          {
+            "event": 5068,
+            "true": "SLG",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -440.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": NaN,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "SLG"
+            ]
+          },
+          {
+            "event": 5073,
+            "true": "3PH",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -470.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": NaN,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "3PH"
+            ]
+          },
+          {
+            "event": 5085,
+            "true": "3PH",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -480.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": NaN,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "3PH"
+            ]
+          },
+          {
+            "event": 5089,
+            "true": "SLG",
+            "n_alerts": 2,
+            "first_onset_rel_ms": -500.0,
+            "first_type": null,
+            "at_or_after_onset_rel_ms": NaN,
+            "at_or_after_type": null,
+            "any_alert_type_correct": true,
+            "types_of_all_alerts": [
+              null,
+              "SLG"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "frozen_late_or_untyped_head": {
+    "base": {
+      "5087": {
+        "head_rho_max": 1.8338215981412278,
+        "head_dI_max_a": 123.81000000000012,
+        "final_late": false,
+        "final_untyped": false
+      }
+    },
+    "lines_x0.5": {
+      "5087": {
+        "head_rho_max": 1.8768865816344051,
+        "head_dI_max_a": 127.52999999999983,
+        "final_late": false,
+        "final_untyped": false
+      }
+    },
+    "lines_x2": {
+      "5087": {
+        "head_rho_max": 1.7339399570664173,
+        "head_dI_max_a": 114.53499999999985,
+        "final_late": false,
+        "final_untyped": false
+      }
+    },
+    "load_x1.3": {
+      "5025": {
+        "head_rho_max": 1.9148381747653322,
+        "head_dI_max_a": 123.58000000000007,
+        "final_late": false,
+        "final_untyped": false
+      },
+      "5087": {
+        "head_rho_max": 1.613415400075369,
+        "head_dI_max_a": 122.0850000000002,
+        "final_late": false,
+        "final_untyped": false
+      }
+    },
+    "load_x0.5": {}
+  },
+  "dI_star_a": 43.65768387561013
+}

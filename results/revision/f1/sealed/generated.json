@@ -1,0 +1,14 @@
+{
+  "started_utc": "2026-12-28T15:33:32.305310+00:00",
+  "prereg_commit": "e6b7313b2bfe5a81c905aa52b21770ec77610e17",
+  "head": "e6b7313b2bfe5a81c905aa52b21770ec77610e17",
+  "streams": {
+    "switching": "revision.f1.switching",
+    "sotf": "revision.f1.sotf",
+    "faults": "revision.f1.faults",
+    "noise": "revision.f1.noise.<level>.<seed>",
+    "missing_dt": "revision.f1.missing_dt.1.<seed>",
+    "stress": "revision.f1.stress"
+  },
+  "previous": null
+}

@@ -1,0 +1,26 @@
+{
+  "lines_x0.5": {
+    "documents": 2800,
+    "events": 200,
+    "run_s": 70.9,
+    "not_cleared": 0
+  },
+  "lines_x2": {
+    "documents": 2800,
+    "events": 200,
+    "run_s": 75.0,
+    "not_cleared": 0
+  },
+  "load_x1.3": {
+    "documents": 2800,
+    "events": 200,
+    "run_s": 84.8,
+    "not_cleared": 0
+  },
+  "load_x0.5": {
+    "documents": 2800,
+    "events": 200,
+    "run_s": 97.2,
+    "not_cleared": 0
+  }
+}
