@@ -1,0 +1,383 @@
+{
+ "primary": {
+  "n123_C1_C5_f7b": {
+   "C1_detection": {
+    "value": {
+     "k": 100,
+     "n": 100,
+     "p": 1.0,
+     "lo": 0.9630051925239981,
+     "hi": 0.9999999999999999
+    },
+    "pass": true
+   },
+   "C2_quiet": {
+    "value": {
+     "k": 0,
+     "n": 100,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.03699480747600191
+    },
+    "false_positives": 0,
+    "pass": true
+   },
+   "C3_zone_vs_baseline": {
+    "zone": {
+     "k": 98,
+     "n": 100,
+     "p": 0.98,
+     "lo": 0.9299868370580063,
+     "hi": 0.9944981477650318
+    },
+    "baseline": {
+     "k": 86,
+     "n": 100,
+     "p": 0.86,
+     "lo": 0.7786263961619276,
+     "hi": 0.914737342455351
+    },
+    "mcnemar": {
+     "b": 12,
+     "c": 0,
+     "discordant": 12,
+     "p_two_sided": 0.00048828125
+    },
+    "p_one_sided": 0.000244140625,
+    "pass": true
+   },
+   "C4_type": {
+    "value": {
+     "k": 89,
+     "n": 100,
+     "p": 0.89,
+     "lo": 0.8136853697209698,
+     "hi": 0.9374586804477487
+    },
+    "pass": true
+   },
+   "C5_late_untyped": {
+    "late": {
+     "k": 0,
+     "ids": [],
+     "definition": "first alert onset at or after the breaker opening (t_event + t_clear)"
+    },
+    "untyped": {
+     "k": 0,
+     "ids": []
+    },
+    "late_or_untyped_ids": [],
+    "pass": true
+   },
+   "verdict": "PASS",
+   "failing": [],
+   "zone_rule_in_C3": "f7b"
+  },
+  "N1_no_regression_13node": {
+   "f7b_correct": 99,
+   "frozen_correct": 92,
+   "n": 100,
+   "pass": true
+  }
+ },
+ "comparisons": {
+  "n123_C1_C5_frozen_engine": {
+   "C1_detection": {
+    "value": {
+     "k": 100,
+     "n": 100,
+     "p": 1.0,
+     "lo": 0.9630051925239981,
+     "hi": 0.9999999999999999
+    },
+    "pass": true
+   },
+   "C2_quiet": {
+    "value": {
+     "k": 0,
+     "n": 100,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.03699480747600191
+    },
+    "false_positives": 0,
+    "pass": true
+   },
+   "C3_zone_vs_baseline": {
+    "zone": {
+     "k": 86,
+     "n": 100,
+     "p": 0.86,
+     "lo": 0.7786263961619276,
+     "hi": 0.914737342455351
+    },
+    "baseline": {
+     "k": 86,
+     "n": 100,
+     "p": 0.86,
+     "lo": 0.7786263961619276,
+     "hi": 0.914737342455351
+    },
+    "mcnemar": {
+     "b": 11,
+     "c": 11,
+     "discordant": 22,
+     "p_two_sided": 1.0
+    },
+    "p_one_sided": 0.5840940475463867,
+    "pass": false
+   },
+   "C4_type": {
+    "value": {
+     "k": 89,
+     "n": 100,
+     "p": 0.89,
+     "lo": 0.8136853697209698,
+     "hi": 0.9374586804477487
+    },
+    "pass": true
+   },
+   "C5_late_untyped": {
+    "late": {
+     "k": 0,
+     "ids": [],
+     "definition": "first alert onset at or after the breaker opening (t_event + t_clear)"
+    },
+    "untyped": {
+     "k": 0,
+     "ids": []
+    },
+    "late_or_untyped_ids": [],
+    "pass": true
+   },
+   "verdict": "FAIL",
+   "failing": [
+    "C3_zone_vs_baseline"
+   ],
+   "zone_rule_in_C3": "frozen"
+  },
+  "n123_C1_C5_f6_eps": {
+   "C1_detection": {
+    "value": {
+     "k": 100,
+     "n": 100,
+     "p": 1.0,
+     "lo": 0.9630051925239981,
+     "hi": 0.9999999999999999
+    },
+    "pass": true
+   },
+   "C2_quiet": {
+    "value": {
+     "k": 0,
+     "n": 100,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.03699480747600191
+    },
+    "false_positives": 0,
+    "pass": true
+   },
+   "C3_zone_vs_baseline": {
+    "zone": {
+     "k": 87,
+     "n": 100,
+     "p": 0.87,
+     "lo": 0.7901947810519012,
+     "hi": 0.9224290614158575
+    },
+    "baseline": {
+     "k": 86,
+     "n": 100,
+     "p": 0.86,
+     "lo": 0.7786263961619276,
+     "hi": 0.914737342455351
+    },
+    "mcnemar": {
+     "b": 1,
+     "c": 0,
+     "discordant": 1,
+     "p_two_sided": 1.0
+    },
+    "p_one_sided": 0.5,
+    "pass": false
+   },
+   "C4_type": {
+    "value": {
+     "k": 89,
+     "n": 100,
+     "p": 0.89,
+     "lo": 0.8136853697209698,
+     "hi": 0.9374586804477487
+    },
+    "pass": true
+   },
+   "C5_late_untyped": {
+    "late": {
+     "k": 0,
+     "ids": [],
+     "definition": "first alert onset at or after the breaker opening (t_event + t_clear)"
+    },
+    "untyped": {
+     "k": 0,
+     "ids": []
+    },
+    "late_or_untyped_ids": [],
+    "pass": true
+   },
+   "verdict": "FAIL",
+   "failing": [
+    "C3_zone_vs_baseline"
+   ],
+   "zone_rule_in_C3": "f6_eps"
+  },
+  "n13_C1_C5_f7b_descriptive": {
+   "C1_detection": {
+    "value": {
+     "k": 100,
+     "n": 100,
+     "p": 1.0,
+     "lo": 0.9630051925239981,
+     "hi": 0.9999999999999999
+    },
+    "pass": true
+   },
+   "C2_quiet": {
+    "value": {
+     "k": 0,
+     "n": 100,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.03699480747600191
+    },
+    "false_positives": 0,
+    "pass": true
+   },
+   "C3_zone_vs_baseline": {
+    "zone": {
+     "k": 99,
+     "n": 100,
+     "p": 0.99,
+     "lo": 0.9455124752390653,
+     "hi": 0.9982326134344526
+    },
+    "baseline": {
+     "k": 60,
+     "n": 100,
+     "p": 0.6,
+     "lo": 0.5020007846184025,
+     "hi": 0.6906002538863971
+    },
+    "mcnemar": {
+     "b": 40,
+     "c": 1,
+     "discordant": 41,
+     "p_two_sided": 3.8198777474462986e-11
+    },
+    "p_one_sided": 1.9099388737231493e-11,
+    "pass": true
+   },
+   "C4_type": {
+    "value": {
+     "k": 89,
+     "n": 100,
+     "p": 0.89,
+     "lo": 0.8136853697209698,
+     "hi": 0.9374586804477487
+    },
+    "pass": true
+   },
+   "C5_late_untyped": {
+    "late": {
+     "k": 0,
+     "ids": [],
+     "definition": "first alert onset at or after the breaker opening (t_event + t_clear)"
+    },
+    "untyped": {
+     "k": 0,
+     "ids": []
+    },
+    "late_or_untyped_ids": [],
+    "pass": true
+   },
+   "verdict": "PASS",
+   "failing": [],
+   "zone_rule_in_C3": "f7b"
+  },
+  "n13_C1_C5_frozen_descriptive": {
+   "C1_detection": {
+    "value": {
+     "k": 100,
+     "n": 100,
+     "p": 1.0,
+     "lo": 0.9630051925239981,
+     "hi": 0.9999999999999999
+    },
+    "pass": true
+   },
+   "C2_quiet": {
+    "value": {
+     "k": 0,
+     "n": 100,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.03699480747600191
+    },
+    "false_positives": 0,
+    "pass": true
+   },
+   "C3_zone_vs_baseline": {
+    "zone": {
+     "k": 92,
+     "n": 100,
+     "p": 0.92,
+     "lo": 0.8500173312059693,
+     "hi": 0.9589070305141891
+    },
+    "baseline": {
+     "k": 60,
+     "n": 100,
+     "p": 0.6,
+     "lo": 0.5020007846184025,
+     "hi": 0.6906002538863971
+    },
+    "mcnemar": {
+     "b": 38,
+     "c": 6,
+     "discordant": 44,
+     "p_two_sided": 9.430375484953402e-07
+    },
+    "p_one_sided": 4.715187742476701e-07,
+    "pass": true
+   },
+   "C4_type": {
+    "value": {
+     "k": 89,
+     "n": 100,
+     "p": 0.89,
+     "lo": 0.8136853697209698,
+     "hi": 0.9374586804477487
+    },
+    "pass": true
+   },
+   "C5_late_untyped": {
+    "late": {
+     "k": 0,
+     "ids": [],
+     "definition": "first alert onset at or after the breaker opening (t_event + t_clear)"
+    },
+    "untyped": {
+     "k": 0,
+     "ids": []
+    },
+    "late_or_untyped_ids": [],
+    "pass": true
+   },
+   "verdict": "PASS",
+   "failing": [],
+   "zone_rule_in_C3": "frozen"
+  }
+ },
+ "verdict": "PASS",
+ "failing": []
+}
