@@ -58,7 +58,8 @@ LABEL_MODULES = ("simulation", "metering", "ntl_inputs", "households", "theft_re
                                                           # (placement) and the fault table (outages); engines read only
                                                           # what the head-end publishes (schema 2.1)
                  "lv_overlay",                            # Phase 3: the LV-overlay truth (topology, events, calls)
-                 "theft_families")                        # revision E3: theft families N1-N4 (draws the labels)
+                 "theft_families",                        # revision E3: theft families N1-N4 (draws the labels)
+                 "theft_families_f3")                     # revision F3: injection 5 families (draws the labels)
 
 # Stage 4 run sheet §0: the input directories added for injection 2.  Every
 # Parquet file an engine reads there must carry no label column; the label
@@ -117,3 +118,15 @@ INJ4_ENGINE_FILES = {
     "results/year_2024_v2_inj4/household_daily.parquet": ("household", "date", "metered_kwh"),
 }
 INJ4_ARCHIVE_DIR = "results/layer3_v2/ntl_inj4/hes_archive"
+
+# Paper revision F3: injection 5 (the sealed test of the F3 detectors; N1-N4 re-drawn, N5 offset, N6 peak-to-off-peak
+# shift; scripts/revision_f3_engines.py inject, drawn only after the F3 pre-registration tag).  Its label files are in
+# the sealed directory; only the F3 evaluator step (scripts/revision_f3_score.py open) reads them, once.  The
+# injection 3 and injection 4 entries above are unchanged.
+INJ5_DIR = "results/year_2024_v2_inj5"
+INJ5_SEALED_DIR = "results/year_2024_v2_inj5/sealed"
+INJ5_RECORD = "results/layer3_v2/ntl_inj5/sealed.json"
+INJ5_ENGINE_FILES = {
+    "results/year_2024_v2_inj5/household_daily.parquet": ("household", "date", "metered_kwh"),
+}
+INJ5_ARCHIVE_DIR = "results/layer3_v2/ntl_inj5/hes_archive"

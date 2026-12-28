@@ -106,3 +106,6 @@ results/revision/**/*_parts*/
 results/layer3_v2/ntl_inj4/**/*.parquet
 results/layer3_v2/ntl_inj4/**/*.npz
 results/layer3_v2/ntl_inj4/*_parts*/
+results/layer3_v2/ntl_inj5/**/*.parquet
+results/layer3_v2/ntl_inj5/**/*.npz
+results/layer3_v2/ntl_inj5/*_parts*/
