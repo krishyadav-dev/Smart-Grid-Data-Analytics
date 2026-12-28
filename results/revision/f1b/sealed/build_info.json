@@ -1,0 +1,317 @@
+{
+  "switching": {
+    "windows": 300,
+    "records": 4200,
+    "documents": 4200
+  },
+  "switching_noise": {
+    "noise_0.5_s0": {
+      "documents": 4200,
+      "rejected": 0,
+      "stream": "revision.f1b.switching_noise.0.5.0"
+    },
+    "noise_0.5_s1": {
+      "documents": 4200,
+      "rejected": 0,
+      "stream": "revision.f1b.switching_noise.0.5.1"
+    },
+    "noise_2_s0": {
+      "documents": 4200,
+      "rejected": 0,
+      "stream": "revision.f1b.switching_noise.2.0"
+    },
+    "noise_2_s1": {
+      "documents": 4200,
+      "rejected": 0,
+      "stream": "revision.f1b.switching_noise.2.1"
+    },
+    "noise_5_s0": {
+      "documents": 4200,
+      "rejected": 0,
+      "stream": "revision.f1b.switching_noise.5.0"
+    },
+    "noise_5_s1": {
+      "documents": 4200,
+      "rejected": 0,
+      "stream": "revision.f1b.switching_noise.5.1"
+    }
+  },
+  "sotf": {
+    "stream": "revision.f1b.sotf",
+    "windows": 150,
+    "records": 2100,
+    "documents": 2100,
+    "per_stype": {
+      "SOF_DT": 50,
+      "SOF_LINE": 50,
+      "FMS": 50
+    },
+    "not_cleared": 0
+  },
+  "faults": {
+    "base": {
+      "documents": 2800,
+      "events": 200,
+      "not_cleared": 0,
+      "class_mismatches": 0,
+      "run_s": 30.1
+    },
+    "lines_x0.5": {
+      "documents": 2800,
+      "events": 200,
+      "not_cleared": 0,
+      "class_mismatches": 0,
+      "run_s": 29.1
+    },
+    "lines_x2": {
+      "documents": 2800,
+      "events": 200,
+      "not_cleared": 0,
+      "class_mismatches": 0,
+      "run_s": 30.5
+    },
+    "load_x1.3": {
+      "documents": 2800,
+      "events": 200,
+      "not_cleared": 0,
+      "class_mismatches": 0,
+      "run_s": 37.9
+    },
+    "load_x0.5": {
+      "documents": 2800,
+      "events": 200,
+      "not_cleared": 0,
+      "class_mismatches": 0,
+      "run_s": 40.8
+    }
+  },
+  "noise": {
+    "noise_0.1_s0": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_noise.0.1.0"
+    },
+    "noise_0.1_s1": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_noise.0.1.1"
+    },
+    "noise_0.1_s2": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_noise.0.1.2"
+    },
+    "noise_0.1_s3": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_noise.0.1.3"
+    },
+    "noise_0.1_s4": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_noise.0.1.4"
+    },
+    "noise_0.5_s0": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_noise.0.5.0"
+    },
+    "noise_0.5_s1": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_noise.0.5.1"
+    },
+    "noise_0.5_s2": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_noise.0.5.2"
+    },
+    "noise_0.5_s3": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_noise.0.5.3"
+    },
+    "noise_0.5_s4": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_noise.0.5.4"
+    },
+    "noise_1_s0": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_noise.1.0"
+    },
+    "noise_1_s1": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_noise.1.1"
+    },
+    "noise_1_s2": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_noise.1.2"
+    },
+    "noise_1_s3": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_noise.1.3"
+    },
+    "noise_1_s4": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_noise.1.4"
+    },
+    "noise_2_s0": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_noise.2.0"
+    },
+    "noise_2_s1": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_noise.2.1"
+    },
+    "noise_2_s2": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_noise.2.2"
+    },
+    "noise_2_s3": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_noise.2.3"
+    },
+    "noise_2_s4": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_noise.2.4"
+    },
+    "noise_5_s0": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_noise.5.0"
+    },
+    "noise_5_s1": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_noise.5.1"
+    },
+    "noise_5_s2": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_noise.5.2"
+    },
+    "noise_5_s3": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_noise.5.3"
+    },
+    "noise_5_s4": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_noise.5.4"
+    },
+    "missing_dt_1_s0": {
+      "documents": 2600,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_missing_dt.1.0"
+    },
+    "missing_dt_1_s1": {
+      "documents": 2600,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_missing_dt.1.1"
+    },
+    "missing_dt_1_s2": {
+      "documents": 2600,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_missing_dt.1.2"
+    },
+    "missing_dt_1_s3": {
+      "documents": 2600,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_missing_dt.1.3"
+    },
+    "missing_dt_1_s4": {
+      "documents": 2600,
+      "rejected": 0,
+      "stream": "revision.f1b.sealed_missing_dt.1.4"
+    }
+  },
+  "newcase": {
+    "stream": "revision.f1b.newcase",
+    "windows": 160,
+    "records": 2240,
+    "documents": 2240,
+    "per_stype": {
+      "FUSE_DT": 40,
+      "SOF_FUSE": 40,
+      "ARC_SELF": 40,
+      "SOF_ARC": 40
+    },
+    "t_dev_s": {
+      "min": 0.03,
+      "median": 0.08,
+      "max": 0.3
+    },
+    "t_dev_capped_by_relay": 29
+  },
+  "stress": {
+    "stream": "revision.f1b.stress",
+    "switch_windows": 96,
+    "sof_windows": 36
+  },
+  "duration_sweep": {
+    "stream": "revision.f1b.duration_sweep",
+    "windows": 40,
+    "records": 560,
+    "documents": 560,
+    "per_stype": {
+      "FUSE_DT": 20,
+      "ARC_SELF": 20
+    },
+    "t_dev_s": {
+      "min": 0.01,
+      "median": 0.03,
+      "max": 0.08
+    },
+    "t_dev_capped_by_relay": 1
+  },
+  "noise_sweep": {
+    "white_7.5": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.g11_noise.white.7.5"
+    },
+    "white_10": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.g11_noise.white.10"
+    },
+    "white_15": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.g11_noise.white.15"
+    },
+    "ar1_0.5_2": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.g11_noise.ar1_0.5.2"
+    },
+    "ar1_0.8_2": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.g11_noise.ar1_0.8.2"
+    },
+    "ar1_0.95_2": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.g11_noise.ar1_0.95.2"
+    },
+    "ar1_0.8_5": {
+      "documents": 2800,
+      "rejected": 0,
+      "stream": "revision.f1b.g11_noise.ar1_0.8.5"
+    }
+  },
+  "run_s": 1117.4
+}

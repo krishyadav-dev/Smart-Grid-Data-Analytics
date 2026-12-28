@@ -33,3 +33,10 @@ stated and are not re-listed as new reading.
 - Any field record of self-extinguishing 11 kV arc currents or of DT HV fuse clearing times; IEEE C37.91, IEEE 242,
   IEEE 399, IEC 60282 (fuse standards), IEC 60034-12, IEEE 1036 (not freely available). The arc elongation model is
   therefore an assumption, swept in G11 only through the duration grid.
+
+## Post-hoc G11 extension (added after the sealed scoring; `scripts/revision_f1b_g11ext.py`)
+
+No new source. The extended grids are [our choice], chosen only to find the breaking points that the pre-registered
+grids did not reach: inrush tau 0.02, 0.03, 0.05, 0.07 s (below R5c's tau_min 0.05 s and below the NPAG §16.3 lower
+end 0.1 s) and 1.5, 2, 3, 5 s (above the NPAG upper end 1.0 s); SLG fault resistance 50-3200 ohm (above the frozen
+model's {0, 5, 20, 50} ohm, `faults.RF_OHM`, Dagenhart as cited in the frozen model).

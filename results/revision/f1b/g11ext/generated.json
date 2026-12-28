@@ -1,0 +1,10 @@
+{
+ "started_utc": "2026-12-28T23:14:06.802540+00:00",
+ "head": "95ce404ca803f9af362cc5bb8eb9605dd13d9055",
+ "streams": {
+  "inrush": "revision.f1b.g11ext.inrush",
+  "rf": "revision.f1b.g11ext.rf",
+  "rf_noise": "revision.f1b.g11ext.rf_noise.{level}"
+ },
+ "post_hoc": true
+}
