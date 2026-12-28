@@ -16,7 +16,8 @@ Commands (from the worktree root)::
     python scripts/revision_f5b_thermal_years.py download   # ERA5 point time series for the chosen years
     python scripts/revision_f5b_thermal_years.py convert    # new years on the 2024 calendar + checks
     python scripts/revision_f5b_thermal_years.py register   # preregistration.json (cp1)
-    python scripts/revision_f5b_thermal_years.py run        # [heavy] counts, gate, scoring once, G11
+    python scripts/revision_f5b_thermal_years.py run        # [heavy] counts, gate, scoring once
+    python scripts/revision_f5b_thermal_years.py g11        # [heavy] G11 sweeps on the sealed years (counts)
     python scripts/revision_f5b_thermal_years.py collect    # results.json
 
 Writes only to results/revision/f5b/ and data/era5_years_f5b/.  Frozen engine files and round-1 files
@@ -450,9 +451,9 @@ def cmd_register(args) -> int:
             "source": f"ERA5 2 m temperature, CDS dataset {TS_DATASET} (the round-1 amendment-1 route, validated "
                       "in results/revision/f5/era5_timeseries_validation.json), point 28.50 N 77.25 E",
             "request": ts_request(),
-            "overlap_check": f"the request runs through {VALIDATION_YEAR}-12-31 only so that the overlapping hours "
-                             f"(the last UTC day before the first new year is new; {RULE_LAST_YEAR}-12-31 and "
-                             f"{VALIDATION_YEAR}) can be compared with the round-1 time-series file: every overlapping "
+            "overlap_check": f"the request runs through {VALIDATION_YEAR}-12-31 only so that the hours it shares "
+                             f"with the round-1 time-series file ({RULE_LAST_YEAR}-12-31 and {VALIDATION_YEAR}, not "
+                             f"part of the sealed set) can be compared with that file: every overlapping "
                              "hour within 1e-4 K and the 2015 15-min series on the 2024 calendar within 1e-4 degC of "
                              "the round-1 parquet; otherwise STOP (blocked)",
             "processing": "identical to round 1 (scripts/revision_f5_era5_years.py to_ist_15min and on_2024_calendar, "
@@ -510,7 +511,13 @@ def cmd_register(args) -> int:
                    "(written when the first thermal run with the new years starts); scored_once.json (written when "
                    "the run finishes, with or without scoring; the run refuses to run again)",
         "code": "scripts/revision_f5b_thermal_years.py, src/revision/f5b_design.py; round-1 scripts imported "
-                "unchanged (scripts/revision_f5_thermal_years.py, scripts/revision_f5_era5_years.py)"}
+                "unchanged (scripts/revision_f5_thermal_years.py, scripts/revision_f5_era5_years.py)",
+        "dry_run": "before this file was written, the run and g11 code paths were executed once on the 2024 weather "
+                   "only (E2's year, as a fake year 9999, gate set to 1 so the scoring path runs; R0 with the round-1 "
+                   "2015 file), outputs in a scratch folder, through the heavy queue (label f5b-dryrun2024): "
+                   "scripts/revision_f5b_dryrun.py.  No new weather year was touched",
+        "order": "register -> commit + tag revision-f5b-cp1 -> download (sealed.json) -> convert (validation) -> run "
+                 "(labels_opened.json, counts, gate, scoring once, scored_once.json) -> g11 -> collect"}
     _write(PREREG, d)
     print(json.dumps(d["sealed_set"], indent=1))
     return 0
@@ -873,8 +880,27 @@ def cmd_run(args) -> int:
                     "preregistration_sha256": _sha(PREREG), "alert_scoring_done": bool(SCORES.exists()),
                     "scores_sha256": _sha(SCORES) if SCORES.exists() else None,
                     "counts_sha256": _sha(COUNTS)})
+    print(f"total {round(time.perf_counter() - t0, 1)} s")
+    return 0
+
+
+def cmd_g11(args) -> int:
+    """G11 sweeps on the sealed years, counts only; runs after `run` (needs scored_once.json)."""
+    pre = _read(PREREG)
+    prereg_commit()
+    if not SCORED.exists():
+        print("STOP: run first")
+        return 1
+    t0 = time.perf_counter()
+    r1 = r1_module()
+    e2, m, inp, origins = _setup()
+    years = tuple(pre["sealed_set"]["weather_years"])
+    f = ALERT_SCALE_F
+    cnt = _read(COUNTS)
+    test_mask = np.zeros(len(inp["days"]), bool)
+    test_mask[origins] = True
     # ---- G11 sweeps (counts only), after the scoring -------------------------------------------------
-    t3 = time.perf_counter()
+    t3 = t0
     sw = {"f_values": list(r1.F_SWEEP), "shifts_k": list(SHIFT_SWEEP_K), "years": {}}
     for y in years:
         inp_y = r1.year_inputs(inp, year_ambient_f5b(r1, y, inp["idx"]), 1.0)
@@ -978,6 +1004,7 @@ def main() -> int:
     sub.add_parser("download").set_defaults(fn=cmd_download)
     sub.add_parser("convert").set_defaults(fn=cmd_convert)
     sub.add_parser("run").set_defaults(fn=cmd_run)
+    sub.add_parser("g11").set_defaults(fn=cmd_g11)
     sub.add_parser("collect").set_defaults(fn=cmd_collect)
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)

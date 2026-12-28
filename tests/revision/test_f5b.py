@@ -134,3 +134,18 @@ def test_spearman_perm_p_exact():
     assert math.isnan(D.spearman_perm_p([1, 1, 1], [1, 2, 3]))
     with pytest.raises(ValueError):
         D.spearman_perm_p(list(range(10)), list(range(10)))
+
+
+def test_round1_bootstrap_uses_patched_f5b_stream(f5b):
+    """cmd_run sets the round-1 module's BOOT_STREAM to the new f5b stream; the reused cluster bootstrap must
+    then draw from (and label) the new stream."""
+    r1 = f5b.r1_module()
+    r1.BOOT_STREAM = f5b.BOOT_STREAM_F5B
+    nan = np.nan
+    ref = np.array([[5.0, nan], [nan, 30.0], [100.0, nan], [nan, nan]])
+    fc = {"lstm": np.array([[5.0, nan], [nan, nan], [90.0, 1.0], [nan, nan]]),
+          "persistence": np.array([[nan, nan], [nan, 20.0], [nan, nan], [nan, nan]])}
+    out = r1.cluster_bootstrap(fc, ref, np.arange(4), [("lstm", "persistence")], n=50)
+    assert out["stream"] == "revision.f5b.cluster-bootstrap"
+    assert out["seed"] == D.stream_seed("revision.f5b.cluster-bootstrap")
+    assert out["seed"] != D.stream_seed("f5-thermal-years-cluster-bootstrap")
