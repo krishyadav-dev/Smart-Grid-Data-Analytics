@@ -1,0 +1,299 @@
+{
+  "stream": "switching.events/v2",
+  "master_seed": 42,
+  "first_id": 1001,
+  "n_per_type": 60,
+  "guard_s": 60.0,
+  "design": {
+    "S1_inrush": {
+      "what": "one DT energised from the 11 kV side; its LV meter starts from a dead pre-window and picks up its own cache load at the first sample; the magnetising inrush is drawn at the DT's 11 kV bus",
+      "envelope": "RMS (10 ms) inrush per phase I(t) = s * 25 * I_r,HV * exp(-(t - 0.01 s) / tau), t = end of each 10 ms sample; tau = 0.09 / ln(25 / k01) so that I(0.01 s) = 25 s I_r and I(0.1 s) = k01 s I_r; event ends when I < 0.05 I_r [our choice]",
+      "k_0p01": {
+        "value": 25.0,
+        "source": "Mersen WP-AFN6 (Lang & Komm), 'Transformer Characteristics', p. 3: primary device must pass 25 x FLA for 0.01 s, citing IEEE Buff Book (IEEE Std 242) 10.8.3.3"
+      },
+      "k01": {
+        "range": [
+          8.0,
+          12.0
+        ],
+        "source": "same passage: 8 to 12 x FLA for 0.1 s (IEEE Buff Book 10.8.3.3)"
+      },
+      "tau_check": "implied tau 0.079-0.123 s; NPAG 2011 sec. 16.3, PDF p. 275: time constant 0.1 s (100 kVA) to 1.0 s (large unit)",
+      "severity_s": {
+        "range": [
+          0.25,
+          1.0
+        ],
+        "source": "[our choice]: 25x / 8-12x are fuse-withstand design points (worst case); residual flux and point on wave lower real inrush (NPAG sec. 16.3, p. 274)"
+      },
+      "phase_angle": "purely reactive (lagging the bus voltage by 90 deg), balanced over the three phases [our choice; NPAG sec. 16.3: inrush is magnetising current; in all phases for 3-ph units]",
+      "dt": "uniform over the 13 DTs"
+    },
+    "S2_motor": {
+      "what": "a three-phase induction motor started on one DT's LV side; constant starting current for the run-up time, then running current",
+      "kw": {
+        "range": [
+          15.0,
+          75.0
+        ],
+        "source": "[our choice] (plan E1); ABB solution guide 1SFC100125C0346 PDF p. 11: some utilities restrict DOL starting at 5.5 kW and above"
+      },
+      "starter": {
+        "values": [
+          "DOL",
+          "star-delta"
+        ],
+        "p": [
+          0.5,
+          0.5
+        ],
+        "source": "[our choice] share; star-delta line current = 1/3 of DOL: NPAG sec. 19.4, PDF p. 353"
+      },
+      "k_dol": {
+        "range": [
+          4.0,
+          8.0
+        ],
+        "source": "NPAG sec. 19.4, PDF p. 353: DOL starting current 4-8 x FLC; current assumed constant during the start (same page)"
+      },
+      "pf_start": {
+        "range": [
+          0.2,
+          0.5
+        ],
+        "source": "[our choice] (no locked-rotor power factor in the reference library)"
+      },
+      "t_run_s": {
+        "range": [
+          2.0,
+          10.0
+        ],
+        "source": "[our choice] (plan E1); NPAG Table 19.2, PDF p. 362 example: 4 s at 100 % voltage, 5.5 s at 80 %"
+      },
+      "flc": "I_FL = P / (sqrt(3) * 0.433 kV * eta_pf), eta_pf = 0.8 [our choice]; running pf 0.85 [our choice]",
+      "dt": "uniform over the 13 DTs"
+    },
+    "S3_capacitor": {
+      "what": "Cap_675 (0.6 Mvar) or Cap_611 (0.1 Mvar), switched off (cap in -> out) or on (out -> in), full power flow for both states",
+      "cap": {
+        "values": [
+          "Cap_675",
+          "Cap_611"
+        ],
+        "p": [
+          0.5,
+          0.5
+        ]
+      },
+      "op": {
+        "values": [
+          "on",
+          "off"
+        ],
+        "p": [
+          0.5,
+          0.5
+        ]
+      },
+      "overshoot_o": {
+        "range": [
+          0.0,
+          0.2
+        ],
+        "source": "EPRI PQ event 1017221 p. 1: energising an isolated bank gives a voltage transient of at most two per unit (instantaneous); the first 10 ms RMS sample of every meter is multiplied by (1 + o) on energising [our choice mapping; plan: swept across 110 %]"
+      },
+      "k_cap": {
+        "range": [
+          1.0,
+          20.0
+        ],
+        "source": "NPAG sec. 18.11.3, PDF p. 343: switch-on inrush can reach peak values of around 20 x normal current; the first 10 ms RMS head current on energising = |I_head| + k_cap * I_cap,rated per phase [our choice mapping]"
+      }
+    },
+    "S4_cold_load": {
+      "what": "feeder re-energised after an outage: all DT meters dead in the pre-window, the head meter shows the no-load bus voltage and 0 A; at the first sample every DT load picks up at m x its cache load, constant for the 60 s record (cap, no post samples)",
+      "m": {
+        "range": [
+          1.28,
+          3.5
+        ],
+        "source": "Bu, Dehghanpour, Wang, Yuan, IEEE Trans. Power Syst. 34(6) 2019 (arXiv 1810.05734v2) Table II: feeder CLPU demand ratio 1.28-3.50 over 19 real outages of 33-136 min (three estimators)"
+      },
+      "decay": "none within 60 s [our choice]; Bu et al. Fig. 5 shows the overshoot over hours"
+    },
+    "S5_step": {
+      "what": "OLTC tap step or block-load step, half each",
+      "tap": {
+        "step_pct": 1.25,
+        "source": "GETCO/E/TS-XMER/R13 data sheet A1 item 12, p. 28 (1.25 % step); model OLTC src/data_source/oltc.py; direction +1/-1 uniform, reversed at a tap limit"
+      },
+      "block": {
+        "what": "one LV circuit of a DT re-energised: share sh = 1 / (circuits of that DT, config/lv_devices_v2.csv) [our choice: equal shares]; pre-window DT current (1 - sh) I, after the step (1 - sh + sh m) I",
+        "m": "same range as S4 (Bu et al. 2019)",
+        "dt": "uniform over the 13 DTs"
+      }
+    },
+    "record": {
+      "pre_samples": 50,
+      "post_samples": 100,
+      "cap_samples": 6000,
+      "S1": "50 + inrush samples + 100",
+      "S2": "50 + run-up + 100",
+      "S3": "50 + 100",
+      "S4": "50 + 6000 (cap)",
+      "S5": "50 + 100",
+      "meters": "all 14 physical meters write a record for every window [our choice, conservative]"
+    },
+    "times": {
+      "rule": "step uniform over the 2024 15-min steps + offset uniform 0-900 s (0.01 s); redrawn while the window +/- 60 s overlaps a fault/quiet window or an earlier switching window"
+    },
+    "split": {
+      "rule": "per type, the stream permutes the 60 ids; the first 30 are 'tune', the rest 'test'"
+    }
+  },
+  "rules": {
+    "R1": "a current rise counts only at the feeder-head meter (DT-meter current_rise dropped)",
+    "R2": "a burst whose 50 pre-trigger samples are all below 5 % of V_ref on every phase is an energisation (restoration), not a fault detection; primary = burst level (plan text); secondary R2e = every merged event containing such a burst is a restoration event",
+    "R3": "a merged event with no IS 17036 dip/interruption at any member and no head current rise is a power-quality event, not a fault",
+    "code": "src/revision/fault_rules.py (wrapper; fault_engine.py unchanged)"
+  },
+  "scoring": {
+    "frozen_engine_all_windows": "fault_engine.run_batch with config/layer3_params_v2.yaml and config/relay.yaml on all 300 switching windows; a window has a false alarm if at least one engine event onset lies in its window (evaluate.match_onsets); per type, sub-type and half, Wilson 95 % intervals (evaluate.wilson)",
+    "rho_separation": "max over phases of the feeder-head rho of every switching window against 2.327 (smallest head rho of the no-dip v2 test faults, F2 addendum_g.rho_margin.min_head_rho_no_dip_faults) and rho* = 2.0; DT-meter rho reported likewise",
+    "rules_switching": "engine + R1-R3 on the switching test half (primary) and the tune half (reported); windows with at least one remaining fault event; also R2e",
+    "rules_faults": "engine + R1-R3 (and R2e) on faults_test + quiet_test of config/fault_split.yaml, stored v2 documents results/layer3_v2/fault/batch/bursts.jsonl.gz, v2 labels; detection, type and zone with evaluate.detection_metrics / type_metrics / zone_metrics against the frozen 100 / 90 / 91; the frozen engine is re-run on the same documents as a reproduction check",
+    "split_use": "the tune half is not used to choose anything: rules and parameters are frozen at this commit"
+  },
+  "inputs": {
+    "year_cache": "results/year_2024_v2",
+    "fault_events": "results/faults_2024_v2/fault_events.parquet",
+    "params": "config/layer3_params_v2.yaml",
+    "relay": "config/relay.yaml",
+    "split": "config/fault_split.yaml",
+    "fault_docs": "results/layer3_v2/fault/batch/bursts.jsonl.gz",
+    "lv_devices": "config/lv_devices_v2.csv"
+  },
+  "counts": [
+    {
+      "stype": "S1_inrush",
+      "sub": "inrush",
+      "half": "test",
+      "0": 30
+    },
+    {
+      "stype": "S1_inrush",
+      "sub": "inrush",
+      "half": "tune",
+      "0": 30
+    },
+    {
+      "stype": "S2_motor",
+      "sub": "DOL",
+      "half": "test",
+      "0": 18
+    },
+    {
+      "stype": "S2_motor",
+      "sub": "DOL",
+      "half": "tune",
+      "0": 12
+    },
+    {
+      "stype": "S2_motor",
+      "sub": "star-delta",
+      "half": "test",
+      "0": 12
+    },
+    {
+      "stype": "S2_motor",
+      "sub": "star-delta",
+      "half": "tune",
+      "0": 18
+    },
+    {
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_off",
+      "half": "test",
+      "0": 9
+    },
+    {
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_off",
+      "half": "tune",
+      "0": 8
+    },
+    {
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "test",
+      "0": 7
+    },
+    {
+      "stype": "S3_capacitor",
+      "sub": "Cap_611_on",
+      "half": "tune",
+      "0": 10
+    },
+    {
+      "stype": "S3_capacitor",
+      "sub": "Cap_675_off",
+      "half": "test",
+      "0": 6
+    },
+    {
+      "stype": "S3_capacitor",
+      "sub": "Cap_675_off",
+      "half": "tune",
+      "0": 6
+    },
+    {
+      "stype": "S3_capacitor",
+      "sub": "Cap_675_on",
+      "half": "test",
+      "0": 8
+    },
+    {
+      "stype": "S3_capacitor",
+      "sub": "Cap_675_on",
+      "half": "tune",
+      "0": 6
+    },
+    {
+      "stype": "S4_cold_load",
+      "sub": "cold_load",
+      "half": "test",
+      "0": 30
+    },
+    {
+      "stype": "S4_cold_load",
+      "sub": "cold_load",
+      "half": "tune",
+      "0": 30
+    },
+    {
+      "stype": "S5_step",
+      "sub": "block",
+      "half": "test",
+      "0": 16
+    },
+    {
+      "stype": "S5_step",
+      "sub": "block",
+      "half": "tune",
+      "0": 14
+    },
+    {
+      "stype": "S5_step",
+      "sub": "tap",
+      "half": "test",
+      "0": 14
+    },
+    {
+      "stype": "S5_step",
+      "sub": "tap",
+      "half": "tune",
+      "0": 16
+    }
+  ]
+}
