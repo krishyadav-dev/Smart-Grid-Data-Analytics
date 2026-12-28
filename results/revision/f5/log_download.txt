@@ -38,3 +38,6 @@ Traceback (most recent call last):
 requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://cds.climate.copernicus.eu/api/retrieve/v1/jobs/fdeb7c54-63c9-400c-af96-076c95fbcc0f?log=True&request=True
 job not found
 job fdeb7c54-63c9-400c-af96-076c95fbcc0f dismissed
+[2026-12-15T00:00:00] The variable "Evaporation" has been renamed **"Total evaporation"** (API value **total_evaporation** instead of evaporation), for consistency with other reanalysis datasets such as ERA5-Land. The data are unchanged. **API requests using the old value evaporation will fail**; please update them. The "Show API request code" button on the download form gives the correct API keys.
+[cds] 2024: submitted job af25c36e-6e85-4958-a1a3-f187e023a046
+[resume 2026-12-28 16:52 IST] 2024 job af25c36e-6e85-4958-a1a3-f187e023a046 still 'accepted' (queued) after about 35 min; downloader stopped and the CDS job deleted before the cp2 commit. No 2024 per-year re-download exists; era5_2024_redownload_check.json was not written.

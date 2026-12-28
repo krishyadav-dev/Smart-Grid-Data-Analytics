@@ -599,7 +599,8 @@ def _get(d, path: str):
 
 def cmd_collect(args) -> int:
     files = {"counts": COUNTS, "sweep": SWEEP, "scores": SCORES, "repro": OUT / "era5_2024_reproduction.json",
-             "meta": OUT / "era5_years_meta.json"}
+             "meta": OUT / "era5_years_meta.json", "ts": OUT / "era5_timeseries_validation.json",
+             "desc": OUT / "descriptive_event_days.json"}
     parts = {k: _read(p) for k, p in files.items() if p.exists()}
     rel = {k: str(p.relative_to(ROOT)).replace("\\", "/") for k, p in files.items() if p.exists()}
     head = []
@@ -610,8 +611,12 @@ def cmd_collect(args) -> int:
                 head.append({"name": name, "value": _get(parts[part], key), "source": f"{rel[part]} {key}"})
             except (KeyError, IndexError, TypeError):
                 pass
-    add("ERA5 2024 re-processed equals frozen parquet", "repro", "reproduced_exactly")
-    add("ERA5 2024 max abs difference (degC)", "repro", "parquet_max_abs_diff_c")
+    add("ERA5 2024 frozen raw re-processed equals frozen parquet (bit-identical)", "repro",
+        "a_frozen_raw_reprocessed_vs_frozen_parquet.bit_identical")
+    add("ERA5 2024 from the time-series route: max abs difference to frozen parquet (degC)", "repro",
+        "c_time_series_route_vs_frozen_parquet.max_abs_diff_c")
+    add("ERA5 time-series route validation passed", "ts", "passed")
+    add("2024 reproduction check passed", "repro", "reproduced")
     add("2024 reproduces E2 counts", "counts", "reproduction_2024.passed")
     for y in WEATHER_YEARS:
         add(f"main 98 degC test-origin event DT-days, weather year {y}", "counts", f"years.{y}.main.98.test_origins")
@@ -621,6 +626,11 @@ def cmd_collect(args) -> int:
             f"pooled_2015_2023.{ps}.98.test_origins_start_after_15min")
         add(f"pooled 2015-2023 {ps} 120 degC test-origin event DT-days", "counts", f"pooled_2015_2023.{ps}.120.test_origins")
     add("P1 (S6) passed", "counts", "P1_S6.passed")
+    add("P2 (S7) count gate passed (pooled main 98 starting >= 15 min)", "counts", "P2_S7_count.passed")
+    add("after results, descriptive: distinct calendar days among the pooled 2015-2023 main 98 events", "desc",
+        "distinct_calendar_days_2015_2023")
+    add("after results, descriptive: pooled main 98 events on 16 August (one load-driven day, every year)", "desc",
+        "pooled_2015_2023_by_calendar_day.08-16.n")
     add("leave-one-year-out minimum pooled main 98", "counts", "leave_one_year_out_min")
     add("smallest grid f with pooled main 98 >= 20", "sweep", "smallest_grid_f_with_pooled_main_98_ge_gate")
     add("P2 (S7) passed", "scores", "P2_S7.passed")
