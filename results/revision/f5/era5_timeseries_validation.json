@@ -1,0 +1,62 @@
+{
+  "what": "ERA5 point time series (reanalysis-era5-single-levels-timeseries) against the per-year reanalysis-era5-single-levels files, same grid point",
+  "grid_point": {
+    "grid_lat": 28.5,
+    "grid_lon": 77.25,
+    "distance_km": 12.14
+  },
+  "comparisons": {
+    "frozen_raw_2023-12-31_and_2024": {
+      "grid_point": {
+        "grid_lat": 28.5,
+        "grid_lon": 77.25,
+        "distance_km": 12.14
+      },
+      "hours": 8808,
+      "max_abs_diff_k": 6.103515625e-05,
+      "mean_abs_diff_k": 1.6630832765667575e-06,
+      "hours_diff_gt_1e-4_k": 0
+    },
+    "f5_per_year_route_2023": {
+      "grid_point": {
+        "grid_lat": 28.5,
+        "grid_lon": 77.25,
+        "distance_km": 12.14
+      },
+      "hours": 8760,
+      "max_abs_diff_k": 3.0517578125e-05,
+      "mean_abs_diff_k": 1.8080619916523972e-06,
+      "hours_diff_gt_1e-4_k": 0
+    }
+  },
+  "year_2024_processed_vs_frozen_parquet": {
+    "timestamps_identical": true,
+    "steps": 35136,
+    "max_abs_diff_c": 6.103515625e-05,
+    "mean_abs_diff_c": 1.6606787731955829e-06,
+    "steps_diff_gt_1e-4_c": 0
+  },
+  "float32_ulp_at_300k": 3.0517578125e-05,
+  "passed_rule": "every overlapping hour within 1e-4 K and the processed 2024 series within 1e-4 degC of the frozen parquet (pre-stated in preregistration_amendment_1.json)",
+  "passed": true,
+  "request": {
+    "dataset": "reanalysis-era5-single-levels-timeseries",
+    "request": {
+      "variable": [
+        "2m_temperature"
+      ],
+      "location": {
+        "longitude": 77.25,
+        "latitude": 28.5
+      },
+      "date": [
+        "2014-12-31/2024-12-31"
+      ],
+      "data_format": "netcdf"
+    },
+    "job_id": "44586042-d07b-40b6-9529-dbc5ea6dd8d8",
+    "submitted_utc": "2026-12-28T10:31:17+00:00",
+    "retrieved_utc": "2026-12-28T10:32:08+00:00",
+    "file": "data/era5_years/timeseries/era5_ts_t2m_28.50N_77.25E_20141231_20241231.nc"
+  }
+}
