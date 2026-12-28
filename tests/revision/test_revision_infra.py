@@ -30,8 +30,13 @@ def test_guard_freezes_the_phase4b_commit_set():
         assert f in g.FROZEN_FILES
 
 
-def test_heavy_queue_runs_a_command_and_releases_the_lock():
+def test_heavy_queue_runs_a_command_and_releases_the_lock(tmp_path, monkeypatch):
     h = _load("revision_heavy")
+    # Use a private lock: the real queue lock is held while the full suite itself runs through
+    # revision_heavy.py, and waiting on it here would block forever.
+    monkeypatch.setattr(h, "LOCK", tmp_path / "heavy.lock")
+    monkeypatch.setattr(h, "LOG", tmp_path / "heavy.log")
+    monkeypatch.setattr(h, "CURRENT", tmp_path / "heavy.current")
     rc = h.run("unit-test", [sys.executable, "-c", "print('ok')"], poll_s=0.1)
     assert rc == 0
     rc = h.run("unit-test-2", [sys.executable, "-c", "import sys; sys.exit(3)"], poll_s=0.1)
