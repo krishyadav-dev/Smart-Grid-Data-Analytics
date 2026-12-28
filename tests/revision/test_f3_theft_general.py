@@ -247,7 +247,13 @@ def test_scored_once_record_matches_the_results():
         pytest.skip("injection 5 not scored yet")
     import revision_f3_common as C
     s = json.loads((f3 / "scored_once.json").read_text(encoding="utf-8"))
-    assert s["test_results_sha256"] == C.sha256(f3 / "test_results.json")
+    # The record holds the sha256 of the file as the scorer wrote it on Windows (CRLF line endings); git stores and
+    # checks it out with LF (.gitattributes eol=lf).  Compare the content with line endings normalised, so a checkout
+    # that differs only in line endings passes and any other change fails.
+    import hashlib
+    lf = (f3 / "test_results.json").read_bytes().replace(b"\r\n", b"\n")
+    assert s["test_results_sha256"] in {hashlib.sha256(lf).hexdigest(),
+                                        hashlib.sha256(lf.replace(b"\n", b"\r\n")).hexdigest()}
     assert (ROOT / "results" / "layer3_v2" / "ntl_inj5" / "labels_opened.json").exists()
 
 
