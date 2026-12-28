@@ -98,8 +98,7 @@ def design() -> dict:
                                      "half-window 14 chosen over 21 and 30 (their dev MAE gain at hh_episodes 10 % is at "
                                      "most 0.07 kWh while latency and the attenuation window double) and over 3 and 7 "
                                      "(worse at every household-gap level); tau2 25 in the flat region 9-36 (lowest "
-                                     "unperturbed MAE); solution_log.md section 3; results/revision/f2b/dev/"
-                                     "final_dry_run.json",
+                                     "unperturbed MAE); solution_log.md section 3 (no full dry run: section 6)",
         "variants": C.VARIANT_DOC, "recommended": RECOMMENDED, "primary_gap_rule": "sas",
         "comparisons": "frozen engine, E5 skip-and-scale (sas) and the round-1 pipeline (f2) are scored on every sealed "
                        "run beside f2b",

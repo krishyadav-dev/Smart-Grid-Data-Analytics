@@ -206,4 +206,4 @@ band), the primary criterion cannot be passed by construction and the report say
   offline household-days; `g11b_spikes` one-day theft bursts of 10–160 kWh on 2 % of DT-days with 10 % gaps (breaks the
   slow-trend assumption); parameter sweeps on the `hh_episodes` 10 % sealed draws (seeds 0–2): τ² 1 … 1600, half-window
   3 … 30, `v_scale` 0.25 … 4.
-- **Dry run** of the frozen design on development draws of every scenario before cp1: `results/revision/f2b/dev/final_dry_run.json`.
+- **No full dry run before cp1.** A dry run of the frozen design on development draws of every scenario was queued (heavy job `f2b-dev-dry-run`, 00:39 IST) but was still waiting behind other packages' jobs at 01:20 IST and was withdrawn so that the sealed run can be queued in time for the freeze. The design rests on the candidate grid (`CAND`: unperturbed, all six group-C levels and seven group-A/B levels, 3 seeds each); every scenario type, the F2b G11 scenarios and the parameter sweeps were run through the scoring code on development draws in an unsaved smoke run (no number from it is used).
