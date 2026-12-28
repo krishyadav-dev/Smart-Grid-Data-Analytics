@@ -153,6 +153,16 @@ def main() -> int:
                 "load_x1.3": short_row(g11["load_x1.3"]),
                 "breaking_points": bp},
     }
+    gx = OUT / "g11_ext_dev.json"
+    if gx.exists():
+        ext = load(gx)
+        res["g11_extension_dev_not_preregistered"] = {
+            "source": "results/revision/f7b/g11_ext_dev.json", "data": ext["data"], "rule": ext["rule"],
+            "nominal": ext["nominal"], "summary": ext["summary"],
+            "line_factor": {k: ({"f7b": v["f7b"]["k"], "frozen": v["frozen"]["k"], "baseline": v["baseline"],
+                                 "p": v["f7b"]["p_vs_baseline"], "s_star": v["s_star"],
+                                 "breaks": v["breaks_prereg_rule"]} if "not_solved" not in v else v)
+                            for k, v in ext["line_factor"].items()}}
     (OUT / "results.json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({"verdict": res["verdict_primary"], "failing": res["failing_primary"],
                       "breaking_points": bp}, indent=1))

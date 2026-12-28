@@ -25,6 +25,7 @@ import time
 from pathlib import Path
 
 import pandas as pd
+from pandapower.auxiliary import LoadflowNotConverged
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -71,19 +72,30 @@ def main() -> int:
     res["nominal"] = row(S.zone_compare(tab, g, m, eps_f6, BOOT), m.detail["hi_min"])
     print("nominal", res["nominal"]["f7b"], flush=True)
     for f in FACTORS:
-        g, m, _ = S.models_123(net, topo, line_factor=f)
+        try:
+            g, m, _ = S.models_123(net, topo, line_factor=f)
+        except LoadflowNotConverged as e:          # the perturbed MODEL network has no load-flow solution
+            res["line_factor"][f"{f:g}"] = {"not_solved": f"{type(e).__name__}: {e}"}
+            print("factor", f, "model load flow not converged", flush=True)
+            continue
         res["line_factor"][f"{f:g}"] = row(S.zone_compare(tab, g, m, eps_f6, BOOT), m.detail["hi_min"])
         print("factor", f, res["line_factor"][f"{f:g}"]["f7b"], res["line_factor"][f"{f:g}"]["breaks_prereg_rule"],
               flush=True)
     for sg in SIGMAS:
         for sd in SEEDS:
-            g, m, _ = S.models_123(net, topo, line_sigma=sg, rng=config.rng(f"revision.f7b.g11ext.lines.{sg:g}.{sd}"))
+            try:
+                g, m, _ = S.models_123(net, topo, line_sigma=sg,
+                                       rng=config.rng(f"revision.f7b.g11ext.lines.{sg:g}.{sd}"))
+            except LoadflowNotConverged as e:
+                res["line_sigma"][f"{sg:g}_s{sd}"] = {"not_solved": f"{type(e).__name__}: {e}"}
+                continue
             res["line_sigma"][f"{sg:g}_s{sd}"] = row(S.zone_compare(tab, g, m, eps_f6, BOOT), m.detail["hi_min"])
-        ks = [res["line_sigma"][f"{sg:g}_s{sd}"]["f7b"]["k"] for sd in SEEDS]
+        ks = [res["line_sigma"][f"{sg:g}_s{sd}"].get("f7b", {}).get("k") for sd in SEEDS]
         print("sigma", sg, ks, flush=True)
     # summaries
-    down = [k for k in sorted(res["line_factor"], key=lambda k: -float(k)) if float(k) < 1]
-    up = [k for k in sorted(res["line_factor"], key=float) if float(k) > 1]
+    solved = [k for k, v in res["line_factor"].items() if "not_solved" not in v]
+    down = [k for k in sorted(solved, key=lambda k: -float(k)) if float(k) < 1]
+    up = [k for k in sorted(solved, key=float) if float(k) > 1]
 
     def first(keys):
         b = [k for k in keys if res["line_factor"][k]["breaks_prereg_rule"]]
@@ -94,17 +106,23 @@ def main() -> int:
     sig = {}
     for sg in SIGMAS:
         rows = [res["line_sigma"][f"{sg:g}_s{sd}"] for sd in SEEDS]
-        sig[f"{sg:g}"] = {"seeds_breaking_prereg_rule": sum(bool(r["breaks_prereg_rule"]) for r in rows),
+        unsolved = sum("not_solved" in r for r in rows)
+        rows = [r for r in rows if "not_solved" not in r]
+        if not rows:
+            sig[f"{sg:g}"] = {"n_seeds": 0, "model_not_solved": unsolved, "seeds_breaking_prereg_rule": 0}
+            continue
+        sig[f"{sg:g}"] = {"model_not_solved": unsolved, "seeds_breaking_prereg_rule": sum(bool(r["breaks_prereg_rule"]) for r in rows),
                           "seeds_f7b_lt_frozen": sum(r["f7b"]["k"] < r["frozen"]["k"] for r in rows),
                           "seeds_f7b_le_baseline": sum(r["f7b_le_baseline"] for r in rows),
                           "f7b_k_min": min(r["f7b"]["k"] for r in rows), "f7b_k_median":
                           float(pd.Series([r["f7b"]["k"] for r in rows]).median()),
                           "f7b_k_max": max(r["f7b"]["k"] for r in rows), "n_seeds": len(rows)}
     res["summary"] = {"line_factor_down": first(down), "line_factor_up": first(up), "line_sigma": sig,
+                      "line_factor_model_not_solved": [k for k, v in res["line_factor"].items() if "not_solved" in v],
                       "line_sigma_first_any_seed_breaking": next((s for s in sig if sig[s]["seeds_breaking_prereg_rule"]),
                                                                  None),
                       "line_sigma_first_half_seeds_breaking": next(
-                          (s for s in sig if 2 * sig[s]["seeds_breaking_prereg_rule"] >= sig[s]["n_seeds"]), None)}
+                          (s for s in sig if sig[s]["n_seeds"] and 2 * sig[s]["seeds_breaking_prereg_rule"] >= sig[s]["n_seeds"]), None)}
     res["run_s"] = time.time() - t0
     S.dump(S.OUT / "g11_ext_dev.json", res)
     print(json.dumps(res["summary"], indent=1))

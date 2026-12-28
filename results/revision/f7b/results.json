@@ -2102,5 +2102,299 @@
     }
    }
   }
+ },
+ "g11_extension_dev_not_preregistered": {
+  "source": "results/revision/f7b/g11_ext_dev.json",
+  "data": "results/revision/f7b/dev/n123/faults.parquet (revision.f7b.dev, 300 faults; development)",
+  "rule": "Breaking rule: the pre-registered one (F7b no longer beats the baseline at one-sided p < 0.05, or F7b zone correct < frozen engine zone correct).  Because n = 300 here gives more power than the sealed n = 100, the effect sizes (F7b - baseline, F7b - frozen, as proportions) are reported next to it, and a second, power-free reading \"F7b correct <= baseline correct\" is listed.",
+  "nominal": {
+   "n": 300,
+   "baseline": 250,
+   "s_star": 0.025793435394,
+   "frozen": {
+    "k": 266,
+    "b": 35,
+    "c": 19,
+    "p_vs_baseline": 0.02011178204785835
+   },
+   "f6_eps": {
+    "k": 252,
+    "b": 2,
+    "c": 0,
+    "p_vs_baseline": 0.25
+   },
+   "f7b": {
+    "k": 297,
+    "b": 47,
+    "c": 0,
+    "p_vs_baseline": 7.105427357601002e-15
+   },
+   "f7b_minus_baseline": 0.15666666666666668,
+   "f7b_minus_frozen": 0.10333333333333333,
+   "breaks_prereg_rule": [],
+   "f7b_le_baseline": false
+  },
+  "summary": {
+   "line_factor_down": {
+    "order": [
+     "0.9",
+     "0.8",
+     "0.67",
+     "0.5",
+     "0.33",
+     "0.25",
+     "0.2",
+     "0.15",
+     "0.1",
+     "0.05"
+    ],
+    "first_breaking_prereg_rule": "0.1",
+    "breaking": [
+     "0.1",
+     "0.05"
+    ],
+    "first_f7b_le_baseline": null
+   },
+   "line_factor_up": {
+    "order": [
+     "1.1",
+     "1.25",
+     "1.5",
+     "2",
+     "4"
+    ],
+    "first_breaking_prereg_rule": null,
+    "breaking": [],
+    "first_f7b_le_baseline": null
+   },
+   "line_sigma": {
+    "0.1": {
+     "model_not_solved": 0,
+     "seeds_breaking_prereg_rule": 0,
+     "seeds_f7b_lt_frozen": 0,
+     "seeds_f7b_le_baseline": 0,
+     "f7b_k_min": 296,
+     "f7b_k_median": 297.0,
+     "f7b_k_max": 298,
+     "n_seeds": 10
+    },
+    "0.2": {
+     "model_not_solved": 0,
+     "seeds_breaking_prereg_rule": 0,
+     "seeds_f7b_lt_frozen": 0,
+     "seeds_f7b_le_baseline": 0,
+     "f7b_k_min": 295,
+     "f7b_k_median": 296.5,
+     "f7b_k_max": 298,
+     "n_seeds": 10
+    },
+    "0.3": {
+     "model_not_solved": 0,
+     "seeds_breaking_prereg_rule": 0,
+     "seeds_f7b_lt_frozen": 0,
+     "seeds_f7b_le_baseline": 0,
+     "f7b_k_min": 291,
+     "f7b_k_median": 295.0,
+     "f7b_k_max": 298,
+     "n_seeds": 10
+    },
+    "0.4": {
+     "model_not_solved": 0,
+     "seeds_breaking_prereg_rule": 1,
+     "seeds_f7b_lt_frozen": 1,
+     "seeds_f7b_le_baseline": 0,
+     "f7b_k_min": 253,
+     "f7b_k_median": 287.0,
+     "f7b_k_max": 296,
+     "n_seeds": 10
+    },
+    "0.5": {
+     "model_not_solved": 0,
+     "seeds_breaking_prereg_rule": 0,
+     "seeds_f7b_lt_frozen": 0,
+     "seeds_f7b_le_baseline": 0,
+     "f7b_k_min": 267,
+     "f7b_k_median": 284.5,
+     "f7b_k_max": 297,
+     "n_seeds": 10
+    },
+    "0.6": {
+     "model_not_solved": 0,
+     "seeds_breaking_prereg_rule": 5,
+     "seeds_f7b_lt_frozen": 5,
+     "seeds_f7b_le_baseline": 0,
+     "f7b_k_min": 253,
+     "f7b_k_median": 265.5,
+     "f7b_k_max": 295,
+     "n_seeds": 10
+    },
+    "0.75": {
+     "model_not_solved": 0,
+     "seeds_breaking_prereg_rule": 6,
+     "seeds_f7b_lt_frozen": 6,
+     "seeds_f7b_le_baseline": 0,
+     "f7b_k_min": 253,
+     "f7b_k_median": 260.5,
+     "f7b_k_max": 295,
+     "n_seeds": 10
+    },
+    "1": {
+     "model_not_solved": 0,
+     "seeds_breaking_prereg_rule": 9,
+     "seeds_f7b_lt_frozen": 9,
+     "seeds_f7b_le_baseline": 0,
+     "f7b_k_min": 253,
+     "f7b_k_median": 258.0,
+     "f7b_k_max": 269,
+     "n_seeds": 10
+    }
+   },
+   "line_factor_model_not_solved": [
+    "6",
+    "8",
+    "12",
+    "16"
+   ],
+   "line_sigma_first_any_seed_breaking": "0.4",
+   "line_sigma_first_half_seeds_breaking": "0.6"
+  },
+  "line_factor": {
+   "0.05": {
+    "f7b": 255,
+    "frozen": 266,
+    "baseline": 250,
+    "p": 0.03125,
+    "s_star": 0.002735588176,
+    "breaks": [
+     "f7b<frozen"
+    ]
+   },
+   "0.1": {
+    "f7b": 261,
+    "frozen": 266,
+    "baseline": 250,
+    "p": 0.00048828125,
+    "s_star": 0.005369530165,
+    "breaks": [
+     "f7b<frozen"
+    ]
+   },
+   "0.15": {
+    "f7b": 273,
+    "frozen": 266,
+    "baseline": 250,
+    "p": 1.1920928955078125e-07,
+    "s_star": 0.007907619664,
+    "breaks": []
+   },
+   "0.2": {
+    "f7b": 280,
+    "frozen": 266,
+    "baseline": 250,
+    "p": 9.313225746154785e-10,
+    "s_star": 0.010355474869,
+    "breaks": []
+   },
+   "0.25": {
+    "f7b": 283,
+    "frozen": 266,
+    "baseline": 250,
+    "p": 1.1641532182693481e-10,
+    "s_star": 0.012718487415,
+    "breaks": []
+   },
+   "0.33": {
+    "f7b": 288,
+    "frozen": 266,
+    "baseline": 250,
+    "p": 3.637978807091713e-12,
+    "s_star": 0.015326443246,
+    "breaks": []
+   },
+   "0.5": {
+    "f7b": 292,
+    "frozen": 266,
+    "baseline": 250,
+    "p": 2.2737367544323206e-13,
+    "s_star": 0.019387791597,
+    "breaks": []
+   },
+   "0.67": {
+    "f7b": 295,
+    "frozen": 266,
+    "baseline": 250,
+    "p": 2.842170943040401e-14,
+    "s_star": 0.022229011661,
+    "breaks": []
+   },
+   "0.8": {
+    "f7b": 296,
+    "frozen": 266,
+    "baseline": 250,
+    "p": 1.4210854715202004e-14,
+    "s_star": 0.023869908486,
+    "breaks": []
+   },
+   "0.9": {
+    "f7b": 298,
+    "frozen": 266,
+    "baseline": 250,
+    "p": 3.552713678800501e-15,
+    "s_star": 0.024907694048,
+    "breaks": []
+   },
+   "1.1": {
+    "f7b": 296,
+    "frozen": 266,
+    "baseline": 250,
+    "p": 1.4210854715202004e-14,
+    "s_star": 0.026555920759,
+    "breaks": []
+   },
+   "1.25": {
+    "f7b": 296,
+    "frozen": 266,
+    "baseline": 250,
+    "p": 1.4210854715202004e-14,
+    "s_star": 0.027515335674,
+    "breaks": []
+   },
+   "1.5": {
+    "f7b": 296,
+    "frozen": 266,
+    "baseline": 250,
+    "p": 1.4210854715202004e-14,
+    "s_star": 0.028747490145,
+    "breaks": []
+   },
+   "2": {
+    "f7b": 296,
+    "frozen": 266,
+    "baseline": 250,
+    "p": 1.4210854715202004e-14,
+    "s_star": 0.030338165677,
+    "breaks": []
+   },
+   "4": {
+    "f7b": 285,
+    "frozen": 266,
+    "baseline": 250,
+    "p": 2.9103830456733704e-11,
+    "s_star": 0.019811178145,
+    "breaks": []
+   },
+   "6": {
+    "not_solved": "LoadflowNotConverged: Power Flow nr did not converge after 30 iterations!"
+   },
+   "8": {
+    "not_solved": "LoadflowNotConverged: Power Flow nr did not converge after 30 iterations!"
+   },
+   "12": {
+    "not_solved": "LoadflowNotConverged: Power Flow nr did not converge after 30 iterations!"
+   },
+   "16": {
+    "not_solved": "LoadflowNotConverged: Power Flow nr did not converge after 30 iterations!"
+   }
+  }
  }
 }
