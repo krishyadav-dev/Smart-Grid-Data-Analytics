@@ -37,7 +37,8 @@ DATA = ROOT / "data" / "era5_years"
 RAW = DATA / "raw"
 REQUEST_JSON = DATA / "request.json"
 OUT = ROOT / "results" / "revision" / "f5"
-REPRO_JSON = OUT / "era5_2024_reproduction.json"
+REPRO_JSON = OUT / "era5_2024_reproduction.json"            # check-processing (frozen raw files re-processed)
+REDOWNLOAD_JSON = OUT / "era5_2024_redownload_check.json"   # check2024 (2024 per-year request downloaded again)
 META_JSON = OUT / "era5_years_meta.json"
 FROZEN_PARQUET = ROOT / "data" / "era5" / "era5_t2m_delhi_2024_ist_15min.parquet"   # read only
 FROZEN_RAW = ROOT / "data" / "era5" / "raw"                                          # read only
@@ -95,8 +96,9 @@ def cmd_download(args) -> int:
                 existing.append((j["jobID"], j["status"], client.get_remote(j["jobID"]).request))
             except Exception as exc:  # noqa: BLE001
                 print(f"[cds] job {j['jobID']} not reusable: {exc}", flush=True)
-    todo = [k for k in request_keys() if not raw_path(k).exists()]
-    for k in request_keys():
+    keys = args.keys.split(",") if getattr(args, "keys", None) else request_keys()
+    todo = [k for k in keys if not raw_path(k).exists()]
+    for k in keys:
         if raw_path(k).exists():
             print(f"[skip] {raw_path(k).name} present", flush=True)
     pending: dict[str, tuple] = {}
@@ -330,9 +332,57 @@ def cmd_check2024(args) -> int:
            "generalised_vs_frozen_convert_on_frozen_raw_max_abs_diff_c": float(gen.max()),
            "reproduced_exactly": bool(diff.max() <= 1e-9 and same_ts),
            "elapsed_note": "light"}
-    _write(REPRO_JSON, res)
+    _write(REDOWNLOAD_JSON, res)
     print(json.dumps(res, indent=1))
     return 0 if same_ts else 1
+
+
+def cmd_check_processing(args) -> int:
+    """F5 resume (after amendment 1): the pre-registered 2024 reproduction check, in the parts that do not
+    need the stalled per-year CDS queue.  (a) The frozen raw hourly files (data/era5/raw) re-processed with
+    the generalised conversion of this script must give the frozen parquet bit for bit (processing check);
+    (b) the frozen download_era5.convert on the same hours (generalisation check); (c) the 2024 series from
+    the time-series file used for 2015-2023 against the frozen parquet (product check, from check-ts);
+    (d) on_2024_calendar(2024) is the identity.  Only differences are computed."""
+    m = era5_module()
+    frozen = pd.read_parquet(FROZEN_PARQUET)
+    hourly_old, grid_old = hourly_at_grid_point([FROZEN_RAW / "era5_t2m_2023-12-31.nc", FROZEN_RAW / "era5_t2m_2024.nc"])
+    ours = to_ist_15min(hourly_old, 2024)
+    fz_fn, _ = m.convert(hourly_old, grid_old)
+    d_ours = np.abs(ours.to_numpy() - frozen["t2m_c"].to_numpy())
+    d_fn = np.abs(ours.to_numpy() - fz_fn["t2m_c"].to_numpy())
+    ts, _ = ts_hourly()
+    t24 = to_ist_15min(ts, 2024)
+    d_ts = np.abs(t24.to_numpy() - frozen["t2m_c"].to_numpy())
+    cal = on_2024_calendar(ours, 2024)
+    res = {"what": "pre-registered 2024 reproduction check (preregistration.json weather_years.reproduction_check), "
+                   "done after amendment 1 without the stalled per-year CDS request",
+           "grid_point_frozen_raw": grid_old,
+           "a_frozen_raw_reprocessed_vs_frozen_parquet": {
+               "steps": int(len(d_ours)),
+               "timestamps_identical": bool((pd.DatetimeIndex(frozen["timestamp"]) == ours.index).all()),
+               "max_abs_diff_c": float(d_ours.max()), "steps_differing": int((d_ours > 0).sum()),
+               "bit_identical": bool((d_ours == 0).all())},
+           "b_generalised_vs_frozen_convert_on_frozen_raw": {"max_abs_diff_c": float(d_fn.max()),
+                                                             "bit_identical": bool((d_fn == 0).all())},
+           "c_time_series_route_vs_frozen_parquet": {
+               "max_abs_diff_c": float(d_ts.max()), "mean_abs_diff_c": float(d_ts.mean()),
+               "steps_diff_gt_1e-4_c": int((d_ts > 1e-4).sum()), "steps_differing": int((d_ts > 0).sum()),
+               "float32_ulp_at_300k": float(np.spacing(np.float32(300.0))),
+               "explanation": "the time-series store and the gridded files hold the same ERA5 values; the "
+                              "differences are float32 rounding (at most two ulp at 300 K) before K - 273.15"},
+           "d_calendar_identity_2024": bool(np.array_equal(cal.t2m_c.to_numpy(), ours.to_numpy())
+                                            and (cal.source_timestamp.values == cal.timestamp.values).all()),
+           "per_year_redownload_2024": "the 2024 per-year job stalled in the CDS queue and was deleted (amendment 1); "
+                                       "see era5_2024_redownload_check.json if a later attempt arrived"}
+    res["reproduced"] = bool(res["a_frozen_raw_reprocessed_vs_frozen_parquet"]["bit_identical"]
+                             and res["a_frozen_raw_reprocessed_vs_frozen_parquet"]["timestamps_identical"]
+                             and res["b_generalised_vs_frozen_convert_on_frozen_raw"]["bit_identical"]
+                             and res["c_time_series_route_vs_frozen_parquet"]["steps_diff_gt_1e-4_c"] == 0
+                             and res["d_calendar_identity_2024"])
+    _write(REPRO_JSON, res)
+    print(json.dumps(res, indent=1))
+    return 0 if res["reproduced"] else 1
 
 
 def cmd_convert(args) -> int:
@@ -373,10 +423,12 @@ def main() -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     d = sub.add_parser("download")
     d.add_argument("--parallel", type=int, default=3, help="CDS jobs in flight at once")
+    d.add_argument("--keys", default=None, help="comma-separated request keys (default: all)")
     d.set_defaults(fn=cmd_download)
     sub.add_parser("check2024").set_defaults(fn=cmd_check2024)
     sub.add_parser("convert").set_defaults(fn=cmd_convert)
     sub.add_parser("check-ts").set_defaults(fn=cmd_check_ts)
+    sub.add_parser("check-processing").set_defaults(fn=cmd_check_processing)
     args = ap.parse_args()
     return args.fn(args)
 

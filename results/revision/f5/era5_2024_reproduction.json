@@ -1,0 +1,30 @@
+{
+  "what": "pre-registered 2024 reproduction check (preregistration.json weather_years.reproduction_check), done after amendment 1 without the stalled per-year CDS request",
+  "grid_point_frozen_raw": {
+    "grid_lat": 28.5,
+    "grid_lon": 77.25,
+    "distance_km": 12.14
+  },
+  "a_frozen_raw_reprocessed_vs_frozen_parquet": {
+    "steps": 35136,
+    "timestamps_identical": true,
+    "max_abs_diff_c": 0.0,
+    "steps_differing": 0,
+    "bit_identical": true
+  },
+  "b_generalised_vs_frozen_convert_on_frozen_raw": {
+    "max_abs_diff_c": 0.0,
+    "bit_identical": true
+  },
+  "c_time_series_route_vs_frozen_parquet": {
+    "max_abs_diff_c": 6.103515625e-05,
+    "mean_abs_diff_c": 1.6606787731955829e-06,
+    "steps_diff_gt_1e-4_c": 0,
+    "steps_differing": 3100,
+    "float32_ulp_at_300k": 3.0517578125e-05,
+    "explanation": "the time-series store and the gridded files hold the same ERA5 values; the differences are float32 rounding (at most two ulp at 300 K) before K - 273.15"
+  },
+  "d_calendar_identity_2024": true,
+  "per_year_redownload_2024": "the 2024 per-year job stalled in the CDS queue and was deleted (amendment 1); see era5_2024_redownload_check.json if a later attempt arrived",
+  "reproduced": true
+}

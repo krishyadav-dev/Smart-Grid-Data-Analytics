@@ -1,0 +1,40 @@
+[2026-12-15T00:00:00] The variable "Evaporation" has been renamed **"Total evaporation"** (API value **total_evaporation** instead of evaporation), for consistency with other reanalysis datasets such as ERA5-Land. The data are unchanged. **API requests using the old value evaporation will fail**; please update them. The "Show API request code" button on the download form gives the correct API keys.
+[cds] 2023: submitted job dbe1e7ab-1940-4917-8a12-b51123663219
+[2026-12-15T00:00:00] The variable "Evaporation" has been renamed **"Total evaporation"** (API value **total_evaporation** instead of evaporation), for consistency with other reanalysis datasets such as ERA5-Land. The data are unchanged. **API requests using the old value evaporation will fail**; please update them. The "Show API request code" button on the download form gives the correct API keys.
+[cds] 2024: submitted job e98426ec-acb0-4716-bbdb-9e21fbb91ec2
+[2026-12-15T00:00:00] The variable "Evaporation" has been renamed **"Total evaporation"** (API value **total_evaporation** instead of evaporation), for consistency with other reanalysis datasets such as ERA5-Land. The data are unchanged. **API requests using the old value evaporation will fail**; please update them. The "Show API request code" button on the download form gives the correct API keys.
+[cds] 2014-12-31: submitted job fdeb7c54-63c9-400c-af96-076c95fbcc0f
+58f0ad0cfdd60ce26cdaf6e04fbc4555.nc:   0%|          | 0.00/654k [00:00<?, ?B/s]58f0ad0cfdd60ce26cdaf6e04fbc4555.nc: 100%|##########| 654k/654k [00:02<00:00, 321kB/s]                                                                                      [cds] 2023 done -> era5_t2m_2023.nc
+[2026-12-15T00:00:00] The variable "Evaporation" has been renamed **"Total evaporation"** (API value **total_evaporation** instead of evaporation), for consistency with other reanalysis datasets such as ERA5-Land. The data are unchanged. **API requests using the old value evaporation will fail**; please update them. The "Show API request code" button on the download form gives the correct API keys.
+[cds] 2015: submitted job 3d1ee742-7f8a-458c-b7cf-88a86eb210b3
+Traceback (most recent call last):
+  File "D:\Projects\SmartGrid-wt\e2\scripts\revision_f5_era5_years.py", line 312, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "D:\Projects\SmartGrid-wt\e2\scripts\revision_f5_era5_years.py", line 308, in main
+    return args.fn(args)
+           ~~~~~~~^^^^^^
+  File "D:\Projects\SmartGrid-wt\e2\scripts\revision_f5_era5_years.py", line 128, in cmd_download
+    st = remote.status
+         ^^^^^^^^^^^^^
+  File "D:\Projects\SmartGrid\venv\Lib\site-packages\ecmwf\datastores\processing.py", line 425, in status
+    reply = self.json
+            ^^^^^^^^^
+  File "D:\Projects\SmartGrid\venv\Lib\site-packages\ecmwf\datastores\processing.py", line 410, in json
+    return self._get_api_response("get", params=params)._json_dict
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\SmartGrid\venv\Lib\site-packages\ecmwf\datastores\processing.py", line 395, in _get_api_response
+    return ApiResponse.from_request(
+           ~~~~~~~~~~~~~~~~~~~~~~~~^
+        method, self.url, **self._request_kwargs, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\Projects\SmartGrid\venv\Lib\site-packages\ecmwf\datastores\processing.py", line 177, in from_request
+    cads_raise_for_status(response)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "D:\Projects\SmartGrid\venv\Lib\site-packages\ecmwf\datastores\processing.py", line 100, in cads_raise_for_status
+    raise requests.HTTPError(message, response=response)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://cds.climate.copernicus.eu/api/retrieve/v1/jobs/fdeb7c54-63c9-400c-af96-076c95fbcc0f?log=True&request=True
+job not found
+job fdeb7c54-63c9-400c-af96-076c95fbcc0f dismissed
