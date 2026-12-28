@@ -167,3 +167,17 @@ round-1 scoring functions are reused; only the bootstrap stream name is new (`re
 - **LSTM.** Still the stored forecasts × f (no retraining possible: weights not saved). Not changed.
 - **Not fixable before the freeze:** independent events need more load years (another year of metered DT load, or a
   load model). The v2 dataset has one load year. This remains a stated limitation whatever round 2 gives.
+
+## 7. Addendum after the independent review (29 Dec 2026, after results; sections 1-6 above are unchanged)
+
+Section 4 above calls the 2015-2023 per-year counts "already-seen counts" and uses them as the input of the year
+rule. Those years are the round-1 sealed test set. The round-2 rules allow a round-1 sealed set to be used to
+understand the failure (sections 1-2 here), but not to fix a design choice such as the sample size; G7 restricts
+design choices to development data. Using them to size N was a breach of that rule. A count-free choice was
+available (for example every ERA5 year from the rule's 1979 floor to 2014, 36 years) and was not taken.
+
+Consequence: N = 23 was the smallest N giving P1 and P2 a pass probability of at least 0.95 under the design's own
+model (0.954, Poisson binding). The P1/P2 pass on the sealed years was therefore expected by construction and is not
+evidence that S6 is resolved. The informative round-2 results are secondary B (FAIL, 8 distinct units, as predicted
+in section 5) and P3 (LSTM not shown better). The sealing order was not affected: no data of 1992-2014 were seen
+before cp1. Record: `review_audit.json` `finding_1_sample_size_from_round1_sealed_counts`; report sections 0 and 11.

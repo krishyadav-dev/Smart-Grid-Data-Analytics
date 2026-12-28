@@ -1,0 +1,38 @@
+{
+  "label": "after review, reproducibility check (not a new scoring): part2_scores.json `sets` recomputed from the committed daycross_sparse.json alone with the round-1 scoring functions and the same bootstrap stream ('revision.f5b.cluster-bootstrap', i.e. the same draws); equality is the only output",
+  "inputs": {
+    "daycross_sparse.json_sha256": "4f9d5fbed9b0e0e4b01ec39e469d074e9adc56ff5f0a9b2d725ef4afa2281507",
+    "part2_scores.json_sha256": "cf9389d29bd98aaa45ced4da500d137a6b4b2e7dc499fe58fc6488a8338a1f40"
+  },
+  "years": [
+    "1992",
+    "1993",
+    "1994",
+    "1995",
+    "1996",
+    "1997",
+    "1998",
+    "1999",
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014"
+  ],
+  "rows": 5612,
+  "sets_equal_to_part2_scores": true,
+  "n_differences": 0,
+  "differences": [],
+  "not_covered": "year_2024_descriptive (2024 is not in the npz files: E2's year, descriptive only)",
+  "elapsed_s": 2.8
+}

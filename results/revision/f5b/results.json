@@ -9,7 +9,8 @@
     "counts": "results/revision/f5b/part1_counts.json",
     "sweep": "results/revision/f5b/part1_g11_sweeps.json",
     "scores": "results/revision/f5b/part2_scores.json",
-    "r1": "results/revision/f5/part1_counts.json"
+    "r1": "results/revision/f5/part1_counts.json",
+    "review_audit": "results/revision/f5b/review_audit.json"
   },
   "headline": [
     {
@@ -673,6 +674,42 @@
       "name": "G11 largest cooling with pooled new main 98 >= 20 (K)",
       "value": -2.0,
       "source": "results/revision/f5b/part1_g11_sweeps.json largest_cooling_with_pooled_main_98_ge_gate_k"
+    },
+    {
+      "name": "review: P1/P2 informative (N set from round-1 sealed counts)",
+      "value": false,
+      "source": "results/revision/f5b/review_audit.json finding_1_sample_size_from_round1_sealed_counts.P1_P2_informative"
+    },
+    {
+      "name": "review: design pass probability at N = 23 (Poisson, binding)",
+      "value": 0.9541367570515066,
+      "source": "results/revision/f5b/review_audit.json finding_1_sample_size_from_round1_sealed_counts.design_pass_probability_at_chosen_n.p_poisson"
+    },
+    {
+      "name": "review: design expected events at N = 23, all / starting >= 15 min",
+      "value": {
+        "all_events": 30.666666666666664,
+        "starting_ge_15min": 28.111111111111114,
+        "basis": "N x mean of per_year_dev_counts_at_allowance (-1 K)"
+      },
+      "source": "results/revision/f5b/review_audit.json finding_1_sample_size_from_round1_sealed_counts.design_expected_events_at_chosen_n"
+    },
+    {
+      "name": "review: preregistration pooled years consistent with code and outputs (1992-2014 only)",
+      "value": true,
+      "source": "results/revision/f5b/review_audit.json finding_2_preregistration_text_erratum.pooled_years_consistent"
+    },
+    {
+      "name": "review: scores recomputed from committed daycross_sparse.json equal part2_scores.json sets",
+      "value": true,
+      "source": "results/revision/f5b/review_audit.json finding_3_raw_arrays_committed.rescore_from_committed_json_equal"
     }
-  ]
+  ],
+  "verdict_reading_after_review": {
+    "primary_P1_P2": "PASS by construction (N set from round-1 sealed-year counts; design pass probability 0.954); not informative about S6",
+    "primary_P3": "LSTM not shown better than persistence or previous week",
+    "secondary_B": "FAIL (8 < 20 distinct (day, DT) units)",
+    "round1_result_of_record": "FAIL (16 < 20)",
+    "source": "results/revision/f5b/review_audit.json"
+  }
 }

@@ -7,18 +7,32 @@ Technical report for the authors. Not paper text. Branch `revision/f5b-more-year
 
 | Verdict | Criterion | Value | Result |
 |---|---|---|---|
-| **Primary** (round-1 criteria of f5 unchanged, applied to the new sealed years 1992–2014 alone) | P1 (S6): pooled main-set 98 °C events ≥ 20 | 44 | **PASS** |
-| | P2 (S7): the same, events starting ≥ 15 min after 00:00, ≥ 20 | 38 | **PASS** |
+| **Primary** (round-1 criteria of f5 unchanged, applied to the new sealed years 1992–2014 alone) | P1 (S6): pooled main-set 98 °C events ≥ 20 | 44 | **PASS, by construction — not informative** (see below) |
+| | P2 (S7): the same, events starting ≥ 15 min after 00:00, ≥ 20 | 38 | **PASS, by construction — not informative** |
 | | P3: LSTM "shown better" (cluster-bootstrap CI of the F1 difference above 0) | CI −0.04 … 0.13 vs persistence; −0.15 … 0.33 vs previous week | **not shown better** |
 | Secondary A (WEAKER: adds the seen 2015–2023 counts) | 2015–2023 + 1992–2014 ≥ 20 | 60 (53 starting ≥ 15 min) | PASS |
 | **Secondary B (STRICTER)** | distinct (calendar day, DT) units with a carry-over-free event ≥ 20 | **8** | **FAIL** (predicted before the seal) |
 
 The secondary criteria are not looser than round 1 except A, which is labelled weaker and is not used for any decision.
 
+**P1/P2 passed by construction (independent review, 29 Dec; `review_audit.json`
+`finding_1_sample_size_from_round1_sealed_counts`).** The number of new weather years (N = 23) was fixed from the
+per-year event counts of **2015–2023, the round-1 sealed test years** (`design_years.json`
+`per_year_dev_counts_at_allowance`, re-derived from `dev_sweep.json` `years.<y>.-1.events`), which this round
+relabelled "development". The round-2 rules allow round-1 sealed sets to be used to understand the failure, not to set
+a sample size (G7: design from development data only); this was a breach of that rule. N was chosen so that P1 and P2
+pass with probability ≥ 0.95 under the design's own model (`design_pass_probability_at_chosen_n.p_poisson` = 0.954;
+expected 30.7 events, 28.1 starting ≥ 15 min, `design_expected_events_at_chosen_n`). **The P1/P2 PASS therefore only
+confirms that the older weather years gave events at about the round-1 rate; it does not show that S6 (enough
+independent events to score precision and recall) is resolved.** The informative round-2 results are **secondary B
+FAIL (8 distinct (day, DT) units < 20)** and **P3: LSTM not shown better** than persistence or previous week. A
+count-free choice (e.g. every ERA5 year 1979–2014) was available and was not taken. No data of the new years were
+seen before cp1, and no number changes; the remedy is in the reporting only (section 11).
+
 **Status.** Round 2 is an extension designed AFTER the round-1 (f5) results were seen. The round-1 result (FAIL: 16 < 20
 on 2015–2023, no forecaster scored; `results/revision/f5/report.md`) stays the result of record for f5; round 2 is reported
-next to it. The weather years for round 2 were chosen by a rule fixed on development data (the round-1 counts) before
-they were downloaded, and scored once.
+next to it. The weather years for round 2 were chosen by a rule fixed before they were downloaded, and scored once;
+the rule's input was the per-year counts of the round-1 sealed years 2015–2023 (not development data; see above).
 
 Every number below is quoted as `file` `key`; files are in `results/revision/f5b/` unless a path is given.
 
@@ -30,9 +44,11 @@ Every number below is quoted as `file` `key`; files are in `results/revision/f5b
    ordinary year; it recurs in every weather year. (Section 1.)
 2. **The chosen fix** — more weather years with the same pipeline, event definition, f, gate and forecasters — was
    followed through: 23 ERA5 years 1992–2014, chosen by a rule (≥ 0.95 probability of reaching the gate on the new years
-   alone, with a −1 K allowance) before any of them was downloaded. (Sections 2–3.)
-3. **Primary verdict PASS:** 44 main-set events on the new years (38 carry-over-free) (`part1_counts.json`
-   `P1_S6_primary.pooled_main_98`, `P2_S7_count_primary.pooled_main_98_start_after_15min`). The forecasters were scored
+   alone, with a −1 K allowance) before any of them was downloaded. The rule's input was the round-1 sealed-year
+   counts, so N was set from the round-1 test set. (Sections 2–3, 11.)
+3. **Primary P1/P2 PASS, by construction:** 44 main-set events on the new years (38 carry-over-free) (`part1_counts.json`
+   `P1_S6_primary.pooled_main_98`, `P2_S7_count_primary.pooled_main_98_start_after_15min`), against 30.7 / 28.1
+   expected by the design (`review_audit.json`). Not evidence that S6 is resolved. The forecasters were scored
    once. (Section 4.)
 4. **But the events are repeats, not independent cases:** 23 of the 38 carry-over-free events are the same 16-August
    load day in 23 weather years; the 38 events fall on 8 (calendar day, DT) units (`secondary_B_independent_units`), so
@@ -51,8 +67,9 @@ Every number below is quoted as `file` `key`; files are in `results/revision/f5b
 
 ## 1. Cause analysis (round-1 failure)
 
-Development data only: round-1 counts (seen), round-1 weather files 2015–2023, 2024; runs in `dev_sweep.json`
-(heavy queue `f5b-dev`, 181 s). Details and tables: `solution_log.md` section 2, `cause_analysis.json`.
+Inputs: the round-1 sealed years 2015–2023 (counts and weather files, used here to understand the failure, which
+the round-2 rules allow) and 2024 (E2's year); runs in `dev_sweep.json` (heavy queue `f5b-dev`, 181 s). These same
+2015–2023 counts were then also used to set N (section 2), which the rules do not allow. Details and tables: `solution_log.md` section 2, `cause_analysis.json`.
 
 | Evidence | Value | File `key` |
 |---|---|---|
@@ -70,7 +87,7 @@ Development data only: round-1 counts (seen), round-1 weather files 2015–2023,
 
 **Classification.** (a) Not "the method is worse": no method was scored in round 1. (b) The gate failed for event
 scarcity with a structural cause: the load days near the limit are few and fall in the monsoon. (c) The criterion as
-written could be passed by adding years — and was (section 4) — but what it was meant to guarantee (about 20
+written could be passed by adding years — and was, by construction, since N was sized for it (sections 2, 4) — but what it was meant to guarantee (about 20
 independent events for precision and recall) **cannot** be obtained by adding weather years to one load year: the
 pooled events come from at most 32 (day, DT) units for years like 2015–2024, and in practice from about 8–10.
 
@@ -81,7 +98,8 @@ Candidates: (A) more ERA5 years, same point and pipeline — **chosen**; (B) a h
 rejected (moving goalposts); (D) re-pair weather and load calendars — rejected (manufactures events); (E) other load
 years — the only route to independent events, not available (one load year in v2); (F) ERA5 1940–1978 — not needed.
 
-**Year rule** (`design_years.json` `rule`, development data only): the smallest N such that N contiguous years ending
+**Year rule** (`design_years.json` `rule`; its input is the round-1 sealed-year counts, not development data —
+review finding 1, section 11): the smallest N such that N contiguous years ending
 2014 reach ≥ 20 events and ≥ 20 carry-over-free events **on the new years alone** with probability ≥ 0.95 under both a
 year bootstrap and a Poisson model of the 2015–2023 per-year counts taken with the ambient shifted by −1 K (allowance
 for older years being cooler) [our choice]. The expected count uses already-seen counts (counts only; no forecaster
@@ -258,7 +276,7 @@ independent (day, DT) units, which is fixed by the single 2024 load year (sectio
 | Events per year | 1.78 | 1.91 | 16/9; 44/23 |
 | 16-August events | 9 of 16 | 23 of 44 | `../f5/descriptive_event_days.json`; `secondary_B_independent_units.multiplicity_carryover_free` |
 | Distinct (day, DT) units, carry-over-free | 4 | 8 | `solution_log.md` 2.2; `secondary_B_independent_units` |
-| P1 / P2 | FAIL / FAIL | PASS / PASS | `../f5/part1_counts.json` `P1_S6`, `P2_S7_count`; `part1_counts.json` `P1_S6_primary`, `P2_S7_count_primary` |
+| P1 / P2 | FAIL / FAIL | PASS / PASS (by construction: N sized from the round-1 counts) | `../f5/part1_counts.json` `P1_S6`, `P2_S7_count`; `part1_counts.json` `P1_S6_primary`, `P2_S7_count_primary` |
 | Forecasters scored | no | yes, once | `scored_once.json` |
 | LSTM shown better | not tested | no | `part2_scores.json` `sets.main.98.carryover_free.claims` |
 
@@ -267,6 +285,8 @@ separate "round-1 method" or "frozen engine" comparison to run on the same set.
 
 ## 7. Negative and limiting results
 
+0. **The primary P1/P2 pass is not informative.** N was sized from the round-1 sealed-year counts to pass with
+   probability 0.954 (`review_audit.json`); see the top of this report and section 11.
 1. **Repetition, not independence.** The pass of P1/P2 rests on the same few load days repeated across weather years;
    8 independent (day, DT) units, 16 August alone 23 of 38 events. Secondary B fails.
 2. **Forecaster skill is near zero on these events.** Recall 3–4 of 38; the 16-August event is never forecast; the only
@@ -299,6 +319,16 @@ separate "round-1 method" or "frozen engine" comparison to run on the same set.
    `preregistration.json` `forecasters.all_models`, as in round 1);
    all detect 3 of 38 carry-over-free events, precision 0.14–0.20 (`sets.main.98.carryover_free.models.<m>`); not
    used for any verdict.
+8. **Sample size set from the round-1 sealed set (review finding 1, major).** See the top of this report and section 11.
+   The solution log (section 4, committed before cp1) disclosed that the 2015–2023 counts were used, but called them
+   development data; they are the round-1 test years.
+9. **Erratum to the frozen pre-registration (review finding 2, minor).** `preregistration.json` `scoring.original`
+   says "pooled over 2015-2023" and `scoring.dependence_note` says "the nine years"; both were copied from round 1 and
+   should read "the new sealed years 1992–2014" and "the 23 new years". The authoritative field `scoring.pooled_over`
+   ("the new sealed years 1992-2014 only"), the code and the outputs (`part2_scores.json` `pooled_years`,
+   `part1_counts.json` `new_years`) all use 1992–2014 only (`review_audit.json`
+   `finding_2_preregistration_text_erratum.pooled_years_consistent` = true). The frozen file is not edited; no number
+   is affected.
 
 ## 9. Remaining limitations
 
@@ -316,4 +346,27 @@ separate "round-1 method" or "frozen engine" comparison to run on the same set.
 permutation p, exactness of the ambient shift and decomposition in the frozen model, design constants equal to round 1,
 new stream names, the reused bootstrap draws from the new stream), `tests/revision/test_f5_thermal_years.py`,
 `tests/revision/test_e2_thermal.py`, `tests/analytics/test_stage5_thermal.py`: 41 passed. No full suite. Guard PASS before
-each commit.
+each commit. After the review, with `tests/revision/test_f5b_review.py` (7: sparse round trip, comparison helper, year-rule
+provenance, audit records, pooled years, committed JSON = npz, re-score check): 48 passed.
+
+## 11. Review fixes (29 Dec 2026, after cp2, after results)
+
+An independent review found one major and two minor issues. No sealed set was re-scored for a verdict, no
+pre-registered file was edited, and no number in `part1_counts.json`, `part2_scores.json` or `part1_g11_sweeps.json`
+changed. New code: `scripts/revision_f5b_review.py` (`export`, `verify`, `audit`); new files: `daycross_sparse.json`,
+`review_rescore_check.json`, `review_audit.json`; `results.json` regenerated (the round-2 `collect`, unchanged, plus a
+`verdict_reading_after_review` block and five `review:` headline entries).
+
+| Finding | Severity | What was done | Record |
+|---|---|---|---|
+| 1. N = 23 set from the round-1 sealed years' counts | major | Reporting: P1/P2 labelled "PASS, by construction — not informative" in the verdict table, status, sections 0, 6, 7, 8; the informative results named (secondary B FAIL, P3 not shown better); design pass probability and expected counts recorded; addendum to `solution_log.md` (section 7) | `review_audit.json` `finding_1_sample_size_from_round1_sealed_counts` |
+| 2. Frozen pre-registration text names 2015–2023 / "nine years" | minor | Erratum (section 8 item 9); checked that code and outputs pool 1992–2014 only | `finding_2_preregistration_text_erratum` |
+| 3. Raw per-DT-day arrays only in git-ignored npz | minor | `daycross_sparse.json`: lossless committed text copy (10,352 finite entries, NaN = absent; sha256 of each npz in `meta.source_npz`; round trip exact). `verify` recomputes `part2_scores.json` `sets` from the committed JSON alone with the round-1 functions and the same bootstrap stream: **equal, 0 differences** | `review_rescore_check.json` `sets_equal_to_part2_scores`; `finding_3_raw_arrays_committed` |
+
+What finding 1 does and does not change. The sealing order (reviewer-verified) means no data of 1992–2014 influenced
+the design, so the counts, the scores and secondary B are valid as measurements. What is lost is the meaning of the
+P1/P2 pass: it was the expected outcome of the design. Descriptively, the new years gave 44 events against 40.9
+expected at the round-1 rate without the cooling allowance (23 × 16/9, `review_audit.json`
+`expected_at_round1_rate_without_allowance`) and 30 with the ambient 1 K cooler (`g11_new_years_at_allowance`): the
+older weather was not cooler for this purpose, so the −1 K allowance was conservative. The `verify` check reuses the
+scoring bootstrap stream on purpose: it reproduces the same draws and its only output is equal / not equal.

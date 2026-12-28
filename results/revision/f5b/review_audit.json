@@ -1,0 +1,168 @@
+{
+  "label": "F5b review fixes, 29 Dec 2026, after results (scripts/revision_f5b_review.py audit); no pre-registered file is edited and no verdict is re-computed",
+  "finding_1_sample_size_from_round1_sealed_counts": {
+    "finding": "major: the sample size N of the new sealed set was fixed from the per-year event counts of the round-1 SEALED test years 2015-2023 (relabelled 'development' in design_years.json). The round-2 rules allow round-1 sealed sets to be used to understand the failure, not to set a sample size; G7 limits design choices to development data.",
+    "rule_input": {
+      "years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "allowance_key": "-1",
+      "events_per_year_from_dev_sweep": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        3,
+        1
+      ],
+      "equals_design_per_year_dev_counts": true
+    },
+    "rule_input_note": "the 2015-2023 counts were seen as counts in round 1 (no forecaster had been scored on them), but they are the round-1 test years, not development data",
+    "chosen_n_years": 23,
+    "design_pass_probability_at_chosen_n": {
+      "p_poisson": 0.9541367570515066,
+      "p_bootstrap": 1.0,
+      "source": "design_years.json result.table[n_years=23]"
+    },
+    "design_pass_probability_at_n_minus_1": {
+      "p_poisson": 0.9285405992743212,
+      "p_bootstrap": 1.0
+    },
+    "design_expected_events_at_chosen_n": {
+      "all_events": 30.666666666666664,
+      "starting_ge_15min": 28.111111111111114,
+      "basis": "N x mean of per_year_dev_counts_at_allowance (-1 K)"
+    },
+    "observed_new_years": {
+      "P1_pooled_main_98": 44,
+      "P2_starting_ge_15min": 38
+    },
+    "expected_at_round1_rate_without_allowance": 40.888888888888886,
+    "g11_new_years_at_allowance": 30,
+    "consequence": "P1 and P2 were designed to pass (probability >= 0.95 under the design's own model) by choosing N from the round-1 test-year rate; their PASS confirms only that the older weather years produced events at about the round-1 rate. It is NOT evidence that S6 (enough independent events to score precision/recall) is resolved.",
+    "P1_P2_informative": false,
+    "informative_results": {
+      "secondary_B_distinct_units_carryover_free": 8,
+      "secondary_B_gate": 20,
+      "secondary_B_passed": false,
+      "P3_lstm_vs_persistence_shown_better": false,
+      "P3_lstm_vs_seasonal_naive_shown_better": false
+    },
+    "count_free_alternative_not_taken": "N could have been fixed without any event counts, e.g. every ERA5 year 1979-2014 (36 years) under the rule's own 1979 floor; it was not",
+    "what_is_not_affected": "no data of the new sealed years were seen before cp1 (sealing order verified by the reviewer); P3 and secondary B do not depend on how N was chosen beyond the sample size; no number in part1_counts.json / part2_scores.json changes",
+    "remedy": "reporting only (after results): the report's verdict table, status and section 0 state that P1/P2 passed by construction; no sealed set is re-scored and no verdict is re-computed"
+  },
+  "finding_2_preregistration_text_erratum": {
+    "finding": "minor: two text fields of the frozen preregistration.json were copied from round 1 and name the round-1 years; the frozen file is not edited (cp1), this is the erratum",
+    "stale_fields": {
+      "scoring.original": "'... pooled over 2015-2023 ...' should read 'pooled over the new sealed years 1992-2014'",
+      "scoring.dependence_note": "'the nine years share one load series' should read 'the 23 new years share one load series'"
+    },
+    "stale_text_present": {
+      "scoring.original": true,
+      "scoring.dependence_note": true
+    },
+    "authoritative_field": {
+      "scoring.pooled_over": "the new sealed years 1992-2014 only (2015-2023 are not scored: their counts were seen; 2024 is reported descriptively as in round 1)"
+    },
+    "code_and_outputs": {
+      "preregistration sealed_set.weather_years": [
+        1992,
+        1993,
+        1994,
+        1995,
+        1996,
+        1997,
+        1998,
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014
+      ],
+      "part2_scores.json pooled_years": [
+        1992,
+        1993,
+        1994,
+        1995,
+        1996,
+        1997,
+        1998,
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014
+      ],
+      "part1_counts.json new_years": [
+        1992,
+        1993,
+        1994,
+        1995,
+        1996,
+        1997,
+        1998,
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014
+      ]
+    },
+    "pooled_years_consistent": true,
+    "numbers_affected": 0
+  },
+  "finding_3_raw_arrays_committed": {
+    "finding": "minor: the per-DT-day arrays behind every score (daycross_<year>.npz) were git-ignored",
+    "remedy": "daycross_sparse.json: a lossless committed text copy (finite entries only, NaN = absent), with the sha256 of each npz; review_rescore_check.json recomputes part2_scores.json `sets` from the JSON alone",
+    "sparse_file": "results/revision/f5b/daycross_sparse.json",
+    "sparse_finite_entries": 10352,
+    "rescore_from_committed_json_equal": true,
+    "rescore_n_differences": 0,
+    "not_covered": "the thermal runs themselves (part1 counts) still need the git-ignored ERA5 parquet files (data/era5_years_f5b) or a re-download (sealed.json has the CDS request and file sha256)"
+  }
+}
