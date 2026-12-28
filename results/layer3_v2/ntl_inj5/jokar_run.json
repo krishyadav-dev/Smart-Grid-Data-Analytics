@@ -1,0 +1,40 @@
+{
+  "file": "results/layer3_v2/ntl_inj5/jokar_test_circular.npz",
+  "sha256": "65643f4387d013c8e93205f778be964914ad0a518d1d878ceda6fefd26fb3d32",
+  "params_file": "config/layer3_ntl_params_v2.yaml",
+  "params": {
+    "update": {
+      "C": 256.0,
+      "gamma": 0.0001220703125,
+      "mean_auc": 0.8329764716673536,
+      "q": 0.5409836065573771,
+      "q_gated": 0.5409836065573771
+    },
+    "static": {
+      "C": 4.0,
+      "gamma": 0.125,
+      "mean_auc": 0.8458044823579468,
+      "q": 0.9180327868852459,
+      "q_gated": 0.9180327868852459
+    }
+  },
+  "fold": "circular",
+  "fold_attacks": [
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "h6"
+  ],
+  "variants": [
+    "update",
+    "static"
+  ],
+  "samples_per_day": 96,
+  "households": 5824,
+  "skipped_fewer_than_min_train_days": 0,
+  "ami": "results/layer3_v2/ntl_inj5/hes_archive/ami",
+  "elapsed_s": 2847.6,
+  "source": "injection 5 (revision F3), scripts/revision_f3_engines.py jokar (revision_e3_jokar.main, paths only)"
+}
