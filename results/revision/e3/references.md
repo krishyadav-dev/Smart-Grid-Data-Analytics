@@ -1,0 +1,24 @@
+# E3 references (theft families N1-N4)
+
+Sources read for experiment E3, with what was taken from each. PDFs were saved in
+`docs/References/revision/` (local, git-ignored, as the reference-library rules require). Access date for all
+web sources: 2026-12-28.
+
+| # | Citation | Where read | URL | Used for |
+|---|---|---|---|---|
+| R1 | P. Jokar, N. Arianpoo, V. C. M. Leung, "Electricity Theft Detection in AMI Using Customers' Consumption Patterns", *IEEE Trans. Smart Grid* 7(1), 216-226, 2016 | already in the library (`docs/References/Jokar, Arianpoo & Leung, IEEE Trans. Smart Grid 7(1), 2016.pdf`); values as transcribed in `src/data_source/theft_injector.py` (Sec. VI items 1-6, PDF p. 7) | - | h1's scaling range alpha ~ U(0.1, 0.8), reused for the day scaling of N3 and N4, and (as 1 - alpha) for N1's final stolen share range 0.2-0.9 |
+| R2 | K. Zheng, Q. Chen, Y. Wang, C. Kang, Q. Xia, "A Novel Combined Data-Driven Approach for Electricity Theft Detection", *IEEE Trans. Industrial Informatics* 15(3), 1809-1819, 2019, DOI 10.1109/TII.2018.2873814 | arXiv copy 2411.06649v1 (author version, "accepted for publication"), Sec. II-B, **Table I "Six FDI types"**, PDF p. 3 | https://arxiv.org/abs/2411.06649 | **N2 peak clipping = FDI2**: reported x~_t = x_t if x_t <= beta, else beta, "where beta is a randomly defined cut-off point, and beta < max x". Range of the cut-off: not given; the 0.2-0.8 range of FDI1 and FDI5 in the same table is borrowed [our choice]. Table I is attributed by the authors to Zanetti et al. (their ref. [15], IEEE Trans. Smart Grid 2017); that paper was **not read** (paywalled) and is not cited by us |
+| R3 | S. Bhattacharjee, S. K. Das, "Detection and Forensics against Stealthy Data Falsification in Smart Metering Infrastructure", *IEEE Trans. Dependable and Secure Computing* 18(1), 356-371, 2021, DOI 10.1109/TDSC.2018.2889729 | author copy (accepted version), Sec. III-D "Stealthier Data Falsification Strategies", **"Incremental Evolving Attack"**, PDF p. 4 | https://shameek.cs.wmich.edu/tdsc_19.pdf | **N1 ramp**: "Instead of immediately falsifying data with the intended [margin], adversary incrementally increases margin of false data by [a step] on every time slot, leading upto the intended [margin]." The source states the ramp per time slot in watts; the ramp length in days (28-91) is [our choice] |
+| R4 | S. Bhattacharjee, V. P. K. Madhavarapu, S. Silvestri, S. K. Das, "Attack Context Embedded Data Driven Trust Diagnostics in Smart Metering Infrastructure", *ACM Trans. Privacy and Security* 24(2), 1-36, 2021, DOI 10.1145/3426739 | author copy, Sec. 1 (PDF p. 3: "On-Off attacks, where the adversary only attacks on specific hours of the day") and Sec. 2.4 Threat Model (PDF p. 9: "On-Off: ... attacks are distributed between OFF periods (no falsification is launched) and ON periods (falsification is launched) over time") | https://shameek.cs.wmich.edu/tops_21.pdf | **N3 intermittent** (ON/OFF over days) and **N4 night-only** (attack on specific hours). Neither the share of ON days nor the hours are given: 30-50 % of days and 22:00-06:00 are the revision plan's choices [our choice] |
+| R5 | V. Badrinath Krishna, K. Lee, G. A. Weaver, R. K. Iyer, W. H. Sanders, "F-DETA: A Framework for Detecting Electricity Theft Attacks in Smart Grids", IEEE/IFIP DSN 2016 | author copy, Sec. III (attack classes 1A-4B, Table I) | https://www.perform.illinois.edu/Papers/USAN_papers/15BAD04.pdf | Background only (classification of theft attacks); no parameter taken |
+| R6 | E. Altamimi, A. Al-Ali, A. K. Al-Ali, H. Aly, Q. M. Malluhi, "How effective are synthetic attack models to detect real-world energy theft?", *Energy* 335, 2025, DOI 10.1016/j.energy.2025.137763 | **abstract only** (RePEc/IDEAS record); full text not accessible | https://ideas.repec.org/a/eee/energy/v335y2025ics036054422503405x.html | Context for reviewer comment 4 only, at abstract level: detectors that do well on synthetic attacks "considerably deteriorate" on the one public real-world theft dataset. No number taken |
+
+## Searched for and not found (stated plainly)
+
+- **A published description of real (field) theft behaviour with a time-of-day or day-share parameter.** Not found in a
+  readable source. A vendor brief (Bidgely) that reportedly lists "night theft, day theft, intermittent theft" returned
+  HTTP 404; Kawoosa et al., *IET GTD* 17(21), 2023 (DOI 10.1049/gtd2.12997, CC BY) reportedly defines a night-hours
+  attack, but the full text could not be downloaded (publisher bot check), so it is **not cited**. Golden and Min (IGC
+  working paper, 2012) was read and gives no time-of-day pattern. So every family's **form** comes from a published
+  **attack model** (R2-R4), not from field observation, and every range in the table of
+  `preregistration.md` without a source is labelled [our choice] and drawn per thief (a sweep).
