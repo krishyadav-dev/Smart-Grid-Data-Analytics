@@ -4,7 +4,7 @@ Date: 2026-12-28. Branch `revision/f2-balance-gaps` (worktree folder `SmartGrid-
 Plan: `results/final/revision/revision_fix_plan.md` §2 F2 (shortcomings S13, S15; reviewer comment 3). This is a
 technical record for the authors, not paper text.
 
-**Status.** @@STATUS@@
+**Status.** Completed (sealed draws drawn and scored once, 28 Dec 2026, 17:57–18:51 IST). Pre-registered fix verdict for the recommended pipeline `f2`: **partial** (`S` `fix_verdict.verdict`): it passes groups A (correlated DT outages) and B (correlated gain drift) on both criteria and group C (household gaps with DT gaps) on the annual criterion, but **fails the DT-day MAE criterion in group C** (`hh_episodes` at 10 % extra offline household-days). The plan's skip-and-scale (`sas`, E5's rule) **fails** (`S` `fix_verdict.primary_gap_rule_verdict`). The frozen engine fails every group. The work was interrupted once before any sealed draw (§8, D1).
 
 Per decision D7 the F2 results are an **extension designed after the E5 results were seen, tested on fresh
 sealed draws**, reported next to the E5 results, which stay the results of record. Everything below is
@@ -60,11 +60,11 @@ Short names: `PR` = `results/revision/f2/preregistration.json`, `S` = `results/r
 5. **Pre-registration (G8):** commit `8fe3826` (tag `revision-f2-cp1`) holds `PR`, the generators, the layer
    and the scoring code; `scripts/revision_f2_score.py run` refuses to start unless `PR` equals the code's
    design, is committed and the code is unchanged. **Scoring once:** `results/revision/f2/scored_once.json`
-   was written before the first sealed draw (`opened_at`, `preregistration_commit`). @@SCORED@@
+   was written before the first sealed draw (`opened_at`, `preregistration_commit`). The marker holds `opened_at` 2026-12-28T12:27:07 UTC (17:57 IST), `preregistration_commit` `8fe38268f938b861c03aa286f455ae6749231b00`, `head` `64fdefb` (the post-cp1 diagnostics commit, §8 D2). `RUNS` has 422 lines: 37 scenario levels × 10 seeds + 52 G11 runs, every one drawn from `revision.f2.sealed/*`.
 6. **Engine calls.** Household scenarios re-run the frozen engine on every sealed draw. DT-only scenarios use
    the exact identity NTL^_B = E_DT − billed − E^_offline (linear in E_DT; the other terms do not read the DT
    energies); the real engine was also run on seed 0 of every DT-only level and on every G11 run, and must
-   agree to 10⁻⁶ kWh per DT-day or the run stops (`RUNS` `engine_check_max_abs_diff_kwh`). @@ENGINECHECK@@
+   agree to 10⁻⁶ kWh per DT-day or the run stops (`RUNS` `engine_check_max_abs_diff_kwh`). On the sealed draws: 60 household runs used the real engine; 362 DT-only runs used the fast path, of which 83 (seed 0 of every DT-only level and every G11 run) were also run through the real engine; largest difference 9.1·10⁻¹³ kWh per DT-day (`RUNS` `engine_check_max_abs_diff_kwh`, maximum over the 83 lines).
 7. **Reproduction.** The unperturbed engine gives 171.8967 MWh against 169.7776 MWh truth, equal to
    `results/layer3_v2/ntl/summary.json` `balance.annual_mwh.year.bottom_up_primary`
    (`DEV/checks.json` `baseline.equal_to_0_01_mwh` = true; the sealed run re-checks it before scoring), and the
@@ -161,24 +161,377 @@ Done after the E5 results were seen, on development draws only; these are design
 
 ## 4. Headline (each number with its source)
 
-@@HEADLINE@@
+All values: `S` = `results/revision/f2/summary.json` (key given), copied into `results/revision/f2/results.json`.
+Annual error = (bottom-up estimate − h1–h4 truth) / truth over the whole year; band −1.82 … +4.31 % (`S` `band_pct`);
+DT-day MAE band 9.86 kWh (`S` `mae_max_kwh`).
+
+| Item | Frozen engine | `sas` (E5 skip-and-scale) | `f2` (recommended) | Source |
+|---|---|---|---|---|
+| Fix verdict (pre-registered rule) | fail | **fail** | **partial** | `S` `fix_verdict.all_variants` |
+| Group A, correlated DT outages (annual / MAE) | ✘ / ✘ | ✘ / ✔ | ✔ / ✔ | `S` `group_pass.<v>.A` |
+| Group B, correlated gain drift (annual / MAE) | ✘ / ✘ | ✘ / ✘ | ✔ / ✔ | `S` `group_pass.<v>.B` |
+| Group C, household gaps + DT gaps (annual / MAE) | ✘ / ✘ | ✘ / ✘ | ✔ / **✘** | `S` `group_pass.<v>.C` |
+| `common_days` 10 % (481 DT-days missing), annual error min … max | −651.1 … −592.6 % | +0.22 … +2.25 % | +0.89 … +1.29 % | `S` `scenarios.common_days.levels[3].variants.<v>.error_pct_min_median_max` |
+| `peak_months` 25 % (core), annual error | −523.0 … −471.0 % | −2.23 … −0.63 % (8/10 in band) | +0.38 … +2.05 % | `S` `scenarios.peak_months.levels[1].variants.<v>` |
+| `blocks_common` 14 days, annual error | −399.6 … −242.1 % | −1.45 … +4.33 % (9/10 in band) | +0.88 … +1.83 % | `S` `scenarios.blocks_common.levels[2].variants.<v>` |
+| `ct_batch` [13 DTs, 0.5 %], annual error | −9.3 … +16.4 % | same as frozen | +0.21 … +2.70 % | `S` `scenarios.ct_batch.levels[4].variants.<v>` |
+| `ct_step` [13 DTs, 0.5 %], annual error | −12.4 … +11.5 % | same as frozen | +0.82 … +1.27 % | `S` `scenarios.ct_step.levels[0].variants.<v>` |
+| `hh_dcu` 5 %, annual error | −308.8 … −290.6 % | −1.14 … +7.53 % | +0.93 … +1.22 % | `S` `scenarios.hh_dcu.levels[1].variants.<v>` |
+| `hh_episodes` 10 %, annual error | −317.3 … −282.2 % | +2.90 … +5.38 % | +0.53 … +2.74 % | `S` `scenarios.hh_episodes.levels[1].variants.<v>` |
+| `hh_episodes` 10 %, DT-day MAE (kWh) | 117.07 … 144.85 | 12.05 … 12.69 | **11.27 … 12.01** (band 9.86) | `S` `scenarios.hh_episodes.levels[1].variants.<v>.mae_kwh_min_median_max` |
+| Drift flag: sensitivity / false-flag rate | | | 43/43 = 1.0 / 0/290 = 0.0 (pass) | `S` `drift_flag` |
+
+Original results of record (E5, independent missing DT-days, 3 seeds per level; not re-scored here): frozen engine
+−64.3 … −55.9 % at 1 % and −619.3 … −602.1 % at 10 %; skip-and-scale +1.17 … +1.41 % and +0.83 … +1.47 %
+(`E5B` `missing_dt_days[0|3].frozen_engine_error_pct_min_median_max`, `skip_and_scale_error_pct_min_median_max`).
+On the new F2 scenarios skip-and-scale still holds for whole-day outages that are spread over the year
+(`common_days`, `group_days`, `blocks_independent`, `intraday`, `hh_dcu_with_dt`: all core levels pass), but not
+for outages concentrated in the high-theft months or in long common blocks, not for drift, and not when household
+meters are offline as well (tables in §5).
 
 ## 5. Results (generated tables)
 
-@@TABLES@@
+<!-- tables:begin -->
+Band: annual error -1.82 % … +4.31 %; DT-day MAE ≤ 9.86 kWh. Cells: annual error % min … max (median) over seeds; ✔ = level passes (every seed in band and MAE ok), ✘ = fails; *stress* = G11 level, no verdict. Source `results/revision/f2/summary.json`.
+
+**common_days** (A correlated DT outages; % of days; every DT missing on the same days (head-end / system outage)); `scenarios.common_days.levels[i].variants.<v>`
+
+| level | kind | DT-days missing | frozen | sas | lf | gaps | f2 | f2_sas | f2 MAE kWh | sas MAE kWh (used days) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0.5 | core | 26–26 | -41.8 … -25.3 (-32.7) ✘ | +0.85 … +1.73 (+1.37) ✔ | +1.18 … +1.27 (+1.24) ✔ | +1.03 … +1.12 (+1.08) ✔ | +1.02 … +1.11 (+1.07) ✔ | +0.68 … +1.56 (+1.20) ✔ | 7.76 … 7.84 (7.81) | 7.81 … 7.89 (7.89) |
+| 2.0 | core | 91–91 | -137.9 … -95.3 (-122.8) ✘ | +0.67 … +1.70 (+1.14) ✔ | +1.08 … +1.28 (+1.25) ✔ | +0.94 … +1.13 (+1.09) ✔ | +0.93 … +1.12 (+1.08) ✔ | +0.50 … +1.52 (+0.97) ✔ | 7.77 … 7.86 (7.82) | 7.80 … 7.92 (7.87) |
+| 5.0 | core | 234–234 | -336.0 … -274.8 (-299.7) ✘ | +0.23 … +2.42 (+1.29) ✔ | +1.08 … +1.31 (+1.23) ✔ | +0.94 … +1.14 (+1.08) ✔ | +0.93 … +1.13 (+1.07) ✔ | +0.10 … +2.24 (+1.12) ✔ | 7.79 … 7.89 (7.83) | 7.80 … 7.93 (7.90) |
+| 10.0 | core | 481–481 | -651.1 … -592.6 (-603.4) ✘ | +0.22 … +2.25 (+0.96) ✔ | +1.04 … +1.44 (+1.30) ✔ | +0.90 … +1.30 (+1.14) ✔ | +0.89 … +1.29 (+1.13) ✔ | +0.04 … +2.10 (+0.80) ✔ | 7.84 … 7.94 (7.89) | 7.77 … 7.96 (7.90) |
+
+Verdict (core levels passed / core levels; first failing level): frozen 0/4 (0.5); sas 4/4 (null); lf 4/4 (null); gaps 4/4 (null); f2 4/4 (null); f2_sas 4/4 (null)
+
+**group_days** (A correlated DT outages; DTs in one random group, missing together on 5 % of days); `scenarios.group_days.levels[i].variants.<v>`
+
+| level | kind | DT-days missing | frozen | sas | lf | gaps | f2 | f2_sas | f2 MAE kWh | sas MAE kWh (used days) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | core | 54–54 | -84.5 … -44.0 (-57.8) ✘ | +0.95 … +1.56 (+1.27) ✔ | +1.17 … +1.33 (+1.26) ✔ | +1.02 … +1.17 (+1.10) ✔ | +1.02 … +1.16 (+1.09) ✔ | +0.80 … +1.39 (+1.11) ✔ | 7.78 … 7.85 (7.81) | 7.86 … 7.93 (7.90) |
+| 6 | core | 108–108 | -172.5 … -116.5 (-131.3) ✘ | +0.62 … +1.66 (+1.25) ✔ | +1.16 … +1.29 (+1.22) ✔ | +1.00 … +1.14 (+1.07) ✔ | +0.99 … +1.13 (+1.06) ✔ | +0.46 … +1.49 (+1.10) ✔ | 7.81 … 7.84 (7.83) | 7.75 … 7.94 (7.89) |
+| 9 | core | 162–162 | -264.3 … -184.4 (-209.0) ✘ | +0.17 … +1.72 (+1.12) ✔ | +1.11 … +1.32 (+1.27) ✔ | +0.96 … +1.17 (+1.12) ✔ | +0.96 … +1.16 (+1.11) ✔ | +0.00 … +1.56 (+0.95) ✔ | 7.79 … 7.91 (7.84) | 7.77 … 7.97 (7.88) |
+
+Verdict (core levels passed / core levels; first failing level): frozen 0/3 (3); sas 3/3 (null); lf 3/3 (null); gaps 3/3 (null); f2 3/3 (null); f2_sas 3/3 (null)
+
+**blocks_independent** (A correlated DT outages; block length (days); blocks per DT drawn independently, 5 % of each DT's days); `scenarios.blocks_independent.levels[i].variants.<v>`
+
+| level | kind | DT-days missing | frozen | sas | lf | gaps | f2 | f2_sas | f2 MAE kWh | sas MAE kWh (used days) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | core | 234–234 | -319.0 … -289.5 (-303.0) ✘ | +0.70 … +1.54 (+1.35) ✔ | +1.09 … +1.37 (+1.25) ✔ | +0.94 … +1.19 (+1.10) ✔ | +0.96 … +1.17 (+1.10) ✔ | +0.56 … +1.42 (+1.19) ✔ | 7.83 … 7.90 (7.85) | 7.83 … 7.93 (7.89) |
+| 7 | core | 234–234 | -316.4 … -272.7 (-294.9) ✘ | +0.18 … +2.03 (+1.24) ✔ | +0.93 … +1.35 (+1.24) ✔ | +0.79 … +1.19 (+1.09) ✔ | +0.82 … +1.18 (+1.10) ✔ | +0.05 … +1.90 (+1.11) ✔ | 7.80 … 7.89 (7.86) | 7.83 … 7.98 (7.88) |
+| 14 | core | 234–234 | -325.2 … -266.7 (-303.7) ✘ | +0.44 … +1.65 (+1.08) ✔ | +1.11 … +1.42 (+1.26) ✔ | +0.96 … +1.26 (+1.11) ✔ | +0.98 … +1.29 (+1.10) ✔ | +0.30 … +1.49 (+0.96) ✔ | 7.80 … 7.92 (7.84) | 7.76 … 8.01 (7.86) |
+
+Verdict (core levels passed / core levels; first failing level): frozen 0/3 (3); sas 3/3 (null); lf 3/3 (null); gaps 3/3 (null); f2 3/3 (null); f2_sas 3/3 (null)
+
+**blocks_common** (A correlated DT outages; block length (days); one block pattern for every DT, 5 % of days); `scenarios.blocks_common.levels[i].variants.<v>`
+
+| level | kind | DT-days missing | frozen | sas | lf | gaps | f2 | f2_sas | f2 MAE kWh | sas MAE kWh (used days) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | core | 234–234 | -315.4 … -234.3 (-293.7) ✘ | -0.04 … +3.39 (+1.56) ✔ | +0.92 … +1.45 (+1.29) ✔ | +0.79 … +1.29 (+1.14) ✔ | +0.77 … +1.28 (+1.13) ✔ | -0.20 … +3.24 (+1.39) ✔ | 7.80 … 7.92 (7.84) | 7.84 … 7.97 (7.89) |
+| 7 | core | 234–234 | -358.1 … -209.4 (-322.5) ✘ | -1.59 … +2.60 (+1.42) ✔ | +0.91 … +1.49 (+1.29) ✔ | +0.73 … +1.32 (+1.14) ✔ | +0.72 … +1.31 (+1.13) ✔ | -1.77 … +2.46 (+1.25) ✔ | 7.81 … 7.93 (7.85) | 7.68 … 8.05 (7.89) |
+| 14 | core | 234–234 | -399.6 … -242.1 (-303.4) ✘ | -1.45 … +4.33 (+0.96) ✘ | +1.09 … +2.02 (+1.35) ✔ | +0.89 … +1.84 (+1.19) ✔ | +0.88 … +1.83 (+1.18) ✔ | -1.64 … +4.20 (+0.80) ✔ | 7.74 … 7.99 (7.83) | 7.53 … 8.10 (7.87) |
+
+Verdict (core levels passed / core levels; first failing level): frozen 0/3 (3); sas 2/3 (14); lf 3/3 (null); gaps 3/3 (null); f2 3/3 (null); f2_sas 3/3 (null)
+
+**peak_months** (A correlated DT outages; % of the peak-month days missing in common 7-day blocks (every DT)); `scenarios.peak_months.levels[i].variants.<v>`
+
+| level | kind | DT-days missing | frozen | sas | lf | gaps | f2 | f2_sas | f2 MAE kWh | sas MAE kWh (used days) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 10.0 | core | 117–117 | -227.1 … -180.8 (-196.6) ✘ | -0.34 … +0.63 (+0.20) ✔ | +0.54 … +1.57 (+1.32) ✔ | +0.41 … +1.41 (+1.19) ✔ | +0.40 … +1.40 (+1.18) ✔ | -0.49 … +0.47 (+0.06) ✔ | 7.74 … 7.86 (7.80) | 7.64 … 7.89 (7.80) |
+| 25.0 | core | 299–299 | -523.0 … -471.0 (-494.9) ✘ | -2.23 … -0.63 (-1.32) ✘ | +0.49 … +2.22 (+1.45) ✔ | +0.39 … +2.06 (+1.29) ✔ | +0.38 … +2.05 (+1.28) ✔ | -2.41 … -0.76 (-1.46) ✘ | 7.76 … 7.90 (7.86) | 7.51 … 7.86 (7.75) |
+| 50.0 | *stress* | 598–598 | -1050.2 … -982.7 (-1015.9) | -5.82 … -3.94 (-4.39) | -0.07 … +2.21 (+0.86) | -0.15 … +2.03 (+0.73) | -0.16 … +2.01 (+0.73) | -5.88 … -3.99 (-4.49) | 7.81 … 8.02 (7.91) | 7.31 … 7.60 (7.52) |
+| 75.0 | *stress* | 897–897 | -1538.9 … -1512.0 (-1524.5) | -9.45 … -8.00 (-8.72) | -0.69 … +1.63 (+0.49) | -0.83 … +1.41 (+0.27) | -0.82 … +1.40 (+0.25) | -9.53 … -8.09 (-8.78) | 7.87 … 8.19 (7.99) | 6.97 … 7.20 (7.11) |
+| 100.0 | *stress* | 1196–1196 | -2027.8 … -2027.8 (-2027.8) | -13.01 … -13.01 (-13.01) | +0.25 … +0.25 (+0.25) | +0.15 … +0.15 (+0.15) | +0.14 … +0.14 (+0.14) | -13.01 … -13.01 (-13.01) | 8.34 … 8.34 (8.34) | 6.80 … 6.80 (6.80) |
+
+Verdict (core levels passed / core levels; first failing level): frozen 0/2 (10.0); sas 1/2 (25.0); lf 2/2 (null); gaps 2/2 (null); f2 2/2 (null); f2_sas 1/2 (25.0)
+
+**long_blocks** (A correlated DT outages (G11 stress of the gap rules); one common block of this many days (every DT)); `scenarios.long_blocks.levels[i].variants.<v>`
+
+| level | kind | DT-days missing | frozen | sas | lf | gaps | f2 | f2_sas | f2 MAE kWh | sas MAE kWh (used days) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 30 | *stress* | 390–390 | -654.6 … -360.8 (-527.8) | -4.74 … +7.47 (-1.21) | +1.18 … +2.45 (+1.61) | +1.02 … +2.19 (+1.48) | +1.01 … +2.18 (+1.47) | -4.88 … +7.37 (-1.37) | 7.81 … 8.11 (7.94) | 7.60 … 8.37 (7.89) |
+| 60 | *stress* | 780–780 | -1319.3 … -784.6 (-1142.4) | -10.37 … +17.87 (-4.92) | -1.31 … +4.64 (+0.99) | -1.31 … +4.49 (+0.80) | -1.31 … +4.47 (+0.80) | -10.55 … +17.65 (-5.04) | 7.81 … 9.21 (8.10) | 6.85 … 8.85 (7.89) |
+| 90 | *stress* | 1170–1170 | -1986.2 … -1162.4 (-1596.1) | -17.89 … +26.72 (+5.15) | -3.71 … +6.61 (+1.53) | -3.87 … +6.32 (+1.44) | -3.87 … +6.30 (+1.43) | -18.03 … +26.56 (+5.06) | 7.81 … 8.69 (7.99) | 6.12 … 7.89 (7.57) |
+
+Verdict (core levels passed / core levels; first failing level): frozen 0/0 (30); sas 0/0 (30); lf 0/0 (60); gaps 0/0 (60); f2 0/0 (60); f2_sas 0/0 (30)
+
+**intraday** (A correlated DT outages; head-end outages of U{1..H} hours on 5 % of days, every DT (partial DT-days)); `scenarios.intraday.levels[i].variants.<v>`
+
+| level | kind | DT-days missing | frozen | sas | lf | gaps | f2 | f2_sas | f2 MAE kWh | sas MAE kWh (used days) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 6 | core | 234–234 | -51.0 … -29.3 (-39.6) ✘ | -0.21 … +1.69 (+0.84) ✔ | +1.11 … +1.31 (+1.22) ✔ | +0.95 … +1.16 (+1.06) ✔ | +0.94 … +1.15 (+1.05) ✔ | -0.37 … +1.54 (+0.67) ✔ | 7.80 … 7.89 (7.83) | 7.78 … 7.95 (7.88) |
+| 12 | core | 234–234 | -92.9 … -52.0 (-65.3) ✘ | +0.34 … +2.68 (+1.01) ✔ | +1.06 … +1.38 (+1.23) ✔ | +0.90 … +1.23 (+1.07) ✔ | +0.89 … +1.23 (+1.07) ✔ | +0.17 … +2.53 (+0.84) ✔ | 7.79 … 7.87 (7.84) | 7.83 … 7.91 (7.89) |
+
+Verdict (core levels passed / core levels; first failing level): frozen 0/2 (6); sas 2/2 (null); lf 2/2 (null); gaps 2/2 (null); f2 2/2 (null); f2_sas 2/2 (null)
+
+**ct_batch** (B correlated gain drift; [DTs in the batch, D %]: one linear drift delta ~ U(-D, D) shared by the batch); `scenarios.ct_batch.levels[i].variants.<v>`
+
+| level | kind | DT-days missing | frozen | sas | lf | gaps | f2 | f2_sas | f2 MAE kWh | sas MAE kWh (used days) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [4, 0.25] | core | 0–0 | -0.4 … +3.4 (+2.1) ✔ | -0.39 … +3.44 (+2.12) ✔ | -0.39 … +3.44 (+2.12) ✔ | -0.55 … +3.29 (+1.96) ✔ | +0.93 … +1.35 (+1.18) ✔ | +0.93 … +1.35 (+1.18) ✔ | 7.30 … 8.72 (7.75) | 7.42 … 9.01 (7.88) |
+| [4, 0.5] | core | 0–0 | -3.4 … +4.6 (+1.8) ✘ | -3.40 … +4.65 (+1.79) ✘ | -3.40 … +4.65 (+1.79) ✘ | -3.55 … +4.49 (+1.63) ✘ | +0.73 … +1.49 (+1.14) ✔ | +0.73 … +1.49 (+1.14) ✔ | 7.12 … 8.15 (7.56) | 7.36 … 8.60 (7.77) |
+| [4, 1.0] | *stress* | 0–0 | -7.0 … +10.9 (+6.5) | -6.97 … +10.95 (+6.54) | -6.97 … +10.95 (+6.54) | -7.12 … +10.79 (+6.38) | +0.43 … +2.14 (+1.71) | +0.43 … +2.14 (+1.71) | 6.93 … 10.06 (8.76) | 7.79 … 11.06 (9.22) |
+| [13, 0.25] | core | 0–0 | -6.3 … +7.3 (+1.3) ✘ | -6.28 … +7.33 (+1.30) ✘ | -6.28 … +7.33 (+1.30) ✘ | -6.44 … +7.17 (+1.14) ✘ | +0.49 … +1.79 (+1.11) ✔ | +0.49 … +1.79 (+1.11) ✔ | 7.76 … 7.86 (7.81) | 7.67 … 8.66 (7.94) |
+| [13, 0.5] | core | 0–0 | -9.3 … +16.4 (+2.7) ✘ | -9.25 … +16.38 (+2.70) ✘ | -9.25 … +16.38 (+2.70) ✘ | -9.41 … +16.22 (+2.54) ✘ | +0.21 … +2.70 (+1.25) ✔ | +0.21 … +2.70 (+1.25) ✔ | 7.75 … 7.93 (7.82) | 7.81 … 10.32 (8.13) |
+| [13, 1.0] | *stress* | 0–0 | -24.1 … +23.7 (-2.6) | -24.09 … +23.67 (-2.58) | -24.09 … +23.67 (-2.58) | -24.24 … +23.51 (-2.73) | -1.24 … +3.43 (+0.78) | -1.24 … +3.43 (+0.78) | 7.66 … 8.00 (7.78) | 7.69 … 13.32 (9.16) |
+
+Verdict (core levels passed / core levels; first failing level): frozen 1/4 ([4, 0.5]); sas 1/4 ([4, 0.5]); lf 1/4 ([4, 0.5]); gaps 1/4 ([4, 0.5]); f2 4/4 ([4, 1.0]); f2_sas 4/4 ([4, 1.0])
+
+**ct_step** (B correlated gain drift; [DTs, D %]: one gain step delta ~ U(-D, D) on a random day, shared by the batch); `scenarios.ct_step.levels[i].variants.<v>`
+
+| level | kind | DT-days missing | frozen | sas | lf | gaps | f2 | f2_sas | f2 MAE kWh | sas MAE kWh (used days) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [13, 0.5] | core | 0–0 | -12.4 … +11.5 (+1.3) ✘ | -12.44 … +11.46 (+1.33) ✘ | -12.44 … +11.46 (+1.33) ✘ | -12.60 … +11.30 (+1.17) ✘ | +0.82 … +1.27 (+1.08) ✔ | +0.82 … +1.27 (+1.08) ✔ | 7.77 … 7.83 (7.81) | 7.66 … 10.74 (7.94) |
+| [13, 1.0] | *stress* | 0–0 | -27.0 … +46.3 (+3.5) | -27.01 … +46.34 (+3.45) | -27.01 … +46.34 (+3.45) | -27.16 … +46.19 (+3.30) | +0.54 … +1.92 (+1.12) | +0.54 … +1.92 (+1.12) | 7.76 … 7.88 (7.81) | 8.08 … 20.83 (9.22) |
+
+Verdict (core levels passed / core levels; first failing level): frozen 0/1 ([13, 0.5]); sas 0/1 ([13, 0.5]); lf 0/1 ([13, 0.5]); gaps 0/1 ([13, 0.5]); f2 1/1 (null); f2_sas 1/1 (null)
+
+**hh_episodes** (C household gaps with DT gaps; % extra household-days offline (V-b episode model) + 5 % independent DT-days); `scenarios.hh_episodes.levels[i].variants.<v>`
+
+| level | kind | DT-days missing | frozen | sas | lf | gaps | f2 | f2_sas | f2 MAE kWh | sas MAE kWh (used days) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 5.0 | core | 238–238 | -322.5 … -287.2 (-306.2) ✘ | +1.67 … +2.89 (+2.39) ✘ | +1.89 … +3.10 (+2.37) ✘ | +0.54 … +1.65 (+0.96) ✔ | +0.53 … +1.66 (+0.96) ✔ | +0.34 … +1.44 (+1.04) ✘ | 9.37 … 9.83 (9.58) | 9.63 … 10.29 (10.00) |
+| 10.0 | core | 238–238 | -317.3 … -282.2 (-302.0) ✘ | +2.90 … +5.38 (+3.80) ✘ | +3.08 … +5.55 (+3.64) ✘ | +0.56 … +2.76 (+1.48) ✘ | +0.53 … +2.74 (+1.45) ✘ | +0.32 … +2.63 (+1.65) ✘ | 11.27 … 12.01 (11.64) | 12.05 … 12.69 (12.26) |
+| 20.0 | *stress* | 238–238 | -320.4 … -284.8 (-301.3) | +4.74 … +8.38 (+5.78) | +4.49 … +8.49 (+5.94) | -0.20 … +3.14 (+0.97) | -0.22 … +3.13 (+0.95) | -0.19 … +2.93 (+0.87) | 15.80 … 16.41 (16.17) | 17.07 … 18.07 (17.43) |
+
+Verdict (core levels passed / core levels; first failing level): frozen 0/2 (5.0); sas 0/2 (5.0); lf 0/2 (5.0); gaps 1/2 (10.0); f2 1/2 (10.0); f2_sas 0/2 (5.0)
+
+**hh_dcu** (C household gaps with DT gaps; % DT-days with every household of the DT offline (data concentrator) + 5 % independent DT-days); `scenarios.hh_dcu.levels[i].variants.<v>`
+
+| level | kind | DT-days missing | frozen | sas | lf | gaps | f2 | f2_sas | f2 MAE kWh | sas MAE kWh (used days) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2.0 | core | 238–238 | -318.1 … -283.2 (-301.2) ✘ | -0.39 … +5.52 (+2.85) ✘ | -0.20 … +5.67 (+3.14) ✘ | +1.00 … +1.26 (+1.06) ✔ | +0.98 … +1.25 (+1.06) ✔ | +0.56 … +1.26 (+1.06) ✔ | 7.80 … 7.93 (7.87) | 9.20 … 10.53 (9.63) |
+| 5.0 | core | 238–238 | -308.8 … -290.6 (-300.5) ✘ | -1.14 … +7.53 (+4.05) ✘ | -1.23 … +7.28 (+3.87) ✘ | +0.91 … +1.24 (+1.06) ✔ | +0.93 … +1.22 (+1.08) ✔ | +0.74 … +1.48 (+0.99) ✔ | 7.83 … 7.94 (7.86) | 12.21 … 13.85 (13.26) |
+
+Verdict (core levels passed / core levels; first failing level): frozen 0/2 (2.0); sas 0/2 (2.0); lf 0/2 (2.0); gaps 2/2 (null); f2 2/2 (null); f2_sas 2/2 (null)
+
+**hh_dcu_with_dt** (C household gaps with DT gaps; % DT-days with every household and the DT meter offline together); `scenarios.hh_dcu_with_dt.levels[i].variants.<v>`
+
+| level | kind | DT-days missing | frozen | sas | lf | gaps | f2 | f2_sas | f2 MAE kWh | sas MAE kWh (used days) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 5.0 | core | 238–238 | -312.3 … -286.2 (-296.7) ✘ | +0.94 … +1.63 (+1.29) ✔ | +1.08 … +1.37 (+1.21) ✔ | +0.97 … +1.20 (+1.07) ✔ | +0.98 … +1.18 (+1.07) ✔ | +0.85 … +1.43 (+1.16) ✔ | 7.79 … 7.87 (7.84) | 7.84 … 7.97 (7.89) |
+
+Verdict (core levels passed / core levels; first failing level): frozen 0/1 (5.0); sas 1/1 (null); lf 1/1 (null); gaps 1/1 (null); f2 1/1 (null); f2_sas 1/1 (null)
+
+**G11 sweeps** (`g11.<sweep>.levels[i]`): annual error % per run; in band ✔ / ✘
+
+*g11_common_drift* (% end-of-year drift of every DT meter (linear), head stable)
+
+| level | seed | drift max abs dev | flag | frozen | sas | gaps | f2 |
+|---|---|---|---|---|---|---|---|
+| -1.0 | 0 | 9.34e-03 | True | -29.69 ✘ | -29.69 ✘ | -29.85 ✘ | -1.79 ✔ |
+| -0.5 | 0 | 4.68e-03 | True | -14.22 ✘ | -14.22 ✘ | -14.38 ✘ | -0.27 ✔ |
+| -0.25 | 0 | 2.35e-03 | True | -6.49 ✘ | -6.49 ✘ | -6.64 ✘ | +0.47 ✔ |
+| -0.1 | 0 | 9.33e-04 | True | -1.85 ✘ | -1.85 ✘ | -2.00 ✘ | +0.83 ✔ |
+| -0.05 | 0 | 4.61e-04 | False | -0.30 ✔ | -0.30 ✔ | -0.46 ✔ | +0.94 ✔ |
+| 0.05 | 0 | 4.69e-04 | False | +2.80 ✔ | +2.80 ✔ | +2.64 ✔ | +1.26 ✔ |
+| 0.1 | 0 | 9.27e-04 | True | +4.34 ✘ | +4.34 ✘ | +4.19 ✔ | +1.45 ✔ |
+| 0.25 | 0 | 2.31e-03 | True | +8.98 ✘ | +8.98 ✘ | +8.83 ✘ | +1.96 ✔ |
+| 0.5 | 0 | 4.63e-03 | True | +16.72 ✘ | +16.72 ✘ | +16.56 ✘ | +2.73 ✔ |
+| 1.0 | 0 | 9.27e-03 | True | +32.19 ✘ | +32.19 ✘ | +32.03 ✘ | +4.26 ✔ |
+
+*g11_head_drift* (% end-of-year drift of the head meter (linear), DT meters stable)
+
+| level | seed | drift max abs dev | flag | frozen | sas | gaps | f2 |
+|---|---|---|---|---|---|---|---|
+| -0.5 | 0 | 4.74e-03 | True | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | -13.00 ✘ |
+| -0.25 | 0 | 2.36e-03 | True | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | -5.91 ✘ |
+| -0.1 | 0 | 9.44e-04 | True | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | -1.70 ✔ |
+| -0.05 | 0 | 4.78e-04 | False | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | -0.31 ✔ |
+| 0.05 | 0 | 4.69e-04 | False | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | +2.52 ✔ |
+| 0.1 | 0 | 9.50e-04 | True | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | +3.98 ✔ |
+| 0.25 | 0 | 2.38e-03 | True | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | +8.34 ✘ |
+| 0.5 | 0 | 4.75e-03 | True | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | +15.47 ✘ |
+
+*g11_ltech_scale* (factor on L^_tech in the drift check (loss-model error), no drift)
+
+| level | seed | drift max abs dev | flag | frozen | sas | gaps | f2 |
+|---|---|---|---|---|---|---|---|
+| 0.5 | 0 | 1.29e-03 | True | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | +1.80 ✔ |
+| 0.75 | 0 | 6.41e-04 | True | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | +1.45 ✔ |
+| 1.25 | 0 | 6.31e-04 | True | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | +0.76 ✔ |
+| 1.5 | 0 | 1.26e-03 | True | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | +0.43 ✔ |
+
+*g11_ratio_noise* (% daily noise on the head energy seen by the drift track, N(0, s) x reading independent per day (field noise of balance A), no drift)
+
+| level | seed | drift max abs dev | flag | frozen | sas | gaps | f2 |
+|---|---|---|---|---|---|---|---|
+| 0.02 | 0 | 1.78e-04 | False | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | +1.13 ✔ |
+| 0.02 | 1 | 1.69e-04 | False | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | +1.14 ✔ |
+| 0.02 | 2 | 2.48e-04 | False | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | +0.91 ✔ |
+| 0.05 | 0 | 4.84e-04 | False | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | -0.25 ✔ |
+| 0.05 | 1 | 6.82e-04 | True | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | +3.12 ✔ |
+| 0.05 | 2 | 4.14e-04 | False | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | +1.33 ✔ |
+| 0.1 | 0 | 9.51e-04 | True | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | +1.44 ✔ |
+| 0.1 | 1 | 1.15e-03 | True | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | +2.92 ✔ |
+| 0.1 | 2 | 1.20e-03 | True | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | +3.99 ✔ |
+| 0.25 | 0 | 2.28e-03 | True | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | -0.28 ✔ |
+| 0.25 | 1 | 2.52e-03 | True | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | +3.04 ✔ |
+| 0.25 | 2 | 2.52e-03 | True | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | +2.10 ✔ |
+| 0.5 | 0 | 3.87e-03 | True | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | -1.27 ✔ |
+| 0.5 | 1 | 4.37e-03 | True | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | -4.52 ✘ |
+| 0.5 | 2 | 4.69e-03 | True | +1.25 ✔ | +1.25 ✔ | +1.09 ✔ | +6.85 ✘ |
+
+*g11_ratio_noise_drift* (as g11_ratio_noise, with a common linear drift of every DT meter (+0.5 % at year end))
+
+| level | seed | drift max abs dev | flag | frozen | sas | gaps | f2 |
+|---|---|---|---|---|---|---|---|
+| 0.02 | 0 | 4.67e-03 | True | +16.72 ✘ | +16.72 ✘ | +16.56 ✘ | +2.58 ✔ |
+| 0.02 | 1 | 4.59e-03 | True | +16.72 ✘ | +16.72 ✘ | +16.56 ✘ | +3.22 ✔ |
+| 0.02 | 2 | 4.56e-03 | True | +16.72 ✘ | +16.72 ✘ | +16.56 ✘ | +2.59 ✔ |
+| 0.05 | 0 | 4.61e-03 | True | +16.72 ✘ | +16.72 ✘ | +16.56 ✘ | +3.59 ✔ |
+| 0.05 | 1 | 5.24e-03 | True | +16.72 ✘ | +16.72 ✘ | +16.56 ✘ | +1.92 ✔ |
+| 0.05 | 2 | 4.48e-03 | True | +16.72 ✘ | +16.72 ✘ | +16.56 ✘ | +3.49 ✔ |
+| 0.1 | 0 | 4.92e-03 | True | +16.72 ✘ | +16.72 ✘ | +16.56 ✘ | +3.75 ✔ |
+| 0.1 | 1 | 5.53e-03 | True | +16.72 ✘ | +16.72 ✘ | +16.56 ✘ | +0.82 ✔ |
+| 0.1 | 2 | 5.36e-03 | True | +16.72 ✘ | +16.72 ✘ | +16.56 ✘ | +0.47 ✔ |
+| 0.25 | 0 | 5.64e-03 | True | +16.72 ✘ | +16.72 ✘ | +16.56 ✘ | +1.16 ✔ |
+| 0.25 | 1 | 6.62e-03 | True | +16.72 ✘ | +16.72 ✘ | +16.56 ✘ | +5.31 ✘ |
+| 0.25 | 2 | 5.87e-03 | True | +16.72 ✘ | +16.72 ✘ | +16.56 ✘ | +1.39 ✔ |
+| 0.5 | 0 | 1.03e-02 | True | +16.72 ✘ | +16.72 ✘ | +16.56 ✘ | +7.29 ✘ |
+| 0.5 | 1 | 7.31e-03 | True | +16.72 ✘ | +16.72 ✘ | +16.56 ✘ | -0.68 ✔ |
+| 0.5 | 2 | 7.18e-03 | True | +16.72 ✘ | +16.72 ✘ | +16.56 ✘ | +0.67 ✔ |
+
+**Drift flag** (`drift_flag`): group-B runs with the frozen error out of band 43, flagged 43 (sensitivity 1.0); group A and C runs 290, flagged 0 (false-flag rate 0.0); pass = True.
+
+**Group verdicts** (`group_pass.<variant>.<group>.<annual|mae|both>`)
+
+| variant | A annual | A MAE | B annual | B MAE | C annual | C MAE | verdict |
+|---|---|---|---|---|---|---|---|
+| frozen | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | fail |
+| sas | ✘ | ✔ | ✘ | ✘ | ✘ | ✘ | fail |
+| lf | ✔ | ✔ | ✘ | ✘ | ✘ | ✘ | fail |
+| gaps | ✔ | ✔ | ✘ | ✘ | ✔ | ✘ | partial |
+| f2 | ✔ | ✔ | ✔ | ✔ | ✔ | ✘ | partial |
+| f2_sas | ✘ | ✔ | ✔ | ✔ | ✔ | ✘ | fail |
+
+**Fix verdict** (`fix_verdict`): recommended `f2` → **partial**; plan's skip-and-scale (`sas`) → fail.
+
+<!-- tables:end -->
 
 ## 6. Pass / fail against the pre-registered criteria
 
-@@PASSFAIL@@
+Against `PR` `criteria` (no criterion was changed after the sealed draw):
+
+1. **Fix verdict, `f2`: PARTIAL** (`S` `fix_verdict.verdict`). The rule for *pass* (A, B and C on both criteria)
+   is not met because group C fails the MAE criterion; the rule for *partial* (annual criterion in A and C) is met.
+2. **Fix verdict, `sas` (the plan's skip-and-scale): FAIL** (`S` `fix_verdict.primary_gap_rule_verdict`): group A
+   annual fails at `blocks_common` 14 days (9/10 seeds in band; max +4.33 % against +4.31 %) and `peak_months` 25 %
+   (8/10; min −2.23 %); group C fails at every core level except `hh_dcu_with_dt` (`S`
+   `scenarios.<sc>.levels[i].variants.sas.seeds_in_band`, `seeds_mae_ok`); group B is not addressed by `sas` at all
+   (`sas` = frozen on drift runs).
+3. **Frozen engine: FAIL** in every group; in group A and C every core level fails on every seed; in group B it
+   passes only `ct_batch` [4 DTs, 0.25 %].
+4. Per scenario (core levels passed / core levels; `S` `scenarios.<sc>.verdict.<v>`):
+
+| Scenario | group | frozen | sas | lf | gaps | f2 | f2_sas |
+|---|---|---|---|---|---|---|---|
+| common_days | A | 0/4 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 |
+| group_days | A | 0/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
+| blocks_independent | A | 0/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
+| blocks_common | A | 0/3 | 2/3 | 3/3 | 3/3 | 3/3 | 3/3 |
+| peak_months | A | 0/2 | 1/2 | 2/2 | 2/2 | 2/2 | 1/2 |
+| intraday | A | 0/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 |
+| ct_batch | B | 1/4 | 1/4 | 1/4 | 1/4 | 4/4 | 4/4 |
+| ct_step | B | 0/1 | 0/1 | 0/1 | 0/1 | 1/1 | 1/1 |
+| hh_episodes | C | 0/2 | 0/2 | 0/2 | 1/2 | **1/2** | 0/2 |
+| hh_dcu | C | 0/2 | 0/2 | 0/2 | 2/2 | 2/2 | 2/2 |
+| hh_dcu_with_dt | C | 0/1 | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 |
+
+5. **`f2` failure in detail:** `hh_episodes` 10 % (230 341–233 162 household-days offline, `S`
+   `scenarios.hh_episodes.levels[1].household_days_offline_per_seed`): annual error in band on 10/10 seeds, DT-day
+   MAE 11.27–12.01 kWh on 10/10 seeds above 9.86 kWh (`S` `…levels[1].variants.f2.seeds_in_band`, `seeds_mae_ok` = 0).
+   At 5 % `f2` passes with MAE 9.37–9.83 kWh, close to the band (`…levels[0].variants.f2.mae_kwh_min_median_max`).
+6. **Drift flag: PASS** (`S` `drift_flag`): sensitivity 1.0 (43 of 43 group-B runs whose frozen error is out of band
+   were flagged), false-flag rate 0.0 (0 of 290 group-A and C runs).
+7. **Stress levels (G11, no verdict; first failing level, `S` `scenarios.<sc>.verdict.<v>.first_failing_level`):**
+   `peak_months` – `f2` passes 50, 75 and 100 % (−0.16 … +2.01, −0.82 … +1.40, +0.14 %), `sas` fails from 25 %
+   (−13.01 % at 100 %); `long_blocks` – `f2` passes 30 days, breaks at 60 days (−1.31 … +4.47 %, 10 seeds; at 90 days
+   −3.87 … +6.30 %), `sas` breaks at 30 days (−4.74 … +7.47 %); `ct_batch` [4 | 13 DTs, 1.0 %] and `ct_step`
+   [13, 1.0 %] – `f2` in band on every seed (`…levels[2|5].variants.f2`, `ct_step.levels[1]`), MAE for [4, 1.0]
+   up to 10.06 kWh; `hh_episodes` 20 % – `f2` annual −0.22 … +3.13 % (in band), MAE 15.80–16.41 kWh.
 
 ## 7. Negative and limiting results
 
-@@NEGATIVE@@
+1. **The pre-registered pass was not reached.** `f2` fails the DT-day MAE criterion when 10 % extra household-days are
+   offline. The annual sum stays in band, but each DT-day estimate carries the imputation error of that day's offline
+   households: the MAE grows with the offline share (7.89 kWh unperturbed, `PR` `criteria.dt_day_mae_band.unperturbed_mae_kwh`; 9.37–9.83 at 5 %, 11.3–12.0 at 10 %,
+   15.8–16.4 at 20 %; `S` `scenarios.hh_episodes.levels[i].variants.f2.mae_kwh_min_median_max`). This was already
+   visible on the development dry run (dev `hh_episodes` 10 %: `f2` MAE 11.38–11.92 kWh,
+   `DEV/final_dry_run.json` `summary.scenarios.hh_episodes.levels[1].variants.f2.mae_kwh_min_median_max`); the
+   criterion was kept unchanged in `PR` and the failure is reported as such. Neither household rule (frozen median of
+   ratios or ratio of sums) keeps the MAE in band at 10 %.
+2. **Skip-and-scale (E5's rule) does not survive correlated outages in the high-theft months.** Because theft per
+   day rises through the year (`DEV/context.json` `monthly_theft_truth_mwh`, post-cp1 context), scaling by the
+   observed-day share under-estimates when the missing days are concentrated in June–August: −2.23 … −0.63 % at
+   25 % of peak-month days, −13.01 % when all of them are missing (`S` `scenarios.peak_months.levels[1|4].variants.sas`).
+   With one long common block the error depends on where the block falls: −4.74 … +7.47 % at 30 days (`…long_blocks.levels[0].variants.sas`).
+3. **The drift correction moves the reliance onto the head meter.** `f2` corrects DT drift by referencing the feeder-head
+   meter; a head-meter drift goes straight into the estimate. G11 breaking point (`S` `g11.g11_head_drift.breaking.f2`):
+   in band at ±0.05 and ±0.1 % end-of-year head drift (−1.70 % at −0.1 %, +3.98 % at +0.1 %), out of band at ±0.25 % (−5.91 /
+   +8.34 %) and ±0.5 % (−13.00 / +15.47 %). The frozen engine and `sas` are unaffected by head drift (+1.25 %). A
+   head drift of 0.25 % over a year is inside the class 0.5S accuracy limit cited for the meters in E5
+   (`results/revision/e5/references.md` R1); the head meter's actual class is not in our sources.
+4. **Noise on the daily head/DT ratio breaks the drift track.** With no drift, daily N(0, s) noise on the head energy
+   seen by the track: `f2` in band up to s = 0.25 %; at s = 0.5 % two of three seeds are out (−4.52, +6.85 %;
+   `S` `g11.g11_ratio_noise.levels`). With +0.5 % common DT drift as well, one of three seeds is out at s = 0.25 %
+   (+5.31 %) and one at 0.5 % (+7.29 %) (`S` `g11.g11_ratio_noise_drift.levels`). The flag also fires on noise alone
+   from s = 0.05 % (1 of 3 seeds) and on every seed from s = 0.1 % (`…levels[i].flag`), so in the field a raised flag
+   does not by itself mean drift. The field noise level of balance A is unknown (no source).
+5. **Loss-model error raises the flag without drift.** Scaling L^_tech by 0.5, 0.75, 1.25 or 1.5 in the drift
+   statistic raised the flag on all four G11 runs (max |c − 1| 6.3·10⁻⁴ … 1.3·10⁻³, `S` `g11.g11_ltech_scale.levels[i].max_abs_dev`)
+   although the annual error stayed in band (+0.43 … +1.80 %). The false-flag criterion (groups A and C) did not
+   include this case.
+6. **The `f2` correction has a small cost when nothing drifts:** the ratio-of-sums imputation moves the unperturbed
+   error from +1.25 % (frozen) to +1.09 % (`gaps`, e.g. `S` `g11.g11_head_drift.levels[i].gaps.error_pct`), and
+   the always-on track adds seed-dependent noise (`f2` +0.91 … +1.14 % at s = 0.02 %, `g11.g11_ratio_noise.levels[0..2]`).
+7. **Common DT drift without correction:** the frozen engine leaves the band already at ±0.1 % end-of-year common
+   DT drift (−1.85 % / +4.34 %; `S` `g11.g11_common_drift.levels`), i.e. well inside a class 0.5S limit; `f2` stays in
+   band from −1 to +1 % (−1.79 … +4.26 %), with +1 % close to the upper edge.
 
 ## 8. Deviations
 
-@@DEVIATIONS@@
+- **D1, interruption (no effect on the sealed draw).** The previous F2 builder queued the sealed scoring at 15:46 IST
+  (right after cp1) and lost its API connection at about 16:20 IST while the job was still waiting in the heavy queue
+  (`.git/revision_heavy.log`: `QUEUED f2-sealed-score` 15:46:14, then `killed: builder agents lost API connection …
+  queued f2-sealed-score (e5) … also gone` 16:22:16; the job's own log held only its queued line, kept as
+  `logs/sealed_score_attempt1_killed_while_queued.log`, git-ignored). No `scored_once.json`, `runs.jsonl` or other
+  sealed output existed when the work was resumed, so **no sealed set had been drawn**. The sealed-generation and
+  scoring code were checked unchanged since cp1 (`git diff 8fe3826` touched only `report.md` and
+  `scripts/revision_f2_dev.py`), the job was re-queued once at 16:25 IST and ran 17:57–18:51 IST (rc 0). There is
+  one sealed draw and one scoring.
+- **D2, post-cp1 development diagnostics.** `DEV/imputation_bias.json` and `DEV/context.json` (and the two commands
+  in `scripts/revision_f2_dev.py` that write them) were made after cp1 and before the sealed draw, on development
+  streams and the unperturbed year only; committed in `64fdefb` before the sealed run. They changed no part of `PR`.
+- **D3, results.json writer.** The docstring of `scripts/revision_f2_score.py` says `summary` also writes
+  `results.json`; it does not (only `summary.json`). `results.json` and `tables.md` are written after the scoring by a
+  new script, `scripts/revision_f2_results.py`, which only copies values from `summary.json` (no scoring, no verdict
+  change). The frozen scoring file was not edited.
+- **D4, stream use in a unit test.** `tests/revision/test_f2_balance_gaps.py::test_streams_are_named_and_phase_separated`
+  reads five uniforms from the stream `revision.f2.sealed/common_days/L0/s0` to check that dev and sealed streams
+  differ. The streams are deterministic per name, so this neither changes nor reveals a sealed set; no sealed case
+  was built or scored outside the one run.
+- **D5, dev dry-run summary format.** `DEV/final_dry_run.json` was written with an earlier layout of the summary
+  (group verdicts as single booleans); `summarise()` was extended to the annual / MAE / both split before cp1. The
+  committed `summarise()` is the one in `PR`'s commit and the one used on the sealed draws.
+- No other deviation: scenarios, levels, seeds (10 per level), rules, bands and verdict rules are those of `PR`.
 
 ## 9. Remaining limitations (state with the results)
 
-@@LIMITATIONS@@
+- **One feeder, one simulated year, synthetic gaps.** Outage and drift patterns are generated; only the SLA
+  availability levels and the CT/meter class limits have sources (§2.3). Correlated-outage statistics, data-concentrator
+  outages, the time shape of CT drift and the field noise of balance A are [our choice] and are swept.
+- **The drift correction requires a stable, well-calibrated head meter and a 30-day calibration period at the start of
+  the year** (`PR` `drift_layer.assumption`, `track`). It breaks at ±0.25 % head drift and at about 0.25–0.5 % daily
+  ratio noise (§7 items 3–4). It corrects only a drift *shared* by the DT meters as seen in the sum; it does not
+  attribute drift to an individual DT.
+- **L^_tech is the frozen power-flow loss on the unperturbed loads** and was not re-run under drift or gaps.
+- **DT-day accuracy under heavy household gaps is not solved** (MAE above the band at ≥ 10 % extra offline
+  household-days); only the annual total is robust there.
+- **`sas` MAE is over used DT-days only** (coverage in `S` `…dt_days_scored_jul_dec_per_seed`), so its MAE is not
+  directly comparable with the lf/f2 MAE over every DT-day.
+- **These are after-review results (D7):** designed after E5 was seen, tested on fresh sealed draws; the E5 results
+  remain the results of record. The band itself is derived from E5's within-class drift runs (`PR`
+  `criteria.annual_error_band`).
