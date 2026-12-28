@@ -222,11 +222,81 @@ def year_parquet(year: int) -> Path:
 
 
 def year_series(year: int) -> pd.DataFrame:
-    hourly, grid = hourly_at_grid_point([raw_path(f"{year - 1}-12-31" if year - 1 not in WEATHER_YEARS
-                                                  else str(year - 1)), raw_path(str(year))])
-    if grid["grid_lat"] != 28.5 or grid["grid_lon"] != 77.25:
-        raise SystemExit(f"{year}: grid point {grid} is not 28.50 N 77.25 E")
+    """Amendment 1 (results/revision/f5/preregistration_amendment_1.json): the hourly values come from
+    the ERA5 point time-series file (TS_FILE), validated against the per-year route in
+    era5_timeseries_validation.json; the processing after the hourly values is unchanged."""
+    hourly, grid = ts_hourly()
     return on_2024_calendar(to_ist_15min(hourly, year), year), grid
+
+
+# ---------------------------------------------------------------------------------------------
+# Amendment 1: ERA5 point time series (same reanalysis, different CDS retrieval route)
+# ---------------------------------------------------------------------------------------------
+
+TS_DIR = DATA / "timeseries"
+TS_DATASET = "reanalysis-era5-single-levels-timeseries"
+TS_FIRST, TS_LAST = "2014-12-31 00:00", "2024-12-31 23:00"
+TS_VALID_JSON = OUT / "era5_timeseries_validation.json"
+
+
+def ts_file() -> Path:
+    files = sorted((TS_DIR / "unzipped").glob("*.nc"))
+    if len(files) != 1:
+        raise SystemExit(f"STOP: expected one time-series .nc in {TS_DIR / 'unzipped'}, found {len(files)}")
+    return files[0]
+
+
+def ts_hourly() -> tuple[pd.Series, dict]:
+    """Hourly t2m (K, naive UTC) at 28.50 N 77.25 E from the CDS point time-series file."""
+    import xarray as xr
+    with xr.open_dataset(ts_file()) as ds:
+        lat, lon = float(ds["latitude"]), float(ds["longitude"])
+        if (lat, lon) != (28.5, 77.25):
+            raise SystemExit(f"STOP: time-series point {lat}, {lon} is not 28.50 N 77.25 E")
+        s = ds["t2m"].to_series()
+    s.index = pd.to_datetime(s.index)
+    exp = pd.date_range(TS_FIRST, TS_LAST, freq="h")
+    if not s.index.equals(exp):
+        raise SystemExit("STOP: time-series hours differ from 2014-12-31 00:00 .. 2024-12-31 23:00 UTC")
+    m = era5_module()
+    return s, {"grid_lat": lat, "grid_lon": lon, "distance_km": round(m._haversine_km(m.TARGET_LAT, m.TARGET_LON, lat, lon), 2)}
+
+
+def cmd_check_ts(args) -> int:
+    """Validate the time-series route on the hours that overlap files of the per-year route: the frozen
+    2024 raw files (2023-12-31 and 2024) and the 2023 file downloaded in F5; and the 2024 15-min series
+    processed from the time series against the frozen parquet.  Only differences are computed."""
+    ts, grid = ts_hourly()
+    res = {"what": "ERA5 point time series (reanalysis-era5-single-levels-timeseries) against the per-year "
+                   "reanalysis-era5-single-levels files, same grid point", "grid_point": grid, "comparisons": {}}
+    refs = {"frozen_raw_2023-12-31_and_2024": [FROZEN_RAW / "era5_t2m_2023-12-31.nc", FROZEN_RAW / "era5_t2m_2024.nc"],
+            "f5_per_year_route_2023": [raw_path("2023")]}
+    for name, paths in refs.items():
+        ref, g = hourly_at_grid_point(paths)
+        c = ref.index.intersection(ts.index)
+        d = (ts.loc[c].astype(float) - ref.loc[c].astype(float)).abs()
+        res["comparisons"][name] = {"grid_point": g, "hours": int(len(c)), "max_abs_diff_k": float(d.max()),
+                                    "mean_abs_diff_k": float(d.mean()), "hours_diff_gt_1e-4_k": int((d > 1e-4).sum())}
+    frozen = pd.read_parquet(FROZEN_PARQUET)
+    t24 = to_ist_15min(ts, 2024)
+    diff = np.abs(t24.to_numpy() - frozen["t2m_c"].to_numpy())
+    res["year_2024_processed_vs_frozen_parquet"] = {
+        "timestamps_identical": bool((pd.DatetimeIndex(frozen["timestamp"]) == t24.index).all()),
+        "steps": int(len(diff)), "max_abs_diff_c": float(diff.max()), "mean_abs_diff_c": float(diff.mean()),
+        "steps_diff_gt_1e-4_c": int((diff > 1e-4).sum())}
+    res["float32_ulp_at_300k"] = float(np.spacing(np.float32(300.0)))
+    ok = all(v["hours_diff_gt_1e-4_k"] == 0 for v in res["comparisons"].values()) and \
+        res["year_2024_processed_vs_frozen_parquet"]["steps_diff_gt_1e-4_c"] == 0 and \
+        res["year_2024_processed_vs_frozen_parquet"]["timestamps_identical"]
+    res["passed_rule"] = "every overlapping hour within 1e-4 K and the processed 2024 series within 1e-4 degC of the " \
+                         "frozen parquet (pre-stated in preregistration_amendment_1.json)"
+    res["passed"] = bool(ok)
+    req = TS_DIR / "request.json"
+    if req.exists():
+        res["request"] = json.loads(req.read_text())
+    _write(TS_VALID_JSON, res)
+    print(json.dumps(res, indent=1))
+    return 0 if ok else 1
 
 
 def _write(path: Path, obj) -> None:
@@ -268,6 +338,8 @@ def cmd_check2024(args) -> int:
 def cmd_convert(args) -> int:
     meta = {"what": "ERA5 2 m temperature, grid point 28.50 N 77.25 E, weather years on the 2024 calendar",
             "dataset": "reanalysis-era5-single-levels (Copernicus CDS), variable 2m_temperature",
+            "hourly_source": "amendment 1: CDS reanalysis-era5-single-levels-timeseries point file "
+                             "(validated in era5_timeseries_validation.json)",
             "processing": "download_era5.py logic: K - 273.15; UTC + 5:30 = IST (naive); linear in time to "
                           "15-min steps; then aligned to the 2024 calendar by (month, day, time of day); "
                           "non-leap years: 29 Feb = 28 Feb repeated [our choice]",
@@ -304,6 +376,7 @@ def main() -> int:
     d.set_defaults(fn=cmd_download)
     sub.add_parser("check2024").set_defaults(fn=cmd_check2024)
     sub.add_parser("convert").set_defaults(fn=cmd_convert)
+    sub.add_parser("check-ts").set_defaults(fn=cmd_check_ts)
     args = ap.parse_args()
     return args.fn(args)
 
