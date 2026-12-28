@@ -225,3 +225,33 @@ DEV_COMBOS = {
     "up_t_nz+up_t": ("up_t_nz", "up_t"),
     "up_t_nz+median_kwh": ("up_t_nz", "median_kwh"),
 }
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# The F4b score (pre-registered in results/revision/f4b/design.md)
+# ---------------------------------------------------------------------------------------------------------------
+
+ZERO_STRATA_EDGES = (0.0, 0.05, 0.25)       # zero-share strata {0}, (0, 0.05], (0.05, 0.25], (0.25, 1] [our choice]
+
+
+def mask_low(kwh: np.ndarray, q: float = ZERO_KWH) -> np.ndarray:
+    """Every present day with kWh <= q set to missing (q = 0: exactly the 0-kWh days, SGCC has no negative value)."""
+    x = np.asarray(kwh, float)
+    return np.where(x <= q, np.nan, x)
+
+
+def f4b_up_t_nz(kwh: np.ndarray, groups: np.ndarray, q: float = ZERO_KWH, min_seg: int = 14) -> np.ndarray:
+    """F4b score: 0-kWh days (kWh <= q) treated as missing, then the frozen peer log ratio and the frozen step scan on
+    -y (whole record, segment length ``min_seg``, frozen 14); the Welch t of the largest-t upward step, 0 if none."""
+    return scan_up(F.peer_ratio(mask_low(kwh, q), groups), min_seg)["t"]
+
+
+def zero_strata(zs: np.ndarray, edges=ZERO_STRATA_EDGES) -> np.ndarray:
+    """0: zero share == 0; 1: (0, 0.05]; 2: (0.05, 0.25]; 3: (0.25, 1]."""
+    return np.digitize(zs, edges, right=True)
+
+
+def quantile_strata(v: np.ndarray, k: int = 5) -> tuple[np.ndarray, list]:
+    """k strata by the quantiles of ``v`` over all rows (label-free edges); returns (stratum, edges)."""
+    edges = [float(e) for e in np.quantile(v, np.linspace(0, 1, k + 1)[1:-1])]
+    return np.digitize(v, edges, right=True), edges
