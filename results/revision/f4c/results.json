@@ -1,0 +1,150 @@
+{
+  "package": "f4c",
+  "status": "descriptive",
+  "rows": 33898,
+  "thieves": 2880,
+  "thief_share": 0.08496076464688182,
+  "primary_raw_draw0": {
+    "point": {
+      "auc_dip": 0.5442253456326435,
+      "auc_up": 0.6566791750847178,
+      "diff_dip_minus_up": -0.11245382945207438,
+      "auc_down_pre_given_up": 0.5020699237190387,
+      "auc_bump": 0.43214051115481333
+    },
+    "ci95": {
+      "auc_dip": [
+        0.5333501753686543,
+        0.5548338324113442
+      ],
+      "auc_up": [
+        0.6458371656502518,
+        0.6673016618107218
+      ],
+      "diff_dip_minus_up": [
+        -0.12550778328111625,
+        -0.10022271295374009
+      ],
+      "auc_down_pre_given_up": [
+        0.49024629129253416,
+        0.5132272054921301
+      ],
+      "auc_bump": [
+        0.4204900370542942,
+        0.4440489513500773
+      ]
+    },
+    "resamples": 2000
+  },
+  "reading": {
+    "Q1_dip_separates": "higher",
+    "Q2_dip_vs_rise": "lower",
+    "Q3_drop_before_rise": "no difference shown",
+    "caught_thief_reading": "INCONCLUSIVE"
+  },
+  "secondary_zero_masked_draw0": {
+    "point": {
+      "auc_dip": 0.5721975277795688,
+      "auc_up": 0.6644959176929526,
+      "diff_dip_minus_up": -0.0922983899133838,
+      "auc_down_pre_given_up": 0.5135413106378975,
+      "auc_bump": 0.46324532216060926
+    },
+    "ci95": {
+      "auc_dip": [
+        0.5612089916943017,
+        0.5826229224512245
+      ],
+      "auc_up": [
+        0.6534341397946132,
+        0.6751049968996019
+      ],
+      "diff_dip_minus_up": [
+        -0.10375596654998474,
+        -0.08089602670813736
+      ],
+      "auc_down_pre_given_up": [
+        0.5007516223023619,
+        0.5257031930751996
+      ],
+      "auc_bump": [
+        0.45212138187210926,
+        0.475132838686931
+      ]
+    },
+    "resamples": 2000
+  },
+  "secondary_reading": {
+    "Q1_dip_separates": "higher",
+    "Q2_dip_vs_rise": "lower",
+    "Q3_drop_before_rise": "higher",
+    "caught_thief_reading": "SUPPORTED"
+  },
+  "stability_point_auc": {
+    "raw_draw1": {
+      "auc_dip": 0.5448485444831317,
+      "auc_up": 0.652998023996819,
+      "diff_dip_minus_up": -0.10814947951368736,
+      "auc_down_pre_given_up": 0.5037404219555156,
+      "auc_bump": 0.4327500306721545
+    },
+    "raw_draw2": {
+      "auc_dip": 0.5464285018645088,
+      "auc_up": 0.6521023467108703,
+      "diff_dip_minus_up": -0.10567384484636155,
+      "auc_down_pre_given_up": 0.5032478087884222,
+      "auc_bump": 0.44074168292066973
+    }
+  },
+  "descriptive_raw_draw0": {
+    "has_upward_step_share": {
+      "thieves": 0.9027777777777778,
+      "honest": 0.8342252885421368
+    },
+    "has_drop_before_rise_share": {
+      "thieves": 0.7715277777777778,
+      "honest": 0.7062673286478819
+    },
+    "t_down_pre_median_given_up": {
+      "thieves": 6.49790488164018,
+      "honest": 6.746046509862241
+    },
+    "t_up_median": {
+      "thieves": 14.089329487061129,
+      "honest": 6.3131601033993885
+    },
+    "share_above_honest_p90_of_t_down_pre": {
+      "threshold": 21.45660980706159,
+      "thieves": 0.12115384615384615,
+      "honest": 0.10001545833977431
+    },
+    "rise_position_quantiles_10_50_90": {
+      "thieves": [
+        0.05415860735009671,
+        0.7011605415860735,
+        0.9701160541586074
+      ],
+      "honest": [
+        0.047388781431334626,
+        0.7195357833655706,
+        0.9777562862669246
+      ]
+    },
+    "dip_start_position_quantiles_10_50_90": {
+      "thieves": [
+        0.019342359767891684,
+        0.21953578336557059,
+        0.8249516441005803
+      ],
+      "honest": [
+        0.022243713733075435,
+        0.2727272727272727,
+        0.8500967117988395
+      ]
+    }
+  },
+  "labels_opened_at": "2026-12-30T00:14:14",
+  "elapsed_s": 522.9,
+  "preregistration_head": "ca51ebb2db06b66dd8e898aaacabe2863a7d26ab",
+  "head": "3688d8beacb958a469691771dd780df20b8dc02a"
+}
