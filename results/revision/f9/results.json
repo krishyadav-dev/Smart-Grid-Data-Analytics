@@ -1,0 +1,406 @@
+{
+  "label": "F9 load years: per-year verdicts (pre-registered) and readings against 2024",
+  "references_2024": {
+    "fault_detection": {
+      "point": 1.0,
+      "ci95": [
+        0.9630051925239981,
+        0.9999999999999999
+      ],
+      "source": "results/revision/e6/results.json variants[base].detection_k"
+    },
+    "fault_quiet_alarms": {
+      "point": 0.0,
+      "ci95": [
+        0.0,
+        0.03699480747600191
+      ],
+      "source": "results/revision/e6/results.json variants[base].quiet_alarm_k"
+    },
+    "fault_type": {
+      "point": 0.9,
+      "ci95": [
+        0.8256326956323347,
+        0.9447714583868639
+      ],
+      "source": "results/revision/e6/results.json variants[base].type_k"
+    },
+    "fault_zone": {
+      "point": 0.91,
+      "ci95": [
+        0.8377362530335634,
+        0.9519280048361151
+      ],
+      "source": "results/revision/e6/results.json variants[base].zone_k"
+    },
+    "fault_zone_minus_baseline": {
+      "point": 0.24,
+      "ci95": [
+        0.13,
+        0.33999999999999997
+      ],
+      "source": "results/revision/e6/results.json variants[base].zone_minus_baseline(_ci95)"
+    },
+    "thermal_main_98": {
+      "count": 8,
+      "source": "results/revision/e2/part3_events.json sets.main.98.test_origins"
+    },
+    "thermal_table_e1_98": {
+      "count": 85,
+      "source": "results/revision/e2/part3_events.json sets.table_e1.98.test_origins"
+    },
+    "jokar_update_macro_ap": {
+      "point": 0.504472616122047,
+      "ci95": [
+        0.4247731045989044,
+        0.6770167394616802
+      ],
+      "source": "results/revision/e3/rehearsal_dev.json detectors.jokar_update"
+    },
+    "c1_macro_ap": {
+      "point": 0.29784391235245705,
+      "ci95": [
+        0.23827873869089758,
+        0.4537863766946256
+      ],
+      "source": "results/revision/e3/rehearsal_dev.json detectors.c1"
+    },
+    "balance_annual_error_pct": {
+      "point": 1.2481625952096038,
+      "source": "results/revision/e3/rehearsal_dev.json balance_dev.annual_mwh.year.bottom_up_primary.error_pct"
+    }
+  },
+  "years": {
+    "2023": {
+      "criteria": {
+        "L_layer1_acceptance": {
+          "pass": true
+        },
+        "F1_detection": {
+          "k": 200,
+          "n": 200,
+          "pass": true
+        },
+        "F2_quiet": {
+          "k": 0,
+          "n": 200,
+          "false_positives": 0,
+          "pass": true
+        },
+        "F3_zone_vs_baseline": {
+          "zone_k": 188,
+          "baseline_k": 132,
+          "p_one_sided": 1.480023219612894e-11,
+          "pass": true
+        },
+        "F4_type": {
+          "k": 175,
+          "n": 200,
+          "pass": true
+        },
+        "F5_late_or_untyped": {
+          "n": 0,
+          "limit": 2,
+          "pass": true
+        },
+        "faults_verdict": "PASS",
+        "B1_annual_error": {
+          "error_pct": 1.5558242688453205,
+          "band": [
+            -1.8177563769145841,
+            4.314081572867467
+          ],
+          "pass": true
+        },
+        "B2_dt_day_mae": {
+          "mae_kwh": 7.938706313523428,
+          "max_kwh": 9.856782434565048,
+          "pass": true
+        }
+      },
+      "readings": {
+        "fault_detection": {
+          "point": 1.0,
+          "reading": "differs from 2024 (above)"
+        },
+        "fault_type": {
+          "point": 0.875,
+          "reading": "consistent with 2024"
+        },
+        "fault_zone": {
+          "point": 0.94,
+          "reading": "consistent with 2024"
+        },
+        "fault_quiet_alarms": {
+          "point": 0.0,
+          "reading": "consistent with 2024"
+        },
+        "fault_zone_minus_baseline": {
+          "point": 0.2799999999999999,
+          "ci95": [
+            0.21000000000000008,
+            0.355
+          ],
+          "reading": "consistent with 2024"
+        },
+        "thermal_main_98": {
+          "count": 8,
+          "count_2024": 8
+        },
+        "thermal_table_e1_98": {
+          "count": 112,
+          "count_2024": 85
+        },
+        "jokar_update_macro_ap": {
+          "point": 0.45293778295778325,
+          "ci95": [
+            0.394061026044718,
+            0.6401279807963627
+          ],
+          "reading": "consistent with 2024"
+        },
+        "c1_macro_ap": {
+          "point": 0.3007769274997181,
+          "ci95": [
+            0.24514367919285926,
+            0.4893886215423628
+          ],
+          "reading": "consistent with 2024"
+        },
+        "balance_annual_error_pct": {
+          "point": 1.5558242688453205,
+          "point_2024": 1.2481625952096038
+        }
+      }
+    },
+    "2022": {
+      "criteria": {
+        "L_layer1_acceptance": {
+          "pass": true
+        },
+        "F1_detection": {
+          "k": 200,
+          "n": 200,
+          "pass": true
+        },
+        "F2_quiet": {
+          "k": 0,
+          "n": 200,
+          "false_positives": 0,
+          "pass": true
+        },
+        "F3_zone_vs_baseline": {
+          "zone_k": 178,
+          "baseline_k": 123,
+          "p_one_sided": 9.784965175440037e-10,
+          "pass": true
+        },
+        "F4_type": {
+          "k": 179,
+          "n": 200,
+          "pass": true
+        },
+        "F5_late_or_untyped": {
+          "n": 0,
+          "limit": 2,
+          "pass": true
+        },
+        "faults_verdict": "PASS",
+        "B1_annual_error": {
+          "error_pct": 1.1345665066157602,
+          "band": [
+            -1.8177563769145841,
+            4.314081572867467
+          ],
+          "pass": true
+        },
+        "B2_dt_day_mae": {
+          "mae_kwh": 7.424692520793817,
+          "max_kwh": 9.856782434565048,
+          "pass": true
+        }
+      },
+      "readings": {
+        "fault_detection": {
+          "point": 1.0,
+          "reading": "differs from 2024 (above)"
+        },
+        "fault_type": {
+          "point": 0.895,
+          "reading": "consistent with 2024"
+        },
+        "fault_zone": {
+          "point": 0.89,
+          "reading": "consistent with 2024"
+        },
+        "fault_quiet_alarms": {
+          "point": 0.0,
+          "reading": "consistent with 2024"
+        },
+        "fault_zone_minus_baseline": {
+          "point": 0.275,
+          "ci95": [
+            0.19000000000000006,
+            0.36
+          ],
+          "reading": "consistent with 2024"
+        },
+        "thermal_main_98": {
+          "count": 21,
+          "count_2024": 8
+        },
+        "thermal_table_e1_98": {
+          "count": 90,
+          "count_2024": 85
+        },
+        "jokar_update_macro_ap": {
+          "point": 0.5114312053077638,
+          "ci95": [
+            0.4478557112887708,
+            0.6208924733822202
+          ],
+          "reading": "consistent with 2024"
+        },
+        "c1_macro_ap": {
+          "point": 0.2813216678726684,
+          "ci95": [
+            0.2223662208006721,
+            0.4403937958472619
+          ],
+          "reading": "consistent with 2024"
+        },
+        "balance_annual_error_pct": {
+          "point": 1.1345665066157602,
+          "point_2024": 1.2481625952096038
+        }
+      }
+    },
+    "2019": {
+      "criteria": {
+        "L_layer1_acceptance": {
+          "pass": true
+        },
+        "F1_detection": {
+          "k": 200,
+          "n": 200,
+          "pass": true
+        },
+        "F2_quiet": {
+          "k": 0,
+          "n": 200,
+          "false_positives": 0,
+          "pass": true
+        },
+        "F3_zone_vs_baseline": {
+          "zone_k": 180,
+          "baseline_k": 131,
+          "p_one_sided": 2.8014656925264324e-08,
+          "pass": true
+        },
+        "F4_type": {
+          "k": 175,
+          "n": 200,
+          "pass": true
+        },
+        "F5_late_or_untyped": {
+          "n": 0,
+          "limit": 2,
+          "pass": true
+        },
+        "faults_verdict": "PASS",
+        "B1_annual_error": {
+          "error_pct": 1.1207434901988131,
+          "band": [
+            -1.8177563769145841,
+            4.314081572867467
+          ],
+          "pass": true
+        },
+        "B2_dt_day_mae": {
+          "mae_kwh": 7.693149583005355,
+          "max_kwh": 9.856782434565048,
+          "pass": true
+        }
+      },
+      "readings": {
+        "fault_detection": {
+          "point": 1.0,
+          "reading": "differs from 2024 (above)"
+        },
+        "fault_type": {
+          "point": 0.875,
+          "reading": "consistent with 2024"
+        },
+        "fault_zone": {
+          "point": 0.9,
+          "reading": "consistent with 2024"
+        },
+        "fault_quiet_alarms": {
+          "point": 0.0,
+          "reading": "consistent with 2024"
+        },
+        "fault_zone_minus_baseline": {
+          "point": 0.245,
+          "ci95": [
+            0.16000000000000003,
+            0.32500000000000007
+          ],
+          "reading": "consistent with 2024"
+        },
+        "thermal_main_98": {
+          "count": 26,
+          "count_2024": 8
+        },
+        "thermal_table_e1_98": {
+          "count": 122,
+          "count_2024": 85
+        },
+        "jokar_update_macro_ap": {
+          "point": 0.44102213447392397,
+          "ci95": [
+            0.37405311701365834,
+            0.6447453559219787
+          ],
+          "reading": "consistent with 2024"
+        },
+        "c1_macro_ap": {
+          "point": 0.30322578071241313,
+          "ci95": [
+            0.25332309668587355,
+            0.4566906116708598
+          ],
+          "reading": "consistent with 2024"
+        },
+        "balance_annual_error_pct": {
+          "point": 1.1207434901988131,
+          "point_2024": 1.2481625952096038
+        }
+      }
+    }
+  },
+  "independence_note": "same feeder, 5,824 households, placement, meters and 56 eMARC source households (2018-Feb 2020 days) in every year; new per year: weather, calendar, seasonal factor, day selection, theft draw, fault draw",
+  "thermal_pool": {
+    "gate": {
+      "rule": "pooled main-set 98 degC test-origin event DT-days >= 20",
+      "pooled_main_98": 55,
+      "passed": true
+    },
+    "years": [
+      2023,
+      2022,
+      2019
+    ],
+    "scored": true
+  },
+  "holds_in_each_simulated_year": {
+    "L_layer1_acceptance": true,
+    "F1_detection": true,
+    "F2_quiet": true,
+    "F3_zone_vs_baseline": true,
+    "F4_type": true,
+    "F5_late_or_untyped": true,
+    "B1_annual_error": true,
+    "B2_dt_day_mae": true
+  },
+  "note_2024": "the 'holds in each' keys cover the three F9 years; 2024 passed these criteria in its own results of record (E6a base, Stage 5 / F2), cited in references_2024"
+}

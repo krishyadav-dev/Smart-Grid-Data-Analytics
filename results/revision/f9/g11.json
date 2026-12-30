@@ -1,0 +1,2737 @@
+{
+  "label": "F9 G11 stress tests (seasonal-factor source, calendar); descriptive; no label read",
+  "design": "results/revision/f9/preregistration_amend1.md",
+  "alphas": [
+    0.0,
+    0.5,
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0,
+    2.5
+  ],
+  "years": {
+    "2023": {
+      "factor_check_vs_selection_table_max_abs": 5.9595831158887336e-08,
+      "primary": {
+        "kp_max_unscaled_pu": 1.0918432722186426,
+        "kp_max_at_f_pu": 1.5143866185672574,
+        "kp_unscaled_within_1_5": true,
+        "kp_at_f_within_1_5": false,
+        "head_current_max_a": 182.68241501589586,
+        "head_energy_mwh": 10451.425585399682,
+        "head_peak_kw": 3057.6369034223117,
+        "pickup_a": 261.9461032536608,
+        "pickup_over_max_head": 1.4338878935384554,
+        "pickup_above_max_head": true,
+        "counts": {
+          "main": {
+            "98": {
+              "test_origins": 8,
+              "test_origins_carryover_first_15min": 3,
+              "test_origins_start_after_15min": 5,
+              "year_without_warmup": 8,
+              "distinct_test_days": 8
+            },
+            "120": {
+              "test_origins": 0,
+              "test_origins_carryover_first_15min": 0,
+              "test_origins_start_after_15min": 0,
+              "year_without_warmup": 0,
+              "distinct_test_days": 0
+            },
+            "140": {
+              "test_origins": 0,
+              "test_origins_carryover_first_15min": 0,
+              "test_origins_start_after_15min": 0,
+              "year_without_warmup": 0,
+              "distinct_test_days": 0
+            }
+          },
+          "table_e1": {
+            "98": {
+              "test_origins": 112,
+              "test_origins_carryover_first_15min": 23,
+              "test_origins_start_after_15min": 89,
+              "year_without_warmup": 112,
+              "distinct_test_days": 53
+            },
+            "120": {
+              "test_origins": 0,
+              "test_origins_carryover_first_15min": 0,
+              "test_origins_start_after_15min": 0,
+              "year_without_warmup": 0,
+              "distinct_test_days": 0
+            },
+            "140": {
+              "test_origins": 0,
+              "test_origins_carryover_first_15min": 0,
+              "test_origins_start_after_15min": 0,
+              "year_without_warmup": 0,
+              "distinct_test_days": 0
+            }
+          }
+        },
+        "theta_h_max_c_year": {
+          "main": 100.7444471364349,
+          "table_e1": 113.96321697955932
+        }
+      },
+      "seasonal": {
+        "fy_basis": {
+          "note": "FY 2022-23 (April 2022 - March 2023), the 2024 convention",
+          "factor_min": 0.6488360954827933,
+          "factor_max": 1.4140473406365752,
+          "energy_ratio": 0.9999999999999999,
+          "ratio_min": 0.8594552431300668,
+          "ratio_max": 1.2326671158977254,
+          "kp_max_unscaled_pu": 1.0046727288227444,
+          "kp_max_at_f_pu": 1.3934810748771465,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": true,
+          "head_current_max_a": 167.43246831344962,
+          "head_energy_mwh": 10445.163413614637,
+          "head_peak_kw": 2802.391756764021,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.5644880941686448,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 17,
+                "test_origins_carryover_first_15min": 9,
+                "test_origins_start_after_15min": 8,
+                "year_without_warmup": 17,
+                "distinct_test_days": 10
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 71,
+                "test_origins_carryover_first_15min": 51,
+                "test_origins_start_after_15min": 20,
+                "year_without_warmup": 71,
+                "distinct_test_days": 21
+              },
+              "120": {
+                "test_origins": 2,
+                "test_origins_carryover_first_15min": 1,
+                "test_origins_start_after_15min": 1,
+                "year_without_warmup": 2,
+                "distinct_test_days": 2
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 106.63319543173655,
+            "table_e1": 121.00050490185183
+          }
+        },
+        "sldc_2024": {
+          "note": "the frozen 2024 rows (FY 2023-24) on this year's days",
+          "factor_min": 0.6683982279920987,
+          "factor_max": 1.5566732083744268,
+          "energy_ratio": 1.0000000000000002,
+          "ratio_min": 0.985555781000879,
+          "ratio_max": 1.0862369117785904,
+          "kp_max_unscaled_pu": 1.076072448882,
+          "kp_max_at_f_pu": 1.492512486599334,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": true,
+          "head_current_max_a": 180.04371020611802,
+          "head_energy_mwh": 10449.482202136782,
+          "head_peak_kw": 3013.4717263694865,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.4549028286174457,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 4,
+                "test_origins_carryover_first_15min": 1,
+                "test_origins_start_after_15min": 3,
+                "year_without_warmup": 4,
+                "distinct_test_days": 4
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 79,
+                "test_origins_carryover_first_15min": 19,
+                "test_origins_start_after_15min": 60,
+                "year_without_warmup": 79,
+                "distinct_test_days": 44
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 99.3718316679439,
+            "table_e1": 112.32794274333462
+          }
+        },
+        "flat": {
+          "note": "no seasonal factor",
+          "factor_min": 1.0,
+          "factor_max": 1.0,
+          "energy_ratio": 1.0,
+          "ratio_min": 0.6331166847986399,
+          "ratio_max": 1.5247218073116906,
+          "kp_max_unscaled_pu": 0.8568478959787955,
+          "kp_max_at_f_pu": 1.1884480317225894,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": true,
+          "head_current_max_a": 139.20924121492388,
+          "head_energy_mwh": 10377.100288690272,
+          "head_peak_kw": 2382.582993169763,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.881671798276988,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 16,
+                "test_origins_carryover_first_15min": 10,
+                "test_origins_start_after_15min": 6,
+                "year_without_warmup": 16,
+                "distinct_test_days": 15
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 93.84598250088504,
+            "table_e1": 104.98026886258953
+          }
+        },
+        "alpha_0.0": {
+          "note": "f_a = 1 + 0.0 (f - 1)",
+          "factor_min": 1.0,
+          "factor_max": 1.0,
+          "energy_ratio": 1.0,
+          "ratio_min": 0.6331166847986399,
+          "ratio_max": 1.5247218073116906,
+          "kp_max_unscaled_pu": 0.8568478959787955,
+          "kp_max_at_f_pu": 1.1884480317225894,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": true,
+          "head_current_max_a": 139.20924121492388,
+          "head_energy_mwh": 10377.100288690272,
+          "head_peak_kw": 2382.582993169763,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.881671798276988,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 16,
+                "test_origins_carryover_first_15min": 10,
+                "test_origins_start_after_15min": 6,
+                "year_without_warmup": 16,
+                "distinct_test_days": 15
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 93.84598250088504,
+            "table_e1": 104.98026886258953
+          }
+        },
+        "alpha_0.5": {
+          "note": "f_a = 1 + 0.5 (f - 1)",
+          "factor_min": 0.8279286736782323,
+          "factor_max": 1.289743837123836,
+          "energy_ratio": 1.0,
+          "ratio_min": 0.8165583423993199,
+          "ratio_max": 1.2623609036558454,
+          "kp_max_unscaled_pu": 0.9275348233263615,
+          "kp_max_at_f_pu": 1.2864907999536634,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": true,
+          "head_current_max_a": 153.26181974955242,
+          "head_energy_mwh": 10414.262937044976,
+          "head_peak_kw": 2565.211303513333,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.7091412830782715,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 21,
+                "test_origins_carryover_first_15min": 14,
+                "test_origins_start_after_15min": 7,
+                "year_without_warmup": 21,
+                "distinct_test_days": 11
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 96.20729265377915,
+            "table_e1": 108.49341316004961
+          }
+        },
+        "alpha_1.0": {
+          "note": "f_a = 1 + 1.0 (f - 1)",
+          "factor_min": 0.6558573473564646,
+          "factor_max": 1.5794876742476718,
+          "energy_ratio": 0.9999999999999999,
+          "ratio_min": 1.0,
+          "ratio_max": 1.0,
+          "kp_max_unscaled_pu": 1.0918432722186426,
+          "kp_max_at_f_pu": 1.5143866185672574,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": false,
+          "head_current_max_a": 182.68241501589586,
+          "head_energy_mwh": 10451.425585399682,
+          "head_peak_kw": 3057.6369034223117,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.4338878935384554,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 8,
+                "test_origins_carryover_first_15min": 3,
+                "test_origins_start_after_15min": 5,
+                "year_without_warmup": 8,
+                "distinct_test_days": 8
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 112,
+                "test_origins_carryover_first_15min": 23,
+                "test_origins_start_after_15min": 89,
+                "year_without_warmup": 112,
+                "distinct_test_days": 53
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 100.7444471364349,
+            "table_e1": 113.96321697955932
+          }
+        },
+        "alpha_1.25": {
+          "note": "f_a = 1 + 1.25 (f - 1)",
+          "factor_min": 0.5698216841955808,
+          "factor_max": 1.7243595928095896,
+          "energy_ratio": 0.9999999999999999,
+          "ratio_min": 0.8688195481720773,
+          "ratio_max": 1.09172082880034,
+          "kp_max_unscaled_pu": 1.1860671745471432,
+          "kp_max_at_f_pu": 1.6450751710968876,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": false,
+          "head_current_max_a": 197.3927126490676,
+          "head_energy_mwh": 10470.006909577034,
+          "head_peak_kw": 3303.849703376801,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.3270302623550176,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 35,
+                "test_origins_carryover_first_15min": 6,
+                "test_origins_start_after_15min": 29,
+                "year_without_warmup": 35,
+                "distinct_test_days": 27
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 295,
+                "test_origins_carryover_first_15min": 38,
+                "test_origins_start_after_15min": 257,
+                "year_without_warmup": 295,
+                "distinct_test_days": 81
+              },
+              "120": {
+                "test_origins": 2,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 2,
+                "year_without_warmup": 2,
+                "distinct_test_days": 2
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 110.65480846724739,
+            "table_e1": 123.04941940293719
+          }
+        },
+        "alpha_1.5": {
+          "note": "f_a = 1 + 1.5 (f - 1)",
+          "factor_min": 0.4837860210346969,
+          "factor_max": 1.8692315113715077,
+          "energy_ratio": 1.0,
+          "ratio_min": 0.7376390963441547,
+          "ratio_max": 1.18344165760068,
+          "kp_max_unscaled_pu": 1.2845218934442924,
+          "kp_max_at_f_pu": 1.7816318662072335,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": false,
+          "head_current_max_a": 212.2491811135597,
+          "head_energy_mwh": 10488.58823375439,
+          "head_peak_kw": 3550.0625033312904,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.2341442349947713,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 154,
+                "test_origins_carryover_first_15min": 7,
+                "test_origins_start_after_15min": 147,
+                "year_without_warmup": 154,
+                "distinct_test_days": 61
+              },
+              "120": {
+                "test_origins": 1,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 1,
+                "year_without_warmup": 1,
+                "distinct_test_days": 1
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 464,
+                "test_origins_carryover_first_15min": 50,
+                "test_origins_start_after_15min": 414,
+                "year_without_warmup": 464,
+                "distinct_test_days": 95
+              },
+              "120": {
+                "test_origins": 30,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 30,
+                "year_without_warmup": 30,
+                "distinct_test_days": 18
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 121.13381421854271,
+            "table_e1": 134.96024562747223
+          }
+        },
+        "alpha_1.75": {
+          "note": "f_a = 1 + 1.75 (f - 1)",
+          "factor_min": 0.3977503578738131,
+          "factor_max": 2.0141034299334257,
+          "energy_ratio": 1.0000000000000002,
+          "ratio_min": 0.606458644516232,
+          "ratio_max": 1.2751624864010203,
+          "kp_max_unscaled_pu": 1.3829766123414413,
+          "kp_max_at_f_pu": 1.918188561317579,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": false,
+          "head_current_max_a": 228.0473109539866,
+          "head_energy_mwh": 10507.16955793174,
+          "head_peak_kw": 3796.2753032857795,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.1486480684988827,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 296,
+                "test_origins_carryover_first_15min": 9,
+                "test_origins_start_after_15min": 287,
+                "year_without_warmup": 296,
+                "distinct_test_days": 76
+              },
+              "120": {
+                "test_origins": 9,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 9,
+                "year_without_warmup": 9,
+                "distinct_test_days": 8
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 626,
+                "test_origins_carryover_first_15min": 65,
+                "test_origins_start_after_15min": 561,
+                "year_without_warmup": 626,
+                "distinct_test_days": 105
+              },
+              "120": {
+                "test_origins": 154,
+                "test_origins_carryover_first_15min": 2,
+                "test_origins_start_after_15min": 152,
+                "year_without_warmup": 154,
+                "distinct_test_days": 55
+              },
+              "140": {
+                "test_origins": 4,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 4,
+                "year_without_warmup": 4,
+                "distinct_test_days": 4
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 132.12149553417868,
+            "table_e1": 147.45286630233568
+          }
+        },
+        "alpha_2.0": {
+          "note": "f_a = 1 + 2.0 (f - 1)",
+          "factor_min": 0.31171469471292923,
+          "factor_max": 2.1589753484953436,
+          "energy_ratio": 1.0,
+          "ratio_min": 0.47527819268830934,
+          "ratio_max": 1.3668833152013602,
+          "kp_max_unscaled_pu": 1.4814313312385907,
+          "kp_max_at_f_pu": 2.054745256427925,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": false,
+          "head_current_max_a": 243.84544079441343,
+          "head_energy_mwh": 10525.750882109094,
+          "head_peak_kw": 4048.759533539017,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.0742300631099684,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 450,
+                "test_origins_carryover_first_15min": 13,
+                "test_origins_start_after_15min": 437,
+                "year_without_warmup": 450,
+                "distinct_test_days": 92
+              },
+              "120": {
+                "test_origins": 66,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 66,
+                "year_without_warmup": 66,
+                "distinct_test_days": 33
+              },
+              "140": {
+                "test_origins": 1,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 1,
+                "year_without_warmup": 1,
+                "distinct_test_days": 1
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 760,
+                "test_origins_carryover_first_15min": 99,
+                "test_origins_start_after_15min": 661,
+                "year_without_warmup": 760,
+                "distinct_test_days": 108
+              },
+              "120": {
+                "test_origins": 283,
+                "test_origins_carryover_first_15min": 5,
+                "test_origins_start_after_15min": 278,
+                "year_without_warmup": 283,
+                "distinct_test_days": 73
+              },
+              "140": {
+                "test_origins": 35,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 35,
+                "year_without_warmup": 35,
+                "distinct_test_days": 20
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 143.60203762907435,
+            "table_e1": 160.50896457916156
+          }
+        },
+        "alpha_2.5": {
+          "note": "f_a = 1 + 2.5 (f - 1)",
+          "factor_min": 0.13964336839116154,
+          "factor_max": 2.4487191856191792,
+          "energy_ratio": 0.9999999999999999,
+          "ratio_min": 0.21291728903246404,
+          "ratio_max": 1.55032497280204,
+          "kp_max_unscaled_pu": 1.678340769032889,
+          "kp_max_at_f_pu": 2.3278586466486173,
+          "kp_unscaled_within_1_5": false,
+          "kp_at_f_within_1_5": false,
+          "head_current_max_a": 275.4417004752672,
+          "head_energy_mwh": 10562.9135304638,
+          "head_peak_kw": 4573.377329099466,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 0.951003797905981,
+          "pickup_above_max_head": false,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 700,
+                "test_origins_carryover_first_15min": 47,
+                "test_origins_start_after_15min": 653,
+                "year_without_warmup": 700,
+                "distinct_test_days": 106
+              },
+              "120": {
+                "test_origins": 280,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 280,
+                "year_without_warmup": 280,
+                "distinct_test_days": 67
+              },
+              "140": {
+                "test_origins": 52,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 52,
+                "year_without_warmup": 52,
+                "distinct_test_days": 28
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 1006,
+                "test_origins_carryover_first_15min": 249,
+                "test_origins_start_after_15min": 757,
+                "year_without_warmup": 1006,
+                "distinct_test_days": 116
+              },
+              "120": {
+                "test_origins": 527,
+                "test_origins_carryover_first_15min": 14,
+                "test_origins_start_after_15min": 513,
+                "year_without_warmup": 527,
+                "distinct_test_days": 94
+              },
+              "140": {
+                "test_origins": 242,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 242,
+                "year_without_warmup": 242,
+                "distinct_test_days": 60
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 167.9861699204751,
+            "table_e1": 188.2473666433209
+          }
+        }
+      },
+      "calendar": {
+        "days_type_differs": 194,
+        "weekend_days_own": 119,
+        "weekend_days_2024_ring": 119,
+        "acceptance": {
+          "passed": true,
+          "energy_identity_passed": true,
+          "passed_with_energy_identity": true,
+          "max_loading_pu": 1.102,
+          "v_min_11kv_pu": 0.9877397790656129,
+          "v_max_11kv_pu": 1.0542696874070456
+        },
+        "cal2024": {
+          "kp_max_unscaled_pu": 1.0970562498905454,
+          "kp_max_at_f_pu": 1.5216170185981865,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": false,
+          "head_current_max_a": 182.18374907083685,
+          "head_energy_mwh": 10402.275496469567,
+          "head_peak_kw": 3074.295229549385,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.4378126731370022,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 8,
+                "test_origins_carryover_first_15min": 2,
+                "test_origins_start_after_15min": 6,
+                "year_without_warmup": 8,
+                "distinct_test_days": 8
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 97,
+                "test_origins_carryover_first_15min": 22,
+                "test_origins_start_after_15min": 75,
+                "year_without_warmup": 97,
+                "distinct_test_days": 47
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 100.24136343952546,
+            "table_e1": 113.33882552582561
+          }
+        }
+      },
+      "breaking_points_alpha": {
+        "kp_unscaled_within_1_5": 2.5,
+        "kp_at_f_within_1_5": 1.0,
+        "pickup_above_max_head": 2.5
+      },
+      "window_validation": {
+        "sldc_2024": {
+          "steps": 288,
+          "ratio_range": [
+            0.9855557810008791,
+            0.9855557810008793
+          ],
+          "k_max_window_powerflow": 1.0732394738091633,
+          "k_max_window_proxy": 1.076072448882,
+          "k_max_abs_diff_pu": 0.009857814298693812,
+          "k_max_rel_diff_where_k_gt_0_1": 0.012558183209334564,
+          "head_current_max_rel_diff": 0.01119252413124492,
+          "k_unchanged_primary_max": 1.0918432722186426
+        },
+        "alpha_2.0": {
+          "steps": 288,
+          "ratio_range": [
+            1.293232942914995,
+            1.3085481480451293
+          ],
+          "k_max_window_powerflow": 1.485005572326169,
+          "k_max_window_proxy": 1.4204601700032051,
+          "k_max_abs_diff_pu": 0.06454540232296391,
+          "k_max_rel_diff_where_k_gt_0_1": 0.0434647542917011,
+          "head_current_max_rel_diff": 0.04797329895242423,
+          "k_unchanged_primary_max": 1.0918432722186426
+        }
+      }
+    },
+    "2022": {
+      "factor_check_vs_selection_table_max_abs": 5.9317036837924775e-08,
+      "primary": {
+        "kp_max_unscaled_pu": 1.1531068204753727,
+        "kp_max_at_f_pu": 1.599359159999342,
+        "kp_unscaled_within_1_5": true,
+        "kp_at_f_within_1_5": false,
+        "head_current_max_a": 172.61930134987222,
+        "head_energy_mwh": 10496.688459646368,
+        "head_peak_kw": 2841.6198845451704,
+        "pickup_a": 261.9461032536608,
+        "pickup_over_max_head": 1.5174786434961707,
+        "pickup_above_max_head": true,
+        "counts": {
+          "main": {
+            "98": {
+              "test_origins": 21,
+              "test_origins_carryover_first_15min": 13,
+              "test_origins_start_after_15min": 8,
+              "year_without_warmup": 21,
+              "distinct_test_days": 11
+            },
+            "120": {
+              "test_origins": 0,
+              "test_origins_carryover_first_15min": 0,
+              "test_origins_start_after_15min": 0,
+              "year_without_warmup": 0,
+              "distinct_test_days": 0
+            },
+            "140": {
+              "test_origins": 0,
+              "test_origins_carryover_first_15min": 0,
+              "test_origins_start_after_15min": 0,
+              "year_without_warmup": 0,
+              "distinct_test_days": 0
+            }
+          },
+          "table_e1": {
+            "98": {
+              "test_origins": 90,
+              "test_origins_carryover_first_15min": 63,
+              "test_origins_start_after_15min": 27,
+              "year_without_warmup": 90,
+              "distinct_test_days": 26
+            },
+            "120": {
+              "test_origins": 2,
+              "test_origins_carryover_first_15min": 1,
+              "test_origins_start_after_15min": 1,
+              "year_without_warmup": 2,
+              "distinct_test_days": 2
+            },
+            "140": {
+              "test_origins": 0,
+              "test_origins_carryover_first_15min": 0,
+              "test_origins_start_after_15min": 0,
+              "year_without_warmup": 0,
+              "distinct_test_days": 0
+            }
+          }
+        },
+        "theta_h_max_c_year": {
+          "main": 111.2688119165484,
+          "table_e1": 125.14997832353052
+        }
+      },
+      "seasonal": {
+        "fy_basis": {
+          "note": "not available: FY 2021-22 months not in data/delhi_sldc_monthly_f9.csv (never estimated)"
+        },
+        "sldc_2024": {
+          "note": "the frozen 2024 rows (FY 2023-24) on this year's days",
+          "factor_min": 0.6683982279920987,
+          "factor_max": 1.5566732083744268,
+          "energy_ratio": 1.0000000000000002,
+          "ratio_min": 0.7973119926940185,
+          "ratio_max": 1.1916340813413826,
+          "kp_max_unscaled_pu": 1.239681602111899,
+          "kp_max_at_f_pu": 1.719438382129204,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": false,
+          "head_current_max_a": 185.42216015734732,
+          "head_energy_mwh": 10494.90701140876,
+          "head_peak_kw": 3036.0872837608154,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.4127011735349002,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 6,
+                "test_origins_carryover_first_15min": 3,
+                "test_origins_start_after_15min": 3,
+                "year_without_warmup": 6,
+                "distinct_test_days": 6
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 85,
+                "test_origins_carryover_first_15min": 26,
+                "test_origins_start_after_15min": 59,
+                "year_without_warmup": 85,
+                "distinct_test_days": 46
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 102.88896573155448,
+            "table_e1": 115.31545297261796
+          }
+        },
+        "flat": {
+          "note": "no seasonal factor",
+          "factor_min": 1.0,
+          "factor_max": 1.0,
+          "energy_ratio": 1.0,
+          "ratio_min": 0.7052270270611682,
+          "ratio_max": 1.4391447621249964,
+          "kp_max_unscaled_pu": 0.8465074738678386,
+          "kp_max_at_f_pu": 1.1741058662546922,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": true,
+          "head_current_max_a": 138.92814760090812,
+          "head_energy_mwh": 10446.050582570304,
+          "head_peak_kw": 2337.1369492398044,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.885478988794554,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 25,
+                "test_origins_carryover_first_15min": 16,
+                "test_origins_start_after_15min": 9,
+                "year_without_warmup": 26,
+                "distinct_test_days": 21
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 96.3252001050103,
+            "table_e1": 107.61500367940936
+          }
+        },
+        "alpha_0.0": {
+          "note": "f_a = 1 + 0.0 (f - 1)",
+          "factor_min": 1.0,
+          "factor_max": 1.0,
+          "energy_ratio": 1.0,
+          "ratio_min": 0.7052270270611682,
+          "ratio_max": 1.4391447621249964,
+          "kp_max_unscaled_pu": 0.8465074738678386,
+          "kp_max_at_f_pu": 1.1741058662546922,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": true,
+          "head_current_max_a": 138.92814760090812,
+          "head_energy_mwh": 10446.050582570304,
+          "head_peak_kw": 2337.1369492398044,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.885478988794554,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 25,
+                "test_origins_carryover_first_15min": 16,
+                "test_origins_start_after_15min": 9,
+                "year_without_warmup": 26,
+                "distinct_test_days": 21
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 96.3252001050103,
+            "table_e1": 107.61500367940936
+          }
+        },
+        "alpha_0.5": {
+          "note": "f_a = 1 + 0.5 (f - 1)",
+          "factor_min": 0.8474285653249473,
+          "factor_max": 1.2089915457205418,
+          "energy_ratio": 1.0,
+          "ratio_min": 0.8526135135305841,
+          "ratio_max": 1.219572381062498,
+          "kp_max_unscaled_pu": 0.9998071471716057,
+          "kp_max_at_f_pu": 1.3867325131270172,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": true,
+          "head_current_max_a": 149.77041020240964,
+          "head_energy_mwh": 10471.369521108334,
+          "head_peak_kw": 2506.6911358793395,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.7489843481075436,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 6,
+                "test_origins_carryover_first_15min": 4,
+                "test_origins_start_after_15min": 2,
+                "year_without_warmup": 6,
+                "distinct_test_days": 6
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 47,
+                "test_origins_carryover_first_15min": 31,
+                "test_origins_start_after_15min": 16,
+                "year_without_warmup": 47,
+                "distinct_test_days": 19
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 103.62017660482516,
+            "table_e1": 116.17347651618681
+          }
+        },
+        "alpha_1.0": {
+          "note": "f_a = 1 + 1.0 (f - 1)",
+          "factor_min": 0.6948571306498945,
+          "factor_max": 1.4179830914410836,
+          "energy_ratio": 0.9999999999999999,
+          "ratio_min": 1.0,
+          "ratio_max": 1.0,
+          "kp_max_unscaled_pu": 1.1531068204753727,
+          "kp_max_at_f_pu": 1.599359159999342,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": false,
+          "head_current_max_a": 172.61930134987222,
+          "head_energy_mwh": 10496.688459646368,
+          "head_peak_kw": 2841.6198845451704,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.5174786434961707,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 21,
+                "test_origins_carryover_first_15min": 13,
+                "test_origins_start_after_15min": 8,
+                "year_without_warmup": 21,
+                "distinct_test_days": 11
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 90,
+                "test_origins_carryover_first_15min": 63,
+                "test_origins_start_after_15min": 27,
+                "year_without_warmup": 90,
+                "distinct_test_days": 26
+              },
+              "120": {
+                "test_origins": 2,
+                "test_origins_carryover_first_15min": 1,
+                "test_origins_start_after_15min": 1,
+                "year_without_warmup": 2,
+                "distinct_test_days": 2
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 111.2688119165484,
+            "table_e1": 125.14997832353052
+          }
+        },
+        "alpha_1.25": {
+          "note": "f_a = 1 + 1.25 (f - 1)",
+          "factor_min": 0.6185714133123681,
+          "factor_max": 1.5224788643013545,
+          "energy_ratio": 1.0000000000000002,
+          "ratio_min": 0.8902138094687508,
+          "ratio_max": 1.073693243234708,
+          "kp_max_unscaled_pu": 1.2297566571272562,
+          "kp_max_at_f_pu": 1.7056724834355044,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": false,
+          "head_current_max_a": 184.0437469236035,
+          "head_energy_mwh": 10509.347928915386,
+          "head_peak_kw": 3045.5612085629646,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.4232817340020498,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 29,
+                "test_origins_carryover_first_15min": 21,
+                "test_origins_start_after_15min": 8,
+                "year_without_warmup": 29,
+                "distinct_test_days": 14
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 157,
+                "test_origins_carryover_first_15min": 73,
+                "test_origins_start_after_15min": 84,
+                "year_without_warmup": 157,
+                "distinct_test_days": 58
+              },
+              "120": {
+                "test_origins": 8,
+                "test_origins_carryover_first_15min": 5,
+                "test_origins_start_after_15min": 3,
+                "year_without_warmup": 8,
+                "distinct_test_days": 8
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 115.22219519182966,
+            "table_e1": 129.79072017961653
+          }
+        },
+        "alpha_1.5": {
+          "note": "f_a = 1 + 1.5 (f - 1)",
+          "factor_min": 0.5422856959748418,
+          "factor_max": 1.6269746371616254,
+          "energy_ratio": 1.0000000000000002,
+          "ratio_min": 0.7804276189375018,
+          "ratio_max": 1.1473864864694159,
+          "kp_max_unscaled_pu": 1.3064064937791395,
+          "kp_max_at_f_pu": 1.8119858068716665,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": false,
+          "head_current_max_a": 195.46819249733483,
+          "head_energy_mwh": 10522.007398184402,
+          "head_peak_kw": 3249.5025325807587,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.3400957972087064,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 60,
+                "test_origins_carryover_first_15min": 31,
+                "test_origins_start_after_15min": 29,
+                "year_without_warmup": 60,
+                "distinct_test_days": 27
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 305,
+                "test_origins_carryover_first_15min": 93,
+                "test_origins_start_after_15min": 212,
+                "year_without_warmup": 305,
+                "distinct_test_days": 89
+              },
+              "120": {
+                "test_origins": 12,
+                "test_origins_carryover_first_15min": 10,
+                "test_origins_start_after_15min": 2,
+                "year_without_warmup": 12,
+                "distinct_test_days": 10
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 119.25987798561472,
+            "table_e1": 134.53103097324163
+          }
+        },
+        "alpha_1.75": {
+          "note": "f_a = 1 + 1.75 (f - 1)",
+          "factor_min": 0.46599997863731546,
+          "factor_max": 1.7314704100218963,
+          "energy_ratio": 1.0000000000000002,
+          "ratio_min": 0.6706414284062527,
+          "ratio_max": 1.2210797297041238,
+          "kp_max_unscaled_pu": 1.3830563304310233,
+          "kp_max_at_f_pu": 1.9182991303078294,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": false,
+          "head_current_max_a": 206.8926380710661,
+          "head_energy_mwh": 10534.66686745342,
+          "head_peak_kw": 3453.4438565985524,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.2660967818665652,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 128,
+                "test_origins_carryover_first_15min": 45,
+                "test_origins_start_after_15min": 83,
+                "year_without_warmup": 128,
+                "distinct_test_days": 59
+              },
+              "120": {
+                "test_origins": 2,
+                "test_origins_carryover_first_15min": 1,
+                "test_origins_start_after_15min": 1,
+                "year_without_warmup": 2,
+                "distinct_test_days": 2
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 472,
+                "test_origins_carryover_first_15min": 117,
+                "test_origins_start_after_15min": 355,
+                "year_without_warmup": 472,
+                "distinct_test_days": 105
+              },
+              "120": {
+                "test_origins": 37,
+                "test_origins_carryover_first_15min": 18,
+                "test_origins_start_after_15min": 19,
+                "year_without_warmup": 37,
+                "distinct_test_days": 20
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 123.38063609633986,
+            "table_e1": 139.3694439921564
+          }
+        },
+        "alpha_2.0": {
+          "note": "f_a = 1 + 2.0 (f - 1)",
+          "factor_min": 0.38971426129978903,
+          "factor_max": 1.8359661828821672,
+          "energy_ratio": 1.0000000000000002,
+          "ratio_min": 0.5608552378750036,
+          "ratio_max": 1.2947729729388318,
+          "kp_max_unscaled_pu": 1.4597061670829068,
+          "kp_max_at_f_pu": 2.0246124537439916,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": false,
+          "head_current_max_a": 218.31708364479738,
+          "head_energy_mwh": 10547.326336722434,
+          "head_peak_kw": 3657.3851806163466,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.1998424442122357,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 251,
+                "test_origins_carryover_first_15min": 55,
+                "test_origins_start_after_15min": 196,
+                "year_without_warmup": 251,
+                "distinct_test_days": 85
+              },
+              "120": {
+                "test_origins": 6,
+                "test_origins_carryover_first_15min": 3,
+                "test_origins_start_after_15min": 3,
+                "year_without_warmup": 6,
+                "distinct_test_days": 6
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 631,
+                "test_origins_carryover_first_15min": 132,
+                "test_origins_start_after_15min": 499,
+                "year_without_warmup": 631,
+                "distinct_test_days": 107
+              },
+              "120": {
+                "test_origins": 87,
+                "test_origins_carryover_first_15min": 28,
+                "test_origins_start_after_15min": 59,
+                "year_without_warmup": 87,
+                "distinct_test_days": 46
+              },
+              "140": {
+                "test_origins": 4,
+                "test_origins_carryover_first_15min": 2,
+                "test_origins_start_after_15min": 2,
+                "year_without_warmup": 4,
+                "distinct_test_days": 4
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 127.58330585184586,
+            "table_e1": 144.30456602775945
+          }
+        },
+        "alpha_2.5": {
+          "note": "f_a = 1 + 2.5 (f - 1)",
+          "factor_min": 0.2371428266247363,
+          "factor_max": 2.044957728602709,
+          "energy_ratio": 1.0000000000000002,
+          "ratio_min": 0.34128285681250536,
+          "ratio_max": 1.4421594594082476,
+          "kp_max_unscaled_pu": 1.6130058403866736,
+          "kp_max_at_f_pu": 2.2372391006163164,
+          "kp_unscaled_within_1_5": false,
+          "kp_at_f_within_1_5": false,
+          "head_current_max_a": 241.1659747922599,
+          "head_energy_mwh": 10572.645275260467,
+          "head_peak_kw": 4065.267828651935,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.0861652580937293,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 540,
+                "test_origins_carryover_first_15min": 90,
+                "test_origins_start_after_15min": 450,
+                "year_without_warmup": 540,
+                "distinct_test_days": 104
+              },
+              "120": {
+                "test_origins": 57,
+                "test_origins_carryover_first_15min": 12,
+                "test_origins_start_after_15min": 45,
+                "year_without_warmup": 57,
+                "distinct_test_days": 38
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 873,
+                "test_origins_carryover_first_15min": 197,
+                "test_origins_start_after_15min": 676,
+                "year_without_warmup": 873,
+                "distinct_test_days": 114
+              },
+              "120": {
+                "test_origins": 320,
+                "test_origins_carryover_first_15min": 53,
+                "test_origins_start_after_15min": 267,
+                "year_without_warmup": 320,
+                "distinct_test_days": 86
+              },
+              "140": {
+                "test_origins": 36,
+                "test_origins_carryover_first_15min": 8,
+                "test_origins_start_after_15min": 28,
+                "year_without_warmup": 36,
+                "distinct_test_days": 29
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 136.2299997182041,
+            "table_e1": 156.07238755373172
+          }
+        }
+      },
+      "calendar": {
+        "days_type_differs": 221,
+        "weekend_days_own": 118,
+        "weekend_days_2024_ring": 119,
+        "acceptance": {
+          "passed": true,
+          "energy_identity_passed": true,
+          "passed_with_energy_identity": true,
+          "max_loading_pu": 1.031,
+          "v_min_11kv_pu": 0.9882470877584922,
+          "v_max_11kv_pu": 1.051566405951034
+        },
+        "cal2024": {
+          "kp_max_unscaled_pu": 1.0257586577969167,
+          "kp_max_at_f_pu": 1.4227272583643233,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": true,
+          "head_current_max_a": 170.13730248246884,
+          "head_energy_mwh": 10499.919491374314,
+          "head_peak_kw": 2892.2703474402533,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.539615942133866,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 20,
+                "test_origins_carryover_first_15min": 13,
+                "test_origins_start_after_15min": 7,
+                "year_without_warmup": 20,
+                "distinct_test_days": 10
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 85,
+                "test_origins_carryover_first_15min": 58,
+                "test_origins_start_after_15min": 27,
+                "year_without_warmup": 85,
+                "distinct_test_days": 26
+              },
+              "120": {
+                "test_origins": 2,
+                "test_origins_carryover_first_15min": 1,
+                "test_origins_start_after_15min": 1,
+                "year_without_warmup": 2,
+                "distinct_test_days": 2
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 106.47806238555756,
+            "table_e1": 120.39605829560436
+          }
+        }
+      },
+      "breaking_points_alpha": {
+        "kp_unscaled_within_1_5": 2.5,
+        "kp_at_f_within_1_5": 1.0,
+        "pickup_above_max_head": null
+      },
+      "window_validation": {
+        "sldc_2024": {
+          "steps": 288,
+          "ratio_range": [
+            1.0741681764863926,
+            1.0759881268466682
+          ],
+          "k_max_window_powerflow": 1.2339645862658226,
+          "k_max_window_proxy": 1.239681602111899,
+          "k_max_abs_diff_pu": 0.008576044065602084,
+          "k_max_rel_diff_where_k_gt_0_1": 0.010446304612789037,
+          "head_current_max_rel_diff": 0.01288356703781429,
+          "k_unchanged_primary_max": 1.1531068204753727
+        },
+        "alpha_2.0": {
+          "steps": 288,
+          "ratio_range": [
+            1.2647315910652595,
+            1.2670443739903077
+          ],
+          "k_max_window_powerflow": 1.4696621112498383,
+          "k_max_window_proxy": 1.4597061670829068,
+          "k_max_abs_diff_pu": 0.018865344829377184,
+          "k_max_rel_diff_where_k_gt_0_1": 0.021152535365740355,
+          "head_current_max_rel_diff": 0.026817112114312674,
+          "k_unchanged_primary_max": 1.1531068204753727
+        }
+      }
+    },
+    "2019": {
+      "factor_check_vs_selection_table_max_abs": 5.9433795884800134e-08,
+      "primary": {
+        "kp_max_unscaled_pu": 1.0481957443355645,
+        "kp_max_at_f_pu": 1.453847497393428,
+        "kp_unscaled_within_1_5": true,
+        "kp_at_f_within_1_5": true,
+        "head_current_max_a": 176.08474756352462,
+        "head_energy_mwh": 10508.358128126,
+        "head_peak_kw": 2891.8178915315325,
+        "pickup_a": 261.9461032536608,
+        "pickup_over_max_head": 1.4876138159505308,
+        "pickup_above_max_head": true,
+        "counts": {
+          "main": {
+            "98": {
+              "test_origins": 26,
+              "test_origins_carryover_first_15min": 15,
+              "test_origins_start_after_15min": 11,
+              "year_without_warmup": 26,
+              "distinct_test_days": 15
+            },
+            "120": {
+              "test_origins": 0,
+              "test_origins_carryover_first_15min": 0,
+              "test_origins_start_after_15min": 0,
+              "year_without_warmup": 0,
+              "distinct_test_days": 0
+            },
+            "140": {
+              "test_origins": 0,
+              "test_origins_carryover_first_15min": 0,
+              "test_origins_start_after_15min": 0,
+              "year_without_warmup": 0,
+              "distinct_test_days": 0
+            }
+          },
+          "table_e1": {
+            "98": {
+              "test_origins": 122,
+              "test_origins_carryover_first_15min": 67,
+              "test_origins_start_after_15min": 55,
+              "year_without_warmup": 122,
+              "distinct_test_days": 45
+            },
+            "120": {
+              "test_origins": 6,
+              "test_origins_carryover_first_15min": 2,
+              "test_origins_start_after_15min": 4,
+              "year_without_warmup": 6,
+              "distinct_test_days": 6
+            },
+            "140": {
+              "test_origins": 0,
+              "test_origins_carryover_first_15min": 0,
+              "test_origins_start_after_15min": 0,
+              "year_without_warmup": 0,
+              "distinct_test_days": 0
+            }
+          }
+        },
+        "theta_h_max_c_year": {
+          "main": 110.05002340577207,
+          "table_e1": 124.76590647020282
+        }
+      },
+      "seasonal": {
+        "fy_basis": {
+          "note": "not available: FY 2018-19 months not in data/delhi_sldc_monthly_f9.csv (never estimated)"
+        },
+        "sldc_2024": {
+          "note": "the frozen 2024 rows (FY 2023-24) on this year's days",
+          "factor_min": 0.6683982279920987,
+          "factor_max": 1.5566732083744268,
+          "energy_ratio": 1.0000000000000002,
+          "ratio_min": 0.8759158310294647,
+          "ratio_max": 1.1963244104503528,
+          "kp_max_unscaled_pu": 1.1162100847475565,
+          "kp_max_at_f_pu": 1.5481833875448607,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": false,
+          "head_current_max_a": 178.67129825247622,
+          "head_energy_mwh": 10497.27159784715,
+          "head_peak_kw": 3031.954758615159,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.46607824432725,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 5,
+                "test_origins_carryover_first_15min": 1,
+                "test_origins_start_after_15min": 4,
+                "year_without_warmup": 5,
+                "distinct_test_days": 5
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 80,
+                "test_origins_carryover_first_15min": 22,
+                "test_origins_start_after_15min": 58,
+                "year_without_warmup": 80,
+                "distinct_test_days": 48
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 99.70914198800392,
+            "table_e1": 112.48468507295456
+          }
+        },
+        "flat": {
+          "note": "no seasonal factor",
+          "factor_min": 1.0,
+          "factor_max": 1.0,
+          "energy_ratio": 1.0,
+          "ratio_min": 0.6962438148805664,
+          "ratio_max": 1.6019996100374345,
+          "kp_max_unscaled_pu": 0.8275331626261969,
+          "kp_max_at_f_pu": 1.1477884965625351,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": true,
+          "head_current_max_a": 139.23323036510115,
+          "head_energy_mwh": 10435.380609967735,
+          "head_peak_kw": 2393.347546137132,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.8813475961649286,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 24,
+                "test_origins_carryover_first_15min": 18,
+                "test_origins_start_after_15min": 6,
+                "year_without_warmup": 27,
+                "distinct_test_days": 19
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 95.67488793106061,
+            "table_e1": 107.08764787133912
+          }
+        },
+        "alpha_0.0": {
+          "note": "f_a = 1 + 0.0 (f - 1)",
+          "factor_min": 1.0,
+          "factor_max": 1.0,
+          "energy_ratio": 1.0,
+          "ratio_min": 0.6962438148805664,
+          "ratio_max": 1.6019996100374345,
+          "kp_max_unscaled_pu": 0.8275331626261969,
+          "kp_max_at_f_pu": 1.1477884965625351,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": true,
+          "head_current_max_a": 139.23323036510115,
+          "head_energy_mwh": 10435.380609967735,
+          "head_peak_kw": 2393.347546137132,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.8813475961649286,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 24,
+                "test_origins_carryover_first_15min": 18,
+                "test_origins_start_after_15min": 6,
+                "year_without_warmup": 27,
+                "distinct_test_days": 19
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 95.67488793106061,
+            "table_e1": 107.08764787133912
+          }
+        },
+        "alpha_0.5": {
+          "note": "f_a = 1 + 0.5 (f - 1)",
+          "factor_min": 0.8121099386461875,
+          "factor_max": 1.218139234149994,
+          "energy_ratio": 0.9999999999999999,
+          "ratio_min": 0.8481219074402833,
+          "ratio_max": 1.3009998050187173,
+          "kp_max_unscaled_pu": 0.8935573652950305,
+          "kp_max_at_f_pu": 1.2393640656642073,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": true,
+          "head_current_max_a": 151.02708739518286,
+          "head_energy_mwh": 10471.869369046866,
+          "head_peak_kw": 2554.0634192599587,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.7344312717111685,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 8,
+                "test_origins_carryover_first_15min": 3,
+                "test_origins_start_after_15min": 5,
+                "year_without_warmup": 8,
+                "distinct_test_days": 8
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 55,
+                "test_origins_carryover_first_15min": 34,
+                "test_origins_start_after_15min": 21,
+                "year_without_warmup": 55,
+                "distinct_test_days": 20
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 102.02835075440578,
+            "table_e1": 114.79723879661714
+          }
+        },
+        "alpha_1.0": {
+          "note": "f_a = 1 + 1.0 (f - 1)",
+          "factor_min": 0.624219877292375,
+          "factor_max": 1.4362784682999876,
+          "energy_ratio": 1.0,
+          "ratio_min": 1.0,
+          "ratio_max": 1.0,
+          "kp_max_unscaled_pu": 1.0481957443355645,
+          "kp_max_at_f_pu": 1.453847497393428,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": true,
+          "head_current_max_a": 176.08474756352462,
+          "head_energy_mwh": 10508.358128126,
+          "head_peak_kw": 2891.8178915315325,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.4876138159505308,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 26,
+                "test_origins_carryover_first_15min": 15,
+                "test_origins_start_after_15min": 11,
+                "year_without_warmup": 26,
+                "distinct_test_days": 15
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 122,
+                "test_origins_carryover_first_15min": 67,
+                "test_origins_start_after_15min": 55,
+                "year_without_warmup": 122,
+                "distinct_test_days": 45
+              },
+              "120": {
+                "test_origins": 6,
+                "test_origins_carryover_first_15min": 2,
+                "test_origins_start_after_15min": 4,
+                "year_without_warmup": 6,
+                "distinct_test_days": 6
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 110.05002340577207,
+            "table_e1": 124.76590647020282
+          }
+        },
+        "alpha_1.25": {
+          "note": "f_a = 1 + 1.25 (f - 1)",
+          "factor_min": 0.5302748466154688,
+          "factor_max": 1.5453480853749846,
+          "energy_ratio": 1.0,
+          "ratio_min": 0.8495000974906413,
+          "ratio_max": 1.0759390462798584,
+          "kp_max_unscaled_pu": 1.12573111891491,
+          "kp_max_at_f_pu": 1.5613890619349802,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": false,
+          "head_current_max_a": 189.4563937994271,
+          "head_energy_mwh": 10526.602507665568,
+          "head_peak_kw": 3111.418773261865,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.3826194935969107,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 47,
+                "test_origins_carryover_first_15min": 24,
+                "test_origins_start_after_15min": 23,
+                "year_without_warmup": 47,
+                "distinct_test_days": 25
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 232,
+                "test_origins_carryover_first_15min": 94,
+                "test_origins_start_after_15min": 138,
+                "year_without_warmup": 232,
+                "distinct_test_days": 86
+              },
+              "120": {
+                "test_origins": 15,
+                "test_origins_carryover_first_15min": 8,
+                "test_origins_start_after_15min": 7,
+                "year_without_warmup": 15,
+                "distinct_test_days": 11
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 115.26829294390645,
+            "table_e1": 131.00862325813438
+          }
+        },
+        "alpha_1.5": {
+          "note": "f_a = 1 + 1.5 (f - 1)",
+          "factor_min": 0.43632981593856257,
+          "factor_max": 1.6544177024499813,
+          "energy_ratio": 1.0,
+          "ratio_min": 0.6990001949812827,
+          "ratio_max": 1.1518780925597167,
+          "kp_max_unscaled_pu": 1.204724909149926,
+          "kp_max_at_f_pu": 1.6709534489909472,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": false,
+          "head_current_max_a": 202.82804003532962,
+          "head_energy_mwh": 10544.84688720513,
+          "head_peak_kw": 3331.019654992199,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.2914688876746712,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 90,
+                "test_origins_carryover_first_15min": 36,
+                "test_origins_start_after_15min": 54,
+                "year_without_warmup": 90,
+                "distinct_test_days": 43
+              },
+              "120": {
+                "test_origins": 2,
+                "test_origins_carryover_first_15min": 1,
+                "test_origins_start_after_15min": 1,
+                "year_without_warmup": 2,
+                "distinct_test_days": 2
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 463,
+                "test_origins_carryover_first_15min": 124,
+                "test_origins_start_after_15min": 339,
+                "year_without_warmup": 463,
+                "distinct_test_days": 112
+              },
+              "120": {
+                "test_origins": 28,
+                "test_origins_carryover_first_15min": 14,
+                "test_origins_start_after_15min": 14,
+                "year_without_warmup": 28,
+                "distinct_test_days": 17
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 120.66061010557705,
+            "table_e1": 137.43063672174856
+          }
+        },
+        "alpha_1.75": {
+          "note": "f_a = 1 + 1.75 (f - 1)",
+          "factor_min": 0.3423847852616564,
+          "factor_max": 1.7634873195249783,
+          "energy_ratio": 0.9999999999999999,
+          "ratio_min": 0.5485002924719242,
+          "ratio_max": 1.227817138839575,
+          "kp_max_unscaled_pu": 1.2837186993849419,
+          "kp_max_at_f_pu": 1.7805178360469145,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": false,
+          "head_current_max_a": 216.19968627123214,
+          "head_energy_mwh": 10563.0912667447,
+          "head_peak_kw": 3550.620536722532,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.2115933550663793,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 200,
+                "test_origins_carryover_first_15min": 51,
+                "test_origins_start_after_15min": 149,
+                "year_without_warmup": 200,
+                "distinct_test_days": 84
+              },
+              "120": {
+                "test_origins": 7,
+                "test_origins_carryover_first_15min": 3,
+                "test_origins_start_after_15min": 4,
+                "year_without_warmup": 7,
+                "distinct_test_days": 7
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 654,
+                "test_origins_carryover_first_15min": 154,
+                "test_origins_start_after_15min": 500,
+                "year_without_warmup": 654,
+                "distinct_test_days": 115
+              },
+              "120": {
+                "test_origins": 62,
+                "test_origins_carryover_first_15min": 25,
+                "test_origins_start_after_15min": 37,
+                "year_without_warmup": 62,
+                "distinct_test_days": 36
+              },
+              "140": {
+                "test_origins": 3,
+                "test_origins_carryover_first_15min": 1,
+                "test_origins_start_after_15min": 2,
+                "year_without_warmup": 3,
+                "distinct_test_days": 3
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 126.19977751630282,
+            "table_e1": 144.02844822602034
+          }
+        },
+        "alpha_2.0": {
+          "note": "f_a = 1 + 2.0 (f - 1)",
+          "factor_min": 0.2484397545847501,
+          "factor_max": 1.8725569365999752,
+          "energy_ratio": 1.0000000000000002,
+          "ratio_min": 0.39800038996256554,
+          "ratio_max": 1.3037561851194337,
+          "kp_max_unscaled_pu": 1.362712489619958,
+          "kp_max_at_f_pu": 1.8900822231028818,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": false,
+          "head_current_max_a": 229.57133250713463,
+          "head_energy_mwh": 10581.335646284268,
+          "head_peak_kw": 3770.2214184528652,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.1410227069423837,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 415,
+                "test_origins_carryover_first_15min": 73,
+                "test_origins_start_after_15min": 342,
+                "year_without_warmup": 415,
+                "distinct_test_days": 105
+              },
+              "120": {
+                "test_origins": 21,
+                "test_origins_carryover_first_15min": 6,
+                "test_origins_start_after_15min": 15,
+                "year_without_warmup": 21,
+                "distinct_test_days": 17
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 800,
+                "test_origins_carryover_first_15min": 190,
+                "test_origins_start_after_15min": 610,
+                "year_without_warmup": 800,
+                "distinct_test_days": 117
+              },
+              "120": {
+                "test_origins": 156,
+                "test_origins_carryover_first_15min": 39,
+                "test_origins_start_after_15min": 117,
+                "year_without_warmup": 156,
+                "distinct_test_days": 71
+              },
+              "140": {
+                "test_origins": 11,
+                "test_origins_carryover_first_15min": 5,
+                "test_origins_start_after_15min": 6,
+                "year_without_warmup": 11,
+                "distinct_test_days": 9
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 131.88309911757983,
+            "table_e1": 150.7987899431094
+          }
+        },
+        "alpha_2.5": {
+          "note": "f_a = 1 + 2.5 (f - 1)",
+          "factor_min": 0.06054969323093762,
+          "factor_max": 2.090696170749969,
+          "energy_ratio": 1.0,
+          "ratio_min": 0.09700058494384835,
+          "ratio_max": 1.4556342776791504,
+          "kp_max_unscaled_pu": 1.52070007008999,
+          "kp_max_at_f_pu": 2.109210997214816,
+          "kp_unscaled_within_1_5": false,
+          "kp_at_f_within_1_5": false,
+          "head_current_max_a": 256.31462497893966,
+          "head_energy_mwh": 10617.824405363397,
+          "head_peak_kw": 4209.423181913531,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.0219709596172433,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 722,
+                "test_origins_carryover_first_15min": 127,
+                "test_origins_start_after_15min": 595,
+                "year_without_warmup": 722,
+                "distinct_test_days": 113
+              },
+              "120": {
+                "test_origins": 119,
+                "test_origins_carryover_first_15min": 22,
+                "test_origins_start_after_15min": 97,
+                "year_without_warmup": 119,
+                "distinct_test_days": 63
+              },
+              "140": {
+                "test_origins": 5,
+                "test_origins_carryover_first_15min": 2,
+                "test_origins_start_after_15min": 3,
+                "year_without_warmup": 5,
+                "distinct_test_days": 5
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 1012,
+                "test_origins_carryover_first_15min": 298,
+                "test_origins_start_after_15min": 714,
+                "year_without_warmup": 1012,
+                "distinct_test_days": 124
+              },
+              "120": {
+                "test_origins": 509,
+                "test_origins_carryover_first_15min": 82,
+                "test_origins_start_after_15min": 427,
+                "year_without_warmup": 509,
+                "distinct_test_days": 103
+              },
+              "140": {
+                "test_origins": 84,
+                "test_origins_carryover_first_15min": 20,
+                "test_origins_start_after_15min": 64,
+                "year_without_warmup": 84,
+                "distinct_test_days": 55
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 144.60978438182562,
+            "table_e1": 165.6191033287531
+          }
+        }
+      },
+      "calendar": {
+        "days_type_differs": 33,
+        "weekend_days_own": 116,
+        "weekend_days_2024_ring": 119,
+        "acceptance": {
+          "passed": true,
+          "energy_identity_passed": true,
+          "passed_with_energy_identity": true,
+          "max_loading_pu": 1.123,
+          "v_min_11kv_pu": 0.9842614055140397,
+          "v_max_11kv_pu": 1.0506151852180983
+        },
+        "cal2024": {
+          "kp_max_unscaled_pu": 1.117641060195465,
+          "kp_max_at_f_pu": 1.5501681504911098,
+          "kp_unscaled_within_1_5": true,
+          "kp_at_f_within_1_5": false,
+          "head_current_max_a": 175.9629986705756,
+          "head_energy_mwh": 10512.018940913778,
+          "head_peak_kw": 2894.81789785698,
+          "pickup_a": 261.9461032536608,
+          "pickup_over_max_head": 1.4886430967459026,
+          "pickup_above_max_head": true,
+          "counts": {
+            "main": {
+              "98": {
+                "test_origins": 25,
+                "test_origins_carryover_first_15min": 14,
+                "test_origins_start_after_15min": 11,
+                "year_without_warmup": 25,
+                "distinct_test_days": 14
+              },
+              "120": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            },
+            "table_e1": {
+              "98": {
+                "test_origins": 118,
+                "test_origins_carryover_first_15min": 66,
+                "test_origins_start_after_15min": 52,
+                "year_without_warmup": 118,
+                "distinct_test_days": 44
+              },
+              "120": {
+                "test_origins": 6,
+                "test_origins_carryover_first_15min": 2,
+                "test_origins_start_after_15min": 4,
+                "year_without_warmup": 6,
+                "distinct_test_days": 6
+              },
+              "140": {
+                "test_origins": 0,
+                "test_origins_carryover_first_15min": 0,
+                "test_origins_start_after_15min": 0,
+                "year_without_warmup": 0,
+                "distinct_test_days": 0
+              }
+            }
+          },
+          "theta_h_max_c_year": {
+            "main": 110.05002340581581,
+            "table_e1": 124.76590647020282
+          }
+        }
+      },
+      "breaking_points_alpha": {
+        "kp_unscaled_within_1_5": 2.5,
+        "kp_at_f_within_1_5": 1.25,
+        "pickup_above_max_head": null
+      },
+      "window_validation": {
+        "sldc_2024": {
+          "steps": 288,
+          "ratio_range": [
+            0.9990592948561126,
+            1.0062099568492007
+          ],
+          "k_max_window_powerflow": 1.0514095372680805,
+          "k_max_window_proxy": 1.0509593789963543,
+          "k_max_abs_diff_pu": 0.01091071971141755,
+          "k_max_rel_diff_where_k_gt_0_1": 0.013561185735834664,
+          "head_current_max_rel_diff": 0.013212542502983423,
+          "k_unchanged_primary_max": 1.0481957443355645
+        },
+        "alpha_2.0": {
+          "steps": 288,
+          "ratio_range": [
+            1.2946740454829464,
+            1.2954381405680928
+          ],
+          "k_max_window_powerflow": 1.3858662091846101,
+          "k_max_window_proxy": 1.3574725024166325,
+          "k_max_abs_diff_pu": 0.03721745822589084,
+          "k_max_rel_diff_where_k_gt_0_1": 0.030183661912948953,
+          "head_current_max_rel_diff": 0.04065001497074436,
+          "k_unchanged_primary_max": 1.0481957443355645
+        }
+      }
+    }
+  },
+  "pickup_a": 261.9461032536608,
+  "reads": {
+    "reads": 53,
+    "distinct": 39,
+    "forbidden": [],
+    "passed": true
+  },
+  "elapsed_s": 529.5
+}

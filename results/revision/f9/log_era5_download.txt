@@ -1,0 +1,2 @@
+[cds] submitted 093cbf0c-e7b5-4d74-b5f5-1abf9371552b
+390c61b7f6925b82a54cd84b7299cd0f.zip:   0%|          | 0.00/631k [00:00<?, ?B/s]390c61b7f6925b82a54cd84b7299cd0f.zip: 100%|##########| 631k/631k [00:01<00:00, 395kB/s]                                                                                       downloaded D:\Projects\SmartGrid-wt\e2\data\era5_years_f9\timeseries\unzipped\reanalysis-era5-single-levels-timeseries-sfc73lsvro5.nc

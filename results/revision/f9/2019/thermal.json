@@ -1,0 +1,35 @@
+{
+  "year": 2019,
+  "alert_scale_f": 1.387,
+  "kp_max_at_f_pu": 1.453847497393428,
+  "kp_max_unscaled_pu": 1.0481957443355645,
+  "limit_pu": 1.5,
+  "kp_at_f_within_limit": true,
+  "test_origins": [
+    "2019-05-01",
+    "2019-12-30"
+  ],
+  "n_origins": 244,
+  "ambient_timestamps_equal": true,
+  "steps": 35040,
+  "forecasters": [
+    "persistence",
+    "seasonal_naive"
+  ],
+  "sets": {
+    "main": {
+      "theta_h_max_c_year": 110.05002340577207
+    },
+    "table_e1": {
+      "theta_h_max_c_year": 124.76590647020282
+    }
+  },
+  "file": "results/year_2019_f9/thermal/thermal_arrays.npz",
+  "elapsed_s": 30.5,
+  "reads": {
+    "reads": 3,
+    "distinct": 3,
+    "forbidden": [],
+    "passed": true
+  }
+}

@@ -1,0 +1,105 @@
+# Delhi holiday calendars for the F9 load years (paper revision F9, reviewer comment 6).
+#
+# Same rules as config/holidays_v2.yaml (frozen; Delhi 2024): the Government of India (DoPT) O.M. listing the
+# holidays of the administrative offices of the Central Government located at Delhi / New Delhi, Annexure I
+# (compulsory holidays) only; restricted holidays (Annexure II) are not transcribed; holidays are FOLDED INTO THE
+# WEEKEND DAY TYPE (user decision 2026-11-19); the printed dates are used (para 5.1 of each O.M. allows later
+# moon-sighting changes to Id-ul-Fitr, Id-ul-Zuha, Muharram and Milad-un-Nabi; later O.M.s are not applied, as
+# for 2024).  Every date was read twice from renders at two resolutions (reading_1 / reading_2) and is checked
+# against the weekday printed beside it (tests/revision/test_f9_inputs.py).  page = PDF page.
+#
+# Transcribed 2026-12-30.  Local copies (never committed) in docs/References/revision/f9/holidays/; URLs and
+# access dates in results/revision/f9/references.md.
+#
+# Known separate declaration NOT applied (rule above; reported, not resolved silently): DoPT declared 14 April 2023
+# (Friday, Dr B R Ambedkar's birthday) a holiday by a separate O.M. in April 2023 (file seen only as an entry in the
+# Wayback CDX index of documents.doptcirculars.nic.in, 'Holiday on Birthday of Dr B R Ambedkar', captured
+# 2023-04-11; not downloaded).  The 2024 calendar faced the same question with 14 April 2024 on a Sunday (moot).
+# Effect if it had been applied: one 2023 weekday would be of the weekend type.
+
+simulated: delhi
+
+sources:
+  delhi_2023:
+    used: true
+    file: "DoPT OM 12-5-2022-JCA - Holidays 2023 (16 Jun 2022).pdf"
+    document: "DoPT O.M. F.No.12/5/2022-JCA, 16 June 2022, Annexure I (central government offices at Delhi/New Delhi)"
+    url: "https://documents.doptcirculars.nic.in/D2/D02est/Naresh_NIC_1_20220616164953373JH62n.pdf"
+    reading_1: "PDF p. 4 rendered at 110 dpi"
+    reading_2: "PDF p. 4 rendered at 170 dpi (table area)"
+    readings_agree: true
+  delhi_2022:
+    used: true
+    file: "DoPT OM 12-3-2021-JCA-2 - Holidays 2022 (doptcirculars, Wayback 2021-09-24).pdf"
+    document: "DoPT O.M. F.No.12/3/2021-JCA-2, 8 June 2021, Annexure I (central government offices at Delhi/New Delhi); scan without text layer"
+    url: "https://documents.doptcirculars.nic.in/D2/D02est/holiday%20list%2020220rsMX.pdf (official DoPT circulars server; retrieved from the Wayback Machine capture 20210924071153)"
+    reading_1: "PDF p. 4 rendered at 110 dpi (two crops)"
+    reading_2: "PDF p. 4 rendered at 170 dpi (date and day columns)"
+    readings_agree: true
+  delhi_2019:
+    used: true
+    file: "DoPT OM 12-2-2018-JCA-2 - Holidays 2019 (doptcirculars, Wayback 2018-08-27).pdf"
+    document: "DoPT O.M. F.No.12/2/2018-JCA-2, 11 July 2018, Annexure I (central government offices at Delhi/New Delhi)"
+    url: "http://documents.doptcirculars.nic.in/D2/D02est/holiday%20list%202019%202m8fCo.pdf (Wayback capture 20180827190646)"
+    reading_1: "PDF p. 4 of the doptcirculars copy rendered at 110 dpi"
+    reading_2: "PDF p. 4 of the dopt.gov.in copy (https://dopt.gov.in/sites/default/files/holiday%20list%202019%202_1.pdf, Wayback capture 20201022211018) rendered at 170 dpi"
+    readings_agree: true
+    corrigendum: "DoPT corrigendum of even number dated 12 Nov 2018 changes Annexure II (restricted holidays) entry 8 only; Annexure I unchanged"
+
+holidays:
+  delhi_2023:   # page 4, Annexure I
+    - {n: 1, date: 2023-01-26, name: "Republic Day", weekday: Thursday, page: 4, category: public}
+    - {n: 2, date: 2023-03-08, name: "Holi", weekday: Wednesday, page: 4, category: public}
+    - {n: 3, date: 2023-03-30, name: "Ram Navami", weekday: Thursday, page: 4, category: public}
+    - {n: 4, date: 2023-04-04, name: "Mahavir Jayanti", weekday: Tuesday, page: 4, category: public}
+    - {n: 5, date: 2023-04-07, name: "Good Friday", weekday: Friday, page: 4, category: public}
+    - {n: 6, date: 2023-04-22, name: "Id-ul-Fitr", weekday: Saturday, page: 4, category: public}
+    - {n: 7, date: 2023-05-05, name: "Budha Purnima", weekday: Friday, page: 4, category: public}
+    - {n: 8, date: 2023-06-29, name: "Id-ul-Zuha (Bakrid)", weekday: Thursday, page: 4, category: public}
+    - {n: 9, date: 2023-07-29, name: "Muharram", weekday: Saturday, page: 4, category: public}
+    - {n: 10, date: 2023-08-15, name: "Independence Day", weekday: Tuesday, page: 4, category: public}
+    - {n: 11, date: 2023-09-07, name: "Janmashtami (Vaishnva)", weekday: Thursday, page: 4, category: public}
+    - {n: 12, date: 2023-09-28, name: "Milad-un-Nabi or Id-e-Milad", weekday: Thursday, page: 4, category: public}
+    - {n: 13, date: 2023-10-02, name: "Mahatma Gandhi's Birthday", weekday: Monday, page: 4, category: public}
+    - {n: 14, date: 2023-10-24, name: "Dussehra", weekday: Tuesday, page: 4, category: public}
+    - {n: 15, date: 2023-11-12, name: "Diwali (Deepavali)", weekday: Sunday, page: 4, category: public}
+    - {n: 16, date: 2023-11-27, name: "Guru Nanak's Birthday", weekday: Monday, page: 4, category: public}
+    - {n: 17, date: 2023-12-25, name: "Christmas Day", weekday: Monday, page: 4, category: public}
+
+  delhi_2022:   # page 4, Annexure I
+    - {n: 1, date: 2022-01-26, name: "Republic Day", weekday: Wednesday, page: 4, category: public}
+    - {n: 2, date: 2022-03-01, name: "Maha Shivratri", weekday: Tuesday, page: 4, category: public}
+    - {n: 3, date: 2022-03-18, name: "Holi", weekday: Friday, page: 4, category: public}
+    - {n: 4, date: 2022-04-14, name: "Mahavir Jayanti", weekday: Thursday, page: 4, category: public}
+    - {n: 5, date: 2022-04-15, name: "Good Friday", weekday: Friday, page: 4, category: public}
+    - {n: 6, date: 2022-05-03, name: "Id-ul-Fitr", weekday: Tuesday, page: 4, category: public}
+    - {n: 7, date: 2022-05-16, name: "Budha Purnima", weekday: Monday, page: 4, category: public}
+    - {n: 8, date: 2022-07-10, name: "Id-ul-Zuha (Bakrid)", weekday: Sunday, page: 4, category: public}
+    - {n: 9, date: 2022-08-09, name: "Muharram", weekday: Tuesday, page: 4, category: public}
+    - {n: 10, date: 2022-08-15, name: "Independence Day", weekday: Monday, page: 4, category: public}
+    - {n: 11, date: 2022-08-19, name: "Janmashtami", weekday: Friday, page: 4, category: public}
+    - {n: 12, date: 2022-10-02, name: "Mahatma Gandhi's Birthday", weekday: Sunday, page: 4, category: public}
+    - {n: 13, date: 2022-10-05, name: "Dussehra", weekday: Wednesday, page: 4, category: public}
+    - {n: 14, date: 2022-10-09, name: "Milad-un-Nabi or Id-e-Milad", weekday: Sunday, page: 4, category: public}
+    - {n: 15, date: 2022-10-24, name: "Diwali (Deepavali)", weekday: Monday, page: 4, category: public}
+    - {n: 16, date: 2022-11-08, name: "Guru Nanak's Birthday", weekday: Tuesday, page: 4, category: public}
+    - {n: 17, date: 2022-12-25, name: "Christmas Day", weekday: Sunday, page: 4, category: public}
+
+  delhi_2019:   # page 4, Annexure I
+    - {n: 1, date: 2019-01-26, name: "Republic Day", weekday: Saturday, page: 4, category: public}
+    - {n: 2, date: 2019-03-04, name: "Maha Shivaratri", weekday: Monday, page: 4, category: public}
+    - {n: 3, date: 2019-03-21, name: "Holi", weekday: Thursday, page: 4, category: public}
+    - {n: 4, date: 2019-04-17, name: "Mahavir Jayanti", weekday: Wednesday, page: 4, category: public}
+    - {n: 5, date: 2019-04-19, name: "Good Friday", weekday: Friday, page: 4, category: public}
+    - {n: 6, date: 2019-05-18, name: "Buddha Purnima", weekday: Saturday, page: 4, category: public}
+    - {n: 7, date: 2019-06-05, name: "Id-ul-Fitr", weekday: Wednesday, page: 4, category: public}
+    - {n: 8, date: 2019-08-12, name: "Id-Uz-Zuha (Bakrid)", weekday: Monday, page: 4, category: public}
+    - {n: 9, date: 2019-08-15, name: "Independence Day", weekday: Thursday, page: 4, category: public}
+    - {n: 10, date: 2019-08-24, name: "Janmashtami", weekday: Saturday, page: 4, category: public}
+    - {n: 11, date: 2019-09-10, name: "Muharram", weekday: Tuesday, page: 4, category: public}
+    - {n: 12, date: 2019-10-02, name: "Mahatma Gandhi's Birthday", weekday: Wednesday, page: 4, category: public}
+    - {n: 13, date: 2019-10-08, name: "Dussehra", weekday: Tuesday, page: 4, category: public}
+    - {n: 14, date: 2019-10-27, name: "Diwali (Deepavali)", weekday: Sunday, page: 4, category: public}
+    - {n: 15, date: 2019-11-10, name: "Milad-un-Nabi or Id-e-Milad", weekday: Sunday, page: 4, category: public}
+    - {n: 16, date: 2019-11-12, name: "Guru Nanak's Birthday", weekday: Tuesday, page: 4, category: public}
+    - {n: 17, date: 2019-12-25, name: "Christmas Day", weekday: Wednesday, page: 4, category: public}

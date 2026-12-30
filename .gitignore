@@ -109,3 +109,6 @@ results/layer3_v2/ntl_inj4/*_parts*/
 results/layer3_v2/ntl_inj5/**/*.parquet
 results/layer3_v2/ntl_inj5/**/*.npz
 results/layer3_v2/ntl_inj5/*_parts*/
+# paper revision F9 (load years): generated year folders and transcribed SLDC input
+results/year_*_f9/
+!data/delhi_sldc_monthly_f9.csv

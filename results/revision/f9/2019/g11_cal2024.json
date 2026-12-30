@@ -1,0 +1,54 @@
+{
+  "year": 2019,
+  "calendar": "2024 Delhi day types at each day's 2024 month-day position",
+  "days_type_differs": 33,
+  "weekend_days_own": 116,
+  "weekend_days_2024_ring": 119,
+  "population_s": 41.3,
+  "time_power_flow_s": 5735.7,
+  "steps": 35040,
+  "streams": {
+    "day": "revision.f9.2019.day",
+    "theft_pick": "revision.f9.2019.theft.pick",
+    "theft_attack": "revision.f9.2019.theft.attack",
+    "frozen_kept": [
+      "households.shape",
+      "households.placement",
+      "sgcc.feeder_pool",
+      "sgcc.detector_split",
+      "meters.household",
+      "meters.dt",
+      "meters.feeder_head"
+    ]
+  },
+  "weekend_days": 119,
+  "delhi_holidays_weekdays": 22,
+  "seasonal_factor": {
+    "min": 0.624219877292375,
+    "max": 1.4362784682999876,
+    "sldc_calendar_years": [
+      2019
+    ]
+  },
+  "acceptance_rc": 0,
+  "acceptance": {
+    "passed": true,
+    "energy_identity_passed": true,
+    "passed_with_energy_identity": true,
+    "max_loading_pu": 1.123,
+    "v_min_11kv_pu": 0.9842614055140397,
+    "v_max_11kv_pu": 1.0506151852180983
+  },
+  "thermal": {
+    "kp_max_at_f_pu": 1.5501681504911098,
+    "kp_max_unscaled_pu": 1.117641060195465,
+    "kp_at_f_within_limit": false
+  },
+  "thermal_s": 31.3,
+  "reads": {
+    "reads": 21,
+    "distinct": 15,
+    "forbidden": [],
+    "passed": true
+  }
+}

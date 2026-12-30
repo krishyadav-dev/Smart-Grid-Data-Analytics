@@ -1,0 +1,55 @@
+# Delhi SLDC monthly energy for the F9 load years (paper revision F9, reviewer comment 6), calendar months of
+# each candidate year.  Transcribed 2026-12-30 from the official SLDC Delhi annual reports downloaded from
+# https://www.delhisldc.org/Resources/ (list served by https://delhisldc.org/app-api/annual-reports; local copies in
+# docs/References/revision/f9/sldc/, git-ignored).  PDF page = printed page for every page used here.
+# Quantity: "energy consumption" in MU, the quantity whose annual total each report calls "Energy Consumed during
+#   the year" in its Salient Features table (the quantity of the frozen 2024 calibration, data/delhi_sldc_monthly_2023_25.csv):
+#   - AR 2022-23 and AR 2023-24: chart v) "Energy consumption(MUs) in <FY> w.r.t. <FY-1>" (p. 13), two series;
+#   - AR 2018-19 and AR 2019-20: row "NET CONSUMPTION OF DELHI" of the monthly "Power supply position during the
+#     month of <month>" tables (chapter 9); the 12 monthly rows sum to the consolidated row (= Salient Features total).
+# reading_1 = PDF text layer (chart data label, series and month from the label order and checked against the plot;
+#   table cell under the month's heading); reading_2 = visual reading of a render (charts 220 dpi; table rows 110 dpi);
+#   'overprinted' = two labels overlap and the visual reading is not confident (value rests on reading 1 and the
+#   cross-check).  cross_value = the same month in a second official source (cross_source); empty if none.
+# Series-year: AR 2023-24 chart v legend blue = 2022-23, red = 2023-24 (red values equal AR 2024-25's FY 2023-24
+#   series, data/delhi_sldc_monthly_2023_25.csv); AR 2022-23 chart v legend blue = 2021-22, red = 2022-23 (red values
+#   equal AR 2023-24's FY 2022-23 series to the integer); AR 2022-23 labels are integers.
+# Known disagreements (kept, never resolved silently): Oct 2022 2442.55 (AR 2023-24) vs 2442 (AR 2022-23 label;
+#   rounding would give 2443); Mar 2023 2121.81 vs 2121 (rounding would give 2122).  Differences < 1 MU.
+calendar_year,month,value_mu,report,page,source_item,fy,series_colour,reading_1,reading_2,cross_source,cross_value,flag
+2023,Jan,2467.19,AR 2023-24,13,chart v,2022-23,blue,2467.19,2467.19,AR 2022-23 p.13 chart v red,2467,
+2023,Feb,1906.87,AR 2023-24,13,chart v,2022-23,blue,1906.87,1906.87,AR 2022-23 p.13 chart v red,1907,
+2023,Mar,2121.81,AR 2023-24,13,chart v,2022-23,blue,2121.81,2121.81,AR 2022-23 p.13 chart v red,2121,"label partly overlapped by 2198.74 (still legible); cross label 2121 (rounding gives 2122)"
+2023,Apr,2561.03,AR 2023-24,13,chart v,2023-24,red,2561.03,2561.03,AR 2024-25 p.14 chart v red (data/delhi_sldc_monthly_2023_25.csv),2561.03,
+2023,May,3130.1,AR 2023-24,13,chart v,2023-24,red,3130.1,3130.1,AR 2024-25 p.14 chart v red (data/delhi_sldc_monthly_2023_25.csv),3130.1,
+2023,Jun,3670.18,AR 2023-24,13,chart v,2023-24,red,3670.18,3670.18,AR 2024-25 p.14 chart v red (data/delhi_sldc_monthly_2023_25.csv),3670.18,
+2023,Jul,3897.23,AR 2023-24,13,chart v,2023-24,red,3897.23,overprinted,AR 2024-25 p.14 chart v red (data/delhi_sldc_monthly_2023_25.csv),3897.23,visual reading not confident (overprinted labels)
+2023,Aug,4079.63,AR 2023-24,13,chart v,2023-24,red,4079.63,4079.63,AR 2024-25 p.14 chart v red (data/delhi_sldc_monthly_2023_25.csv),4079.63,
+2023,Sep,3707.45,AR 2023-24,13,chart v,2023-24,red,3707.45,3707.45,AR 2024-25 p.14 chart v red (data/delhi_sldc_monthly_2023_25.csv),3707.45,
+2023,Oct,2811.55,AR 2023-24,13,chart v,2023-24,red,2811.55,2811.55,AR 2024-25 p.14 chart v red (data/delhi_sldc_monthly_2023_25.csv),2811.55,
+2023,Nov,2090.15,AR 2023-24,13,chart v,2023-24,red,2090.15,overprinted,AR 2024-25 p.14 chart v red (data/delhi_sldc_monthly_2023_25.csv),2090.15,visual reading not confident (overprinted labels)
+2023,Dec,2213.86,AR 2023-24,13,chart v,2023-24,red,2213.86,overprinted,AR 2024-25 p.14 chart v red (data/delhi_sldc_monthly_2023_25.csv),2213.86,visual reading not confident (overprinted labels)
+2022,Jan,2267,AR 2022-23,13,chart v,2021-22,blue,2267,2267,,,integer label (no second source with decimals)
+2022,Feb,1869,AR 2022-23,13,chart v,2021-22,blue,1869,overprinted,,,"visual reading not confident (overprinted by 1907); integer label"
+2022,Mar,2266,AR 2022-23,13,chart v,2021-22,blue,2266,2266,,,integer label (no second source with decimals)
+2022,Apr,3193.16,AR 2023-24,13,chart v,2022-23,blue,3193.16,3193.16,AR 2022-23 p.13 chart v red,3193,
+2022,May,3756.23,AR 2023-24,13,chart v,2022-23,blue,3756.23,3756.23,AR 2022-23 p.13 chart v red,3756,
+2022,Jun,3913.05,AR 2023-24,13,chart v,2022-23,blue,3913.05,3913.05,AR 2022-23 p.13 chart v red,3913,
+2022,Jul,3895.76,AR 2023-24,13,chart v,2022-23,blue,3895.76,overprinted,AR 2022-23 p.13 chart v red,3896,visual reading not confident (overprinted labels)
+2022,Aug,3691.84,AR 2023-24,13,chart v,2022-23,blue,3691.84,3691.84,AR 2022-23 p.13 chart v red,3692,
+2022,Sep,3439.16,AR 2023-24,13,chart v,2022-23,blue,3439.16,3439.16,AR 2022-23 p.13 chart v red,3439,
+2022,Oct,2442.55,AR 2023-24,13,chart v,2022-23,blue,2442.55,2442.55,AR 2022-23 p.13 chart v red,2442,"cross label 2442 (rounding gives 2443); difference 0.55 MU"
+2022,Nov,2043.21,AR 2023-24,13,chart v,2022-23,blue,2043.21,overprinted,AR 2022-23 p.13 chart v red,2043,visual reading not confident (overprinted labels)
+2022,Dec,2179.47,AR 2023-24,13,chart v,2022-23,blue,2179.47,overprinted,AR 2022-23 p.13 chart v red,2179,visual reading not confident (overprinted labels)
+2019,Jan,2141.056,AR 2018-19,54,table 9.10 row V NET CONSUMPTION OF DELHI (Q-U),2018-19,,2141.056,2141.056,,,
+2019,Feb,1855.490,AR 2018-19,56,table 9.11 row V NET CONSUMPTION OF DELHI (Q-U),2018-19,,1855.490,1855.490,,,
+2019,Mar,1930.121,AR 2018-19,59,table 9.12 row V NET CONSUMPTION OF DELHI (Q-U),2018-19,,1930.121,1930.121,,,
+2019,Apr,2697.711,AR 2019-20,22,table 9.1 row U NET CONSUMPTION OF DELHI (S-T),2019-20,,2697.711,2697.711,,,
+2019,May,3366.099,AR 2019-20,25,table 9.2 row U NET CONSUMPTION OF DELHI (S-T),2019-20,,3366.099,3366.099,,,
+2019,Jun,3830.057,AR 2019-20,27,table 9.3 row U NET CONSUMPTION OF DELHI (S-T),2019-20,,3830.057,3830.057,,,
+2019,Jul,3769.368,AR 2019-20,30,table 9.4 row U NET CONSUMPTION OF DELHI (S-T),2019-20,,3769.368,3769.368,,,
+2019,Aug,3545.520,AR 2019-20,33,table 9.5 row U NET CONSUMPTION OF DELHI (S-T),2019-20,,3545.520,3545.520,,,
+2019,Sep,3462.777,AR 2019-20,35,table 9.6 row U NET CONSUMPTION OF DELHI (S-T),2019-20,,3462.777,3462.777,,,
+2019,Oct,2469.232,AR 2019-20,38,table 9.7 row U NET CONSUMPTION OF DELHI (S-T),2019-20,,2469.232,2469.232,,,
+2019,Nov,1899.301,AR 2019-20,40,table 9.8 row U NET CONSUMPTION OF DELHI (S-T),2019-20,,1899.301,1899.301,,,
+2019,Dec,2150.631,AR 2019-20,43,table 9.9 row U NET CONSUMPTION OF DELHI (S-T),2019-20,,2150.631,2150.631,,,
