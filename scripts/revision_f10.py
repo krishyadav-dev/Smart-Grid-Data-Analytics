@@ -7,6 +7,8 @@ Writes only to results/revision/f10/.  Frozen code is imported, never edited.  C
     python scripts/revision_f10.py register                    # preregistration.json (design only, no count)
     python scripts/revision_f10.py score                       # counts and scores, ONCE (after the cp1 tag)
     python scripts/revision_f10.py tables                      # report_tables.md from scored.json
+    python scripts/revision_f10.py collect                     # results.json (headline numbers with file + key)
+    python scripts/revision_f10.py describe                    # after results, descriptive: forecast peaks on event days
 """
 
 from __future__ import annotations
@@ -447,6 +449,93 @@ def cmd_tables(args) -> int:
     return 0
 
 
+DESCRIPTIVE = OUT / "descriptive_after_results.json"
+
+
+def cmd_describe(args) -> int:
+    """After results, descriptive (decided after scored.json was written; not pre-registered): how high the
+    forecast K_hs peak is on the event DT-days, and whether the forecast-only alerts of persistence fall on
+    the day after an event of the same DT."""
+    out = {"label": "after results, descriptive; not a pre-registered result", "years": {}}
+    allpk = {m: [] for m in ("persistence", "seasonal_naive", "lstm")}
+    for y in O.YEARS:
+        inp = O.load_year(y)
+        origins = O.origins(inp, y)
+        kd = F.daily_series(inp["k"])
+        n_dt = len(inp["names"])
+        fcs = year_forecasts(y, kd, origins)
+        ref_pk = T.k_hs(F.to_dt_phase(kd[origins], n_dt)).max(axis=1)              # [origin, DT]
+        ref = O.rated_first_cross_min(kd)[origins]
+        ev = ~np.isnan(ref)
+        rec = {"event_days": []}
+        pk = {m: T.k_hs(F.to_dt_phase(fcs[m], n_dt)).max(axis=1) for m in allpk}
+        for i, j in zip(*np.nonzero(ev)):
+            rec["event_days"].append({"date": str(inp["days"][origins[i]].date()), "dt": inp["names"][j],
+                                      "reference_peak_pu": float(ref_pk[i, j]),
+                                      **{f"{m}_forecast_peak_pu": float(pk[m][i, j]) for m in allpk}})
+        for m in allpk:
+            allpk[m] += [float(x) for x in pk[m][ev]]
+        fp = ~np.isnan(O.rated_first_cross_min(fcs["persistence"])) & ~ev
+        prev_ev = ~np.isnan(O.rated_first_cross_min(kd)[origins - 1])
+        rec["persistence_forecast_only"] = int(fp.sum())
+        rec["persistence_forecast_only_day_after_event_same_dt"] = int((fp & prev_ev).sum())
+        out["years"][str(y)] = rec
+    out["pooled_forecast_peak_on_event_dt_days_pu"] = {
+        m: {"median": float(np.median(v)), "min": float(np.min(v)), "max": float(np.max(v)),
+            "n_at_least_0_95": int(np.sum(np.asarray(v) >= 0.95)), "n": len(v)} for m, v in allpk.items()}
+    _write(DESCRIPTIVE, out)
+    print(json.dumps(out["pooled_forecast_peak_on_event_dt_days_pu"]),
+          {y: (v["persistence_forecast_only"], v["persistence_forecast_only_day_after_event_same_dt"])
+           for y, v in out["years"].items()})
+    return 0
+
+
+def _get(d, path: str):
+    for k in path.split("."):
+        d = d[k]
+    return d
+
+
+def cmd_collect(args) -> int:
+    """results.json: headline numbers, each with its file and key (no new computation)."""
+    files = {"scored": SCORED, "repro": REPRO}
+    data = {k: _read(v) for k, v in files.items()}
+    rows = []
+
+    def add(name, f, key):
+        rows.append({"name": name, "value": _get(data[f], key),
+                     "file": files[f].relative_to(ROOT).as_posix(), "key": key})
+
+    add("2024 LSTM recipe reproduction passed", "repro", "verdict.passed")
+    add("2024 re-run vs stored seed-mean K_p max abs difference", "repro", "k_difference_rerun_minus_stored.lstm.max_abs")
+    add("2024 re-run seed-mean hot-spot RMSE (K)", "repro", "hot_spot_rmse_k.lstm.rerun")
+    for y in data["scored"]["years"]:
+        add(f"{y} event DT-days (test origins)", "scored", f"years.{y}.events_test_origins")
+        add(f"{y} carry-over event DT-days", "scored", f"years.{y}.events_test_origins_carryover_first_15min")
+        add(f"{y} K_hs max (pu)", "scored", f"years.{y}.k_hs_max_pu_year")
+    add("pooled event DT-days", "scored", "pooled.events_test_origins")
+    add("pooled carry-over event DT-days", "scored", "pooled.events_carryover_first_15min")
+    add("pooled gate passed", "scored", "pooled.gate_passed")
+    add("pooled gate passed, carry-over-free", "scored", "pooled.gate_passed_carryover_free")
+    for mname in data["scored"]["pooled"]["models"]:
+        for version in ("all_events", "carryover_free"):
+            x = data["scored"]["pooled"]["models"][mname][version]
+            for k in ("detected", "forecast_only_dt_days", "missed"):
+                add(f"pooled {mname} {version} {k}", "scored", f"pooled.models.{mname}.{version}.{k}")
+            for k in ("precision", "recall", "f1"):
+                if k in x:
+                    add(f"pooled {mname} {version} {k}", "scored", f"pooled.models.{mname}.{version}.{k}")
+    for version, b in data["scored"]["pooled"]["bootstrap"].items():
+        if isinstance(b, dict):
+            for pair, bb in b.items():
+                for k, v in bb.items():
+                    if isinstance(v, dict):
+                        add(f"pooled {version} {pair} {k}", "scored", f"pooled.bootstrap.{version}.{pair}.{k}")
+    _write(RESULTS, {"lstm_label": data["scored"]["lstm_label"], "headline": rows})
+    print("written", RESULTS, len(rows), "rows")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -457,6 +546,8 @@ def main() -> int:
     sub.add_parser("register").set_defaults(fn=cmd_register)
     sub.add_parser("score").set_defaults(fn=cmd_score)
     sub.add_parser("tables").set_defaults(fn=cmd_tables)
+    sub.add_parser("collect").set_defaults(fn=cmd_collect)
+    sub.add_parser("describe").set_defaults(fn=cmd_describe)
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     return args.fn(args)

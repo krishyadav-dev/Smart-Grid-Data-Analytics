@@ -1,0 +1,244 @@
+{
+  "label": "after results, descriptive; not a pre-registered result",
+  "years": {
+    "2024": {
+      "event_days": [
+        {
+          "date": "2024-08-06",
+          "dt": "dt_611_1",
+          "reference_peak_pu": 1.0491336377968068,
+          "persistence_forecast_peak_pu": 0.9213306937592054,
+          "seasonal_naive_forecast_peak_pu": 0.9355530798364352,
+          "lstm_forecast_peak_pu": 0.9229818560408378
+        },
+        {
+          "date": "2024-08-11",
+          "dt": "dt_611_1",
+          "reference_peak_pu": 1.0128151096327687,
+          "persistence_forecast_peak_pu": 0.8983323441577464,
+          "seasonal_naive_forecast_peak_pu": 0.8528304039209711,
+          "lstm_forecast_peak_pu": 0.8992024505890915
+        },
+        {
+          "date": "2024-08-16",
+          "dt": "dt_634_1",
+          "reference_peak_pu": 1.076420704414081,
+          "persistence_forecast_peak_pu": 0.858428208425839,
+          "seasonal_naive_forecast_peak_pu": 0.9167655218906011,
+          "lstm_forecast_peak_pu": 0.8600536107467822
+        },
+        {
+          "date": "2024-08-16",
+          "dt": "dt_611_1",
+          "reference_peak_pu": 1.0599879843141413,
+          "persistence_forecast_peak_pu": 0.8387818864377087,
+          "seasonal_naive_forecast_peak_pu": 0.9230815103568615,
+          "lstm_forecast_peak_pu": 0.8416218916095044
+        },
+        {
+          "date": "2024-08-23",
+          "dt": "dt_692_1",
+          "reference_peak_pu": 1.0004580724789418,
+          "persistence_forecast_peak_pu": 0.6900369618821672,
+          "seasonal_naive_forecast_peak_pu": 0.7897015184678676,
+          "lstm_forecast_peak_pu": 0.6899656287817688
+        },
+        {
+          "date": "2024-08-23",
+          "dt": "dt_611_1",
+          "reference_peak_pu": 1.0726967064617272,
+          "persistence_forecast_peak_pu": 0.7985358950180687,
+          "seasonal_naive_forecast_peak_pu": 1.0599879843141413,
+          "lstm_forecast_peak_pu": 0.799240559134173
+        },
+        {
+          "date": "2024-08-27",
+          "dt": "dt_634_1",
+          "reference_peak_pu": 1.0685357494775503,
+          "persistence_forecast_peak_pu": 0.82102107725007,
+          "seasonal_naive_forecast_peak_pu": 0.9989036090232576,
+          "lstm_forecast_peak_pu": 0.8245041963603364
+        },
+        {
+          "date": "2024-09-12",
+          "dt": "dt_652_1",
+          "reference_peak_pu": 1.0017623399117814,
+          "persistence_forecast_peak_pu": 0.7887408039800127,
+          "seasonal_naive_forecast_peak_pu": 0.7152496093534009,
+          "lstm_forecast_peak_pu": 0.7814629610584974
+        }
+      ],
+      "persistence_forecast_only": 8,
+      "persistence_forecast_only_day_after_event_same_dt": 8
+    },
+    "2023": {
+      "event_days": [
+        {
+          "date": "2023-07-28",
+          "dt": "dt_611_1",
+          "reference_peak_pu": 1.057683759399692,
+          "persistence_forecast_peak_pu": 0.7966121869997584,
+          "seasonal_naive_forecast_peak_pu": 0.9209127193281224,
+          "lstm_forecast_peak_pu": 0.7870769131522778
+        },
+        {
+          "date": "2023-08-07",
+          "dt": "dt_634_1",
+          "reference_peak_pu": 1.0161034825509396,
+          "persistence_forecast_peak_pu": 0.9093374214768145,
+          "seasonal_naive_forecast_peak_pu": 0.8411888350072748,
+          "lstm_forecast_peak_pu": 0.9897945525447264
+        },
+        {
+          "date": "2023-08-07",
+          "dt": "dt_611_1",
+          "reference_peak_pu": 1.0630204476468155,
+          "persistence_forecast_peak_pu": 0.8183488849280426,
+          "seasonal_naive_forecast_peak_pu": 0.8703079796203779,
+          "lstm_forecast_peak_pu": 0.8023310555088244
+        },
+        {
+          "date": "2023-08-10",
+          "dt": "dt_634_1",
+          "reference_peak_pu": 1.0159004411582662,
+          "persistence_forecast_peak_pu": 0.9303383690833992,
+          "seasonal_naive_forecast_peak_pu": 0.9328568598348903,
+          "lstm_forecast_peak_pu": 0.9072922294557041
+        },
+        {
+          "date": "2023-08-10",
+          "dt": "dt_611_1",
+          "reference_peak_pu": 1.076532672182806,
+          "persistence_forecast_peak_pu": 0.9660417542439442,
+          "seasonal_naive_forecast_peak_pu": 0.8395926848954562,
+          "lstm_forecast_peak_pu": 0.9573152791044852
+        },
+        {
+          "date": "2023-08-14",
+          "dt": "dt_634_1",
+          "reference_peak_pu": 1.087612455649994,
+          "persistence_forecast_peak_pu": 0.9391831952345112,
+          "seasonal_naive_forecast_peak_pu": 1.0161034825509396,
+          "lstm_forecast_peak_pu": 0.927107029670454
+        },
+        {
+          "date": "2023-08-14",
+          "dt": "dt_611_1",
+          "reference_peak_pu": 1.0184017484634258,
+          "persistence_forecast_peak_pu": 0.927963419682072,
+          "seasonal_naive_forecast_peak_pu": 1.0630204476468155,
+          "lstm_forecast_peak_pu": 0.9249350301037659
+        },
+        {
+          "date": "2023-08-23",
+          "dt": "dt_611_1",
+          "reference_peak_pu": 1.0171118303611597,
+          "persistence_forecast_peak_pu": 0.8081002922601941,
+          "seasonal_naive_forecast_peak_pu": 0.8161994388795754,
+          "lstm_forecast_peak_pu": 0.7975273102395178
+        },
+        {
+          "date": "2023-08-24",
+          "dt": "dt_692_1",
+          "reference_peak_pu": 1.0086511234910638,
+          "persistence_forecast_peak_pu": 0.9291859958785343,
+          "seasonal_naive_forecast_peak_pu": 0.968548482119182,
+          "lstm_forecast_peak_pu": 0.9395910418125558
+        },
+        {
+          "date": "2023-09-14",
+          "dt": "dt_611_1",
+          "reference_peak_pu": 1.013599775293453,
+          "persistence_forecast_peak_pu": 0.8039824486708458,
+          "seasonal_naive_forecast_peak_pu": 0.8127569964952859,
+          "lstm_forecast_peak_pu": 0.8043090704050725
+        },
+        {
+          "date": "2023-09-18",
+          "dt": "dt_692_1",
+          "reference_peak_pu": 1.0918432722186426,
+          "persistence_forecast_peak_pu": 0.8324502262134374,
+          "seasonal_naive_forecast_peak_pu": 0.753463431193248,
+          "lstm_forecast_peak_pu": 0.8576952935664873
+        }
+      ],
+      "persistence_forecast_only": 11,
+      "persistence_forecast_only_day_after_event_same_dt": 11
+    },
+    "2022": {
+      "event_days": [
+        {
+          "date": "2022-09-11",
+          "dt": "dt_611_1",
+          "reference_peak_pu": 1.1531068204753727,
+          "persistence_forecast_peak_pu": 0.6593086224656909,
+          "seasonal_naive_forecast_peak_pu": 0.9135886150697582,
+          "lstm_forecast_peak_pu": 0.6595948935481872
+        }
+      ],
+      "persistence_forecast_only": 1,
+      "persistence_forecast_only_day_after_event_same_dt": 1
+    },
+    "2019": {
+      "event_days": [
+        {
+          "date": "2019-07-24",
+          "dt": "dt_611_1",
+          "reference_peak_pu": 1.0481957443355645,
+          "persistence_forecast_peak_pu": 0.8452456477133062,
+          "seasonal_naive_forecast_peak_pu": 0.7719102804120925,
+          "lstm_forecast_peak_pu": 0.849292928201221
+        },
+        {
+          "date": "2019-08-09",
+          "dt": "dt_611_1",
+          "reference_peak_pu": 1.0302363590422425,
+          "persistence_forecast_peak_pu": 0.8167065967036945,
+          "seasonal_naive_forecast_peak_pu": 0.7214322128297718,
+          "lstm_forecast_peak_pu": 0.8228115551025831
+        },
+        {
+          "date": "2019-08-11",
+          "dt": "dt_611_1",
+          "reference_peak_pu": 1.046737328679894,
+          "persistence_forecast_peak_pu": 0.8487092565088096,
+          "seasonal_naive_forecast_peak_pu": 0.784976614339278,
+          "lstm_forecast_peak_pu": 0.8490517004046462
+        },
+        {
+          "date": "2019-08-25",
+          "dt": "dt_611_1",
+          "reference_peak_pu": 1.0302711881742106,
+          "persistence_forecast_peak_pu": 0.8492555950965354,
+          "seasonal_naive_forecast_peak_pu": 0.6893788732221381,
+          "lstm_forecast_peak_pu": 0.8442261163652806
+        }
+      ],
+      "persistence_forecast_only": 4,
+      "persistence_forecast_only_day_after_event_same_dt": 4
+    }
+  },
+  "pooled_forecast_peak_on_event_dt_days_pu": {
+    "persistence": {
+      "median": 0.8420137670755075,
+      "min": 0.6593086224656909,
+      "max": 0.9660417542439442,
+      "n_at_least_0_95": 1,
+      "n": 24
+    },
+    "seasonal_naive": {
+      "median": 0.8615691917706745,
+      "min": 0.6893788732221381,
+      "max": 1.0630204476468155,
+      "n_at_least_0_95": 5,
+      "n": 24
+    },
+    "lstm": {
+      "median": 0.8466389083849634,
+      "min": 0.6595948935481872,
+      "max": 0.9897945525447264,
+      "n_at_least_0_95": 2,
+      "n": 24
+    }
+  }
+}
