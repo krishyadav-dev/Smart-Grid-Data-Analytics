@@ -378,6 +378,24 @@ def cmd_tables(args) -> int:
     lines += ["", f"Gain persistence - LSTM: re-run {g['rerun']['point']:.4f} [{g['rerun']['ci95'][0]:.4f}, "
               f"{g['rerun']['ci95'][1]:.4f}]; frozen {g['frozen']['point']:.4f} [{g['frozen']['ci95'][0]:.4f}, "
               f"{g['frozen']['ci95'][1]:.4f}]. Verdict: {r['verdict']}", ""]
+    fr = _read(V2_SUMMARY)["test_run"]["rounds"]
+    lines += ["Best validation MSE per round and seed, re-run vs frozen (`repro_2024.json` `run.rounds.<m>.seeds.<s>` vs "
+              "`results/layer3_v2/thermal/summary.json` `test_run.rounds.<m>.seeds.<s>`):", "",
+              "| Round | Seed | re-run best val | frozen best val | re-run / frozen best epoch |", "|---|---|---|---|---|"]
+    for rnd, v in r["run"]["rounds"].items():
+        for sd, x in v["seeds"].items():
+            f0 = fr[rnd]["seeds"][sd]
+            lines.append(f"| {rnd} | {sd} | {x['best_val_mse']:.7f} | {f0['best_val_mse']:.7f} | "
+                         f"{x['best_epoch']} / {f0['best_epoch']} |")
+    lines.append("")
+    for y in s["years"]:
+        if y == "2024":
+            continue
+        lr = _read(OUT / y / "lstm_run.json")
+        lines += [f"LSTM recipe run {y} (`results/revision/f10/{y}/lstm_run.json`): device {lr['device']}, "
+                  f"{lr['elapsed_s']} s, diverged seeds {lr['diverged_seeds']}; best epochs "
+                  + "; ".join(f"{k}: " + "/".join(str(x['best_epoch']) for x in v['seeds'].values())
+                              for k, v in lr["rounds"].items()), ""]
     lines += ["## Events per year (scored.json years.<Y>)", "",
               "| Year | K_hs max (pu) | Events | carry-over (first 15 min) | after 15 min | distinct days | year without day 1 |",
               "|---|---|---|---|---|---|---|"]
