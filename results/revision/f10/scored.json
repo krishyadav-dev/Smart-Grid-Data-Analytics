@@ -1,0 +1,1304 @@
+{
+  "design": {
+    "event": "test-origin DT-day of the UNSCALED year data with K_hs = max_p K_p > 1.0 pu at any 15-min step (K_p = metered DT current / rated current); first crossing = start of the first such step (E2 part 4, decision D3, unchanged)",
+    "alert": "forecast K_hs > 1.0 pu at any step of the day (forecast issued 00:00 from data up to D-1 23:45)",
+    "detected": "event and alert on the same DT-day; lead time = 00:00 to the reference first crossing (h)",
+    "years": [
+      2024,
+      2023,
+      2022,
+      2019
+    ],
+    "year_folders": {
+      "2024": "results/year_2024_v2",
+      "2023": "results/year_2023_f9",
+      "2022": "results/year_2022_f9",
+      "2019": "results/year_2019_f9"
+    },
+    "test_origins": "1 May - 30 Dec of each year (244 days; frozen forecast.TEST_ORIGINS month-days; f9_thermal.origins_y); 2024 = the E2 / v2 test origins",
+    "forecasters": {
+      "persistence": "K_p(D-1), recomputed per year (2024: equals the stored array, asserted)",
+      "seasonal_naive": "K_p(D-7), recomputed per year (2024: equals the stored array, asserted)",
+      "lstm": "frozen v2 recipe, seed mean of 3 seeds; 2024 = stored v2 test forecasts (as E2), F9 years = recipe re-run per year (src/revision/f10_lstm.py)",
+      "lstm_seeds": "each seed, descriptive"
+    },
+    "gate": ">= 20 event DT-days; below it, counts only (no precision / recall / F1 / bootstrap)",
+    "gate_applies_to": "the pooled set (primary) and, separately, each year and the carry-over-free sets",
+    "primary_version": "all events",
+    "primary_reason": "for the overload target the forecast of step 0 is K_p forecast from data up to D-1 23:45; it does not start from the observed 00:00 value (unlike the hot-spot trajectory, which starts from the reference thermal state), so an event already above 1.0 pu at 00:00 is not detected trivially",
+    "carryover": "event DT-days with the reference first crossing < 15.0 min (00:00-00:15) are counted separately; carry-over-free version = those DT-days removed from scoring (from TP/FN, and their alerts not counted as FP), reported next to the primary",
+    "metrics": "per year and pooled: events, detected (TP), forecast-only DT-days (FP), missed (FN), precision and recall with Wilson 95 % intervals (evaluate.wilson), F1, lead time mean/median/min/max",
+    "comparison": {
+      "pairs": [
+        [
+          "lstm",
+          "persistence"
+        ],
+        [
+          "lstm",
+          "seasonal_naive"
+        ]
+      ],
+      "method": "paired cluster bootstrap: origin days (a day carries all 13 DTs) resampled with replacement within each year, 2000 resamples, seed 20261231; difference of F1 (primary) and recall (secondary); 2.5-97.5 percentiles",
+      "reading": "'LSTM shown better than X' only if the lower bound of the F1-difference interval is > 0; 'shown worse' only if the upper bound is < 0; otherwise 'not shown different'. A recall interval excluding 0 is reported as such (secondary) and does not by itself support 'better'. Pooled, all events, only if the gate passes.",
+      "seeds": "per-seed metrics descriptive, no bootstrap"
+    },
+    "if_pooled_below_gate": "counts only: events per year and DT, detected / forecast-only per forecaster; no precision, recall, F1 or bootstrap",
+    "lstm_reproduction": "2024 re-run vs stored forecasts (repro_2024.json); if it fails the pre-stated tolerance, every LSTM row of F9 years is labelled 'recipe re-run, not reproduced'",
+    "scored": "once (scored_once.json); the scorer refuses a second run",
+    "lstm_reproduction_result": {
+      "verdict": {
+        "t1_rmse_within_tol": true,
+        "t2_gain_within_frozen_ci": true,
+        "passed": true,
+        "label": "reproduced"
+      },
+      "file": "results/revision/f10/repro_2024.json"
+    }
+  },
+  "lstm_label": {
+    "2024": "stored v2 test forecasts (frozen run)",
+    "2023": "recipe re-run (2024 reproduction passed)",
+    "2022": "recipe re-run (2024 reproduction passed)",
+    "2019": "recipe re-run (2024 reproduction passed)"
+  },
+  "lstm_reproduction": {
+    "t1_rmse_within_tol": true,
+    "t2_gain_within_frozen_ci": true,
+    "passed": true,
+    "label": "reproduced"
+  },
+  "years": {
+    "2024": {
+      "year": 2024,
+      "input_folder": "D:\\Projects\\SmartGrid-wt\\e2\\results\\year_2024_v2",
+      "n_origins": 244,
+      "origins": [
+        "2024-05-01",
+        "2024-12-30"
+      ],
+      "k_hs_max_pu_year": 1.076420704414081,
+      "events_test_origins": 8,
+      "events_test_origins_carryover_first_15min": 0,
+      "events_test_origins_after_15min": 8,
+      "events_year_without_day1": 8,
+      "events_test_origins_per_dt": {
+        "dt_634_1": 2,
+        "dt_645_1": 0,
+        "dt_646_1": 0,
+        "dt_652_1": 1,
+        "dt_671_1": 0,
+        "dt_671_2": 0,
+        "dt_671_3": 0,
+        "dt_675_1": 0,
+        "dt_675_2": 0,
+        "dt_675_3": 0,
+        "dt_692_1": 1,
+        "dt_611_1": 4,
+        "dt_670_1": 0
+      },
+      "distinct_event_days": 6,
+      "event_list": [
+        {
+          "date": "2024-08-06",
+          "dt": "dt_611_1",
+          "first_cross_min": 360.0,
+          "k_hs_max_pu": 1.0491336377968068
+        },
+        {
+          "date": "2024-08-11",
+          "dt": "dt_611_1",
+          "first_cross_min": 480.0,
+          "k_hs_max_pu": 1.0128151096327687
+        },
+        {
+          "date": "2024-08-16",
+          "dt": "dt_634_1",
+          "first_cross_min": 450.0,
+          "k_hs_max_pu": 1.076420704414081
+        },
+        {
+          "date": "2024-08-16",
+          "dt": "dt_611_1",
+          "first_cross_min": 480.0,
+          "k_hs_max_pu": 1.0599879843141413
+        },
+        {
+          "date": "2024-08-23",
+          "dt": "dt_692_1",
+          "first_cross_min": 465.0,
+          "k_hs_max_pu": 1.0004580724789418
+        },
+        {
+          "date": "2024-08-23",
+          "dt": "dt_611_1",
+          "first_cross_min": 450.0,
+          "k_hs_max_pu": 1.0726967064617272
+        },
+        {
+          "date": "2024-08-27",
+          "dt": "dt_634_1",
+          "first_cross_min": 465.0,
+          "k_hs_max_pu": 1.0685357494775503
+        },
+        {
+          "date": "2024-09-12",
+          "dt": "dt_652_1",
+          "first_cross_min": 405.0,
+          "k_hs_max_pu": 1.0017623399117814
+        }
+      ],
+      "models": {
+        "persistence": {
+          "all_events": {
+            "event_dt_days": 8,
+            "detected": 0,
+            "forecast_only_dt_days": 8,
+            "missed": 8,
+            "alert_dt_days": 8,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 8 < 20 event DT-days (E2 gate)"
+          },
+          "carryover_free": {
+            "event_dt_days": 8,
+            "detected": 0,
+            "forecast_only_dt_days": 8,
+            "missed": 8,
+            "alert_dt_days": 8,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 8 < 20 event DT-days (E2 gate)"
+          }
+        },
+        "seasonal_naive": {
+          "all_events": {
+            "event_dt_days": 8,
+            "detected": 1,
+            "forecast_only_dt_days": 7,
+            "missed": 7,
+            "alert_dt_days": 8,
+            "lead_time_h": {
+              "mean": 7.5,
+              "median": 7.5,
+              "min": 7.5,
+              "max": 7.5
+            },
+            "precision_recall": "not reported: 8 < 20 event DT-days (E2 gate)"
+          },
+          "carryover_free": {
+            "event_dt_days": 8,
+            "detected": 1,
+            "forecast_only_dt_days": 7,
+            "missed": 7,
+            "alert_dt_days": 8,
+            "lead_time_h": {
+              "mean": 7.5,
+              "median": 7.5,
+              "min": 7.5,
+              "max": 7.5
+            },
+            "precision_recall": "not reported: 8 < 20 event DT-days (E2 gate)"
+          }
+        },
+        "lstm": {
+          "all_events": {
+            "event_dt_days": 8,
+            "detected": 0,
+            "forecast_only_dt_days": 8,
+            "missed": 8,
+            "alert_dt_days": 8,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 8 < 20 event DT-days (E2 gate)"
+          },
+          "carryover_free": {
+            "event_dt_days": 8,
+            "detected": 0,
+            "forecast_only_dt_days": 8,
+            "missed": 8,
+            "alert_dt_days": 8,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 8 < 20 event DT-days (E2 gate)"
+          }
+        },
+        "lstm_seed_20261028": {
+          "all_events": {
+            "event_dt_days": 8,
+            "detected": 0,
+            "forecast_only_dt_days": 8,
+            "missed": 8,
+            "alert_dt_days": 8,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 8 < 20 event DT-days (E2 gate)"
+          },
+          "carryover_free": {
+            "event_dt_days": 8,
+            "detected": 0,
+            "forecast_only_dt_days": 8,
+            "missed": 8,
+            "alert_dt_days": 8,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 8 < 20 event DT-days (E2 gate)"
+          }
+        },
+        "lstm_seed_20261029": {
+          "all_events": {
+            "event_dt_days": 8,
+            "detected": 0,
+            "forecast_only_dt_days": 8,
+            "missed": 8,
+            "alert_dt_days": 8,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 8 < 20 event DT-days (E2 gate)"
+          },
+          "carryover_free": {
+            "event_dt_days": 8,
+            "detected": 0,
+            "forecast_only_dt_days": 8,
+            "missed": 8,
+            "alert_dt_days": 8,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 8 < 20 event DT-days (E2 gate)"
+          }
+        },
+        "lstm_seed_20261030": {
+          "all_events": {
+            "event_dt_days": 8,
+            "detected": 0,
+            "forecast_only_dt_days": 10,
+            "missed": 8,
+            "alert_dt_days": 10,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 8 < 20 event DT-days (E2 gate)"
+          },
+          "carryover_free": {
+            "event_dt_days": 8,
+            "detected": 0,
+            "forecast_only_dt_days": 10,
+            "missed": 8,
+            "alert_dt_days": 10,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 8 < 20 event DT-days (E2 gate)"
+          }
+        }
+      }
+    },
+    "2023": {
+      "year": 2023,
+      "input_folder": "D:\\Projects\\SmartGrid-wt\\e2\\results\\year_2023_f9",
+      "n_origins": 244,
+      "origins": [
+        "2023-05-01",
+        "2023-12-30"
+      ],
+      "k_hs_max_pu_year": 1.0918432722186426,
+      "events_test_origins": 11,
+      "events_test_origins_carryover_first_15min": 0,
+      "events_test_origins_after_15min": 11,
+      "events_year_without_day1": 11,
+      "events_test_origins_per_dt": {
+        "dt_634_1": 3,
+        "dt_645_1": 0,
+        "dt_646_1": 0,
+        "dt_652_1": 0,
+        "dt_671_1": 0,
+        "dt_671_2": 0,
+        "dt_671_3": 0,
+        "dt_675_1": 0,
+        "dt_675_2": 0,
+        "dt_675_3": 0,
+        "dt_692_1": 2,
+        "dt_611_1": 6,
+        "dt_670_1": 0
+      },
+      "distinct_event_days": 8,
+      "event_list": [
+        {
+          "date": "2023-07-28",
+          "dt": "dt_611_1",
+          "first_cross_min": 480.0,
+          "k_hs_max_pu": 1.057683759399692
+        },
+        {
+          "date": "2023-08-07",
+          "dt": "dt_634_1",
+          "first_cross_min": 450.0,
+          "k_hs_max_pu": 1.0161034825509396
+        },
+        {
+          "date": "2023-08-07",
+          "dt": "dt_611_1",
+          "first_cross_min": 480.0,
+          "k_hs_max_pu": 1.0630204476468155
+        },
+        {
+          "date": "2023-08-10",
+          "dt": "dt_634_1",
+          "first_cross_min": 450.0,
+          "k_hs_max_pu": 1.0159004411582662
+        },
+        {
+          "date": "2023-08-10",
+          "dt": "dt_611_1",
+          "first_cross_min": 540.0,
+          "k_hs_max_pu": 1.076532672182806
+        },
+        {
+          "date": "2023-08-14",
+          "dt": "dt_634_1",
+          "first_cross_min": 450.0,
+          "k_hs_max_pu": 1.087612455649994
+        },
+        {
+          "date": "2023-08-14",
+          "dt": "dt_611_1",
+          "first_cross_min": 465.0,
+          "k_hs_max_pu": 1.0184017484634258
+        },
+        {
+          "date": "2023-08-23",
+          "dt": "dt_611_1",
+          "first_cross_min": 525.0,
+          "k_hs_max_pu": 1.0171118303611597
+        },
+        {
+          "date": "2023-08-24",
+          "dt": "dt_692_1",
+          "first_cross_min": 510.0,
+          "k_hs_max_pu": 1.0086511234910638
+        },
+        {
+          "date": "2023-09-14",
+          "dt": "dt_611_1",
+          "first_cross_min": 405.0,
+          "k_hs_max_pu": 1.013599775293453
+        },
+        {
+          "date": "2023-09-18",
+          "dt": "dt_692_1",
+          "first_cross_min": 390.0,
+          "k_hs_max_pu": 1.0918432722186426
+        }
+      ],
+      "models": {
+        "persistence": {
+          "all_events": {
+            "event_dt_days": 11,
+            "detected": 0,
+            "forecast_only_dt_days": 11,
+            "missed": 11,
+            "alert_dt_days": 11,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 11 < 20 event DT-days (E2 gate)"
+          },
+          "carryover_free": {
+            "event_dt_days": 11,
+            "detected": 0,
+            "forecast_only_dt_days": 11,
+            "missed": 11,
+            "alert_dt_days": 11,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 11 < 20 event DT-days (E2 gate)"
+          }
+        },
+        "seasonal_naive": {
+          "all_events": {
+            "event_dt_days": 11,
+            "detected": 2,
+            "forecast_only_dt_days": 9,
+            "missed": 9,
+            "alert_dt_days": 11,
+            "lead_time_h": {
+              "mean": 7.625,
+              "median": 7.625,
+              "min": 7.5,
+              "max": 7.75
+            },
+            "precision_recall": "not reported: 11 < 20 event DT-days (E2 gate)"
+          },
+          "carryover_free": {
+            "event_dt_days": 11,
+            "detected": 2,
+            "forecast_only_dt_days": 9,
+            "missed": 9,
+            "alert_dt_days": 11,
+            "lead_time_h": {
+              "mean": 7.625,
+              "median": 7.625,
+              "min": 7.5,
+              "max": 7.75
+            },
+            "precision_recall": "not reported: 11 < 20 event DT-days (E2 gate)"
+          }
+        },
+        "lstm": {
+          "all_events": {
+            "event_dt_days": 11,
+            "detected": 0,
+            "forecast_only_dt_days": 14,
+            "missed": 11,
+            "alert_dt_days": 14,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 11 < 20 event DT-days (E2 gate)"
+          },
+          "carryover_free": {
+            "event_dt_days": 11,
+            "detected": 0,
+            "forecast_only_dt_days": 14,
+            "missed": 11,
+            "alert_dt_days": 14,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 11 < 20 event DT-days (E2 gate)"
+          }
+        },
+        "lstm_seed_20261028": {
+          "all_events": {
+            "event_dt_days": 11,
+            "detected": 1,
+            "forecast_only_dt_days": 15,
+            "missed": 10,
+            "alert_dt_days": 16,
+            "lead_time_h": {
+              "mean": 7.5,
+              "median": 7.5,
+              "min": 7.5,
+              "max": 7.5
+            },
+            "precision_recall": "not reported: 11 < 20 event DT-days (E2 gate)"
+          },
+          "carryover_free": {
+            "event_dt_days": 11,
+            "detected": 1,
+            "forecast_only_dt_days": 15,
+            "missed": 10,
+            "alert_dt_days": 16,
+            "lead_time_h": {
+              "mean": 7.5,
+              "median": 7.5,
+              "min": 7.5,
+              "max": 7.5
+            },
+            "precision_recall": "not reported: 11 < 20 event DT-days (E2 gate)"
+          }
+        },
+        "lstm_seed_20261029": {
+          "all_events": {
+            "event_dt_days": 11,
+            "detected": 0,
+            "forecast_only_dt_days": 13,
+            "missed": 11,
+            "alert_dt_days": 13,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 11 < 20 event DT-days (E2 gate)"
+          },
+          "carryover_free": {
+            "event_dt_days": 11,
+            "detected": 0,
+            "forecast_only_dt_days": 13,
+            "missed": 11,
+            "alert_dt_days": 13,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 11 < 20 event DT-days (E2 gate)"
+          }
+        },
+        "lstm_seed_20261030": {
+          "all_events": {
+            "event_dt_days": 11,
+            "detected": 0,
+            "forecast_only_dt_days": 13,
+            "missed": 11,
+            "alert_dt_days": 13,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 11 < 20 event DT-days (E2 gate)"
+          },
+          "carryover_free": {
+            "event_dt_days": 11,
+            "detected": 0,
+            "forecast_only_dt_days": 13,
+            "missed": 11,
+            "alert_dt_days": 13,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 11 < 20 event DT-days (E2 gate)"
+          }
+        }
+      }
+    },
+    "2022": {
+      "year": 2022,
+      "input_folder": "D:\\Projects\\SmartGrid-wt\\e2\\results\\year_2022_f9",
+      "n_origins": 244,
+      "origins": [
+        "2022-05-01",
+        "2022-12-30"
+      ],
+      "k_hs_max_pu_year": 1.1531068204753727,
+      "events_test_origins": 1,
+      "events_test_origins_carryover_first_15min": 0,
+      "events_test_origins_after_15min": 1,
+      "events_year_without_day1": 1,
+      "events_test_origins_per_dt": {
+        "dt_634_1": 0,
+        "dt_645_1": 0,
+        "dt_646_1": 0,
+        "dt_652_1": 0,
+        "dt_671_1": 0,
+        "dt_671_2": 0,
+        "dt_671_3": 0,
+        "dt_675_1": 0,
+        "dt_675_2": 0,
+        "dt_675_3": 0,
+        "dt_692_1": 0,
+        "dt_611_1": 1,
+        "dt_670_1": 0
+      },
+      "distinct_event_days": 1,
+      "event_list": [
+        {
+          "date": "2022-09-11",
+          "dt": "dt_611_1",
+          "first_cross_min": 540.0,
+          "k_hs_max_pu": 1.1531068204753727
+        }
+      ],
+      "models": {
+        "persistence": {
+          "all_events": {
+            "event_dt_days": 1,
+            "detected": 0,
+            "forecast_only_dt_days": 1,
+            "missed": 1,
+            "alert_dt_days": 1,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 1 < 20 event DT-days (E2 gate)"
+          },
+          "carryover_free": {
+            "event_dt_days": 1,
+            "detected": 0,
+            "forecast_only_dt_days": 1,
+            "missed": 1,
+            "alert_dt_days": 1,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 1 < 20 event DT-days (E2 gate)"
+          }
+        },
+        "seasonal_naive": {
+          "all_events": {
+            "event_dt_days": 1,
+            "detected": 0,
+            "forecast_only_dt_days": 1,
+            "missed": 1,
+            "alert_dt_days": 1,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 1 < 20 event DT-days (E2 gate)"
+          },
+          "carryover_free": {
+            "event_dt_days": 1,
+            "detected": 0,
+            "forecast_only_dt_days": 1,
+            "missed": 1,
+            "alert_dt_days": 1,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 1 < 20 event DT-days (E2 gate)"
+          }
+        },
+        "lstm": {
+          "all_events": {
+            "event_dt_days": 1,
+            "detected": 0,
+            "forecast_only_dt_days": 1,
+            "missed": 1,
+            "alert_dt_days": 1,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 1 < 20 event DT-days (E2 gate)"
+          },
+          "carryover_free": {
+            "event_dt_days": 1,
+            "detected": 0,
+            "forecast_only_dt_days": 1,
+            "missed": 1,
+            "alert_dt_days": 1,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 1 < 20 event DT-days (E2 gate)"
+          }
+        },
+        "lstm_seed_20261028": {
+          "all_events": {
+            "event_dt_days": 1,
+            "detected": 0,
+            "forecast_only_dt_days": 1,
+            "missed": 1,
+            "alert_dt_days": 1,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 1 < 20 event DT-days (E2 gate)"
+          },
+          "carryover_free": {
+            "event_dt_days": 1,
+            "detected": 0,
+            "forecast_only_dt_days": 1,
+            "missed": 1,
+            "alert_dt_days": 1,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 1 < 20 event DT-days (E2 gate)"
+          }
+        },
+        "lstm_seed_20261029": {
+          "all_events": {
+            "event_dt_days": 1,
+            "detected": 0,
+            "forecast_only_dt_days": 1,
+            "missed": 1,
+            "alert_dt_days": 1,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 1 < 20 event DT-days (E2 gate)"
+          },
+          "carryover_free": {
+            "event_dt_days": 1,
+            "detected": 0,
+            "forecast_only_dt_days": 1,
+            "missed": 1,
+            "alert_dt_days": 1,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 1 < 20 event DT-days (E2 gate)"
+          }
+        },
+        "lstm_seed_20261030": {
+          "all_events": {
+            "event_dt_days": 1,
+            "detected": 0,
+            "forecast_only_dt_days": 1,
+            "missed": 1,
+            "alert_dt_days": 1,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 1 < 20 event DT-days (E2 gate)"
+          },
+          "carryover_free": {
+            "event_dt_days": 1,
+            "detected": 0,
+            "forecast_only_dt_days": 1,
+            "missed": 1,
+            "alert_dt_days": 1,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 1 < 20 event DT-days (E2 gate)"
+          }
+        }
+      }
+    },
+    "2019": {
+      "year": 2019,
+      "input_folder": "D:\\Projects\\SmartGrid-wt\\e2\\results\\year_2019_f9",
+      "n_origins": 244,
+      "origins": [
+        "2019-05-01",
+        "2019-12-30"
+      ],
+      "k_hs_max_pu_year": 1.0481957443355645,
+      "events_test_origins": 4,
+      "events_test_origins_carryover_first_15min": 0,
+      "events_test_origins_after_15min": 4,
+      "events_year_without_day1": 4,
+      "events_test_origins_per_dt": {
+        "dt_634_1": 0,
+        "dt_645_1": 0,
+        "dt_646_1": 0,
+        "dt_652_1": 0,
+        "dt_671_1": 0,
+        "dt_671_2": 0,
+        "dt_671_3": 0,
+        "dt_675_1": 0,
+        "dt_675_2": 0,
+        "dt_675_3": 0,
+        "dt_692_1": 0,
+        "dt_611_1": 4,
+        "dt_670_1": 0
+      },
+      "distinct_event_days": 4,
+      "event_list": [
+        {
+          "date": "2019-07-24",
+          "dt": "dt_611_1",
+          "first_cross_min": 525.0,
+          "k_hs_max_pu": 1.0481957443355645
+        },
+        {
+          "date": "2019-08-09",
+          "dt": "dt_611_1",
+          "first_cross_min": 495.0,
+          "k_hs_max_pu": 1.0302363590422425
+        },
+        {
+          "date": "2019-08-11",
+          "dt": "dt_611_1",
+          "first_cross_min": 555.0,
+          "k_hs_max_pu": 1.046737328679894
+        },
+        {
+          "date": "2019-08-25",
+          "dt": "dt_611_1",
+          "first_cross_min": 480.0,
+          "k_hs_max_pu": 1.0302711881742106
+        }
+      ],
+      "models": {
+        "persistence": {
+          "all_events": {
+            "event_dt_days": 4,
+            "detected": 0,
+            "forecast_only_dt_days": 4,
+            "missed": 4,
+            "alert_dt_days": 4,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 4 < 20 event DT-days (E2 gate)"
+          },
+          "carryover_free": {
+            "event_dt_days": 4,
+            "detected": 0,
+            "forecast_only_dt_days": 4,
+            "missed": 4,
+            "alert_dt_days": 4,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 4 < 20 event DT-days (E2 gate)"
+          }
+        },
+        "seasonal_naive": {
+          "all_events": {
+            "event_dt_days": 4,
+            "detected": 0,
+            "forecast_only_dt_days": 4,
+            "missed": 4,
+            "alert_dt_days": 4,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 4 < 20 event DT-days (E2 gate)"
+          },
+          "carryover_free": {
+            "event_dt_days": 4,
+            "detected": 0,
+            "forecast_only_dt_days": 4,
+            "missed": 4,
+            "alert_dt_days": 4,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 4 < 20 event DT-days (E2 gate)"
+          }
+        },
+        "lstm": {
+          "all_events": {
+            "event_dt_days": 4,
+            "detected": 0,
+            "forecast_only_dt_days": 4,
+            "missed": 4,
+            "alert_dt_days": 4,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 4 < 20 event DT-days (E2 gate)"
+          },
+          "carryover_free": {
+            "event_dt_days": 4,
+            "detected": 0,
+            "forecast_only_dt_days": 4,
+            "missed": 4,
+            "alert_dt_days": 4,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 4 < 20 event DT-days (E2 gate)"
+          }
+        },
+        "lstm_seed_20261028": {
+          "all_events": {
+            "event_dt_days": 4,
+            "detected": 0,
+            "forecast_only_dt_days": 4,
+            "missed": 4,
+            "alert_dt_days": 4,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 4 < 20 event DT-days (E2 gate)"
+          },
+          "carryover_free": {
+            "event_dt_days": 4,
+            "detected": 0,
+            "forecast_only_dt_days": 4,
+            "missed": 4,
+            "alert_dt_days": 4,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 4 < 20 event DT-days (E2 gate)"
+          }
+        },
+        "lstm_seed_20261029": {
+          "all_events": {
+            "event_dt_days": 4,
+            "detected": 0,
+            "forecast_only_dt_days": 4,
+            "missed": 4,
+            "alert_dt_days": 4,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 4 < 20 event DT-days (E2 gate)"
+          },
+          "carryover_free": {
+            "event_dt_days": 4,
+            "detected": 0,
+            "forecast_only_dt_days": 4,
+            "missed": 4,
+            "alert_dt_days": 4,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 4 < 20 event DT-days (E2 gate)"
+          }
+        },
+        "lstm_seed_20261030": {
+          "all_events": {
+            "event_dt_days": 4,
+            "detected": 0,
+            "forecast_only_dt_days": 3,
+            "missed": 4,
+            "alert_dt_days": 3,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 4 < 20 event DT-days (E2 gate)"
+          },
+          "carryover_free": {
+            "event_dt_days": 4,
+            "detected": 0,
+            "forecast_only_dt_days": 3,
+            "missed": 4,
+            "alert_dt_days": 3,
+            "lead_time_h": null,
+            "precision_recall": "not reported: 4 < 20 event DT-days (E2 gate)"
+          }
+        }
+      }
+    }
+  },
+  "pooled": {
+    "events_test_origins": 24,
+    "events_carryover_first_15min": 0,
+    "events_after_15min": 24,
+    "gate_dt_days": 20,
+    "gate_passed": true,
+    "gate_passed_carryover_free": true,
+    "models": {
+      "persistence": {
+        "all_events": {
+          "event_dt_days": 24,
+          "detected": 0,
+          "forecast_only_dt_days": 24,
+          "missed": 24,
+          "alert_dt_days": 24,
+          "lead_time_h": null,
+          "precision": {
+            "k": 0,
+            "n": 24,
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.13798057582897535
+          },
+          "recall": {
+            "k": 0,
+            "n": 24,
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.13798057582897535
+          },
+          "f1": 0.0
+        },
+        "carryover_free": {
+          "event_dt_days": 24,
+          "detected": 0,
+          "forecast_only_dt_days": 24,
+          "missed": 24,
+          "alert_dt_days": 24,
+          "lead_time_h": null,
+          "precision": {
+            "k": 0,
+            "n": 24,
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.13798057582897535
+          },
+          "recall": {
+            "k": 0,
+            "n": 24,
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.13798057582897535
+          },
+          "f1": 0.0
+        }
+      },
+      "seasonal_naive": {
+        "all_events": {
+          "event_dt_days": 24,
+          "detected": 3,
+          "forecast_only_dt_days": 21,
+          "missed": 21,
+          "alert_dt_days": 24,
+          "lead_time_h": {
+            "mean": 7.583333333333333,
+            "median": 7.5,
+            "min": 7.5,
+            "max": 7.75
+          },
+          "precision": {
+            "k": 3,
+            "n": 24,
+            "p": 0.125,
+            "lo": 0.04344255039315584,
+            "hi": 0.3100428814785757
+          },
+          "recall": {
+            "k": 3,
+            "n": 24,
+            "p": 0.125,
+            "lo": 0.04344255039315584,
+            "hi": 0.3100428814785757
+          },
+          "f1": 0.125
+        },
+        "carryover_free": {
+          "event_dt_days": 24,
+          "detected": 3,
+          "forecast_only_dt_days": 21,
+          "missed": 21,
+          "alert_dt_days": 24,
+          "lead_time_h": {
+            "mean": 7.583333333333333,
+            "median": 7.5,
+            "min": 7.5,
+            "max": 7.75
+          },
+          "precision": {
+            "k": 3,
+            "n": 24,
+            "p": 0.125,
+            "lo": 0.04344255039315584,
+            "hi": 0.3100428814785757
+          },
+          "recall": {
+            "k": 3,
+            "n": 24,
+            "p": 0.125,
+            "lo": 0.04344255039315584,
+            "hi": 0.3100428814785757
+          },
+          "f1": 0.125
+        }
+      },
+      "lstm": {
+        "all_events": {
+          "event_dt_days": 24,
+          "detected": 0,
+          "forecast_only_dt_days": 27,
+          "missed": 24,
+          "alert_dt_days": 27,
+          "lead_time_h": null,
+          "precision": {
+            "k": 0,
+            "n": 27,
+            "p": 0.0,
+            "lo": 6.938893903907228e-18,
+            "hi": 0.12455903714463581
+          },
+          "recall": {
+            "k": 0,
+            "n": 24,
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.13798057582897535
+          },
+          "f1": 0.0
+        },
+        "carryover_free": {
+          "event_dt_days": 24,
+          "detected": 0,
+          "forecast_only_dt_days": 27,
+          "missed": 24,
+          "alert_dt_days": 27,
+          "lead_time_h": null,
+          "precision": {
+            "k": 0,
+            "n": 27,
+            "p": 0.0,
+            "lo": 6.938893903907228e-18,
+            "hi": 0.12455903714463581
+          },
+          "recall": {
+            "k": 0,
+            "n": 24,
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.13798057582897535
+          },
+          "f1": 0.0
+        }
+      },
+      "lstm_seed_20261028": {
+        "all_events": {
+          "event_dt_days": 24,
+          "detected": 1,
+          "forecast_only_dt_days": 28,
+          "missed": 23,
+          "alert_dt_days": 29,
+          "lead_time_h": {
+            "mean": 7.5,
+            "median": 7.5,
+            "min": 7.5,
+            "max": 7.5
+          },
+          "precision": {
+            "k": 1,
+            "n": 29,
+            "p": 0.034482758620689655,
+            "lo": 0.006113056614032261,
+            "hi": 0.1717589106470025
+          },
+          "recall": {
+            "k": 1,
+            "n": 24,
+            "p": 0.041666666666666664,
+            "lo": 0.007393265354805126,
+            "hi": 0.20242226248842232
+          },
+          "f1": 0.03773584905660377
+        },
+        "carryover_free": {
+          "event_dt_days": 24,
+          "detected": 1,
+          "forecast_only_dt_days": 28,
+          "missed": 23,
+          "alert_dt_days": 29,
+          "lead_time_h": {
+            "mean": 7.5,
+            "median": 7.5,
+            "min": 7.5,
+            "max": 7.5
+          },
+          "precision": {
+            "k": 1,
+            "n": 29,
+            "p": 0.034482758620689655,
+            "lo": 0.006113056614032261,
+            "hi": 0.1717589106470025
+          },
+          "recall": {
+            "k": 1,
+            "n": 24,
+            "p": 0.041666666666666664,
+            "lo": 0.007393265354805126,
+            "hi": 0.20242226248842232
+          },
+          "f1": 0.03773584905660377
+        }
+      },
+      "lstm_seed_20261029": {
+        "all_events": {
+          "event_dt_days": 24,
+          "detected": 0,
+          "forecast_only_dt_days": 26,
+          "missed": 24,
+          "alert_dt_days": 26,
+          "lead_time_h": null,
+          "precision": {
+            "k": 0,
+            "n": 26,
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.12873304380462175
+          },
+          "recall": {
+            "k": 0,
+            "n": 24,
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.13798057582897535
+          },
+          "f1": 0.0
+        },
+        "carryover_free": {
+          "event_dt_days": 24,
+          "detected": 0,
+          "forecast_only_dt_days": 26,
+          "missed": 24,
+          "alert_dt_days": 26,
+          "lead_time_h": null,
+          "precision": {
+            "k": 0,
+            "n": 26,
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.12873304380462175
+          },
+          "recall": {
+            "k": 0,
+            "n": 24,
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.13798057582897535
+          },
+          "f1": 0.0
+        }
+      },
+      "lstm_seed_20261030": {
+        "all_events": {
+          "event_dt_days": 24,
+          "detected": 0,
+          "forecast_only_dt_days": 27,
+          "missed": 24,
+          "alert_dt_days": 27,
+          "lead_time_h": null,
+          "precision": {
+            "k": 0,
+            "n": 27,
+            "p": 0.0,
+            "lo": 6.938893903907228e-18,
+            "hi": 0.12455903714463581
+          },
+          "recall": {
+            "k": 0,
+            "n": 24,
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.13798057582897535
+          },
+          "f1": 0.0
+        },
+        "carryover_free": {
+          "event_dt_days": 24,
+          "detected": 0,
+          "forecast_only_dt_days": 27,
+          "missed": 24,
+          "alert_dt_days": 27,
+          "lead_time_h": null,
+          "precision": {
+            "k": 0,
+            "n": 27,
+            "p": 0.0,
+            "lo": 6.938893903907228e-18,
+            "hi": 0.12455903714463581
+          },
+          "recall": {
+            "k": 0,
+            "n": 24,
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.13798057582897535
+          },
+          "f1": 0.0
+        }
+      }
+    },
+    "bootstrap": {
+      "all_events": {
+        "lstm_vs_persistence": {
+          "resamples": 2000,
+          "seed": 20261231,
+          "clusters": 976,
+          "strata": [
+            2019,
+            2022,
+            2023,
+            2024
+          ],
+          "f1_lstm_minus_persistence": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "finite_resamples": 2000,
+            "reading": "not shown different"
+          },
+          "recall_lstm_minus_persistence": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "finite_resamples": 2000,
+            "reading": "not shown different"
+          }
+        },
+        "lstm_vs_seasonal_naive": {
+          "resamples": 2000,
+          "seed": 20261231,
+          "clusters": 976,
+          "strata": [
+            2019,
+            2022,
+            2023,
+            2024
+          ],
+          "f1_lstm_minus_seasonal_naive": {
+            "point": -0.125,
+            "ci95": [
+              -0.28584415584415584,
+              0.0
+            ],
+            "finite_resamples": 2000,
+            "reading": "not shown different"
+          },
+          "recall_lstm_minus_seasonal_naive": {
+            "point": -0.125,
+            "ci95": [
+              -0.3103448275862069,
+              0.0
+            ],
+            "finite_resamples": 2000,
+            "reading": "not shown different"
+          }
+        }
+      },
+      "carryover_free": {
+        "lstm_vs_persistence": {
+          "resamples": 2000,
+          "seed": 20261231,
+          "clusters": 976,
+          "strata": [
+            2019,
+            2022,
+            2023,
+            2024
+          ],
+          "f1_lstm_minus_persistence": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "finite_resamples": 2000,
+            "reading": "not shown different"
+          },
+          "recall_lstm_minus_persistence": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "finite_resamples": 2000,
+            "reading": "not shown different"
+          }
+        },
+        "lstm_vs_seasonal_naive": {
+          "resamples": 2000,
+          "seed": 20261231,
+          "clusters": 976,
+          "strata": [
+            2019,
+            2022,
+            2023,
+            2024
+          ],
+          "f1_lstm_minus_seasonal_naive": {
+            "point": -0.125,
+            "ci95": [
+              -0.28584415584415584,
+              0.0
+            ],
+            "finite_resamples": 2000,
+            "reading": "not shown different"
+          },
+          "recall_lstm_minus_seasonal_naive": {
+            "point": -0.125,
+            "ci95": [
+              -0.3103448275862069,
+              0.0
+            ],
+            "finite_resamples": 2000,
+            "reading": "not shown different"
+          }
+        }
+      }
+    }
+  },
+  "elapsed_s": 3.3
+}
