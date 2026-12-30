@@ -1,0 +1,156 @@
+{
+  "what": "k identical copies of the frozen v2 Layer 1 run on a 2-day window, started together",
+  "window": [
+    "2024-06-24",
+    "2024-06-25 23:45"
+  ],
+  "thread_env": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "machine": {
+    "logical_cpus": 8
+  },
+  "runs": [
+    {
+      "k": 1,
+      "wall_s_all": 112.5,
+      "copies": [
+        {
+          "copy": "k1_0",
+          "rc": 0,
+          "wall_s": 111.2,
+          "cpu_s": 105.6,
+          "cpu_use": 0.95,
+          "power_flow_s": 27.0,
+          "steps": 192,
+          "peak_memory_mb": 2541.760512
+        }
+      ],
+      "throughput_speedup": 1.0,
+      "power_flow_speedup": 1.0
+    },
+    {
+      "k": 2,
+      "wall_s_all": 123.1,
+      "copies": [
+        {
+          "copy": "k2_0",
+          "rc": 0,
+          "wall_s": 121.7,
+          "cpu_s": 119.4,
+          "cpu_use": 0.98,
+          "power_flow_s": 30.7,
+          "steps": 192,
+          "peak_memory_mb": 2542.440448
+        },
+        {
+          "copy": "k2_1",
+          "rc": 0,
+          "wall_s": 121.2,
+          "cpu_s": 118.6,
+          "cpu_use": 0.98,
+          "power_flow_s": 30.5,
+          "steps": 192,
+          "peak_memory_mb": 2542.1824
+        }
+      ],
+      "throughput_speedup": 1.83,
+      "power_flow_speedup": 1.76
+    },
+    {
+      "k": 3,
+      "wall_s_all": 127.6,
+      "copies": [
+        {
+          "copy": "k3_0",
+          "rc": 0,
+          "wall_s": 126.3,
+          "cpu_s": 123.7,
+          "cpu_use": 0.98,
+          "power_flow_s": 32.2,
+          "steps": 192,
+          "peak_memory_mb": 2808.467456
+        },
+        {
+          "copy": "k3_1",
+          "rc": 0,
+          "wall_s": 125.6,
+          "cpu_s": 123.1,
+          "cpu_use": 0.98,
+          "power_flow_s": 31.9,
+          "steps": 192,
+          "peak_memory_mb": 2539.831296
+        },
+        {
+          "copy": "k3_2",
+          "rc": 0,
+          "wall_s": 126.3,
+          "cpu_s": 124.0,
+          "cpu_use": 0.98,
+          "power_flow_s": 32.2,
+          "steps": 192,
+          "peak_memory_mb": 2538.725376
+        }
+      ],
+      "throughput_speedup": 2.64,
+      "power_flow_speedup": 2.52
+    },
+    {
+      "k": 4,
+      "wall_s_all": 139.2,
+      "copies": [
+        {
+          "copy": "k4_0",
+          "rc": 0,
+          "wall_s": 136.5,
+          "cpu_s": 130.6,
+          "cpu_use": 0.96,
+          "power_flow_s": 36.5,
+          "steps": 192,
+          "peak_memory_mb": 2812.575744
+        },
+        {
+          "copy": "k4_1",
+          "rc": 0,
+          "wall_s": 137.8,
+          "cpu_s": 131.2,
+          "cpu_use": 0.95,
+          "power_flow_s": 36.8,
+          "steps": 192,
+          "peak_memory_mb": 2808.590336
+        },
+        {
+          "copy": "k4_2",
+          "rc": 0,
+          "wall_s": 137.9,
+          "cpu_s": 131.2,
+          "cpu_use": 0.95,
+          "power_flow_s": 36.9,
+          "steps": 192,
+          "peak_memory_mb": 2809.675776
+        },
+        {
+          "copy": "k4_3",
+          "rc": 0,
+          "wall_s": 137.8,
+          "cpu_s": 131.5,
+          "cpu_use": 0.95,
+          "power_flow_s": 36.8,
+          "steps": 192,
+          "peak_memory_mb": 2808.971264
+        }
+      ],
+      "throughput_speedup": 3.23,
+      "power_flow_speedup": 2.93
+    }
+  ],
+  "marginal_gain_per_added_worker": {
+    "2": 0.83,
+    "3": 0.81,
+    "4": 0.59
+  }
+}

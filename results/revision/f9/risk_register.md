@@ -82,3 +82,18 @@ check named here is either a test in `tests/revision/test_f9_*.py` or a key of a
 |---|---|---|---|---|
 | G1 | "Across N independent years" over-claimed | H / H | Every report states: same feeder, same 5,824 households and placements, same meters, same 56 eMARC source households and their 2018-Feb 2020 days; new per year: ERA5 weather, Delhi calendar, SLDC seasonal factor, day-selection draw, theft draw, fault draw.  The years are independent draws of weather, calendar and events, NOT independent samples of household behaviour | report text review |
 | G2 | Reading consistency after the results | M / H | The descriptive reading rule (each year's metric against the 2024 result of record and its interval) is written in the pre-registration before any scoring | pre-registration commit precedes `labels_opened.json` |
+
+## Addendum at cp1 (after the code and dry runs; the table above is unchanged from cp0)
+
+- The checks named `test_f9_paths.py` and `test_f9_markers.py` above were written into `tests/revision/test_f9_years.py`
+  (`test_no_2024_cache_or_v1_paths_in_f9_sources`, `test_write_guard`, `test_read_guard`, `test_stage_markers`,
+  `test_streams_new_and_distinct`, the 2024 reproduction tests) and `tests/revision/test_f9_inputs.py`; 35 passed.
+- A1, A4, A9 and the engine paths: every 2024 reproduction is exact (`results/revision/f9/dry_run.json` `part_b`).
+- E1: no run-sheet stop in any F9 year (minimum 5 weekday / 6-7 weekend candidates).
+- E6: confirmed; the F9 forecasters are persistence and previous-week (pre-registration section 3).
+- F2 / F6: `results/revision/f9/parallel_test.json`: speed-up 2.64 at k = 3; 2.5-2.8 GB per process.
+- New risk found: the worktree lacks git-ignored frozen artifacts (e.g. `results/layer3_v2/ntl/source_groups_v2.parquet`);
+  F9 builds the twin / bootstrap source groups from the year's own selection table (mask identical to the frozen one on
+  2024: `part_b.source_groups_mask_equal`).  Engine tests that need the v1 cache `results/year_2024` (absent in this
+  worktree) error out for that reason only (`tests/test_faults.py` 5 setup errors, `tests/analytics/test_thermal.py::
+  test_dt_parameters`); unrelated to F9.

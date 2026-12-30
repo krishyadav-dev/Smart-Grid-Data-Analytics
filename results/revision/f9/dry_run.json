@@ -1,0 +1,279 @@
+{
+  "started": "2026-12-30 16:26:32",
+  "part_a": {
+    "2023": {
+      "rc": 0,
+      "year": 2023,
+      "window": [
+        "2023-06-24",
+        "2023-06-26 23:45"
+      ],
+      "steps": {
+        "load": {
+          "rc": 0,
+          "wall_s": 5.1,
+          "tail": "[f9] 2023 load: done marker present, skipped\n"
+        },
+        "faults": {
+          "rc": 0,
+          "wall_s": 5.0,
+          "tail": "[f9] 2023 faults: done marker present, skipped\n"
+        },
+        "hes": {
+          "wall_s": 0.8,
+          "check": {
+            "rows_only_one_side": 0,
+            "same_offline_days": true,
+            "max_abs_diff_kwh": 0.0
+          },
+          "days": 3
+        },
+        "balance": {
+          "wall_s": 2.9,
+          "files": [
+            "dt_ntl_lambda0_real.parquet",
+            "dt_un_netted_B_real.parquet",
+            "feeder_day_real.parquet"
+          ]
+        },
+        "fault_scorer_code_path": {
+          "wall_s": 11.6,
+          "documents": 140,
+          "ran": true
+        }
+      },
+      "load": {
+        "population_s": 60.9,
+        "time_power_flow_s": 46.7,
+        "steps": 288,
+        "layer1_passed": true,
+        "energy_identity_passed": true,
+        "sealed": [
+          "households.parquet",
+          "household_daily.parquet",
+          "household_daily_labels.parquet"
+        ]
+      },
+      "faults_record": {
+        "checks_and_draw": 16.3,
+        "simulate": 6.6,
+        "docs": 1.2
+      },
+      "reads_load": {
+        "reads": 16,
+        "distinct": 13,
+        "forbidden": [],
+        "passed": true
+      }
+    },
+    "2022": {
+      "rc": 0,
+      "year": 2022,
+      "window": [
+        "2022-06-24",
+        "2022-06-26 23:45"
+      ],
+      "steps": {
+        "load": {
+          "rc": 0,
+          "wall_s": 5.1,
+          "tail": "[f9] 2022 load: done marker present, skipped\n"
+        },
+        "faults": {
+          "rc": 0,
+          "wall_s": 4.9,
+          "tail": "[f9] 2022 faults: done marker present, skipped\n"
+        },
+        "hes": {
+          "wall_s": 0.9,
+          "check": {
+            "rows_only_one_side": 0,
+            "same_offline_days": true,
+            "max_abs_diff_kwh": 0.0
+          },
+          "days": 3
+        },
+        "balance": {
+          "wall_s": 2.9,
+          "files": [
+            "dt_ntl_lambda0_real.parquet",
+            "dt_un_netted_B_real.parquet",
+            "feeder_day_real.parquet"
+          ]
+        },
+        "fault_scorer_code_path": {
+          "wall_s": 11.5,
+          "documents": 140,
+          "ran": true
+        }
+      },
+      "load": {
+        "population_s": 60.8,
+        "time_power_flow_s": 46.9,
+        "steps": 288,
+        "layer1_passed": true,
+        "energy_identity_passed": true,
+        "sealed": [
+          "households.parquet",
+          "household_daily.parquet",
+          "household_daily_labels.parquet"
+        ]
+      },
+      "faults_record": {
+        "checks_and_draw": 16.6,
+        "simulate": 6.8,
+        "docs": 1.1
+      },
+      "reads_load": {
+        "reads": 16,
+        "distinct": 13,
+        "forbidden": [],
+        "passed": true
+      }
+    },
+    "2019": {
+      "rc": 0,
+      "year": 2019,
+      "window": [
+        "2019-06-24",
+        "2019-06-26 23:45"
+      ],
+      "steps": {
+        "load": {
+          "rc": 0,
+          "wall_s": 5.0,
+          "tail": "[f9] 2019 load: done marker present, skipped\n"
+        },
+        "faults": {
+          "rc": 0,
+          "wall_s": 5.0,
+          "tail": "[f9] 2019 faults: done marker present, skipped\n"
+        },
+        "hes": {
+          "wall_s": 0.8,
+          "check": {
+            "rows_only_one_side": 0,
+            "same_offline_days": true,
+            "max_abs_diff_kwh": 0.0
+          },
+          "days": 3
+        },
+        "balance": {
+          "wall_s": 2.9,
+          "files": [
+            "dt_ntl_lambda0_real.parquet",
+            "dt_un_netted_B_real.parquet",
+            "feeder_day_real.parquet"
+          ]
+        },
+        "fault_scorer_code_path": {
+          "wall_s": 11.5,
+          "documents": 140,
+          "ran": true
+        }
+      },
+      "load": {
+        "population_s": 61.5,
+        "time_power_flow_s": 49.1,
+        "steps": 288,
+        "layer1_passed": true,
+        "energy_identity_passed": true,
+        "sealed": [
+          "households.parquet",
+          "household_daily.parquet",
+          "household_daily_labels.parquet"
+        ]
+      },
+      "faults_record": {
+        "checks_and_draw": 15.9,
+        "simulate": 6.6,
+        "docs": 1.1
+      },
+      "reads_load": {
+        "reads": 16,
+        "distinct": 13,
+        "forbidden": [],
+        "passed": true
+      }
+    }
+  },
+  "part_b": {
+    "population": {
+      "fingerprint_equal": true,
+      "sha256": "4c56ead7b9a7a6a7f86b8ae2be194149d6680f0b4a8d50aca3651ec0eddaefcd",
+      "selection_rows_equal": true,
+      "factor_equal": true,
+      "dates_equal": true,
+      "wall_s": 44.5
+    },
+    "source_groups_mask_equal": true,
+    "fault_event_set_equal": true,
+    "fault_simulation_10_events": {
+      "bursts": 230,
+      "missing_in_stored": 0,
+      "length_mismatches": 0,
+      "t_start_mismatches": 0,
+      "max_abs_diff_v": 0.0,
+      "max_abs_diff_i_a": 0.0,
+      "passed": true,
+      "wall_s": 9.7
+    },
+    "thermal": {
+      "main_98": 8,
+      "table_e1_98": 85,
+      "e2_main_98": 8,
+      "e2_table_e1_98": 85,
+      "equal": true,
+      "kp_max_at_f_pu": 1.4929955170223304,
+      "wall_s": 26.6
+    },
+    "c1": {
+      "arrays_compared": 6,
+      "equal": true,
+      "wall_s": 9.4
+    },
+    "balance": {
+      "bottom_up_max_abs_diff_kwh": 0.0,
+      "wall_s": 10.6
+    },
+    "jokar_40": {
+      "equal": true,
+      "per_array": {
+        "flag__update__circular": true,
+        "score__update__circular": true,
+        "added__update__circular": true,
+        "flag__static__circular": true,
+        "score__static__circular": true,
+        "added__static__circular": true
+      },
+      "wall_s": 7.0,
+      "s_per_household": 0.17
+    },
+    "theft_scorer_vs_e3_rehearsal": {
+      "jokar_update_all_six_ap": {
+        "f9": 0.6952584653032744,
+        "e3": 0.6952584653032744,
+        "equal_1e-9": true
+      },
+      "jokar_update_macro_ap": {
+        "f9": 0.504472616122047,
+        "e3": 0.504472616122047,
+        "equal_1e-9": true
+      },
+      "c1_macro_ap": {
+        "f9": 0.29784391235245705,
+        "e3": 0.29784391235245705,
+        "equal_1e-9": true
+      },
+      "balance_bottom_up_year_mwh": {
+        "f9": 171.8966587612418,
+        "e3": 171.8966587612418,
+        "equal_1e-9": true
+      },
+      "wall_s": 45.8
+    }
+  },
+  "part_a_wall_s": 27.8,
+  "part_b_wall_s": 158.1,
+  "finished": "2026-12-30 16:29:38"
+}
