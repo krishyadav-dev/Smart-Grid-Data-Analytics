@@ -1,0 +1,177 @@
+{
+  "what": "ERA5 2 m temperature at 28.50 N 77.25 E for the F9 candidate years, native calendars",
+  "dataset": "reanalysis-era5-single-levels-timeseries",
+  "request": {
+    "variable": [
+      "2m_temperature"
+    ],
+    "location": {
+      "longitude": 77.25,
+      "latitude": 28.5
+    },
+    "date": [
+      "2017-12-31/2023-12-31"
+    ],
+    "data_format": "netcdf"
+  },
+  "grid_point": {
+    "grid_lat": 28.5,
+    "grid_lon": 77.25,
+    "distance_km": 12.14
+  },
+  "request_record": {
+    "dataset": "reanalysis-era5-single-levels-timeseries",
+    "request": {
+      "variable": [
+        "2m_temperature"
+      ],
+      "location": {
+        "longitude": 77.25,
+        "latitude": 28.5
+      },
+      "date": [
+        "2017-12-31/2023-12-31"
+      ],
+      "data_format": "netcdf"
+    },
+    "job_id": "093cbf0c-e7b5-4d74-b5f5-1abf9371552b",
+    "submitted_utc": "2026-12-30T10:26:31+00:00",
+    "retrieved_utc": "2026-12-30T10:26:55+00:00",
+    "file": "data/era5_years_f9/timeseries/era5_ts_t2m_28.50N_77.25E_20171231_20231231.zip"
+  },
+  "processing": {
+    "ist_15min": "scripts/revision_f5_era5_years.py to_ist_15min (imported unchanged)",
+    "daily_ist": "scripts/download_era5.py daily_mean_ist (imported unchanged)"
+  },
+  "overlap_with_f5_timeseries_file": {
+    "hours": 52608,
+    "max_abs_diff_k": 0.0,
+    "hours_diff_gt_1e-4_k": 0
+  },
+  "route_check_2024_vs_frozen": {
+    "daily_days": 366,
+    "daily_max_abs_diff_c": 1.1444091796875e-05,
+    "daily_days_diff_gt_1e-4_c": 0,
+    "ist15_steps": 35136,
+    "ist15_max_abs_diff_c": 6.103515625e-05,
+    "ist15_steps_diff_gt_1e-4_c": 0,
+    "ist15_timestamps_identical": true
+  },
+  "passed_rule": "every overlapping hour within 1e-4 K; the time-series route within 1e-4 degC of the frozen 2024 daily and 15-min files (float32 rounding, as F5)",
+  "passed": true,
+  "years": {
+    "2023": {
+      "ist15_file": "data/era5_years_f9/era5_t2m_delhi_2023_ist_15min.parquet",
+      "daily_file": "data/era5_years_f9/era5_t2m_delhi_2023_daily_ist.parquet",
+      "steps": 35040,
+      "days": 365,
+      "expected_days": 365,
+      "complete": true,
+      "t2m_c": {
+        "min": 3.69,
+        "max": 43.83,
+        "mean": 24.85
+      },
+      "monthly_mean_c": {
+        "1": 12.42,
+        "2": 19.35,
+        "3": 23.16,
+        "4": 27.88,
+        "5": 30.14,
+        "6": 32.15,
+        "7": 30.06,
+        "8": 30.93,
+        "9": 29.79,
+        "10": 25.96,
+        "11": 20.53,
+        "12": 15.62
+      }
+    },
+    "2022": {
+      "ist15_file": "data/era5_years_f9/era5_t2m_delhi_2022_ist_15min.parquet",
+      "daily_file": "data/era5_years_f9/era5_t2m_delhi_2022_daily_ist.parquet",
+      "steps": 35040,
+      "days": 365,
+      "expected_days": 365,
+      "complete": true,
+      "t2m_c": {
+        "min": 6.68,
+        "max": 44.67,
+        "mean": 25.4
+      },
+      "monthly_mean_c": {
+        "1": 12.68,
+        "2": 16.45,
+        "3": 25.0,
+        "4": 31.72,
+        "5": 33.3,
+        "6": 34.37,
+        "7": 30.84,
+        "8": 30.32,
+        "9": 29.62,
+        "10": 24.93,
+        "11": 20.28,
+        "12": 14.86
+      }
+    },
+    "2019": {
+      "ist15_file": "data/era5_years_f9/era5_t2m_delhi_2019_ist_15min.parquet",
+      "daily_file": "data/era5_years_f9/era5_t2m_delhi_2019_daily_ist.parquet",
+      "steps": 35040,
+      "days": 365,
+      "expected_days": 365,
+      "complete": true,
+      "t2m_c": {
+        "min": 3.7,
+        "max": 45.72,
+        "mean": 24.87
+      },
+      "monthly_mean_c": {
+        "1": 13.57,
+        "2": 15.96,
+        "3": 21.2,
+        "4": 30.06,
+        "5": 33.01,
+        "6": 34.74,
+        "7": 30.95,
+        "8": 29.97,
+        "9": 29.24,
+        "10": 25.7,
+        "11": 21.06,
+        "12": 12.59
+      }
+    },
+    "2018": {
+      "ist15_file": "data/era5_years_f9/era5_t2m_delhi_2018_ist_15min.parquet",
+      "daily_file": "data/era5_years_f9/era5_t2m_delhi_2018_daily_ist.parquet",
+      "steps": 35040,
+      "days": 365,
+      "expected_days": 365,
+      "complete": true,
+      "t2m_c": {
+        "min": 4.69,
+        "max": 44.34,
+        "mean": 25.13
+      },
+      "monthly_mean_c": {
+        "1": 13.32,
+        "2": 17.87,
+        "3": 24.3,
+        "4": 29.65,
+        "5": 33.01,
+        "6": 33.73,
+        "7": 30.93,
+        "8": 30.14,
+        "9": 28.15,
+        "10": 25.42,
+        "11": 20.53,
+        "12": 14.23
+      }
+    }
+  },
+  "year_2024_frozen": {
+    "min": 4.66,
+    "max": 46.46,
+    "mean": 25.15
+  }
+}
