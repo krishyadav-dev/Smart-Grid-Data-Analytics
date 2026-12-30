@@ -1,0 +1,208 @@
+{
+  "months": {
+    "2023-01": {
+      "blocks_missing": 0,
+      "blocks_duplicated": 0,
+      "days_missing": 0,
+      "days_duplicated": 0,
+      "documents": {
+        "profile": 9672,
+        "daily": 403,
+        "other": 0
+      },
+      "complete": true,
+      "days": 31,
+      "sha256_ami": "40fbd0624a63652cc5f86c93f950fda0d62700fa5c1231c8ffddd46252fe4af5",
+      "elapsed_s": 261.9
+    },
+    "2023-02": {
+      "blocks_missing": 0,
+      "blocks_duplicated": 0,
+      "days_missing": 0,
+      "days_duplicated": 0,
+      "documents": {
+        "profile": 8736,
+        "daily": 364,
+        "other": 0
+      },
+      "complete": true,
+      "days": 28,
+      "sha256_ami": "e7d9ea44055a22b959d126df9f060d4e5e067e40cf8c82396c9b9a07f7e8be04",
+      "elapsed_s": 234.4
+    },
+    "2023-03": {
+      "blocks_missing": 0,
+      "blocks_duplicated": 0,
+      "days_missing": 0,
+      "days_duplicated": 0,
+      "documents": {
+        "profile": 9672,
+        "daily": 403,
+        "other": 0
+      },
+      "complete": true,
+      "days": 31,
+      "sha256_ami": "4f8d697d6f803f69821074017476d0a187e37950f0f360883f75663342eb9cfd",
+      "elapsed_s": 260.6
+    },
+    "2023-04": {
+      "blocks_missing": 0,
+      "blocks_duplicated": 0,
+      "days_missing": 0,
+      "days_duplicated": 0,
+      "documents": {
+        "profile": 9360,
+        "daily": 390,
+        "other": 0
+      },
+      "complete": true,
+      "days": 30,
+      "sha256_ami": "e4ef17a1bfdf6158ff5787109b382d22d217861c65a38e7a737464063278ac1a",
+      "elapsed_s": 251.3
+    },
+    "2023-05": {
+      "blocks_missing": 0,
+      "blocks_duplicated": 0,
+      "days_missing": 0,
+      "days_duplicated": 0,
+      "documents": {
+        "profile": 9672,
+        "daily": 403,
+        "other": 0
+      },
+      "complete": true,
+      "days": 31,
+      "sha256_ami": "f13586e8d4770985e3f4af910b4d581703a9c069973b07bbec41ba28bb8b0095",
+      "elapsed_s": 258.6
+    },
+    "2023-06": {
+      "blocks_missing": 0,
+      "blocks_duplicated": 0,
+      "days_missing": 0,
+      "days_duplicated": 0,
+      "documents": {
+        "profile": 9360,
+        "daily": 390,
+        "other": 0
+      },
+      "complete": true,
+      "days": 30,
+      "sha256_ami": "faf72c4bfb120d43e6e2ab1fd4f9e5cb31e61bfc2de57e840e7469149a24cec8",
+      "elapsed_s": 252.1
+    },
+    "2023-07": {
+      "blocks_missing": 0,
+      "blocks_duplicated": 0,
+      "days_missing": 0,
+      "days_duplicated": 0,
+      "documents": {
+        "profile": 9672,
+        "daily": 403,
+        "other": 0
+      },
+      "complete": true,
+      "days": 31,
+      "sha256_ami": "424e21b6e2de465abfc13c02b799f4b68b71d02adb0012509863c13c8e5e818f",
+      "elapsed_s": 257.4
+    },
+    "2023-08": {
+      "blocks_missing": 0,
+      "blocks_duplicated": 0,
+      "days_missing": 0,
+      "days_duplicated": 0,
+      "documents": {
+        "profile": 9672,
+        "daily": 403,
+        "other": 0
+      },
+      "complete": true,
+      "days": 31,
+      "sha256_ami": "79dade937308ecbafe4c65962d9c3b2fe3932e7a61d616416c450c3f7b183f77",
+      "elapsed_s": 257.9
+    },
+    "2023-09": {
+      "blocks_missing": 0,
+      "blocks_duplicated": 0,
+      "days_missing": 0,
+      "days_duplicated": 0,
+      "documents": {
+        "profile": 9360,
+        "daily": 390,
+        "other": 0
+      },
+      "complete": true,
+      "days": 30,
+      "sha256_ami": "d8e8cf62f3d01ed1cf0bde1598585e5a428bce07c1205b78e10680f35362e374",
+      "elapsed_s": 250.7
+    },
+    "2023-10": {
+      "blocks_missing": 0,
+      "blocks_duplicated": 0,
+      "days_missing": 0,
+      "days_duplicated": 0,
+      "documents": {
+        "profile": 9672,
+        "daily": 403,
+        "other": 0
+      },
+      "complete": true,
+      "days": 31,
+      "sha256_ami": "8d83dfc0fd1451ef719bdadef907626359873a28345a5c6cc57fc6e45e7854b5",
+      "elapsed_s": 260.0
+    },
+    "2023-11": {
+      "blocks_missing": 0,
+      "blocks_duplicated": 0,
+      "days_missing": 0,
+      "days_duplicated": 0,
+      "documents": {
+        "profile": 9360,
+        "daily": 390,
+        "other": 0
+      },
+      "complete": true,
+      "days": 30,
+      "sha256_ami": "2cc390461a9f188a6f9c71fb55c3f1ca801c22d7d07db7232cf1936d557a66ed",
+      "elapsed_s": 249.4
+    },
+    "2023-12": {
+      "blocks_missing": 0,
+      "blocks_duplicated": 0,
+      "days_missing": 0,
+      "days_duplicated": 0,
+      "documents": {
+        "profile": 9672,
+        "daily": 403,
+        "other": 0
+      },
+      "complete": true,
+      "days": 31,
+      "sha256_ami": "2121f3e608ae6dbce61446eb1b8691a97b1bb38a8ef869776d80e929a956e1d2",
+      "elapsed_s": 261.0
+    }
+  },
+  "source": "Phase 2 in-process path (offline_pipeline.OfflineAmi), F9 load year 2023",
+  "events": "none (no outages, no voltage events, event-log reads off) [our choice, as Phase 4a]",
+  "profile_read_blocks": 4,
+  "roster": "config/consumer_roster_v2.csv",
+  "cache": "results/year_2023_f9",
+  "placement": "results/year_2023_f9/placement",
+  "code": "src/revision/f9_theft.py build_hes (body of scripts/revision_e3_hes_archive.py)",
+  "household_daily": {
+    "rows": 2125760,
+    "households": 5824,
+    "days": 365,
+    "sha256": "4734892f685d3284851ffda214c94077f5ac2b9483a34f39ddf898a607db02bd"
+  },
+  "check_against_direct_household_daily": {
+    "rows_only_one_side": 0,
+    "same_offline_days": true,
+    "max_abs_diff_kwh": 0.0
+  },
+  "reads": {
+    "reads": 61,
+    "distinct": 27,
+    "forbidden": [],
+    "passed": true
+  }
+}

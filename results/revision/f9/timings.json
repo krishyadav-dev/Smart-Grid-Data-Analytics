@@ -1,0 +1,146 @@
+{
+  "source": "results/year_<Y>_f9/markers/<stage>.done and results/year_<Y>_f9/g11/markers/<stage>.done (started / finished / elapsed_s), copied unchanged",
+  "years": {
+    "2023": {
+      "faults": {
+        "started": "2026-12-30 18:14:55",
+        "finished": "2026-12-30 18:17:14",
+        "elapsed_s": 138.8
+      },
+      "load": {
+        "started": "2026-12-30 16:43:09",
+        "finished": "2026-12-30 18:14:49",
+        "elapsed_s": 5499.7
+      },
+      "theft_balance": {
+        "started": "2026-12-30 19:08:58",
+        "finished": "2026-12-30 19:09:12",
+        "elapsed_s": 13.6
+      },
+      "theft_c1": {
+        "started": "2026-12-30 19:09:19",
+        "finished": "2026-12-30 19:09:29",
+        "elapsed_s": 10.0
+      },
+      "theft_hes": {
+        "started": "2026-12-30 18:17:55",
+        "finished": "2026-12-30 19:08:53",
+        "elapsed_s": 3058.6
+      },
+      "theft_jokar": {
+        "started": "2026-12-30 19:10:04",
+        "finished": "2026-12-30 19:58:24",
+        "elapsed_s": 2899.9
+      },
+      "thermal": {
+        "started": "2026-12-30 18:17:19",
+        "finished": "2026-12-30 18:17:50",
+        "elapsed_s": 30.6
+      },
+      "g11_cal2024": {
+        "started": "2026-12-30 21:41:32",
+        "finished": "2026-12-30 23:19:48",
+        "elapsed_s": 5896.0
+      },
+      "g11_window": {
+        "started": "2026-12-30 21:37:46",
+        "finished": "2026-12-30 21:41:26",
+        "elapsed_s": 220.6
+      }
+    },
+    "2022": {
+      "faults": {
+        "started": "2026-12-30 18:14:55",
+        "finished": "2026-12-30 18:17:14",
+        "elapsed_s": 139.2
+      },
+      "load": {
+        "started": "2026-12-30 16:43:09",
+        "finished": "2026-12-30 18:14:31",
+        "elapsed_s": 5481.6
+      },
+      "theft_balance": {
+        "started": "2026-12-30 19:08:56",
+        "finished": "2026-12-30 19:09:09",
+        "elapsed_s": 13.7
+      },
+      "theft_c1": {
+        "started": "2026-12-30 19:09:34",
+        "finished": "2026-12-30 19:09:43",
+        "elapsed_s": 9.6
+      },
+      "theft_hes": {
+        "started": "2026-12-30 18:17:55",
+        "finished": "2026-12-30 19:08:51",
+        "elapsed_s": 3055.8
+      },
+      "theft_jokar": {
+        "started": "2026-12-30 19:58:30",
+        "finished": "2026-12-30 20:43:02",
+        "elapsed_s": 2672.6
+      },
+      "thermal": {
+        "started": "2026-12-30 18:17:20",
+        "finished": "2026-12-30 18:17:50",
+        "elapsed_s": 30.4
+      },
+      "g11_cal2024": {
+        "started": "2026-12-30 21:41:32",
+        "finished": "2026-12-30 23:19:28",
+        "elapsed_s": 5876.3
+      },
+      "g11_window": {
+        "started": "2026-12-30 21:37:46",
+        "finished": "2026-12-30 21:41:26",
+        "elapsed_s": 220.1
+      }
+    },
+    "2019": {
+      "faults": {
+        "started": "2026-12-30 18:14:55",
+        "finished": "2026-12-30 18:17:15",
+        "elapsed_s": 140.0
+      },
+      "load": {
+        "started": "2026-12-30 16:43:09",
+        "finished": "2026-12-30 18:14:32",
+        "elapsed_s": 5482.8
+      },
+      "theft_balance": {
+        "started": "2026-12-30 19:09:00",
+        "finished": "2026-12-30 19:09:14",
+        "elapsed_s": 13.9
+      },
+      "theft_c1": {
+        "started": "2026-12-30 19:09:49",
+        "finished": "2026-12-30 19:09:58",
+        "elapsed_s": 9.7
+      },
+      "theft_hes": {
+        "started": "2026-12-30 18:17:56",
+        "finished": "2026-12-30 19:08:55",
+        "elapsed_s": 3058.7
+      },
+      "theft_jokar": {
+        "started": "2026-12-30 20:43:08",
+        "finished": "2026-12-30 21:32:24",
+        "elapsed_s": 2955.6
+      },
+      "thermal": {
+        "started": "2026-12-30 18:17:21",
+        "finished": "2026-12-30 18:17:51",
+        "elapsed_s": 30.6
+      },
+      "g11_cal2024": {
+        "started": "2026-12-30 21:41:33",
+        "finished": "2026-12-30 23:19:46",
+        "elapsed_s": 5893.4
+      },
+      "g11_window": {
+        "started": "2026-12-30 21:37:46",
+        "finished": "2026-12-30 21:41:27",
+        "elapsed_s": 221.1
+      }
+    }
+  }
+}

@@ -1,0 +1,458 @@
+
+==== 2026-12-30 16:43:05 D:\Projects\SmartGrid\venv\Scripts\python.exe D:\Projects\SmartGrid-wt\e2\scripts\revision_f9_year.py load --year 2022
+2026-12-30 16:43:10,450 INFO src.data_source.stage_b: Stage B B1: 14 buses 4.16 -> 11.0 kV; XFM-1 11.0/0.48 kV; shunts rated at 11.0 kV
+2026-12-30 16:43:10,450 INFO src.data_source.stage_b: Stage B B2: line lengths x 6.992
+2026-12-30 16:43:10,452 INFO src.data_source.stage_b: Stage B B3: f_hz 50.0; line X and B x 0.8333
+2026-12-30 16:43:10,467 INFO src.data_source.stage_b: Stage B B4: 66 kV sourcebus (S_sc 2880.7 MVA) -> Sub_XFMR 5000 kVA Dyn vk 8.062 % -> 650; regulator stand-in vk 0.5 %
+2026-12-30 16:43:10,469 INFO src.data_source.stage_b: Stage B B5: laterals three-phase, three-wire (stated deviation); 605 -> Z1 0.6976+j0.4600 ohm/km from its Zs and 603/604 Zm (1 line); 607 keeps Z1 = Z0 = Zii
+2026-12-30 16:43:10,476 INFO src.data_source.stage_b: Stage B B6: 611: 100 kvar three-phase (33.3 per phase); 675 unchanged
+2026-12-30 16:43:17,976 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 16:43:18,380 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 16:43:18,797 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 16:43:19,180 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 16:43:19,571 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 16:43:19,968 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 16:43:20,336 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 16:43:20,708 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 16:43:20,709 INFO src.data_source.stage_b: Stage B B7: regulator stand-in -> closed switch; Sub_XFMR OLTC controlled (LDC 0.5993+1.4983j ohm); settled at tap +7 (7 moves), V_relay 1.0119 pu
+2026-12-30 16:43:20,953 INFO src.data_source.stage_b: Stage B B8: 13 DTs 11/0.433 kV Dyn11 (IS 1180), S_max 630 kVA: 634: S 494 kVA, 3 x S_phase,max 582 kVA -> 1 x 500 kVA; 645: S 211 kVA, 3 x S_phase,max 211 kVA -> 1 x 250 kVA; 646: S 265 kVA, 3 x S_phase,max 265 kVA -> 1 x 315 kVA; 652: S 154 kVA, 3 x S_phase,max 154 kVA -> 1 x 160 kVA; 671: S 1330 kVA, 3 x S_phase,max 1330 kVA -> 3 x 500 kVA; 675: S 961 kVA, 3 x S_phase,max 1563 kVA -> 3 x 630 kVA; 692: S 227 kVA, 3 x S_phase,max 227 kVA -> 1 x 250 kVA; 611: S 188 kVA, 3 x S_phase,max 188 kVA -> 1 x 200 kVA; 670: S 231 kVA, 3 x S_phase,max 406 kVA -> 1 x 500 kVA
+2026-12-30 16:43:21,291 INFO src.data_source.stage_b: Stage B B9: all loads constant-PQ; OLTC re-settled at tap +8 (1 moves), V_relay 1.0205 pu
+2026-12-30 16:43:21,296 INFO src.data_source.feeder_model: Stage B network built: 28 buses, 11 lines, 3.466 MW total load
+2026-12-30 16:43:30,095 INFO src.data_source.sgcc: SGCC matrix data set.csv: 42372 consumers x 1034 days (2014-01-01 .. 2016-10-31), 3615 FLAG=1, p = 0.0853
+2026-12-30 16:43:31,410 INFO src.data_source.sgcc: SGCC eligibility: {'consumers': 42372, 'flag0': 38757, 'flag0_complete': 21971, 'excluded_incomplete': 16786, 'excluded_top5': 1099, 'eligible': 20872, 'top5_threshold_kwh_per_day': 16.607500076293945, 'median_kwh_all': {'n': 42105, 'median': 4.654999732971191, 'p25': 0.8799999952316284, 'p75': 8.984999656677246, 'iqr': 8.104999661445618, 'p95': 20.048999404907203, 'p99': 61.24000152587891}, 'median_kwh_flag0_complete': {'n': 21971, 'median': 4.404999732971191, 'p25': 0.9300000071525574, 'p75': 8.154999732971191, 'iqr': 7.224999725818634, 'p95': 16.607500076293945, 'p99': 42.18300094604491}, 'median_kwh_eligible': {'n': 20872, 'median': 4.059999942779541, 'p25': 0.75, 'p75': 7.494999885559082, 'iqr': 6.744999885559082, 'p95': 12.689499568939215, 'p99': 15.437899532318124}, 'eligible_mostly_zero': 3567}
+2026-12-30 16:44:07,995 INFO src.data_source.emarc: eMARC library: {'source': 'Prayas (Energy Group) eMARC, Harvard Dataverse doi:10.7910/DVN/YJ5SP1, CC0 1.0', 'mainline_households': 116, 'households_in_library': 116, 'complete_days': 47205, 'profiles': 1123, 'household_months_filled_from_nearest': 269, 'first_date': '2018-01-01', 'last_date': '2020-02-29', 'lockdown_days_used': 0, 'zero_kwh_rule_dropped': {'household_days_by_region': {'Aurangabad': 214, 'Gonda': 198, 'Kanpur rural': 611, 'Pune': 231, 'Pune city': 777}, 'household_days_total': 2031, 'household_months_by_region': {'Kanpur rural': 21, 'Pune': 8, 'Gonda': 5, 'Aurangabad': 4, 'Pune city': 1}, 'household_months_total': 39}, 'median_daily_kwh_by_region': {'Aurangabad': 3.6803, 'Gonda': 4.9598, 'Kanpur rural': 2.4674, 'Pune': 3.5436, 'Pune city': 4.3569}, 'median_daily_kwh_all': 4.11624445, 'profile_peak_to_mean': {'median': 2.1299928486192226, 'p95': 5.750630625216782, 'p99': 7.528838324757851, 'max': 9.059685262111605}}
+2026-12-30 16:44:08,027 INFO src.data_source.config: random stream 'households.shape' (master seed 42, key 3060095965)
+2026-12-30 16:44:12,267 INFO src.data_source.config: random stream 'sgcc.feeder_pool' (master seed 42, key 396823086)
+2026-12-30 16:44:12,268 INFO src.data_source.config: random stream 'sgcc.detector_split' (master seed 42, key 3187367887)
+2026-12-30 16:44:12,303 INFO src.data_source.sgcc: SGCC pools: feeder 5824, detector-train 29238 (2892 FLAG=1), detector-test 7310 (723 FLAG=1)
+2026-12-30 16:44:12,311 INFO src.data_source.config: random stream 'revision.f9.2022.day' (master seed 42, key 1447481908)
+2026-12-30 16:44:15,267 INFO src.data_source.config: random stream 'households.placement' (master seed 42, key 3168297281)
+2026-12-30 16:44:15,331 INFO src.data_source.config: random stream 'revision.f9.2022.theft.pick' (master seed 42, key 3117906609)
+2026-12-30 16:44:15,332 INFO src.data_source.config: random stream 'revision.f9.2022.theft.attack' (master seed 42, key 147080378)
+2026-12-30 16:44:15,584 INFO src.data_source.metering: Theft: p = 0.0853, 497 thieves of 5824 households; attacks {np.str_('h1'): np.int64(87), np.str_('h2'): np.int64(77), np.str_('h3'): np.int64(99), np.str_('h4'): np.int64(77), np.str_('h5'): np.int64(78), np.str_('h6'): np.int64(79)}
+2026-12-30 16:44:15,585 INFO src.data_source.config: random stream 'meters.household' (master seed 42, key 33098084)
+2026-12-30 16:44:15,585 INFO src.data_source.config: random stream 'meters.dt' (master seed 42, key 226654946)
+2026-12-30 16:44:15,585 INFO src.data_source.config: random stream 'meters.feeder_head' (master seed 42, key 495673137)
+2026-12-30 16:46:50,364 INFO src.data_source.feeder_model: run_timeseries: 960 / 35040 steps (2022-01-10 23:45:00)
+2026-12-30 16:49:15,973 INFO src.data_source.feeder_model: run_timeseries: 1920 / 35040 steps (2022-01-20 23:45:00)
+2026-12-30 16:51:42,982 INFO src.data_source.feeder_model: run_timeseries: 2880 / 35040 steps (2022-01-30 23:45:00)
+2026-12-30 16:54:13,562 INFO src.data_source.feeder_model: run_timeseries: 3840 / 35040 steps (2022-02-09 23:45:00)
+2026-12-30 16:56:40,052 INFO src.data_source.feeder_model: run_timeseries: 4800 / 35040 steps (2022-02-19 23:45:00)
+2026-12-30 16:58:57,654 INFO src.data_source.feeder_model: run_timeseries: 5760 / 35040 steps (2022-03-01 23:45:00)
+2026-12-30 17:01:13,683 INFO src.data_source.feeder_model: run_timeseries: 6720 / 35040 steps (2022-03-11 23:45:00)
+2026-12-30 17:03:29,134 INFO src.data_source.feeder_model: run_timeseries: 7680 / 35040 steps (2022-03-21 23:45:00)
+2026-12-30 17:05:45,190 INFO src.data_source.feeder_model: run_timeseries: 8640 / 35040 steps (2022-03-31 23:45:00)
+2026-12-30 17:08:03,523 INFO src.data_source.feeder_model: run_timeseries: 9600 / 35040 steps (2022-04-10 23:45:00)
+2026-12-30 17:10:26,916 INFO src.data_source.feeder_model: run_timeseries: 10560 / 35040 steps (2022-04-20 23:45:00)
+2026-12-30 17:12:51,435 INFO src.data_source.feeder_model: run_timeseries: 11520 / 35040 steps (2022-04-30 23:45:00)
+2026-12-30 17:15:16,611 INFO src.data_source.feeder_model: run_timeseries: 12480 / 35040 steps (2022-05-10 23:45:00)
+2026-12-30 17:17:43,727 INFO src.data_source.feeder_model: run_timeseries: 13440 / 35040 steps (2022-05-20 23:45:00)
+2026-12-30 17:20:10,049 INFO src.data_source.feeder_model: run_timeseries: 14400 / 35040 steps (2022-05-30 23:45:00)
+2026-12-30 17:22:47,174 INFO src.data_source.feeder_model: run_timeseries: 15360 / 35040 steps (2022-06-09 23:45:00)
+2026-12-30 17:25:21,283 INFO src.data_source.feeder_model: run_timeseries: 16320 / 35040 steps (2022-06-19 23:45:00)
+2026-12-30 17:27:54,353 INFO src.data_source.feeder_model: run_timeseries: 17280 / 35040 steps (2022-06-29 23:45:00)
+2026-12-30 17:30:29,796 INFO src.data_source.feeder_model: run_timeseries: 18240 / 35040 steps (2022-07-09 23:45:00)
+2026-12-30 17:33:07,866 INFO src.data_source.feeder_model: run_timeseries: 19200 / 35040 steps (2022-07-19 23:45:00)
+2026-12-30 17:35:43,967 INFO src.data_source.feeder_model: run_timeseries: 20160 / 35040 steps (2022-07-29 23:45:00)
+2026-12-30 17:38:21,058 INFO src.data_source.feeder_model: run_timeseries: 21120 / 35040 steps (2022-08-08 23:45:00)
+2026-12-30 17:40:59,424 INFO src.data_source.feeder_model: run_timeseries: 22080 / 35040 steps (2022-08-18 23:45:00)
+2026-12-30 17:43:33,208 INFO src.data_source.feeder_model: run_timeseries: 23040 / 35040 steps (2022-08-28 23:45:00)
+2026-12-30 17:46:07,590 INFO src.data_source.feeder_model: run_timeseries: 24000 / 35040 steps (2022-09-07 23:45:00)
+2026-12-30 17:48:39,637 INFO src.data_source.feeder_model: run_timeseries: 24960 / 35040 steps (2022-09-17 23:45:00)
+2026-12-30 17:51:08,190 INFO src.data_source.feeder_model: run_timeseries: 25920 / 35040 steps (2022-09-27 23:45:00)
+2026-12-30 17:53:33,183 INFO src.data_source.feeder_model: run_timeseries: 26880 / 35040 steps (2022-10-07 23:45:00)
+2026-12-30 17:55:53,408 INFO src.data_source.feeder_model: run_timeseries: 27840 / 35040 steps (2022-10-17 23:45:00)
+2026-12-30 17:58:10,109 INFO src.data_source.feeder_model: run_timeseries: 28800 / 35040 steps (2022-10-27 23:45:00)
+2026-12-30 18:00:27,146 INFO src.data_source.feeder_model: run_timeseries: 29760 / 35040 steps (2022-11-06 23:45:00)
+2026-12-30 18:02:43,915 INFO src.data_source.feeder_model: run_timeseries: 30720 / 35040 steps (2022-11-16 23:45:00)
+2026-12-30 18:04:58,780 INFO src.data_source.feeder_model: run_timeseries: 31680 / 35040 steps (2022-11-26 23:45:00)
+2026-12-30 18:07:14,883 INFO src.data_source.feeder_model: run_timeseries: 32640 / 35040 steps (2022-12-06 23:45:00)
+2026-12-30 18:09:35,658 INFO src.data_source.feeder_model: run_timeseries: 33600 / 35040 steps (2022-12-16 23:45:00)
+2026-12-30 18:11:55,354 INFO src.data_source.feeder_model: run_timeseries: 34560 / 35040 steps (2022-12-26 23:45:00)
+2026-12-30 18:14:16,551 INFO src.data_source.stage_b: Stage B B1: 14 buses 4.16 -> 11.0 kV; XFM-1 11.0/0.48 kV; shunts rated at 11.0 kV
+2026-12-30 18:14:16,552 INFO src.data_source.stage_b: Stage B B2: line lengths x 6.992
+2026-12-30 18:14:16,552 INFO src.data_source.stage_b: Stage B B3: f_hz 50.0; line X and B x 0.8333
+2026-12-30 18:14:16,563 INFO src.data_source.stage_b: Stage B B4: 66 kV sourcebus (S_sc 2880.7 MVA) -> Sub_XFMR 5000 kVA Dyn vk 8.062 % -> 650; regulator stand-in vk 0.5 %
+2026-12-30 18:14:16,565 INFO src.data_source.stage_b: Stage B B5: laterals three-phase, three-wire (stated deviation); 605 -> Z1 0.6976+j0.4600 ohm/km from its Zs and 603/604 Zm (1 line); 607 keeps Z1 = Z0 = Zii
+2026-12-30 18:14:16,569 INFO src.data_source.stage_b: Stage B B6: 611: 100 kvar three-phase (33.3 per phase); 675 unchanged
+2026-12-30 18:14:16,965 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 18:14:17,362 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 18:14:17,739 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 18:14:18,113 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 18:14:18,493 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 18:14:18,897 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 18:14:19,243 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 18:14:19,629 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 18:14:19,630 INFO src.data_source.stage_b: Stage B B7: regulator stand-in -> closed switch; Sub_XFMR OLTC controlled (LDC 0.5993+1.4983j ohm); settled at tap +7 (7 moves), V_relay 1.0119 pu
+2026-12-30 18:14:19,861 INFO src.data_source.stage_b: Stage B B8: 13 DTs 11/0.433 kV Dyn11 (IS 1180), S_max 630 kVA: 634: S 494 kVA, 3 x S_phase,max 582 kVA -> 1 x 500 kVA; 645: S 211 kVA, 3 x S_phase,max 211 kVA -> 1 x 250 kVA; 646: S 265 kVA, 3 x S_phase,max 265 kVA -> 1 x 315 kVA; 652: S 154 kVA, 3 x S_phase,max 154 kVA -> 1 x 160 kVA; 671: S 1330 kVA, 3 x S_phase,max 1330 kVA -> 3 x 500 kVA; 675: S 961 kVA, 3 x S_phase,max 1563 kVA -> 3 x 630 kVA; 692: S 227 kVA, 3 x S_phase,max 227 kVA -> 1 x 250 kVA; 611: S 188 kVA, 3 x S_phase,max 188 kVA -> 1 x 200 kVA; 670: S 231 kVA, 3 x S_phase,max 406 kVA -> 1 x 500 kVA
+2026-12-30 18:14:20,179 INFO src.data_source.stage_b: Stage B B9: all loads constant-PQ; OLTC re-settled at tap +8 (1 moves), V_relay 1.0205 pu
+2026-12-30 18:14:20,184 INFO src.data_source.feeder_model: Stage B network built: 28 buses, 11 lines, 3.466 MW total load
+2026-12-30 18:14:20,854 INFO src.data_source.stage_b: Stage B B1: 14 buses 4.16 -> 11.0 kV; XFM-1 11.0/0.48 kV; shunts rated at 11.0 kV
+2026-12-30 18:14:20,854 INFO src.data_source.stage_b: Stage B B2: line lengths x 6.992
+2026-12-30 18:14:20,855 INFO src.data_source.stage_b: Stage B B3: f_hz 50.0; line X and B x 0.8333
+2026-12-30 18:14:20,868 INFO src.data_source.stage_b: Stage B B4: 66 kV sourcebus (S_sc 2880.7 MVA) -> Sub_XFMR 5000 kVA Dyn vk 8.062 % -> 650; regulator stand-in vk 0.5 %
+2026-12-30 18:14:20,870 INFO src.data_source.stage_b: Stage B B5: laterals three-phase, three-wire (stated deviation); 605 -> Z1 0.6976+j0.4600 ohm/km from its Zs and 603/604 Zm (1 line); 607 keeps Z1 = Z0 = Zii
+2026-12-30 18:14:20,877 INFO src.data_source.stage_b: Stage B B6: 611: 100 kvar three-phase (33.3 per phase); 675 unchanged
+2026-12-30 18:14:21,249 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 18:14:21,591 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 18:14:21,968 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 18:14:22,339 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 18:14:22,663 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 18:14:23,044 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 18:14:23,387 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 18:14:23,734 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 18:14:23,735 INFO src.data_source.stage_b: Stage B B7: regulator stand-in -> closed switch; Sub_XFMR OLTC controlled (LDC 0.5993+1.4983j ohm); settled at tap +7 (7 moves), V_relay 1.0119 pu
+2026-12-30 18:14:23,965 INFO src.data_source.stage_b: Stage B B8: 13 DTs 11/0.433 kV Dyn11 (IS 1180), S_max 630 kVA: 634: S 494 kVA, 3 x S_phase,max 582 kVA -> 1 x 500 kVA; 645: S 211 kVA, 3 x S_phase,max 211 kVA -> 1 x 250 kVA; 646: S 265 kVA, 3 x S_phase,max 265 kVA -> 1 x 315 kVA; 652: S 154 kVA, 3 x S_phase,max 154 kVA -> 1 x 160 kVA; 671: S 1330 kVA, 3 x S_phase,max 1330 kVA -> 3 x 500 kVA; 675: S 961 kVA, 3 x S_phase,max 1563 kVA -> 3 x 630 kVA; 692: S 227 kVA, 3 x S_phase,max 227 kVA -> 1 x 250 kVA; 611: S 188 kVA, 3 x S_phase,max 188 kVA -> 1 x 200 kVA; 670: S 231 kVA, 3 x S_phase,max 406 kVA -> 1 x 500 kVA
+2026-12-30 18:14:24,307 INFO src.data_source.stage_b: Stage B B9: all loads constant-PQ; OLTC re-settled at tap +8 (1 moves), V_relay 1.0205 pu
+2026-12-30 18:14:24,311 INFO src.data_source.feeder_model: Stage B network built: 28 buses, 11 lines, 3.466 MW total load
+2026-12-30 18:14:25,135 INFO src.data_source.stage_b: Stage B B1: 14 buses 4.16 -> 11.0 kV; XFM-1 11.0/0.48 kV; shunts rated at 11.0 kV
+2026-12-30 18:14:25,136 INFO src.data_source.stage_b: Stage B B2: line lengths x 6.992
+2026-12-30 18:14:25,136 INFO src.data_source.stage_b: Stage B B3: f_hz 50.0; line X and B x 0.8333
+2026-12-30 18:14:25,148 INFO src.data_source.stage_b: Stage B B4: 66 kV sourcebus (S_sc 2880.7 MVA) -> Sub_XFMR 5000 kVA Dyn vk 8.062 % -> 650; regulator stand-in vk 0.5 %
+2026-12-30 18:14:25,150 INFO src.data_source.stage_b: Stage B B5: laterals three-phase, three-wire (stated deviation); 605 -> Z1 0.6976+j0.4600 ohm/km from its Zs and 603/604 Zm (1 line); 607 keeps Z1 = Z0 = Zii
+2026-12-30 18:14:25,155 INFO src.data_source.stage_b: Stage B B6: 611: 100 kvar three-phase (33.3 per phase); 675 unchanged
+2026-12-30 18:14:25,512 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 18:14:25,893 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 18:14:26,292 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 18:14:26,654 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 18:14:27,035 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 18:14:27,388 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 18:14:27,702 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 18:14:28,068 INFO src.data_source.feeder_model: Load-model iteration converged after 2 power flows
+2026-12-30 18:14:28,069 INFO src.data_source.stage_b: Stage B B7: regulator stand-in -> closed switch; Sub_XFMR OLTC controlled (LDC 0.5993+1.4983j ohm); settled at tap +7 (7 moves), V_relay 1.0119 pu
+2026-12-30 18:14:28,313 INFO src.data_source.stage_b: Stage B B8: 13 DTs 11/0.433 kV Dyn11 (IS 1180), S_max 630 kVA: 634: S 494 kVA, 3 x S_phase,max 582 kVA -> 1 x 500 kVA; 645: S 211 kVA, 3 x S_phase,max 211 kVA -> 1 x 250 kVA; 646: S 265 kVA, 3 x S_phase,max 265 kVA -> 1 x 315 kVA; 652: S 154 kVA, 3 x S_phase,max 154 kVA -> 1 x 160 kVA; 671: S 1330 kVA, 3 x S_phase,max 1330 kVA -> 3 x 500 kVA; 675: S 961 kVA, 3 x S_phase,max 1563 kVA -> 3 x 630 kVA; 692: S 227 kVA, 3 x S_phase,max 227 kVA -> 1 x 250 kVA; 611: S 188 kVA, 3 x S_phase,max 188 kVA -> 1 x 200 kVA; 670: S 231 kVA, 3 x S_phase,max 406 kVA -> 1 x 500 kVA
+2026-12-30 18:14:28,632 INFO src.data_source.stage_b: Stage B B9: all loads constant-PQ; OLTC re-settled at tap +8 (1 moves), V_relay 1.0205 pu
+2026-12-30 18:14:28,635 INFO src.data_source.feeder_model: Stage B network built: 28 buses, 11 lines, 3.466 MW total load
+{
+  "steps": 35040,
+  "band": {
+    "asserted": [
+      0.9,
+      1.1
+    ],
+    "v_min_11kv_pu": 0.9878462336644969,
+    "v_max_11kv_pu": 1.0516159517590382,
+    "steps_out_of_band": 0,
+    "hours_out_of_band": 0.0,
+    "days_with_violation": 0,
+    "first_violation": null,
+    "passed": true
+  },
+  "dt_loading_limit": {
+    "limit_pu": 1.5,
+    "source": "IS 2026 (Part 7):2009 = IEC 60076-7:2005, Table 4, PDF p. 17 (printed p. 12), distribution transformers, normal cyclic loading",
+    "max_loading_pu": 1.159,
+    "phases_over_limit": [],
+    "passed": true
+  },
+  "target_095_105_steps_with_violation": 1,
+  "lv": {
+    "v_min_pu": 0.9548772887626936,
+    "v_max_pu": 1.0305932472498005
+  },
+  "losses_energy": {
+    "e_in_mwh": 10527.63918988674,
+    "fraction_total": 0.021702670702836654,
+    "fraction_sub": 0.0029399497534171024,
+    "fraction_lines": 0.009831322710415402,
+    "fraction_dt_noload": 0.005640338583485989,
+    "fraction_dt_load": 0.003291077536808827,
+    "sub_mwh": 30.950730240371747,
+    "lines_mwh": 103.50061825459272,
+    "dt_noload_mwh": 59.37944951573736,
+    "dt_load_mwh": 34.647276853464525,
+    "dt_noload_note": "P0 x mean(v_hv^2) per DT (estimate); dt_load = DT total - no-load"
+  },
+  "losses_at_peak": {
+    "timestamp": "2022-08-02 08:45:00",
+    "p_load_mw": 2.7586224807336053,
+    "p_in_mw": 2.86168298403492,
+    "losses_mw": 0.10306050330131455,
+    "line_losses_mw": 0.05671594699368393,
+    "dt_losses_mw": 0.02628147052125803,
+    "dt_noload_mw": 0.006715393216069349,
+    "sub_losses_mw": 0.02006309948974916,
+    "fraction_total": 0.03601394839200573,
+    "fraction_mv": 0.026830032156523523
+  },
+  "vuf_max_11kv_pct_over_window": 1.5015955871045408,
+  "feeder_balance_max_abs_mw": 2.538492444199847e-08,
+  "oltc": {
+    "tap_min": 1.0,
+    "tap_max": 6.0,
+    "operations_per_day_mean": 6.684931506849315,
+    "operations_per_day_max": 18,
+    "hours_at_limit_per_day_mean": 0.0,
+    "hours_at_limit_per_day_max": 0.0,
+    "days_reaching_limit": 0,
+    "max_moves_per_step": 1
+  },
+  "passed": true,
+  "shape_validation": {
+    "i_daily_kwh": {
+      "emarc_median_by_region": {
+        "Pune": 3.2668,
+        "Pune city": 4.2832
+      },
+      "emarc_median_all": 4.138719617125,
+      "sgcc_eligible_median": 4.059999942779541
+    },
+    "ii_load_duration": {
+      "label": "Delhi system-level reference, not residential",
+      "feeder_peak_mw": 2.7586224807336053,
+      "feeder_min_over_peak": 0.14674723682318008,
+      "sldc_min_over_peak": 0.16751386321626618,
+      "pct_time_above": [
+        {
+          "level_over_peak": 0.9935,
+          "sldc_pct": 0.0,
+          "feeder_pct": 0.01
+        },
+        {
+          "level_over_peak": 0.9242,
+          "sldc_pct": 0.2,
+          "feeder_pct": 0.06
+        },
+        {
+          "level_over_peak": 0.8549,
+          "sldc_pct": 1.78,
+          "feeder_pct": 0.47
+        },
+        {
+          "level_over_peak": 0.7856,
+          "sldc_pct": 5.06,
+          "feeder_pct": 1.86
+        },
+        {
+          "level_over_peak": 0.7163,
+          "sldc_pct": 11.26,
+          "feeder_pct": 5.02
+        },
+        {
+          "level_over_peak": 0.647,
+          "sldc_pct": 20.94,
+          "feeder_pct": 10.42
+        },
+        {
+          "level_over_peak": 0.5776,
+          "sldc_pct": 32.4,
+          "feeder_pct": 17.8
+        },
+        {
+          "level_over_peak": 0.5083,
+          "sldc_pct": 45.84,
+          "feeder_pct": 28.34
+        },
+        {
+          "level_over_peak": 0.439,
+          "sldc_pct": 61.7,
+          "feeder_pct": 42.64
+        },
+        {
+          "level_over_peak": 0.3697,
+          "sldc_pct": 80.82,
+          "feeder_pct": 61.91
+        },
+        {
+          "level_over_peak": 0.3004,
+          "sldc_pct": 88.88,
+          "feeder_pct": 75.79
+        },
+        {
+          "level_over_peak": 0.2311,
+          "sldc_pct": 94.86,
+          "feeder_pct": 88.4
+        },
+        {
+          "level_over_peak": 0.1617,
+          "sldc_pct": 100.0,
+          "feeder_pct": 99.18
+        }
+      ],
+      "max_abs_diff_pct_time": 19.750844748858448,
+      "mean_abs_diff_pct_time": 9.249653155688996
+    },
+    "iii_monthly_peak_time": {
+      "label": "Delhi system-level reference, not residential",
+      "months": [
+        {
+          "month": 4,
+          "feeder_peak_time": "21:15",
+          "feeder_peak_date": "2022-04-29",
+          "sldc_peak_time": "15:20"
+        },
+        {
+          "month": 5,
+          "feeder_peak_time": "23:15",
+          "feeder_peak_date": "2022-05-20",
+          "sldc_peak_time": "15:36"
+        },
+        {
+          "month": 6,
+          "feeder_peak_time": "23:00",
+          "feeder_peak_date": "2022-06-14",
+          "sldc_peak_time": "15:05"
+        },
+        {
+          "month": 7,
+          "feeder_peak_time": "08:45",
+          "feeder_peak_date": "2022-07-18",
+          "sldc_peak_time": "15:17"
+        },
+        {
+          "month": 8,
+          "feeder_peak_time": "08:45",
+          "feeder_peak_date": "2022-08-02",
+          "sldc_peak_time": "15:22"
+        },
+        {
+          "month": 9,
+          "feeder_peak_time": "06:45",
+          "feeder_peak_date": "2022-09-12",
+          "sldc_peak_time": "15:22"
+        },
+        {
+          "month": 10,
+          "feeder_peak_time": "06:45",
+          "feeder_peak_date": "2022-10-04",
+          "sldc_peak_time": "15:30"
+        },
+        {
+          "month": 11,
+          "feeder_peak_time": "06:45",
+          "feeder_peak_date": "2022-11-04",
+          "sldc_peak_time": "18:03"
+        },
+        {
+          "month": 12,
+          "feeder_peak_time": "09:00",
+          "feeder_peak_date": "2022-12-28",
+          "sldc_peak_time": "10:50"
+        },
+        {
+          "month": 1,
+          "feeder_peak_time": "08:45",
+          "feeder_peak_date": "2022-01-04",
+          "sldc_peak_time": "11:44"
+        },
+        {
+          "month": 2,
+          "feeder_peak_time": "08:00",
+          "feeder_peak_date": "2022-02-04",
+          "sldc_peak_time": "10:00"
+        },
+        {
+          "month": 3,
+          "feeder_peak_time": "06:45",
+          "feeder_peak_date": "2022-03-31",
+          "sldc_peak_time": "19:05"
+        }
+      ]
+    }
+  },
+  "vuf_design_peak": {
+    "before_x3_ieee_phasing": {
+      "phasing": "ieee",
+      "vuf_pct": {
+        "650": 0.2839,
+        "RG60": 0.2839,
+        "632": 0.4607,
+        "633": 0.4577,
+        "645": 0.1809,
+        "646": 0.1888,
+        "670": 0.6518,
+        "671": 1.0332,
+        "680": 1.0332,
+        "684": 1.1282,
+        "611": 1.1783,
+        "652": 1.3116,
+        "692": 1.0332,
+        "675": 1.1201
+      },
+      "max_pct": 1.311593967744699,
+      "limit_pct": 2.0,
+      "within_limit": true
+    },
+    "after_x3_phasing": {
+      "phasing": "x3",
+      "vuf_pct": {
+        "650": 0.6002,
+        "RG60": 0.6002,
+        "632": 0.9726,
+        "633": 0.9964,
+        "645": 0.9761,
+        "646": 0.9772,
+        "670": 1.0839,
+        "671": 1.3478,
+        "680": 1.3478,
+        "684": 1.35,
+        "611": 1.3512,
+        "652": 1.3526,
+        "692": 1.3478,
+        "675": 1.4423
+      },
+      "max_pct": 1.4423437471709866,
+      "limit_pct": 2.0,
+      "within_limit": true
+    }
+  }
+}
+      dt bus  rating_kva  max_load_a_pu  max_load_b_pu  max_load_c_pu  hours_over_1pu_a  hours_over_1pu_b  hours_over_1pu_c  peak_step_load_a_pu  peak_step_load_b_pu  peak_step_load_c_pu
+dt_634_1 634         500          0.985          0.854          0.835               0.0               0.0              0.00                0.778                0.748                0.655
+dt_645_1 645         250          0.866          0.727          0.905               0.0               0.0              0.00                0.866                0.491                0.588
+dt_646_1 646         315          0.838          0.811          0.724               0.0               0.0              0.00                0.789                0.792                0.724
+dt_652_1 652         160          0.881          0.785          0.922               0.0               0.0              0.00                0.541                0.630                0.686
+dt_671_1 671         500          0.890          0.869          0.807               0.0               0.0              0.00                0.739                0.804                0.652
+dt_671_2 671         500          0.813          0.878          0.943               0.0               0.0              0.00                0.773                0.878                0.707
+dt_671_3 671         500          0.832          0.756          0.885               0.0               0.0              0.00                0.725                0.592                0.774
+dt_675_1 675         630          0.741          0.165          0.555               0.0               0.0              0.00                0.593                0.088                0.421
+dt_675_2 675         630          0.794          0.187          0.536               0.0               0.0              0.00                0.646                0.154                0.536
+dt_675_3 675         630          0.791          0.226          0.562               0.0               0.0              0.00                0.728                0.174                0.436
+dt_692_1 692         250          0.965          0.707          0.843               0.0               0.0              0.00                0.690                0.440                0.602
+dt_611_1 611         200          0.985          0.808          1.159               0.0               0.0              0.25                0.962                0.600                0.806
+dt_670_1 670         500          0.160          0.479          0.787               0.0               0.0              0.00                0.138                0.373                0.647
+      dt  rating_kva           timestamp                 K_phases     K0     K1     K2  v_hv2       p0_w        pk_w  is1180_p0_v2_w  is1180_pk_k1_w  is1180_pk_k2_w  is1180_pk_k0_w  expected_kw  model_kw  rel_error  passed
+dt_634_1         500 2022-09-14 07:45:00 [0.8837, 0.8468, 0.7128] 0.0449 0.8143 0.0602 1.0335 550.000000 4200.000000           568.4          2784.7            15.2             8.5       3.3768    3.3647    -0.0036    True
+dt_645_1         250 2022-09-12 06:45:00 [0.8557, 0.5637, 0.5635] 0.1002 0.6610 0.0946 1.0174 350.000000 2800.000000           356.1          1223.2            25.0            28.1       1.6325    1.6263    -0.0038    True
+dt_646_1         315 2022-08-02 08:45:00 [0.7893, 0.7923, 0.7239] 0.0244 0.7685 0.0204 1.0405 375.000000 2900.000000           390.2          1712.6             1.2             1.7       2.1058    2.0991    -0.0031    True
+dt_652_1         160 2022-06-13 23:30:00 [0.7687, 0.7089, 0.6924] 0.0271 0.7233 0.0192 0.9998 293.333333 1906.666667           293.3           997.5             0.7             1.4       1.2929    1.2877    -0.0040    True
+dt_671_1         500 2022-09-12 06:45:00 [0.7224, 0.8693, 0.8065] 0.0376 0.7994 0.0475 0.9946 550.000000 4200.000000           547.0          2683.8             9.5             5.9       3.2462    3.2363    -0.0031    True
+dt_671_2         500 2022-09-12 06:45:00 [0.7703, 0.7397, 0.9427] 0.0622 0.8175 0.0650 0.9946 550.000000 4200.000000           547.0          2806.8            17.7            16.2       3.3878    3.3776    -0.0030    True
+dt_671_3         500 2022-06-14 23:00:00 [0.8118, 0.6867, 0.7844] 0.0397 0.7610 0.0367 1.0013 550.000000 4200.000000           550.7          2432.1             5.7             6.6       2.9951    2.9856    -0.0032    True
+dt_675_1         630 2022-08-17 07:45:00 [0.6844, 0.1099, 0.5471] 0.2159 0.4430 0.1308 1.0020 715.000000 5140.000000           716.5          1008.6            87.9           239.5       2.0524    2.0451    -0.0036    True
+dt_675_2         630 2022-08-02 08:45:00 [0.6463, 0.1537, 0.5364] 0.1898 0.4414 0.1105 1.0177 715.000000 5140.000000           727.7          1001.3            62.8           185.1       1.9769    1.9695    -0.0038    True
+dt_675_3         630 2022-08-04 08:00:00 [0.7738, 0.1623, 0.4632] 0.2091 0.4622 0.1500 1.0154 715.000000 5140.000000           726.0          1098.1           115.7           224.8       2.1647    2.1571    -0.0035    True
+dt_692_1         250 2022-06-14 23:00:00 [0.9652, 0.5689, 0.6279] 0.1260 0.7206 0.1211 1.0013 350.000000 2800.000000           350.5          1454.0            41.0            44.4       1.8899    1.8825    -0.0039    True
+dt_611_1         200 2022-08-02 08:45:00 [0.9618, 0.6004, 0.8065] 0.1069 0.7895 0.1027 1.0179 286.666667 2413.333333           291.8          1504.2            25.5            27.6       1.8491    1.8446    -0.0024    True
+dt_670_1         500 2022-09-12 06:45:00 [0.1033, 0.3974, 0.7865] 0.1937 0.4290 0.2021 1.0125 550.000000 4200.000000           556.9           773.0           171.5           157.7       1.6590    1.6533    -0.0034    True
+      dt bus  S_bus_kva  S_phase_max_kva  k  rating_kva  vk_percent  p0_w   pk_w  nominal_S_share_pct  nominal_load_a_pct  nominal_load_b_pct  nominal_load_c_pct
+dt_634_1 634      494.1            194.2  1         500         4.5 550.0 4200.0                 98.8               119.5                90.3                90.0
+dt_645_1 645      211.0             70.3  1         250         4.5 350.0 2800.0                 84.4                85.9                84.7                84.5
+dt_646_1 646      265.2             88.4  1         315         4.5 375.0 2900.0                 84.2                85.4                84.2                84.0
+dt_652_1 652      154.2             51.4  1         160         4.5 293.3 1906.7                 96.4               101.0                99.0                98.6
+dt_671_1 671     1330.3            443.4  3         500         4.5 550.0 4200.0                 88.7                91.9                90.1                89.8
+dt_671_2 671     1330.3            443.4  3         500         4.5 550.0 4200.0                 88.7                91.9                90.1                89.8
+dt_671_3 671     1330.3            443.4  3         500         4.5 550.0 4200.0                 88.7                91.9                90.1                89.8
+dt_675_1 675      961.3            520.9  3         630         4.5 715.0 5140.0                 50.9                85.4                14.3                57.4
+dt_675_2 675      961.3            520.9  3         630         4.5 715.0 5140.0                 50.9                85.4                14.3                57.4
+dt_675_3 675      961.3            520.9  3         630         4.5 715.0 5140.0                 50.9                85.4                14.3                57.4
+dt_692_1 692      227.4             75.8  1         250         4.5 350.0 2800.0                 91.0                95.1                93.2                92.9
+dt_611_1 611      187.9             62.6  1         200         4.5 286.7 2413.3                 93.9                97.7                95.8                95.5
+dt_670_1 670      231.2            135.3  1         500         4.5 550.0 4200.0                 46.2                11.8                45.3                81.1
+{
+ "disk": {
+  "free_gb": 217.2
+ },
+ "population_s": 65.7,
+ "acceptance_rc": 0,
+ "layer1_passed": true,
+ "energy_identity_passed": true,
+ "passed_with_energy_identity": true,
+ "time_power_flow_s": 5330.2,
+ "steps": 35040,
+ "sealed": [
+  "households.parquet",
+  "household_daily.parquet",
+  "household_daily_labels.parquet"
+ ]
+}

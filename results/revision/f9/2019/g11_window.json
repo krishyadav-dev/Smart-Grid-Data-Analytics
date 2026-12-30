@@ -1,0 +1,72 @@
+{
+  "year": 2019,
+  "window": [
+    "2019-07-23",
+    "2019-07-25 23:45"
+  ],
+  "day_of_max_loading": 204,
+  "variants": {
+    "sldc_2024": {
+      "population_s": 38.8,
+      "time_power_flow_s": 53.7,
+      "steps": 288,
+      "streams": {
+        "day": "revision.f9.2019.day",
+        "theft_pick": "revision.f9.2019.theft.pick",
+        "theft_attack": "revision.f9.2019.theft.attack",
+        "frozen_kept": [
+          "households.shape",
+          "households.placement",
+          "sgcc.feeder_pool",
+          "sgcc.detector_split",
+          "meters.household",
+          "meters.dt",
+          "meters.feeder_head"
+        ]
+      },
+      "weekend_days": 116,
+      "delhi_holidays_weekdays": 12,
+      "seasonal_factor": {
+        "min": 0.6683982279920987,
+        "max": 1.5566732083744268,
+        "sldc_calendar_years": [
+          2019
+        ]
+      }
+    },
+    "alpha_2.0": {
+      "population_s": 21.7,
+      "time_power_flow_s": 57.9,
+      "steps": 288,
+      "streams": {
+        "day": "revision.f9.2019.day",
+        "theft_pick": "revision.f9.2019.theft.pick",
+        "theft_attack": "revision.f9.2019.theft.attack",
+        "frozen_kept": [
+          "households.shape",
+          "households.placement",
+          "sgcc.feeder_pool",
+          "sgcc.detector_split",
+          "meters.household",
+          "meters.dt",
+          "meters.feeder_head"
+        ]
+      },
+      "weekend_days": 116,
+      "delhi_holidays_weekdays": 12,
+      "seasonal_factor": {
+        "min": 0.2484397545847501,
+        "max": 1.8725569365999752,
+        "sldc_calendar_years": [
+          2019
+        ]
+      }
+    }
+  },
+  "reads": {
+    "reads": 19,
+    "distinct": 14,
+    "forbidden": [],
+    "passed": true
+  }
+}

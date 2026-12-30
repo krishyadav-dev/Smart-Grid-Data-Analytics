@@ -1,0 +1,32 @@
+{
+ "year": 2023,
+ "parts": [
+  "faults",
+  "theft",
+  "thermal_counts"
+ ],
+ "missing": []
+}
+{
+ "year": 2022,
+ "parts": [
+  "faults",
+  "theft",
+  "thermal_counts"
+ ],
+ "missing": []
+}
+{
+ "year": 2019,
+ "parts": [
+  "faults",
+  "theft",
+  "thermal_counts"
+ ],
+ "missing": []
+}
+{
+ "rule": "pooled main-set 98 degC test-origin event DT-days >= 20",
+ "pooled_main_98": 55,
+ "passed": true
+}

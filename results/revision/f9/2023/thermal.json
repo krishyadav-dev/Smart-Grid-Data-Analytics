@@ -1,0 +1,35 @@
+{
+  "year": 2023,
+  "alert_scale_f": 1.387,
+  "kp_max_at_f_pu": 1.5143866185672574,
+  "kp_max_unscaled_pu": 1.0918432722186426,
+  "limit_pu": 1.5,
+  "kp_at_f_within_limit": false,
+  "test_origins": [
+    "2023-05-01",
+    "2023-12-30"
+  ],
+  "n_origins": 244,
+  "ambient_timestamps_equal": true,
+  "steps": 35040,
+  "forecasters": [
+    "persistence",
+    "seasonal_naive"
+  ],
+  "sets": {
+    "main": {
+      "theta_h_max_c_year": 100.7444471364349
+    },
+    "table_e1": {
+      "theta_h_max_c_year": 113.96321697955932
+    }
+  },
+  "file": "results/year_2023_f9/thermal/thermal_arrays.npz",
+  "elapsed_s": 30.6,
+  "reads": {
+    "reads": 3,
+    "distinct": 3,
+    "forbidden": [],
+    "passed": true
+  }
+}

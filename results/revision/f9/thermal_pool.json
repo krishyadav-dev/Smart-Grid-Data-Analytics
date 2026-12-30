@@ -1,0 +1,671 @@
+{
+  "years": [
+    2023,
+    2022,
+    2019
+  ],
+  "cp1_commit": "7a14d8f51f0720335bf63e31cae9e819489544ec",
+  "per_year": {
+    "2023": {
+      "main": {
+        "98": {
+          "test_origins": 8,
+          "test_origins_carryover_first_15min": 3,
+          "test_origins_start_after_15min": 5,
+          "year_without_warmup": 8,
+          "distinct_test_days": 8
+        },
+        "120": {
+          "test_origins": 0,
+          "test_origins_carryover_first_15min": 0,
+          "test_origins_start_after_15min": 0,
+          "year_without_warmup": 0,
+          "distinct_test_days": 0
+        },
+        "140": {
+          "test_origins": 0,
+          "test_origins_carryover_first_15min": 0,
+          "test_origins_start_after_15min": 0,
+          "year_without_warmup": 0,
+          "distinct_test_days": 0
+        }
+      },
+      "table_e1": {
+        "98": {
+          "test_origins": 112,
+          "test_origins_carryover_first_15min": 23,
+          "test_origins_start_after_15min": 89,
+          "year_without_warmup": 112,
+          "distinct_test_days": 53
+        },
+        "120": {
+          "test_origins": 0,
+          "test_origins_carryover_first_15min": 0,
+          "test_origins_start_after_15min": 0,
+          "year_without_warmup": 0,
+          "distinct_test_days": 0
+        },
+        "140": {
+          "test_origins": 0,
+          "test_origins_carryover_first_15min": 0,
+          "test_origins_start_after_15min": 0,
+          "year_without_warmup": 0,
+          "distinct_test_days": 0
+        }
+      }
+    },
+    "2022": {
+      "main": {
+        "98": {
+          "test_origins": 21,
+          "test_origins_carryover_first_15min": 13,
+          "test_origins_start_after_15min": 8,
+          "year_without_warmup": 21,
+          "distinct_test_days": 11
+        },
+        "120": {
+          "test_origins": 0,
+          "test_origins_carryover_first_15min": 0,
+          "test_origins_start_after_15min": 0,
+          "year_without_warmup": 0,
+          "distinct_test_days": 0
+        },
+        "140": {
+          "test_origins": 0,
+          "test_origins_carryover_first_15min": 0,
+          "test_origins_start_after_15min": 0,
+          "year_without_warmup": 0,
+          "distinct_test_days": 0
+        }
+      },
+      "table_e1": {
+        "98": {
+          "test_origins": 90,
+          "test_origins_carryover_first_15min": 63,
+          "test_origins_start_after_15min": 27,
+          "year_without_warmup": 90,
+          "distinct_test_days": 26
+        },
+        "120": {
+          "test_origins": 2,
+          "test_origins_carryover_first_15min": 1,
+          "test_origins_start_after_15min": 1,
+          "year_without_warmup": 2,
+          "distinct_test_days": 2
+        },
+        "140": {
+          "test_origins": 0,
+          "test_origins_carryover_first_15min": 0,
+          "test_origins_start_after_15min": 0,
+          "year_without_warmup": 0,
+          "distinct_test_days": 0
+        }
+      }
+    },
+    "2019": {
+      "main": {
+        "98": {
+          "test_origins": 26,
+          "test_origins_carryover_first_15min": 15,
+          "test_origins_start_after_15min": 11,
+          "year_without_warmup": 26,
+          "distinct_test_days": 15
+        },
+        "120": {
+          "test_origins": 0,
+          "test_origins_carryover_first_15min": 0,
+          "test_origins_start_after_15min": 0,
+          "year_without_warmup": 0,
+          "distinct_test_days": 0
+        },
+        "140": {
+          "test_origins": 0,
+          "test_origins_carryover_first_15min": 0,
+          "test_origins_start_after_15min": 0,
+          "year_without_warmup": 0,
+          "distinct_test_days": 0
+        }
+      },
+      "table_e1": {
+        "98": {
+          "test_origins": 122,
+          "test_origins_carryover_first_15min": 67,
+          "test_origins_start_after_15min": 55,
+          "year_without_warmup": 122,
+          "distinct_test_days": 45
+        },
+        "120": {
+          "test_origins": 6,
+          "test_origins_carryover_first_15min": 2,
+          "test_origins_start_after_15min": 4,
+          "year_without_warmup": 6,
+          "distinct_test_days": 6
+        },
+        "140": {
+          "test_origins": 0,
+          "test_origins_carryover_first_15min": 0,
+          "test_origins_start_after_15min": 0,
+          "year_without_warmup": 0,
+          "distinct_test_days": 0
+        }
+      }
+    }
+  },
+  "pooled": {
+    "main": {
+      "98": {
+        "test_origins": 55,
+        "test_origins_carryover_first_15min": 31,
+        "test_origins_start_after_15min": 24,
+        "year_without_warmup": 55
+      },
+      "120": {
+        "test_origins": 0,
+        "test_origins_carryover_first_15min": 0,
+        "test_origins_start_after_15min": 0,
+        "year_without_warmup": 0
+      },
+      "140": {
+        "test_origins": 0,
+        "test_origins_carryover_first_15min": 0,
+        "test_origins_start_after_15min": 0,
+        "year_without_warmup": 0
+      }
+    },
+    "table_e1": {
+      "98": {
+        "test_origins": 324,
+        "test_origins_carryover_first_15min": 153,
+        "test_origins_start_after_15min": 171,
+        "year_without_warmup": 324
+      },
+      "120": {
+        "test_origins": 8,
+        "test_origins_carryover_first_15min": 3,
+        "test_origins_start_after_15min": 5,
+        "year_without_warmup": 8
+      },
+      "140": {
+        "test_origins": 0,
+        "test_origins_carryover_first_15min": 0,
+        "test_origins_start_after_15min": 0,
+        "year_without_warmup": 0
+      }
+    }
+  },
+  "gate": {
+    "rule": "pooled main-set 98 degC test-origin event DT-days >= 20",
+    "pooled_main_98": 55,
+    "passed": true
+  },
+  "scoring": {
+    "main": {
+      "98": {
+        "persistence": {
+          "original": {
+            "event_dt_days": 55,
+            "detected": 36,
+            "forecast_crossing_dt_days": 41,
+            "forecast_only_dt_days": 5,
+            "lead_time_h": {
+              "mean": 3.1506018518518513,
+              "median": 0.0016666666666666668,
+              "min": 0.0016666666666666668,
+              "max": 23.566666666666666
+            },
+            "crossing_time_error_min": {
+              "mean": -75.19722222222222,
+              "median": 0.0,
+              "mae": 156.1027777777778
+            },
+            "precision": {
+              "k": 36,
+              "n": 41,
+              "p": 0.8780487804878049,
+              "lo": 0.7445549235115514,
+              "hi": 0.9467674200265919
+            },
+            "recall": {
+              "k": 36,
+              "n": 55,
+              "p": 0.6545454545454545,
+              "lo": 0.5225365801066263,
+              "hi": 0.7663746663584595
+            }
+          },
+          "carryover_fix": {
+            "event_dt_days": 24,
+            "detected": 5,
+            "forecast_crossing_dt_days": 10,
+            "forecast_only_dt_days": 5,
+            "lead_time_h": {
+              "mean": 22.66766666666667,
+              "median": 23.365000000000002,
+              "min": 19.805,
+              "max": 23.566666666666666
+            },
+            "crossing_time_error_min": {
+              "mean": -821.0200000000001,
+              "median": -1375.1000000000001,
+              "mae": 844.3399999999998
+            },
+            "precision": {
+              "k": 5,
+              "n": 10,
+              "p": 0.5,
+              "lo": 0.23658959361548731,
+              "hi": 0.7634104063845126
+            },
+            "recall": {
+              "k": 5,
+              "n": 24,
+              "p": 0.20833333333333334,
+              "lo": 0.0924468910478809,
+              "hi": 0.40470844485235474
+            }
+          }
+        },
+        "seasonal_naive": {
+          "original": {
+            "event_dt_days": 55,
+            "detected": 32,
+            "forecast_crossing_dt_days": 44,
+            "forecast_only_dt_days": 12,
+            "lead_time_h": {
+              "mean": 1.3480729166666667,
+              "median": 0.0016666666666666668,
+              "min": 0.0016666666666666668,
+              "max": 23.283333333333335
+            },
+            "crossing_time_error_min": {
+              "mean": 1.5749999999999957,
+              "median": 0.0,
+              "mae": 1.5749999999999957
+            },
+            "precision": {
+              "k": 32,
+              "n": 44,
+              "p": 0.7272727272727273,
+              "lo": 0.581508453144907,
+              "hi": 0.8365377660450867
+            },
+            "recall": {
+              "k": 32,
+              "n": 55,
+              "p": 0.5818181818181818,
+              "lo": 0.4503286833116465,
+              "hi": 0.7026243295228107
+            }
+          },
+          "carryover_fix": {
+            "event_dt_days": 24,
+            "detected": 2,
+            "forecast_crossing_dt_days": 14,
+            "forecast_only_dt_days": 12,
+            "lead_time_h": {
+              "mean": 21.54416666666667,
+              "median": 21.54416666666667,
+              "min": 19.805,
+              "max": 23.283333333333335
+            },
+            "crossing_time_error_min": {
+              "mean": 25.199999999999932,
+              "median": 25.199999999999932,
+              "mae": 25.199999999999932
+            },
+            "precision": {
+              "k": 2,
+              "n": 14,
+              "p": 0.14285714285714285,
+              "lo": 0.040093073737921175,
+              "hi": 0.39941907763863693
+            },
+            "recall": {
+              "k": 2,
+              "n": 24,
+              "p": 0.08333333333333333,
+              "lo": 0.023158327842973503,
+              "hi": 0.258492152014506
+            }
+          }
+        }
+      },
+      "120": {
+        "persistence": {
+          "original": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 10 event DT-days (T4)"
+          },
+          "carryover_fix": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 10 event DT-days (T4)"
+          }
+        },
+        "seasonal_naive": {
+          "original": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 10 event DT-days (T4)"
+          },
+          "carryover_fix": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 10 event DT-days (T4)"
+          }
+        }
+      },
+      "140": {
+        "persistence": {
+          "original": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 10 event DT-days (T4)"
+          },
+          "carryover_fix": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 10 event DT-days (T4)"
+          }
+        },
+        "seasonal_naive": {
+          "original": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 10 event DT-days (T4)"
+          },
+          "carryover_fix": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 10 event DT-days (T4)"
+          }
+        }
+      }
+    },
+    "table_e1": {
+      "98": {
+        "persistence": {
+          "original": {
+            "event_dt_days": 324,
+            "detected": 207,
+            "forecast_crossing_dt_days": 287,
+            "forecast_only_dt_days": 80,
+            "lead_time_h": {
+              "mean": 3.435209339774557,
+              "median": 0.0016666666666666668,
+              "min": 0.0016666666666666668,
+              "max": 23.755
+            },
+            "crossing_time_error_min": {
+              "mean": 2.4531400966183607,
+              "median": 0.0,
+              "mae": 98.15169082125604
+            },
+            "precision": {
+              "k": 207,
+              "n": 287,
+              "p": 0.7212543554006968,
+              "lo": 0.6667172102969408,
+              "hi": 0.7699465957060518
+            },
+            "recall": {
+              "k": 207,
+              "n": 324,
+              "p": 0.6388888888888888,
+              "lo": 0.5852414770541001,
+              "hi": 0.68928134128256
+            }
+          },
+          "carryover_fix": {
+            "event_dt_days": 171,
+            "detected": 56,
+            "forecast_crossing_dt_days": 136,
+            "forecast_only_dt_days": 80,
+            "lead_time_h": {
+              "mean": 12.683839285714287,
+              "median": 8.968333333333334,
+              "min": 0.9700000000000001,
+              "max": 23.755
+            },
+            "crossing_time_error_min": {
+              "mean": -88.77142857142856,
+              "median": -6.900000000000034,
+              "mae": 264.5714285714286
+            },
+            "precision": {
+              "k": 56,
+              "n": 136,
+              "p": 0.4117647058823529,
+              "lo": 0.33258120745899433,
+              "hi": 0.49579604222922424
+            },
+            "recall": {
+              "k": 56,
+              "n": 171,
+              "p": 0.32748538011695905,
+              "lo": 0.26160930483355777,
+              "hi": 0.40094239910875346
+            }
+          }
+        },
+        "seasonal_naive": {
+          "original": {
+            "event_dt_days": 324,
+            "detected": 185,
+            "forecast_crossing_dt_days": 312,
+            "forecast_only_dt_days": 127,
+            "lead_time_h": {
+              "mean": 2.643954954954954,
+              "median": 0.0016666666666666668,
+              "min": 0.0016666666666666668,
+              "max": 23.36
+            },
+            "crossing_time_error_min": {
+              "mean": -25.363783783783784,
+              "median": 0.0,
+              "mae": 43.35297297297297
+            },
+            "precision": {
+              "k": 185,
+              "n": 312,
+              "p": 0.592948717948718,
+              "lo": 0.5376244455814662,
+              "hi": 0.6460119088442967
+            },
+            "recall": {
+              "k": 185,
+              "n": 324,
+              "p": 0.5709876543209876,
+              "lo": 0.5165731264459177,
+              "hi": 0.6237385362594863
+            }
+          },
+          "carryover_fix": {
+            "event_dt_days": 171,
+            "detected": 41,
+            "forecast_crossing_dt_days": 168,
+            "forecast_only_dt_days": 127,
+            "lead_time_h": {
+              "mean": 11.924146341463414,
+              "median": 8.971666666666666,
+              "min": 7.076666666666667,
+              "max": 23.36
+            },
+            "crossing_time_error_min": {
+              "mean": -114.45365853658538,
+              "median": -4.300000000000011,
+              "mae": 195.609756097561
+            },
+            "precision": {
+              "k": 41,
+              "n": 168,
+              "p": 0.24404761904761904,
+              "lo": 0.18529424789343119,
+              "hi": 0.3142448625431569
+            },
+            "recall": {
+              "k": 41,
+              "n": 171,
+              "p": 0.23976608187134502,
+              "lo": 0.1819410756056055,
+              "hi": 0.30902674898533855
+            }
+          }
+        }
+      },
+      "120": {
+        "persistence": {
+          "original": {
+            "event_dt_days": 8,
+            "detected": 5,
+            "forecast_crossing_dt_days": 7,
+            "forecast_only_dt_days": 2,
+            "lead_time_h": {
+              "mean": 8.923999999999998,
+              "median": 0.0016666666666666668,
+              "min": 0.0016666666666666668,
+              "max": 23.09333333333333
+            },
+            "crossing_time_error_min": {
+              "mean": -252.84,
+              "median": 0.0,
+              "mae": 291.76
+            },
+            "precision_recall": "not reported: fewer than 10 event DT-days (T4)"
+          },
+          "carryover_fix": {
+            "event_dt_days": 5,
+            "detected": 2,
+            "forecast_crossing_dt_days": 4,
+            "forecast_only_dt_days": 2,
+            "lead_time_h": {
+              "mean": 22.307499999999997,
+              "median": 22.307499999999997,
+              "min": 21.521666666666665,
+              "max": 23.09333333333333
+            },
+            "crossing_time_error_min": {
+              "mean": -632.1,
+              "median": -632.1,
+              "mae": 729.4
+            },
+            "precision_recall": "not reported: fewer than 10 event DT-days (T4)"
+          }
+        },
+        "seasonal_naive": {
+          "original": {
+            "event_dt_days": 8,
+            "detected": 4,
+            "forecast_crossing_dt_days": 6,
+            "forecast_only_dt_days": 2,
+            "lead_time_h": {
+              "mean": 5.381666666666666,
+              "median": 0.0016666666666666668,
+              "min": 0.0016666666666666668,
+              "max": 21.521666666666665
+            },
+            "crossing_time_error_min": {
+              "mean": 36.97500000000002,
+              "median": 0.0,
+              "mae": 36.97500000000002
+            },
+            "precision_recall": "not reported: fewer than 10 event DT-days (T4)"
+          },
+          "carryover_fix": {
+            "event_dt_days": 5,
+            "detected": 1,
+            "forecast_crossing_dt_days": 3,
+            "forecast_only_dt_days": 2,
+            "lead_time_h": {
+              "mean": 21.521666666666665,
+              "median": 21.521666666666665,
+              "min": 21.521666666666665,
+              "max": 21.521666666666665
+            },
+            "crossing_time_error_min": {
+              "mean": 147.9000000000001,
+              "median": 147.9000000000001,
+              "mae": 147.9000000000001
+            },
+            "precision_recall": "not reported: fewer than 10 event DT-days (T4)"
+          }
+        }
+      },
+      "140": {
+        "persistence": {
+          "original": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 10 event DT-days (T4)"
+          },
+          "carryover_fix": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 10 event DT-days (T4)"
+          }
+        },
+        "seasonal_naive": {
+          "original": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 10 event DT-days (T4)"
+          },
+          "carryover_fix": {
+            "event_dt_days": 0,
+            "detected": 0,
+            "forecast_crossing_dt_days": 0,
+            "forecast_only_dt_days": 0,
+            "lead_time_h": null,
+            "crossing_time_error_min": null,
+            "precision_recall": "not reported: fewer than 10 event DT-days (T4)"
+          }
+        }
+      }
+    }
+  }
+}

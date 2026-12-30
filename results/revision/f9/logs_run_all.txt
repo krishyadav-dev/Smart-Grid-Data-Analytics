@@ -1,0 +1,14 @@
+[heavy] f9-load: running (waited 0 s)
+{"load_2023": 0, "load_2022": 0, "load_2019": 0}
+[heavy] f9-load: exit 0 after 5505 s
+[f9] group load: rc=0 18:14:50
+[heavy] f9-light: running (waited 0 s)
+{"light_2023": 0, "light_2022": 0, "light_2019": 0}
+[heavy] f9-light: exit 0 after 3264 s
+[f9] group light: rc=0 19:09:14
+[heavy] f9-c1: running (waited 0 s)
+[heavy] f9-c1: exit 0 after 45 s
+[f9] group c1: rc=0 19:10:00
+[heavy] f9-jokar: running (waited 0 s)
+[heavy] f9-jokar: exit 0 after 8545 s
+[f9] group jokar: rc=0 21:32:26

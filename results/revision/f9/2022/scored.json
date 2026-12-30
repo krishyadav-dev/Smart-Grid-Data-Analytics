@@ -1,0 +1,1546 @@
+{
+  "year": 2022,
+  "label": "F9 load year scored once after the cp1 pre-registration",
+  "parts": {
+    "faults": {
+      "events": {
+        "faults": 200,
+        "quiet": 200
+      },
+      "documents": 5600,
+      "params_file": "config/layer3_params_v2.yaml",
+      "relay_file": "config/relay.yaml",
+      "detection": {
+        "alerts": 200,
+        "tp_alerts": 200,
+        "false_positives": 0,
+        "recall": {
+          "k": 200,
+          "n": 200,
+          "p": 1.0,
+          "lo": 0.9811539940816791,
+          "hi": 1.0
+        },
+        "quiet_windows_with_alarm": {
+          "k": 0,
+          "n": 200,
+          "p": 0.0,
+          "lo": 0.0,
+          "hi": 0.018846005918320894
+        },
+        "faults_with_more_than_one_alert": 0,
+        "per_rf_class": {
+          "0": {
+            "k": 28,
+            "n": 28,
+            "p": 1.0,
+            "lo": 0.8793527963418923,
+            "hi": 1.0
+          },
+          "20": {
+            "k": 28,
+            "n": 28,
+            "p": 1.0,
+            "lo": 0.8793527963418923,
+            "hi": 1.0
+          },
+          "5": {
+            "k": 29,
+            "n": 29,
+            "p": 1.0,
+            "lo": 0.8830264055344442,
+            "hi": 1.0
+          },
+          "50": {
+            "k": 24,
+            "n": 24,
+            "p": 1.0,
+            "lo": 0.8620194241710247,
+            "hi": 1.0
+          },
+          "arc": {
+            "k": 91,
+            "n": 91,
+            "p": 1.0,
+            "lo": 0.959494567784601,
+            "hi": 1.0
+          }
+        }
+      },
+      "detection_k": 200,
+      "zone_k": 178,
+      "baseline_k": 123,
+      "type_k": 179,
+      "late_or_untyped": {
+        "n": 0,
+        "events": [],
+        "late": 0,
+        "untyped": 0
+      },
+      "type": {
+        "accuracy_4class": {
+          "k": 179,
+          "n": 200,
+          "p": 0.895,
+          "lo": 0.8448186177864638,
+          "hi": 0.9302930375380627
+        },
+        "accuracy_merged_two_phase": {
+          "k": 200,
+          "n": 200,
+          "p": 1.0,
+          "lo": 0.9811539940816791,
+          "hi": 1.0
+        },
+        "confusion_true_by_pred": {
+          "3PH": {
+            "3PH": 45,
+            "LL": 0,
+            "LLG": 0,
+            "SLG": 0
+          },
+          "LL": {
+            "3PH": 0,
+            "LL": 46,
+            "LLG": 21,
+            "SLG": 0
+          },
+          "LLG": {
+            "3PH": 0,
+            "LL": 0,
+            "LLG": 37,
+            "SLG": 0
+          },
+          "SLG": {
+            "3PH": 0,
+            "LL": 0,
+            "LLG": 0,
+            "SLG": 51
+          }
+        },
+        "ll_llg_confusion": {
+          "LL": {
+            "LL": 46,
+            "LLG": 21
+          },
+          "LLG": {
+            "LL": 0,
+            "LLG": 37
+          }
+        },
+        "per_type_accuracy": {
+          "SLG": {
+            "k": 51,
+            "n": 51,
+            "p": 1.0,
+            "lo": 0.9299509861127319,
+            "hi": 0.9999999999999999
+          },
+          "LL": {
+            "k": 46,
+            "n": 46,
+            "p": 1.0,
+            "lo": 0.9229238226702192,
+            "hi": 1.0
+          },
+          "LLG": {
+            "k": 37,
+            "n": 58,
+            "p": 0.6379310344827587,
+            "lo": 0.5092728615828533,
+            "hi": 0.7494526565149967
+          },
+          "3PH": {
+            "k": 45,
+            "n": 45,
+            "p": 1.0,
+            "lo": 0.9213457380593594,
+            "hi": 1.0
+          }
+        },
+        "per_rf_class_accuracy": {
+          "0": {
+            "k": 17,
+            "n": 28,
+            "p": 0.6071428571428571,
+            "lo": 0.42408726034906297,
+            "hi": 0.7643454817241996
+          },
+          "20": {
+            "k": 28,
+            "n": 28,
+            "p": 1.0,
+            "lo": 0.8793527963418923,
+            "hi": 1.0
+          },
+          "5": {
+            "k": 29,
+            "n": 29,
+            "p": 1.0,
+            "lo": 0.8830264055344442,
+            "hi": 1.0
+          },
+          "50": {
+            "k": 14,
+            "n": 24,
+            "p": 0.5833333333333334,
+            "lo": 0.3883433764938864,
+            "hi": 0.7553265275346177
+          },
+          "arc": {
+            "k": 91,
+            "n": 91,
+            "p": 1.0,
+            "lo": 0.959494567784601,
+            "hi": 1.0
+          }
+        }
+      },
+      "zone": {
+        "accuracy": {
+          "k": 178,
+          "n": 200,
+          "p": 0.89,
+          "lo": 0.8390720169908702,
+          "hi": 0.9262280983928396
+        },
+        "baseline_deepest_dt_accuracy": {
+          "k": 123,
+          "n": 200,
+          "p": 0.615,
+          "lo": 0.5459973878179245,
+          "hi": 0.6796680308208618
+        },
+        "per_type": {
+          "SLG": {
+            "k": 29,
+            "n": 51,
+            "p": 0.5686274509803921,
+            "lo": 0.43265061235058067,
+            "hi": 0.694989719076657
+          },
+          "LL": {
+            "k": 46,
+            "n": 46,
+            "p": 1.0,
+            "lo": 0.9229238226702192,
+            "hi": 1.0
+          },
+          "LLG": {
+            "k": 58,
+            "n": 58,
+            "p": 1.0,
+            "lo": 0.9378800031047062,
+            "hi": 0.9999999999999999
+          },
+          "3PH": {
+            "k": 45,
+            "n": 45,
+            "p": 1.0,
+            "lo": 0.9213457380593594,
+            "hi": 1.0
+          }
+        },
+        "per_rf_class": {
+          "0": {
+            "k": 20,
+            "n": 28,
+            "p": 0.7142857142857143,
+            "lo": 0.529403642629825,
+            "hi": 0.8474618415167003
+          },
+          "20": {
+            "k": 22,
+            "n": 28,
+            "p": 0.7857142857142857,
+            "lo": 0.6046105292072612,
+            "hi": 0.8978767829881058
+          },
+          "5": {
+            "k": 29,
+            "n": 29,
+            "p": 1.0,
+            "lo": 0.8830264055344442,
+            "hi": 1.0
+          },
+          "50": {
+            "k": 16,
+            "n": 24,
+            "p": 0.6666666666666666,
+            "lo": 0.4670595949408046,
+            "hi": 0.8202802131162036
+          },
+          "arc": {
+            "k": 91,
+            "n": 91,
+            "p": 1.0,
+            "lo": 0.959494567784601,
+            "hi": 1.0
+          }
+        },
+        "per_true_zone": {
+          "A": {
+            "k": 17,
+            "n": 17,
+            "p": 1.0,
+            "lo": 0.8156763396284354,
+            "hi": 1.0
+          },
+          "B": {
+            "k": 11,
+            "n": 14,
+            "p": 0.7857142857142857,
+            "lo": 0.5241027622679172,
+            "hi": 0.9242875166308363
+          },
+          "C": {
+            "k": 31,
+            "n": 34,
+            "p": 0.9117647058823529,
+            "lo": 0.7703918204763959,
+            "hi": 0.9695346096956899
+          },
+          "D": {
+            "k": 16,
+            "n": 18,
+            "p": 0.8888888888888888,
+            "lo": 0.6719975513339578,
+            "hi": 0.9689811315464172
+          },
+          "E": {
+            "k": 45,
+            "n": 51,
+            "p": 0.8823529411764706,
+            "lo": 0.766188977022052,
+            "hi": 0.9449500123582724
+          },
+          "F": {
+            "k": 12,
+            "n": 17,
+            "p": 0.7058823529411765,
+            "lo": 0.468664666737861,
+            "hi": 0.8672020613444361
+          },
+          "G": {
+            "k": 46,
+            "n": 49,
+            "p": 0.9387755102040817,
+            "lo": 0.8347925657791229,
+            "hi": 0.9789602350444708
+          }
+        },
+        "baseline_per_type": {
+          "SLG": {
+            "k": 33,
+            "n": 51,
+            "p": 0.6470588235294118,
+            "lo": 0.5098580497281073,
+            "hi": 0.7636569461874021
+          },
+          "LL": {
+            "k": 28,
+            "n": 46,
+            "p": 0.6086956521739131,
+            "lo": 0.4645658371764493,
+            "hi": 0.7360697764475116
+          },
+          "LLG": {
+            "k": 35,
+            "n": 58,
+            "p": 0.603448275862069,
+            "lo": 0.4749298280744989,
+            "hi": 0.7191143104988886
+          },
+          "3PH": {
+            "k": 27,
+            "n": 45,
+            "p": 0.6,
+            "lo": 0.4545159420914473,
+            "hi": 0.7297532055204246
+          }
+        },
+        "confusion_true_by_pred": {
+          "A": {
+            "A": 17,
+            "B": 3,
+            "C": 3,
+            "D": 2,
+            "E": 6,
+            "F": 0,
+            "G": 0
+          },
+          "B": {
+            "A": 0,
+            "B": 11,
+            "C": 0,
+            "D": 0,
+            "E": 0,
+            "F": 0,
+            "G": 0
+          },
+          "C": {
+            "A": 0,
+            "B": 0,
+            "C": 31,
+            "D": 0,
+            "E": 0,
+            "F": 0,
+            "G": 0
+          },
+          "D": {
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "D": 16,
+            "E": 0,
+            "F": 0,
+            "G": 0
+          },
+          "E": {
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "D": 0,
+            "E": 45,
+            "F": 5,
+            "G": 3
+          },
+          "F": {
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "D": 0,
+            "E": 0,
+            "F": 12,
+            "G": 0
+          },
+          "G": {
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "D": 0,
+            "E": 0,
+            "F": 0,
+            "G": 46
+          }
+        },
+        "bus_level_accuracy": {
+          "k": 115,
+          "n": 149,
+          "p": 0.7718120805369127,
+          "lo": 0.6980973295555207,
+          "hi": 0.8318631000657343
+        },
+        "error_direction": {
+          "upstream": 22
+        },
+        "baseline_error_direction": {
+          "downstream": 62,
+          "wrong_branch": 15
+        }
+      },
+      "zone_engine_minus_baseline": {
+        "n_items": 200,
+        "resamples": 2000,
+        "point": 0.275,
+        "ci95": [
+          0.19000000000000006,
+          0.36
+        ],
+        "a_correct": 178,
+        "b_correct": 123,
+        "mcnemar": {
+          "b": 71,
+          "c": 16,
+          "discordant": 87,
+          "p_two_sided": 1.9569930350880073e-09
+        },
+        "mcnemar_one_sided_p_engine_better": 9.784965175440037e-10
+      },
+      "timing": {
+        "detection_delay_ms": {
+          "n": 200,
+          "min": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "detection_delay_ms_per_type": {
+          "SLG": {
+            "n": 51,
+            "min": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "LL": {
+            "n": 46,
+            "min": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "LLG": {
+            "n": 58,
+            "min": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "3PH": {
+            "n": 45,
+            "min": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          }
+        },
+        "observed_clearing_minus_label_s": {
+          "n": 200,
+          "min": 1.1861188047523896e-05,
+          "p50": 0.005670484960018735,
+          "p95": 0.009579538973678357,
+          "max": 0.009996515327753475
+        },
+        "idmt_expected_minus_observed_s": {
+          "n": 188,
+          "min": -0.00999566490679027,
+          "p50": -0.002641070146103597,
+          "p95": 1.5360363262108536,
+          "max": 4.806471228140425
+        },
+        "idmt_expected_minus_observed_s_by_element": {
+          "earth_fault": {
+            "n": 69,
+            "min": 0.01042059669598544,
+            "p50": 0.21164204085683375,
+            "p95": 2.2232777794691985,
+            "max": 4.806471228140425
+          },
+          "phase": {
+            "n": 119,
+            "min": -0.00999566490679027,
+            "p50": -0.005821850907305914,
+            "p95": -0.000594602756586122,
+            "max": -9.693464863791412e-06
+          }
+        },
+        "idmt_phase_element_inf_count": 12
+      },
+      "mcnemar_zone_vs_baseline": {
+        "n": 200,
+        "variant_correct": 178,
+        "reference_correct": 123,
+        "changed_faults": [
+          1,
+          8,
+          9,
+          11,
+          14,
+          17,
+          19,
+          21,
+          25,
+          26,
+          27,
+          28,
+          29,
+          32,
+          33,
+          38,
+          39,
+          40,
+          41,
+          42,
+          44,
+          46,
+          48,
+          52,
+          53,
+          54,
+          56,
+          57,
+          58,
+          59,
+          62,
+          65,
+          72,
+          77,
+          84,
+          85,
+          92,
+          93,
+          94,
+          97,
+          102,
+          104,
+          105,
+          106,
+          111,
+          114,
+          119,
+          120,
+          121,
+          122,
+          123,
+          125,
+          127,
+          130,
+          132,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          142,
+          146,
+          147,
+          149,
+          152,
+          155,
+          156,
+          165,
+          169,
+          172,
+          174,
+          176,
+          178,
+          181,
+          182,
+          183,
+          184,
+          189,
+          190,
+          191,
+          192,
+          195,
+          196,
+          197,
+          198
+        ],
+        "mcnemar": {
+          "b": 71,
+          "c": 16,
+          "discordant": 87,
+          "p_two_sided": 1.9569930350880073e-09
+        }
+      },
+      "simulated_clearing": {
+        "not_cleared": 0,
+        "arc_faults_not_cleared": 0,
+        "element_counts": {
+          "phase": 119,
+          "earth_fault": 81
+        }
+      },
+      "prefault": {
+        "i_head_pre_max_a_windows": 141.63442073709535,
+        "head_pre_residual_3i0_max_a": 1.994730695558842e-12,
+        "u_pre_dt_min_pct": 97.45090919933162,
+        "u_pre_dt_max_pct": 102.86732486682158,
+        "quiet_u_pre_dt_min_pct": 97.45090919933162
+      },
+      "classification_self_consistency_mismatches": 0,
+      "asserted": {
+        "classification_matches_simulated": true,
+        "no_3ph_ll_no_trip": true,
+        "pickup_above_max_prefault_head_current_windows": true
+      },
+      "wilson": {
+        "detection": {
+          "k": 200,
+          "n": 200,
+          "p": 1.0,
+          "lo": 0.9811539940816791,
+          "hi": 1.0
+        },
+        "quiet_alarms": {
+          "k": 0,
+          "n": 200,
+          "p": 0.0,
+          "lo": 0.0,
+          "hi": 0.018846005918320894
+        },
+        "type": {
+          "k": 179,
+          "n": 200,
+          "p": 0.895,
+          "lo": 0.8448186177864638,
+          "hi": 0.9302930375380627
+        },
+        "zone": {
+          "k": 178,
+          "n": 200,
+          "p": 0.89,
+          "lo": 0.8390720169908702,
+          "hi": 0.9262280983928396
+        },
+        "baseline": {
+          "k": 123,
+          "n": 200,
+          "p": 0.615,
+          "lo": 0.5459973878179245,
+          "hi": 0.6796680308208618
+        }
+      }
+    },
+    "thermal_counts": {
+      "main": {
+        "98": {
+          "test_origins": 21,
+          "test_origins_carryover_first_15min": 13,
+          "test_origins_start_after_15min": 8,
+          "year_without_warmup": 21,
+          "distinct_test_days": 11
+        },
+        "120": {
+          "test_origins": 0,
+          "test_origins_carryover_first_15min": 0,
+          "test_origins_start_after_15min": 0,
+          "year_without_warmup": 0,
+          "distinct_test_days": 0
+        },
+        "140": {
+          "test_origins": 0,
+          "test_origins_carryover_first_15min": 0,
+          "test_origins_start_after_15min": 0,
+          "year_without_warmup": 0,
+          "distinct_test_days": 0
+        }
+      },
+      "table_e1": {
+        "98": {
+          "test_origins": 90,
+          "test_origins_carryover_first_15min": 63,
+          "test_origins_start_after_15min": 27,
+          "year_without_warmup": 90,
+          "distinct_test_days": 26
+        },
+        "120": {
+          "test_origins": 2,
+          "test_origins_carryover_first_15min": 1,
+          "test_origins_start_after_15min": 1,
+          "year_without_warmup": 2,
+          "distinct_test_days": 2
+        },
+        "140": {
+          "test_origins": 0,
+          "test_origins_carryover_first_15min": 0,
+          "test_origins_start_after_15min": 0,
+          "year_without_warmup": 0,
+          "distinct_test_days": 0
+        }
+      }
+    },
+    "theft": {
+      "detectors": {
+        "jokar_update": {
+          "label": "Stage 5 Jokar, fold circular (trained on h1-h6), variant update",
+          "per_family": {
+            "h1": {
+              "average_precision": 0.4716806070008681,
+              "recall_at_precision_0.5": 0.4367816091954023,
+              "positives": 87,
+              "scored": 5414,
+              "prevalence": 0.01606944957517547,
+              "ap_over_prevalence": 29.3526299575023,
+              "budget_1pct": {
+                "tp": 82,
+                "inspected": 324,
+                "precision": 0.25308641975308643,
+                "thieves_found": 44,
+                "honest_day_rate": 0.0075512527537566175,
+                "inspections_per_thief": 7.363636363636363
+              },
+              "precision_at_1pct_wilson": {
+                "k": 82,
+                "n": 324,
+                "p": 0.25308641975308643,
+                "lo": 0.208826347315752,
+                "hi": 0.3031330867524078
+              }
+            },
+            "h2": {
+              "average_precision": 0.40951721170514865,
+              "recall_at_precision_0.5": 0.37662337662337664,
+              "positives": 77,
+              "scored": 5404,
+              "prevalence": 0.014248704663212436,
+              "ap_over_prevalence": 28.740662494215886,
+              "budget_1pct": {
+                "tp": 76,
+                "inspected": 324,
+                "precision": 0.2345679012345679,
+                "thieves_found": 37,
+                "honest_day_rate": 0.007740316640910137,
+                "inspections_per_thief": 8.756756756756756
+              },
+              "precision_at_1pct_wilson": {
+                "k": 76,
+                "n": 324,
+                "p": 0.2345679012345679,
+                "lo": 0.19170466634094896,
+                "hi": 0.2836517252823228
+              }
+            },
+            "h3": {
+              "average_precision": 0.5113567891178717,
+              "recall_at_precision_0.5": 0.47474747474747475,
+              "positives": 99,
+              "scored": 5426,
+              "prevalence": 0.018245484703280503,
+              "ap_over_prevalence": 28.02648421973305,
+              "budget_1pct": {
+                "tp": 135,
+                "inspected": 324,
+                "precision": 0.4166666666666667,
+                "thieves_found": 58,
+                "honest_day_rate": 0.0058887235721566435,
+                "inspections_per_thief": 5.586206896551724
+              },
+              "precision_at_1pct_wilson": {
+                "k": 135,
+                "n": 324,
+                "p": 0.4166666666666667,
+                "lo": 0.36426672674793725,
+                "hi": 0.4710195822500667
+              }
+            },
+            "h4": {
+              "average_precision": 0.7229902025056633,
+              "recall_at_precision_0.5": 0.7012987012987013,
+              "positives": 77,
+              "scored": 5404,
+              "prevalence": 0.014248704663212436,
+              "ap_over_prevalence": 50.74076693948837,
+              "budget_1pct": {
+                "tp": 249,
+                "inspected": 324,
+                "precision": 0.7685185185185185,
+                "thieves_found": 71,
+                "honest_day_rate": 0.0023468582514056487,
+                "inspections_per_thief": 4.563380281690141
+              },
+              "precision_at_1pct_wilson": {
+                "k": 249,
+                "n": 324,
+                "p": 0.7685185185185185,
+                "lo": 0.719606560658393,
+                "hi": 0.8111375547924833
+              }
+            },
+            "h5": {
+              "average_precision": 0.5229277643997446,
+              "recall_at_precision_0.5": 0.47435897435897434,
+              "positives": 78,
+              "scored": 5405,
+              "prevalence": 0.014431082331174839,
+              "ap_over_prevalence": 36.23621239205923,
+              "budget_1pct": {
+                "tp": 204,
+                "inspected": 324,
+                "precision": 0.6296296296296297,
+                "thieves_found": 59,
+                "honest_day_rate": 0.003738121855785355,
+                "inspections_per_thief": 5.491525423728813
+              },
+              "precision_at_1pct_wilson": {
+                "k": 204,
+                "n": 324,
+                "p": 0.6296296296296297,
+                "lo": 0.5758147037175781,
+                "hi": 0.680406593396638
+              }
+            },
+            "h6": {
+              "average_precision": 0.430114657117286,
+              "recall_at_precision_0.5": 0.3924050632911392,
+              "positives": 79,
+              "scored": 5406,
+              "prevalence": 0.014613392526822049,
+              "ap_over_prevalence": 29.432909321215803,
+              "budget_1pct": {
+                "tp": 144,
+                "inspected": 324,
+                "precision": 0.4444444444444444,
+                "thieves_found": 55,
+                "honest_day_rate": 0.005607182783678033,
+                "inspections_per_thief": 5.890909090909091
+              },
+              "precision_at_1pct_wilson": {
+                "k": 144,
+                "n": 324,
+                "p": 0.4444444444444444,
+                "lo": 0.3913021182398789,
+                "hi": 0.498888754425457
+              }
+            }
+          },
+          "macro": {
+            "average_precision": 0.5114312053077638,
+            "precision_at_1pct": 0.4578189300411523,
+            "recall_at_precision_0.5": 0.4760358665858448
+          },
+          "pooled": {
+            "average_precision": 0.5102593105232884,
+            "precision_at_1pct": {
+              "k": 890,
+              "n": 1944,
+              "p": 0.45781893004115226,
+              "lo": 0.4357761993072403,
+              "hi": 0.4800280426804038
+            },
+            "thieves_found_at_1pct": 324,
+            "inspections": 1944
+          },
+          "all_families_one_target": {
+            "label": "every thief of the listed groups positive at once (descriptive)",
+            "average_precision": 0.6881283119536026,
+            "recall_at_precision_0.5": 0.6639839034205232,
+            "positives": 497,
+            "scored": 5824,
+            "prevalence": 0.08533653846153846,
+            "ap_over_prevalence": 8.06370078232954,
+            "budget_1pct": {
+              "tp": 325,
+              "inspected": 343,
+              "precision": 0.9475218658892128,
+              "thieves_found": 123,
+              "honest_day_rate": 0.0005713017459638971,
+              "inspections_per_thief": 2.7886178861788617
+            },
+            "precision_at_1pct_wilson": {
+              "k": 325,
+              "n": 343,
+              "p": 0.9475218658892128,
+              "lo": 0.9185794810106105,
+              "hi": 0.9665507917133072
+            }
+          },
+          "ci95": {
+            "macro_average_precision": [
+              0.4478557112887708,
+              0.6208924733822202
+            ],
+            "macro_precision_at_1pct": [
+              0.40803324954259224,
+              0.5629341628897249
+            ],
+            "pooled_honest_day_rate_at_1pct": [
+              0.004417749373926257,
+              0.005998214851608115
+            ],
+            "per_family_average_precision": {
+              "h1": [
+                0.3263835089399233,
+                0.66373207846839
+              ],
+              "h2": [
+                0.31076174831507125,
+                0.5319926604622077
+              ],
+              "h3": [
+                0.41048877809280737,
+                0.6789693812098461
+              ],
+              "h4": [
+                0.6258976557693415,
+                0.8482244009597468
+              ],
+              "h5": [
+                0.4068624768061902,
+                0.6683479698659576
+              ],
+              "h6": [
+                0.32101068920522324,
+                0.5620638515619717
+              ]
+            }
+          },
+          "honest_day_flag_rate_b": {
+            "definition": "(b) honest households' scored online July-December days flagged",
+            "k": 241400,
+            "n": 973216,
+            "p": 0.2480435997764114,
+            "lo": 0.2471865470271785,
+            "hi": 0.2489026416254669
+          }
+        },
+        "c1": {
+          "label": "Phase 4b C1 (frozen, C1__t__whole)",
+          "per_family": {
+            "h1": {
+              "average_precision": 0.3995187086464861,
+              "recall_at_precision_0.5": 0.2988505747126437,
+              "positives": 87,
+              "scored": 5414,
+              "prevalence": 0.01606944957517547,
+              "ap_over_prevalence": 24.862003317380182,
+              "budget_1pct": {
+                "tp": 75,
+                "inspected": 324,
+                "precision": 0.23148148148148148,
+                "thieves_found": 26,
+                "honest_day_rate": 0.007821490809851051,
+                "inspections_per_thief": 12.461538461538462
+              },
+              "precision_at_1pct_wilson": {
+                "k": 75,
+                "n": 324,
+                "p": 0.23148148148148148,
+                "lo": 0.18886244520751674,
+                "hi": 0.280393439341607
+              }
+            },
+            "h2": {
+              "average_precision": 0.1369267683026653,
+              "recall_at_precision_0.5": 0.03896103896103896,
+              "positives": 77,
+              "scored": 5404,
+              "prevalence": 0.014248704663212436,
+              "ap_over_prevalence": 9.609769557241602,
+              "budget_1pct": {
+                "tp": 19,
+                "inspected": 324,
+                "precision": 0.05864197530864197,
+                "thieves_found": 11,
+                "honest_day_rate": 0.009576496892776116,
+                "inspections_per_thief": 29.454545454545453
+              },
+              "precision_at_1pct_wilson": {
+                "k": 19,
+                "n": 324,
+                "p": 0.05864197530864197,
+                "lo": 0.037859765907923254,
+                "hi": 0.08976772248891227
+              }
+            },
+            "h3": {
+              "average_precision": 0.572710967197769,
+              "recall_at_precision_0.5": 0.494949494949495,
+              "positives": 99,
+              "scored": 5426,
+              "prevalence": 0.018245484703280503,
+              "ap_over_prevalence": 31.38918896984944,
+              "budget_1pct": {
+                "tp": 174,
+                "inspected": 324,
+                "precision": 0.5370370370370371,
+                "thieves_found": 44,
+                "honest_day_rate": 0.004715294446453819,
+                "inspections_per_thief": 7.363636363636363
+              },
+              "precision_at_1pct_wilson": {
+                "k": 174,
+                "n": 324,
+                "p": 0.5370370370370371,
+                "lo": 0.48262547326537997,
+                "hi": 0.5905806116243962
+              }
+            },
+            "h4": {
+              "average_precision": 0.5415785209142401,
+              "recall_at_precision_0.5": 0.4675324675324675,
+              "positives": 77,
+              "scored": 5404,
+              "prevalence": 0.014248704663212436,
+              "ap_over_prevalence": 38.00896528598121,
+              "budget_1pct": {
+                "tp": 126,
+                "inspected": 324,
+                "precision": 0.3888888888888889,
+                "thieves_found": 33,
+                "honest_day_rate": 0.006222667938052807,
+                "inspections_per_thief": 9.818181818181818
+              },
+              "precision_at_1pct_wilson": {
+                "k": 126,
+                "n": 324,
+                "p": 0.3888888888888889,
+                "lo": 0.33740362236083216,
+                "hi": 0.4429781229698397
+              }
+            },
+            "h5": {
+              "average_precision": 0.014694592021067439,
+              "recall_at_precision_0.5": 0.0,
+              "positives": 78,
+              "scored": 5405,
+              "prevalence": 0.014431082331174839,
+              "ap_over_prevalence": 1.018259870177814,
+              "budget_1pct": {
+                "tp": 6,
+                "inspected": 324,
+                "precision": 0.018518518518518517,
+                "thieves_found": 2,
+                "honest_day_rate": 0.009983395258606517,
+                "inspections_per_thief": 162.0
+              },
+              "precision_at_1pct_wilson": {
+                "k": 6,
+                "n": 324,
+                "p": 0.018518518518518517,
+                "lo": 0.008514036540127189,
+                "hi": 0.03980685989278432
+              }
+            },
+            "h6": {
+              "average_precision": 0.022500450153782173,
+              "recall_at_precision_0.5": 0.0,
+              "positives": 79,
+              "scored": 5406,
+              "prevalence": 0.014613392526822049,
+              "ap_over_prevalence": 1.539714348498056,
+              "budget_1pct": {
+                "tp": 7,
+                "inspected": 324,
+                "precision": 0.021604938271604937,
+                "thieves_found": 2,
+                "honest_day_rate": 0.009951542103705652,
+                "inspections_per_thief": 162.0
+              },
+              "precision_at_1pct_wilson": {
+                "k": 7,
+                "n": 324,
+                "p": 0.021604938271604937,
+                "lo": 0.0105038614103964,
+                "hi": 0.043917542096663105
+              }
+            }
+          },
+          "macro": {
+            "average_precision": 0.2813216678726684,
+            "precision_at_1pct": 0.2093621399176955,
+            "recall_at_precision_0.5": 0.21671559602594084
+          },
+          "pooled": {
+            "average_precision": 0.288129939028059,
+            "precision_at_1pct": {
+              "k": 407,
+              "n": 1944,
+              "p": 0.20936213991769548,
+              "lo": 0.191857962592348,
+              "hi": 0.2280127291517856
+            },
+            "thieves_found_at_1pct": 118,
+            "inspections": 1944
+          },
+          "all_families_one_target": {
+            "label": "every thief of the listed groups positive at once (descriptive)",
+            "average_precision": 0.48481250541591053,
+            "recall_at_precision_0.5": 0.4305835010060362,
+            "positives": 497,
+            "scored": 5824,
+            "prevalence": 0.08533653846153846,
+            "ap_over_prevalence": 5.681183162056867,
+            "budget_1pct": {
+              "tp": 285,
+              "inspected": 343,
+              "precision": 0.8309037900874635,
+              "thieves_found": 66,
+              "honest_day_rate": 0.0018269325617334693,
+              "inspections_per_thief": 5.196969696969697
+            },
+            "precision_at_1pct_wilson": {
+              "k": 285,
+              "n": 343,
+              "p": 0.8309037900874635,
+              "lo": 0.7876201178863321,
+              "hi": 0.8668573150398219
+            }
+          },
+          "ci95": {
+            "macro_average_precision": [
+              0.2223662208006721,
+              0.4403937958472619
+            ],
+            "macro_precision_at_1pct": [
+              0.1646090534979424,
+              0.38081240901027463
+            ],
+            "pooled_honest_day_rate_at_1pct": [
+              0.006282287342477692,
+              0.00849565001102788
+            ],
+            "per_family_average_precision": {
+              "h1": [
+                0.25043643583073333,
+                0.678115454115183
+              ],
+              "h2": [
+                0.09330245276523408,
+                0.45660559363461467
+              ],
+              "h3": [
+                0.4564385415662854,
+                0.7612998160396486
+              ],
+              "h4": [
+                0.4140862206016124,
+                0.7708113106815592
+              ],
+              "h5": [
+                0.0103050274004715,
+                0.023538768625143147
+              ],
+              "h6": [
+                0.01652231157682304,
+                0.03059413241656715
+              ]
+            }
+          }
+        },
+        "jokar_static": {
+          "label": "Stage 5 Jokar, fold circular (trained on h1-h6), variant static",
+          "per_family": {
+            "h1": {
+              "average_precision": 0.18260745661082306,
+              "recall_at_precision_0.5": 0.06896551724137931,
+              "positives": 87,
+              "scored": 5414,
+              "prevalence": 0.01606944957517547,
+              "ap_over_prevalence": 11.36364103552869,
+              "budget_1pct": {
+                "tp": 101,
+                "inspected": 324,
+                "precision": 0.3117283950617284,
+                "thieves_found": 58,
+                "honest_day_rate": 0.006982006050044389,
+                "inspections_per_thief": 5.586206896551724
+              },
+              "precision_at_1pct_wilson": {
+                "k": 101,
+                "n": 324,
+                "p": 0.3117283950617284,
+                "lo": 0.26374512117609034,
+                "hi": 0.36412394730088143
+              }
+            },
+            "h2": {
+              "average_precision": 0.37454807692006614,
+              "recall_at_precision_0.5": 0.3246753246753247,
+              "positives": 77,
+              "scored": 5404,
+              "prevalence": 0.014248704663212436,
+              "ap_over_prevalence": 26.286465034753732,
+              "budget_1pct": {
+                "tp": 113,
+                "inspected": 324,
+                "precision": 0.3487654320987654,
+                "thieves_found": 53,
+                "honest_day_rate": 0.00661107092361819,
+                "inspections_per_thief": 6.113207547169812
+              },
+              "precision_at_1pct_wilson": {
+                "k": 113,
+                "n": 324,
+                "p": 0.3487654320987654,
+                "lo": 0.29891786656288943,
+                "hi": 0.4021572868038584
+              }
+            },
+            "h3": {
+              "average_precision": 0.45215808082687575,
+              "recall_at_precision_0.5": 0.41414141414141414,
+              "positives": 99,
+              "scored": 5426,
+              "prevalence": 0.018245484703280503,
+              "ap_over_prevalence": 24.78191663198614,
+              "budget_1pct": {
+                "tp": 136,
+                "inspected": 324,
+                "precision": 0.41975308641975306,
+                "thieves_found": 65,
+                "honest_day_rate": 0.0058784483608983005,
+                "inspections_per_thief": 4.984615384615385
+              },
+              "precision_at_1pct_wilson": {
+                "k": 136,
+                "n": 324,
+                "p": 0.41975308641975306,
+                "lo": 0.3672622392835089,
+                "hi": 0.47412457678864295
+              }
+            },
+            "h4": {
+              "average_precision": 0.5221316583317334,
+              "recall_at_precision_0.5": 0.4675324675324675,
+              "positives": 77,
+              "scored": 5404,
+              "prevalence": 0.014248704663212436,
+              "ap_over_prevalence": 36.644149112008925,
+              "budget_1pct": {
+                "tp": 160,
+                "inspected": 324,
+                "precision": 0.49382716049382713,
+                "thieves_found": 62,
+                "honest_day_rate": 0.005139660671423405,
+                "inspections_per_thief": 5.225806451612903
+              },
+              "precision_at_1pct_wilson": {
+                "k": 160,
+                "n": 324,
+                "p": 0.49382716049382713,
+                "lo": 0.4397790510162314,
+                "hi": 0.5480199348354725
+              }
+            },
+            "h5": {
+              "average_precision": 0.24563983286174496,
+              "recall_at_precision_0.5": 0.21794871794871795,
+              "positives": 78,
+              "scored": 5405,
+              "prevalence": 0.014431082331174839,
+              "ap_over_prevalence": 17.02158072586835,
+              "budget_1pct": {
+                "tp": 126,
+                "inspected": 324,
+                "precision": 0.3888888888888889,
+                "thieves_found": 49,
+                "honest_day_rate": 0.006201089994410285,
+                "inspections_per_thief": 6.612244897959184
+              },
+              "precision_at_1pct_wilson": {
+                "k": 126,
+                "n": 324,
+                "p": 0.3888888888888889,
+                "lo": 0.33740362236083216,
+                "hi": 0.4429781229698397
+              }
+            },
+            "h6": {
+              "average_precision": 0.4494626276200308,
+              "recall_at_precision_0.5": 0.45569620253164556,
+              "positives": 79,
+              "scored": 5406,
+              "prevalence": 0.014613392526822049,
+              "ap_over_prevalence": 30.756898290049197,
+              "budget_1pct": {
+                "tp": 130,
+                "inspected": 324,
+                "precision": 0.4012345679012346,
+                "thieves_found": 57,
+                "honest_day_rate": 0.006076759938184329,
+                "inspections_per_thief": 5.684210526315789
+              },
+              "precision_at_1pct_wilson": {
+                "k": 130,
+                "n": 324,
+                "p": 0.4012345679012346,
+                "lo": 0.34932118131981116,
+                "hi": 0.4554625923074528
+              }
+            }
+          },
+          "macro": {
+            "average_precision": 0.371091288861879,
+            "precision_at_1pct": 0.39403292181069954,
+            "recall_at_precision_0.5": 0.32482660734515817
+          },
+          "pooled": {
+            "average_precision": 0.37173569054893457,
+            "precision_at_1pct": {
+              "k": 766,
+              "n": 1944,
+              "p": 0.3940329218106996,
+              "lo": 0.37254039328172284,
+              "hi": 0.4159434341506515
+            },
+            "thieves_found_at_1pct": 344,
+            "inspections": 1944
+          },
+          "all_families_one_target": {
+            "label": "every thief of the listed groups positive at once (descriptive)",
+            "average_precision": 0.5581302633334685,
+            "recall_at_precision_0.5": 0.5030181086519114,
+            "positives": 497,
+            "scored": 5824,
+            "prevalence": 0.08533653846153846,
+            "ap_over_prevalence": 6.540343367513321,
+            "budget_1pct": {
+              "tp": 215,
+              "inspected": 343,
+              "precision": 0.6268221574344023,
+              "thieves_found": 106,
+              "honest_day_rate": 0.004001167263998948,
+              "inspections_per_thief": 3.2358490566037736
+            },
+            "precision_at_1pct_wilson": {
+              "k": 215,
+              "n": 343,
+              "p": 0.6268221574344023,
+              "lo": 0.5744977758168287,
+              "hi": 0.676337187463239
+            }
+          },
+          "honest_day_flag_rate_b": {
+            "definition": "(b) honest households' scored online July-December days flagged",
+            "k": 483342,
+            "n": 973216,
+            "p": 0.49664411600302505,
+            "lo": 0.49565075976174994,
+            "hi": 0.4976374987377263
+          }
+        }
+      },
+      "thieves_per_attack": {
+        "h1": 87,
+        "h2": 77,
+        "h3": 99,
+        "h4": 77,
+        "h5": 78,
+        "h6": 79
+      },
+      "balance": {
+        "annual_mwh": {
+          "year": {
+            "true_theft_all_thieves_mwh": 157.25480635194276,
+            "bottom_up_primary": {
+              "estimate_mwh": 159.03896671485538,
+              "error_mwh": 1.7841603629126155,
+              "error_pct": 1.1345665066157602
+            },
+            "un_netted_C": {
+              "estimate_mwh": 384.1320223512596,
+              "error_mwh": 226.87721599931683,
+              "error_pct": 144.27362906260316
+            }
+          },
+          "jul_dec_test": {
+            "true_theft_all_thieves_mwh": 115.36026755859223,
+            "bottom_up_primary": {
+              "estimate_mwh": 116.04672866010552,
+              "error_mwh": 0.686461101513288,
+              "error_pct": 0.5950585206164072
+            },
+            "un_netted_C": {
+              "estimate_mwh": 235.10343600151106,
+              "error_mwh": 119.74316844291883,
+              "error_pct": 103.79931581044617
+            }
+          },
+          "jan_jun_reference": {
+            "true_theft_all_thieves_mwh": 41.89453879335054,
+            "bottom_up_primary": {
+              "estimate_mwh": 42.99223805474987,
+              "error_mwh": 1.0976992613993275,
+              "error_pct": 2.6201488141780267
+            },
+            "un_netted_C": {
+              "estimate_mwh": 149.02858634974854,
+              "error_mwh": 107.134047556398,
+              "error_pct": 255.72318168926162
+            }
+          }
+        },
+        "feeder_day": {
+          "jul_dec_test": {
+            "bottom_up_primary": {
+              "n": 184,
+              "bias_kwh": 3.7307668560504523,
+              "mae_kwh": 8.762787960236837,
+              "corr": 0.9888359871653851,
+              "mean_truth_kwh": 626.9579758619143,
+              "mean_estimate_kwh": 630.6887427179647
+            },
+            "un_netted_C": {
+              "n": 184,
+              "bias_kwh": 650.7780893636893,
+              "mae_kwh": 650.7780893636893,
+              "corr": 0.34360166832374595,
+              "mean_truth_kwh": 626.9579758619143,
+              "mean_estimate_kwh": 1277.7360652256036
+            }
+          },
+          "jan_jun_reference": {
+            "bottom_up_primary": {
+              "n": 181,
+              "bias_kwh": 6.064636803311201,
+              "mae_kwh": 9.067416914930728,
+              "corr": 0.9984562772069018,
+              "mean_truth_kwh": 231.46154029475437,
+              "mean_estimate_kwh": 237.52617709806557
+            },
+            "un_netted_C": {
+              "n": 181,
+              "bias_kwh": 591.9008152287181,
+              "mae_kwh": 591.9008152287181,
+              "corr": 0.9061691972208188,
+              "mean_truth_kwh": 231.46154029475437,
+              "mean_estimate_kwh": 823.3623555234726
+            }
+          }
+        },
+        "dt_day": {
+          "jul_dec_test": {
+            "netted_lambda_0": {
+              "all_dt_days": {
+                "n": 2392,
+                "bias_kwh": 0.28698206585003466,
+                "mae_kwh": 7.424692520793817,
+                "corr": 0.9536148396771125,
+                "mean_truth_kwh": 48.22753660476263,
+                "mean_estimate_kwh": 48.514518670612674
+              },
+              "fully_online_dt_days": {
+                "n": 604,
+                "bias_kwh": -0.303316465294684,
+                "mae_kwh": 6.174635296056786,
+                "corr": 0.9663162564478766,
+                "mean_truth_kwh": 41.90382043847376,
+                "mean_estimate_kwh": 41.60050397317907
+              }
+            }
+          },
+          "jan_jun_reference": {
+            "netted_lambda_0": {
+              "all_dt_days": {
+                "n": 2353,
+                "bias_kwh": 0.4665105233316309,
+                "mae_kwh": 7.502163122992243,
+                "corr": 0.9241882695596298,
+                "mean_truth_kwh": 17.80473386882726,
+                "mean_estimate_kwh": 18.27124439215889
+              },
+              "fully_online_dt_days": {
+                "n": 617,
+                "bias_kwh": 1.0105200379084782,
+                "mae_kwh": 7.424893719716922,
+                "corr": 0.9392210441551482,
+                "mean_truth_kwh": 20.349681565521273,
+                "mean_estimate_kwh": 21.360201603429747
+              }
+            }
+          }
+        },
+        "true_theft_per_attack_mwh": {
+          "year": {
+            "h1": 47.956517071181686,
+            "h2": 27.405299711133235,
+            "h3": 46.14215796586169,
+            "h4": 35.750831608179844,
+            "h5": -1.621086511249814e-09,
+            "h6": -2.792597342704539e-09
+          },
+          "jul_dec": {
+            "h1": 34.399220495006986,
+            "h2": 19.92076394867662,
+            "h3": 34.165349211159686,
+            "h4": 26.874933903423745,
+            "h5": 3.13610919988605e-09,
+            "h6": -2.8109233198847505e-09
+          }
+        }
+      },
+      "interval": "cluster bootstrap over the 56 source groups, 2000 resamples, stream revision.f9.2022.theft.boot, percentile 2.5-97.5; Wilson for proportions"
+    }
+  },
+  "layer1_acceptance": {
+    "passed": true,
+    "energy_identity_passed": true,
+    "passed_with_energy_identity": true
+  },
+  "elapsed_s": 55.6
+}

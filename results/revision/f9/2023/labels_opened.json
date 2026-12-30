@@ -1,0 +1,14 @@
+{
+  "opened": "2026-12-30 21:34:28",
+  "cp1_commit": "7a14d8f51f0720335bf63e31cae9e819489544ec",
+  "head": "a9069be7444cd46c2a975b5e9c27b73d95cb374b",
+  "scorer_sha256": "b1acaa7ef8e6e24a44fcc4a8ba97c606648390f6d26499900f6afad0d445499a",
+  "inputs_sha256": {
+    "faults": "83e1a38d578c530c1465957a1c2fc4360c9ba1db188ca4e5b37862bdaf6cdb7b",
+    "thermal": "4559bba0192cd633902b7e38bacbba23c0d14702d611ddce461a91b00100a675",
+    "c1": "78a3525c07230fa00567bcd3ed5300dd88851a983ab0e6cb379fdb23d6bb0630",
+    "jokar": "c433f2787bff9f82154e34555aaa648754aa8221c6fb974768d742e44b5077c1",
+    "balance": "b455d60bab1ffadfc3d2915798ef8d62c70840d2efc12740538b8501aeb62711"
+  },
+  "missing_parts": []
+}
