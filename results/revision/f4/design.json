@@ -1,0 +1,85 @@
+{
+  "label": "F4 pre-registration (design.md); frozen before the F4 diagnosis read any SGCC label and before any F4 test score existed",
+  "frozen_at": "2026-12-28",
+  "design_md": "results/revision/f4/design.md",
+  "builds_on": "results/revision/e4 (frozen C1 on SGCC, AUC 0.424; test labels opened 2026-12-28T01:47:31)",
+  "split": {
+    "rule": "zheng_cnn.random_split(42372), seed 20261030, 20 % test",
+    "training_rows": 33898,
+    "test_rows": 8474
+  },
+  "frozen_c1": "C1__t__whole via ntl_step.peer_log_ratio(exclude=None) + ntl_step.step_scan(y, None); eps 0.1 kWh, L 14",
+  "rules": {
+    "a": "auc_c1_step_rows ci95 lo <= 0.5 AND auc_level ci95 lo > 0.5",
+    "b": "auc_missing_share ci95 excludes 0.5 AND (diff_strat_minus_c1 lo > 0 OR diff_imp1_minus_c1 lo > 0 OR diff_imp2_minus_c1 lo > 0)",
+    "c": "diff_matched_minus_c1 ci95 lo > 0",
+    "d": "auc_up_t ci95 lo > 0.5",
+    "none_supported": "stop; scored_once.json scored=false; no test label read"
+  },
+  "variants": {
+    "a": "a_level = -median_d y_i,d (random peers)",
+    "b": "best training AUC (draw 0) of b1_c1_imputed_zheng_eq1, b2_c1_imputed_linear, b3_c1_stratum_percentile; ties -> first",
+    "c": "c_c1_matched = frozen C1 t with level-matched peers",
+    "d": "d_up_t = Welch t of the largest-t upward step (step_scan on -y)"
+  },
+  "pass_fail": {
+    "P1_signal": "draw-0 AUC ci lo > 0.5 AND AP ci lo > test thief share",
+    "P2_above_frozen_c1": "draw-0 paired AUC (variant - frozen C1, same peers) ci lo > 0",
+    "PASS": "P1 and P2 at 95 %; also reported at 1 - 0.05/k (k variants scored)",
+    "vs_cnn": "per seed paired AUC interval: above / below / not distinguished"
+  },
+  "test_rows_not_fresh": "opened by E4; a variant's test number is a second look, stated next to every test number",
+  "script": "scripts/revision_f4_sgcc.py",
+  "script_sha256_lf": "64f43a4f3ba53f5156f9165790bdfbcf2d9799548f977178a3071f6cc7a2d981",
+  "module": "src/revision/f4_sgcc.py",
+  "module_sha256_lf": "0f54486302963f7181bb7b75ade66ef8cc6e77f91e161c8a49e20b2ede25cb44",
+  "settings": {
+    "group_size": 448,
+    "missing_edges": [
+      0.01,
+      0.1,
+      0.3,
+      0.6
+    ],
+    "n_dev_draws": 5,
+    "n_score_draws": 20,
+    "n_boot": 2000,
+    "dev_peers": "revision.f4.dev.peers/g448/{draw}",
+    "dev_matched": "revision.f4.dev.matched",
+    "dev_boot": "revision.f4.dev.boot",
+    "score_peers": "revision.f4.score.peers/g448/{draw}",
+    "score_matched": "revision.f4.score.matched/{draw}",
+    "score_boot": "revision.f4.score.boot",
+    "top_shares": [
+      0.01,
+      0.05
+    ],
+    "b_family": [
+      "b1_c1_imputed_zheng_eq1",
+      "b2_c1_imputed_linear",
+      "b3_c1_stratum_percentile"
+    ],
+    "variant_of": {
+      "a": "a_level",
+      "c": "c_c1_matched",
+      "d": "d_up_t"
+    },
+    "alpha": 0.05,
+    "sweep_windows": [
+      1034,
+      730,
+      365,
+      180,
+      90
+    ],
+    "sweep_groups": [
+      50,
+      2000
+    ],
+    "sweep_peers": "revision.f4.dev.sweep.peers/g{size}",
+    "sweep_matched": "revision.f4.dev.sweep.matched/g{size}",
+    "sweep_boot": "revision.f4.dev.sweep.boot/{kind}/{w}/{g}",
+    "n_sweep_boot": 500
+  },
+  "locked_at": "2026-12-28T14:53:09"
+}

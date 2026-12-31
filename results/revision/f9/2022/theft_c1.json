@@ -1,0 +1,36 @@
+{
+  "file": "results/year_2022_f9/theft/c1_scores.npz",
+  "sha256": "e2cdce6787fbe5c82bd20c22dee58de00367dd3d0af0f16bfdd9edf5f6c7ef6c",
+  "arrays": 60,
+  "input_sha256": "09b729f813afc47c9c06ef1ee1fefe03cc70a6c072aec8cd5ecaee5991eb986f",
+  "kinds": [
+    "C1"
+  ],
+  "cutoffs": [
+    "2022-07-31",
+    "2022-08-31",
+    "2022-09-30",
+    "2022-10-31",
+    "2022-11-30",
+    "2022-12-31"
+  ],
+  "source_groups": "D:\\Projects\\SmartGrid-wt\\e2\\results\\year_2022_f9\\theft\\source_groups.parquet",
+  "source_groups_sha256": "ac4c161c853fb58e7bcc3e08afc8bc0e7eb693be1344783ba618c0259cc31e6e",
+  "configuration": "C1__t__whole",
+  "frozen_sha256": "41ce822128cb834c7b1dc1b6084130756669cc2d34f3dd8d500cfe35b76c8965",
+  "job_s": {
+    "2022-07-31": 1.6,
+    "2022-08-31": 1.6,
+    "2022-09-30": 1.9,
+    "2022-10-31": 2.1,
+    "2022-11-30": 2.2,
+    "2022-12-31": 2.3
+  },
+  "elapsed_s": 9.0,
+  "reads": {
+    "reads": 4,
+    "distinct": 4,
+    "forbidden": [],
+    "passed": true
+  }
+}

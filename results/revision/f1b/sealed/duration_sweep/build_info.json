@@ -1,0 +1,16 @@
+{
+  "stream": "revision.f1b.duration_sweep",
+  "windows": 40,
+  "records": 560,
+  "documents": 560,
+  "per_stype": {
+    "FUSE_DT": 20,
+    "ARC_SELF": 20
+  },
+  "t_dev_s": {
+    "min": 0.01,
+    "median": 0.03,
+    "max": 0.08
+  },
+  "t_dev_capped_by_relay": 1
+}

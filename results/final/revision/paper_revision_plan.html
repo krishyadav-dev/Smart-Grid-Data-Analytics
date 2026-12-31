@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper 1010 revision plan (v2, checked)</title>
+<style>
+  :root {
+    --bg: #fbfbfa; --fg: #1d1d1f; --muted: #6b6b70; --line: #e3e3e0; --card: #ffffff;
+    --accent: #2457c5; --p1: #b42318; --p2: #b54708; --p3: #475467;
+    --good: #067647; --part: #b54708; --open: #b42318; --code: #f2f2ef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161618; --fg: #ececee; --muted: #9a9aa2; --line: #2e2e33; --card: #1e1e21;
+      --accent: #7aa2ff; --p1: #ff8a7a; --p2: #f6b45a; --p3: #a8b3c4;
+      --good: #4fd69c; --part: #f6b45a; --open: #ff8a7a; --code: #26262a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 15.5px/1.6 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); max-width: 1200px; margin: 0 auto; }
+  nav { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+        padding: 32px 16px 32px 24px; border-right: 1px solid var(--line); font-size: 14px; }
+  nav b { display: block; margin-bottom: 10px; font-size: 12px; text-transform: uppercase;
+          letter-spacing: .06em; color: var(--muted); }
+  nav a { display: block; padding: 4px 0; color: var(--fg); text-decoration: none; }
+  nav a:hover { color: var(--accent); }
+  nav a.sub { padding-left: 12px; color: var(--muted); font-size: 13.5px; }
+  main { padding: 32px 40px 80px; min-width: 0; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } nav { display: none; } main { padding: 20px; } }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0 0 6px; }
+  h2 { font-size: 21px; margin: 48px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 17px; margin: 0 0 4px; }
+  h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 18px 0 6px; }
+  p { margin: 8px 0; }
+  ul, ol { margin: 6px 0; padding-left: 22px; }
+  li { margin: 3px 0; }
+  code { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: var(--code);
+         padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  .lede { color: var(--muted); margin-bottom: 20px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 18px 0 8px; }
+  .fact { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+  .fact span { display: block; font-size: 12px; color: var(--muted); }
+  .fact strong { font-size: 17px; }
+  .note { border-left: 3px solid var(--accent); background: var(--card); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+  .warn { border-left-color: var(--open); }
+  .table-wrap { overflow-x: auto; margin: 10px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 99px;
+           border: 1px solid currentColor; white-space: nowrap; }
+  .good { color: var(--good); } .part { color: var(--part); } .open { color: var(--open); }
+  .p1 { color: var(--p1); } .p2 { color: var(--p2); } .p3 { color: var(--p3); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin: 18px 0; }
+  .card-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; margin-bottom: 8px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .meta .badge { font-weight: 500; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+  @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+  .timeline { list-style: none; padding: 0; margin: 12px 0; }
+  .timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .timeline li span { font-weight: 600; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <b>Contents</b>
+  <a href="#changed">0. What changed</a>
+  <a href="#v1">1. Where v1 may appear</a>
+  <a href="#map">2. Comment → experiment map</a>
+  <a href="#guards">3. Guardrails</a>
+  <a href="#experiments">4. Experiments</a>
+  <a class="sub" href="#e0">E0 Numbers sheet on v2</a>
+  <a class="sub" href="#e1">E1 Switching events</a>
+  <a class="sub" href="#e2">E2 Hot-spot events</a>
+  <a class="sub" href="#e3">E3 New attack families</a>
+  <a class="sub" href="#e4">E4 Real SGCC labels</a>
+  <a class="sub" href="#e5">E5 Meter non-idealities</a>
+  <a class="sub" href="#e6">E6a Perturbations</a>
+  <a class="sub" href="#dropped">Dropped / not feasible</a>
+  <a href="#corrections">5. Corrections for the paper</a>
+  <a href="#branches">6. Branches and worktrees</a>
+  <a href="#schedule">7. Schedule</a>
+  <a href="#decisions">8. Decisions for you</a>
+  <a href="#appendix">Appendix: v1 leftovers</a>
+</nav>
+
+<main>
+<h1>Paper 1010 revision plan, version 2: checked against the repository</h1>
+<p class="lede">iCONECCT-2027 · 27 Dec 2026 · source: <code>docs/paper_revision_plan.md</code></p>
+
+<div class="facts">
+  <div class="fact"><span>Revised PDF due</span><strong>31 Dec 2026</strong></div>
+  <div class="fact"><span>Format</span><strong>IEEE PDF eXpress</strong></div>
+  <div class="fact"><span>Similarity</span><strong>&lt; 20 %</strong></div>
+  <div class="fact"><span>AI-generated text</span><strong>0 %</strong></div>
+</div>
+
+<p>The reviews were written on the <strong>v1 manuscript</strong>. Dataset v2 is final and merged into <code>main</code>
+(2ce6844). This version replaces the plan of the same morning. Every number, path and runtime below was checked against the
+repository by four read-only audits on 27 Dec: fault pipeline, theft pipeline, thermal pipeline, and the numbers together
+with the v1 defaults. A file path with a line number is where the claim was checked.</p>
+<div class="note"><strong>Rule for this revision: v2 everywhere.</strong> v1 is used only where section 1 says it is
+necessary, and never as an input to a new experiment.</div>
+
+<h2 id="changed">0. What changed from the first plan</h2>
+<div class="table-wrap"><table>
+<tr><th>Change</th><th>Why</th></tr>
+<tr><td>v1 dropped from E2 (thermal) and from every new experiment</td><td>v1's loading comes from pinned household counts; its errors must not carry into new results</td></tr>
+<tr><td>E2 redesigned around a measured growth factor</td><td>Under IS 1180 the first 98 °C event needs a 1.336 × load scale, and the IS 2026-7 1.5 pu limit is reached at about 1.39 × (thermal audit)</td></tr>
+<tr><td>E1 now has three pre-registered rules (R1–R3)</td><td>The frozen engine treats a DT-meter current rise, an energising burst and a swell as faults (fault audit)</td></tr>
+<tr><td><strong>E6b dropped</strong></td><td>The v2 loads were generated from Delhi's 2024 temperature (pooled K<sub>oil</sub>–ambient r = 0.561). The ERA5 download script is fixed to 2024 and overwrites the v2 ambient files. 2024 is a leap year.</td></tr>
+<tr><td>New <strong>relay decision (D1)</strong></td><td>The v2 relay was computed from the <strong>v1</strong> year's peak current (218.3 A). The v2 peak is 177.28 A.</td></tr>
+<tr><td>New <strong>guardrails</strong> (section 3)</td><td>About 30 constants and default arguments still point to v1 paths, and several scripts overwrite frozen v2 files without a guard</td></tr>
+<tr><td>Corrections list (section 5)</td><td>Three numbers in the first plan were paired or worded wrongly</td></tr>
+</table></div>
+
+<h2 id="v1">1. Where v1 may appear</h2>
+<div class="table-wrap"><table>
+<tr><th>Item</th><th>v1 use</th><th>Verdict</th></tr>
+<tr><td>Response letter</td><td>Says the dataset changed, why and when</td><td><span class="badge part">Necessary</span> The reviewers read v1 numbers.</td></tr>
+<tr><td>Reason v1 was replaced</td><td>One measurement: v1 within-month shape correlation <strong>0.99989</strong> against <strong>0.5102</strong> for real eMARC, same method (addendum J). Cited from the <strong>v1 file</strong> <code>results/layer3/ntl_inj2/summary.json</code> <code>addendum_j.j1_shape_similarity.simulated_honest_2024.within_month_mean_corr.median</code></td><td><span class="badge part">Necessary</span> Once, in the method or limitations</td></tr>
+<tr><td>Replication of the fault zone and balances on v1 (zone 85 against 70; balance +2.6 %)</td><td>One sentence for comment 6</td><td><span class="badge">Optional, D2</span> Its flaw does not touch these engines, but v1 loading came from pinned counts, and E6a gives v2-only evidence. Default: leave it out.</td></tr>
+<tr><td>v1 detector, v1 thermal, v1 55 K events</td><td>–</td><td><span class="badge open">Not used</span> The v1 detector result was the artefact; v1 thermal loading is a construction choice.</td></tr>
+<tr><td>Fault event set and tune/test split (<code>config/fault_split.yaml</code>)</td><td>Ids were first written for v1</td><td><span class="badge good">Not v1 data</span> <code>make_event_set</code> draws from the dataset-independent stream <code>faults.events</code>; v1 and v2 <code>fault_events.parquet</code> are identical in all 400 rows (event_id, step, bus, type, phases, R<sub>f</sub>). Use as is.</td></tr>
+<tr><td>Relay settings (<code>config/relay.yaml</code>)</td><td>Is = 1.2 × 218.288 A, the <strong>v1</strong> year's head peak</td><td><span class="badge open">v1 carry-over</span> Inside the v2 results. See <a href="#decisions">D1</a>.</td></tr>
+<tr><td>SGCC data</td><td>Real SGCC is used in v2 only for the theft share and offline masks; E4 would use its real labels</td><td><span class="badge good">Not v1</span> v1's flaw was the synthetic intraday shape, not SGCC. Never use the v1 pools (<code>sgcc.build_pools</code>, <code>map_to_sgcc</code>, <code>results/year_2024/sgcc_detector_*</code>).</td></tr>
+</table></div>
+
+<h2 id="map">2. Comment → experiment map</h2>
+<div class="table-wrap"><table>
+<tr><th>#</th><th>Reviewer comment</th><th>Answered by</th><th>How fully</th></tr>
+<tr><td>1</td><td>Theft detector does not generalise to unseen attacks</td><td><a href="#e0">E0</a> (v2 numbers), <a href="#e3">E3</a> (attack families outside h1–h6)</td><td><span class="badge good">Mostly</span></td></tr>
+<tr><td>2</td><td>No hot-spot events under IS 1180</td><td><a href="#e2">E2</a> (load-growth threshold, alerts near the limit, rated-load exceedance)</td><td><span class="badge good">Mostly</span> Also explains <em>why</em> there are none</td></tr>
+<tr><td>3</td><td>Simulation only</td><td><strong>Not possible in 4 days; stated plainly.</strong> <a href="#e5">E5</a> narrows the simulation-to-field gap.</td><td><span class="badge open">Partly</span> Stays a limitation</td></tr>
+<tr><td>4</td><td>Synthetic attack models</td><td><a href="#e3">E3</a>, <a href="#e4">E4</a> (optional)</td><td><span class="badge part">Partly</span></td></tr>
+<tr><td>5</td><td>Fault threshold against normal switching</td><td><a href="#e1">E1</a></td><td><span class="badge good">Fully</span> At the RMS-envelope level</td></tr>
+<tr><td>6</td><td>One feeder, year, topology</td><td><a href="#e6">E6a</a> (feeder and relay perturbations); D2</td><td><span class="badge part">Partly</span> No second topology or load year</td></tr>
+</table></div>
+
+<h2 id="guards">3. Guardrails for every experiment</h2>
+<p>These come from the audits: the code still has many v1 defaults, and several scripts write into frozen v2 folders.</p>
+<div class="card">
+<h3>G1. Explicit v2 inputs only</h3>
+<p>Each revision script passes every path and parameter file explicitly and asserts it contains <code>_v2</code> (or is
+dataset-independent). v1 defaults that a new script would otherwise pick up silently:</p>
+<ul>
+  <li><code>config.YEAR_CACHE_DIR</code> (<code>src/data_source/config.py:62</code>) is <code>results/year_2024</code>. It is the default <code>cache=</code> of <code>faults.max_head_current_a</code>, <code>step_from_cache</code>, <code>steps_from_cache</code>, <code>head_residual_from_cache</code> and many <code>evaluate.*</code> functions.</li>
+  <li><code>fault_engine.PARAMS_YAML</code> (<code>src/analytics/fault_engine.py:86</code>) is the v1 file, so <code>load_params()</code> gives <strong>ρ* = 1.7</strong>.</li>
+  <li><code>evaluate.FAULT_EVENTS</code> and <code>load_labels()</code> (<code>evaluate.py:47,87</code>).</li>
+  <li><code>theft_reinjection.write(v1_cache=V1_CACHE, sweep=True)</code> (<code>theft_reinjection.py:96</code>).</li>
+  <li>Every script's <code>--dataset</code> default is <code>v1</code>. Module globals stay v1 until <code>set_dataset("v2")</code> is called.</li>
+</ul>
+<h3>G2. New output folders only</h3>
+<p>Write to <code>results/revision/&lt;exp&gt;/</code> (and, for E3, the new folders <code>results/year_2024_v2_inj4/</code>
+and <code>results/layer3_v2/ntl_inj4/</code>). Never call these with their default outputs:</p>
+<ul>
+  <li><code>cmd_docs</code>, <code>cmd_test</code> or <code>--dry-run-tuning-half</code> of <code>run_layer3_fault.py</code>;</li>
+  <li><code>run_faults.py</code>, <code>build_event_records.py</code>, <code>layer3_*_addendum.py</code>;</li>
+  <li><code>cmd_reference</code>, <code>_write_summary</code> or <code>cmd_evaluate</code> of <code>run_layer3_thermal.py</code>;</li>
+  <li><code>cmd_balance</code> of <code>run_layer3_ntl_inj2.py</code>.</li>
+</ul>
+<p>Each of these rewrites frozen v2 files without a guard. When reusing the thermal helpers, call <code>set_dataset("v2")</code>,
+then reassign <code>OUT</code>, <code>SUMMARY</code> and <code>FORECASTS_TEST</code>.</p>
+<h3>G3. Hash guard</h3>
+<p><code>scripts/revision_guard.py</code> records SHA-256 of every frozen v2 input and output before work starts:</p>
+<ul>
+  <li><code>results/layer3_v2/**</code>, <code>results/final/**</code>;</li>
+  <li><code>results/year_2024_v2*/**</code>, <code>results/faults_2024_v2/**</code>;</li>
+  <li><code>config/*_v2.yaml</code>, <code>config/relay.yaml</code>, <code>config/fault_split.yaml</code>, <code>config/layer3_ntl_4b_frozen.yaml</code>;</li>
+  <li><code>data/era5/*</code>.</li>
+</ul>
+<p>It runs again after every experiment and fails on any change.</p>
+<h3>G4. Do not edit frozen code</h3>
+<ul>
+  <li>Editing <code>src/analytics/ntl_step.py</code>, <code>src/analytics/evaluate.py</code> or <code>scripts/run_phase4b.py</code> breaks Phase 4b's frozen-commit check (<code>run_phase4b.py:565-572</code>).</li>
+  <li>Adding to <code>ATTACKS</code> or <code>ENERGY_THEFT</code> changes the Jokar training attacks and the parametrised tests.</li>
+  <li>New logic goes in new modules.</li>
+</ul>
+<h3>G5. Pre-register before opening</h3>
+<p>Each new rule or new event set is drawn and frozen in a committed file before it is scored, the same pattern as Phases
+3–4. Results are labelled "after review" in the reports.</p>
+<h3>G6. Tests as a second guard</h3>
+<p>These pin v2 results and must stay green on every branch:</p>
+<ul>
+  <li><code>tests/dashboard/test_results_v2.py</code>, <code>tests/analytics/test_stage5_intervals.py</code>, <code>test_live_alerts.py</code>;</li>
+  <li><code>test_stage5_thermal.py</code>, <code>test_stub_feed.py</code>, <code>test_leakage.py</code> (injection 3 hashes), <code>test_theft_reinjection.py</code>.</li>
+</ul>
+</div>
+
+<h2 id="experiments">4. Experiments</h2>
+<p>ETAs are working hours (code + compute + scoring). Compute figures are recorded runtimes:</p>
+<ul>
+  <li>run_faults v2, 400 events: 728.9 s; build_event_records: 124.7 s; test-half scoring: 24.6 s;</li>
+  <li>Jokar fit: 8,649 s (injection 3 baseline 8,080 s); C1: 7.6 s; HES archive for one injection: about 24 min;</li>
+  <li>thermal reference: 28.2 s; LSTM test: 1,045 s on CUDA.</li>
+</ul>
+
+<!-- E0 -->
+<section class="card" id="e0">
+  <div class="card-head"><h3>E0. Numbers sheet on v2</h3>
+    <div class="meta"><span class="badge p1">Priority 1</span><span class="badge">ETA 2 h</span><span class="badge">No new runs</span><span class="badge">Comments 1, 6</span></div></div>
+  <h4>What</h4>
+  <p><code>scripts/revision_numbers.py</code> reads every number the paper needs <strong>by key</strong> (nothing copied by
+  hand) and writes <code>results/revision/e0/numbers.json</code> and <code>numbers.md</code>. It contains:</p>
+  <ul>
+    <li><strong>Fault:</strong> zone 91/100 against 67/100, paired +0.24 [0.14, 0.34], McNemar b = 29, c = 5, p = 3.9e-5; type 90/100; no-dip 11/11; smallest no-dip head ρ 2.327.</li>
+    <li><strong>Balances:</strong> 171.90 against 169.78 MWh; un-netted 397.57 MWh; DT-day r 0.945.</li>
+    <li><strong>Stage 5 detector</strong> (update variant), leave-one-attack-out:
+      <ul>
+        <li>macro AP 0.254 [0.202, 0.343], precision at 1 % 0.299, prevalence 0.0125;</li>
+        <li>per-fold AP h1 0.114, h2 0.291, h3 0.322, h4 0.289, h5 0.288, h6 0.382;</li>
+        <li>honest-day rate 0.382.</li>
+      </ul></li>
+    <li><strong>Phase 4b:</strong> C1 0.408 against 0.242, +0.166 [+0.062, +0.383]; precision at 1 % 0.299 against 0.302; thieves 105 against 210.</li>
+    <li><strong>Thermal:</strong> peak 78.35 °C; 0 events in both parameter sets; persistence − LSTM +0.101 [0.073, 0.133] K.</li>
+    <li><strong>Checkpoint V:</strong> V1–V6; twins 61.9 %.</li>
+    <li><strong>The single v1 number from section 1.</strong></li>
+  </ul>
+  <p>Leave-one-attack-out is confirmed in the code: <code>ntl_engine.py:426</code> builds each fold from the five other attacks.</p>
+  <p><strong>Answers #1:</strong> on v2 the detector, tested on the attack it never saw, ranks thieves at 20 times prevalence.</p>
+  <h4>Timeline for the response letter (from git)</h4>
+  <div class="table-wrap"><table>
+    <tr><th>Date</th><th>What happened</th><th>Where recorded</th></tr>
+    <tr><td>27 Oct</td><td>Addendum H finds that the detector's flags follow each household's monthly shape</td><td><code>cdc1c67</code></td></tr>
+    <tr><td>28 Oct</td><td>v2 proposed</td><td><code>docs/Layer3_plan.md</code> §8; <strong>untracked, so git cannot confirm</strong></td></tr>
+    <tr><td>30 Oct</td><td>Addendum J measures 0.9999</td><td><code>5102e77</code></td></tr>
+    <tr><td>18 Nov</td><td>v2 decisions; J's method adopted as check V1</td><td>–</td></tr>
+    <tr><td>20 Nov</td><td>Validation bands written <strong>before</strong> the data model was frozen and before any v2 data existed</td><td><code>1d3f821</code>, then <code>aa2d7a0</code> (frozen), <code>7131075</code> (Checkpoint V)</td></tr>
+  </table></div>
+  <p>So the artefact was suspected before v2 was designed, and the realism bands were fixed before v2 existed.</p>
+  <div class="cols">
+    <div><h4>Gaps a reviewer can raise</h4><ul>
+      <li>"Dataset changed after a failure."</li>
+      <li>Twin share 61.9 %.</li>
+      <li>v2 fails V3 (household persistence 0.633 against 0.805) and V6.</li>
+      <li>C1 finds half as many distinct thieves and cannot see h5/h6.</li></ul></div>
+    <div><h4>Closing steps</h4><ul>
+      <li>Quote the timeline with commit ids.</li>
+      <li>State V3 and V6 as failed.</li>
+      <li>State the twin rule and the 56-group bootstrap.</li>
+      <li>Quote 105 against 210 and the h5/h6 blind spot.</li></ul></div>
+  </div>
+</section>
+
+<!-- E1 -->
+<section class="card" id="e1">
+  <div class="card-head"><h3>E1. Normal switching against the fault engine</h3>
+    <div class="meta"><span class="badge p1">Priority 1</span><span class="badge">ETA 10–12 h</span><span class="badge">Comment 5</span></div></div>
+  <h4>Engine facts that decide the design (<code>src/analytics/fault_engine.py</code>)</h4>
+  <ul>
+    <li><code>analyse</code> (218–265) flags a burst on any of three signals: a dip or interruption (below 90 %), a swell (above 110 %), or a current rise <code>i &gt; ρ*·i_pre</code> with <code>i_pre &gt; 0</code>.</li>
+    <li><code>merge</code> (312–327) accepts a detection from <strong>any meter, DT meters included</strong>.</li>
+    <li>In the fault model, DT-meter current is held at its pre-fault value (<code>faults.py:45-46, 408-409</code>). The DT current path was therefore <strong>never exercised in tuning</strong>.</li>
+    <li>When <code>i_pre = 0</code> there is no current path. A burst with a dead pre-window classifies as an <strong>interruption</strong> and alerts (<code>faults.py:492-508</code>); the feeder head is silent for it.</li>
+  </ul>
+  <div class="note warn"><strong>Expected outcome.</strong> The frozen engine is likely to alarm on:
+    <ul>
+      <li>motor starts and inrush seen at DT meters;</li>
+      <li>energising and cold-load pickup;</li>
+      <li>any capacitor overshoot above 110 %.</li>
+    </ul>
+    That is reported first, as the primary result.</div>
+  <h4>Switching set (pre-registered)</h4>
+  <p>About 300 windows drawn from a new stream <code>switching.events/v2</code>, at steps of the v2 year, built with the same
+  10 ms RMS format from the v2 pre-event state. Pass the cache, relay and parameters explicitly (G1).</p>
+  <div class="table-wrap"><table>
+    <tr><th>Type</th><th>Model</th><th>Parameters (cite)</th></tr>
+    <tr><td>S1 DT energising inrush</td><td>Head current = load + k·I<sub>r</sub>·e<sup>−t/τ</sup>, k 6–12, τ by size; the energised DT meter starts from a dead pre-window</td><td>IEEE C37.91 / IEEE Std 242</td></tr>
+    <tr><td>S2 Motor start on a DT's LV side</td><td>5–7 × FLC, 2–10 s, 15–75 kW</td><td>IEC 60034-12 / IEEE Std 399</td></tr>
+    <tr><td>S3 Capacitor switching (675, 611)</td><td>Short voltage and current step; overshoot swept across 110 %</td><td>IEEE Std 1036</td></tr>
+    <tr><td>S4 Cold-load pickup after reclose</td><td>All DT meters dead in the pre-window; load × 1.5–3, decaying</td><td>To select from the literature</td></tr>
+    <tr><td>S5 OLTC tap and block-load step</td><td>One 1.25 % tap step; current step</td><td><code>src/data_source/oltc.py</code></td></tr>
+  </table></div>
+  <p>Notes on the set:</p>
+  <ul>
+    <li>Ids from 1001 up, with their own label rows. <code>load_labels</code> sizes quiet windows at 150 samples; motor starts need up to 1,000 samples, and the register map allows 6,150.</li>
+    <li>Window times must not overlap fault events, or <code>match_onsets</code> merges them.</li>
+    <li>Split into tune and test halves by type.</li>
+  </ul>
+  <h4>Rules, pre-registered before the test half is opened</h4>
+  <p>Each is motivated by physics, not chosen from the data.</p>
+  <ul>
+    <li><strong>R1.</strong> A current rise counts only at the <strong>feeder-head</strong> meter. An upstream HV fault lowers, not raises, DT load current. Caveat to state: in this model DT current is flat during faults, so R1 cannot lose a fault <em>here</em>.</li>
+    <li><strong>R2.</strong> A burst whose pre-window is dead (all phases below 5 % for 50 samples) is an <strong>energisation</strong>, reported as a restoration, not a fault.</li>
+    <li><strong>R3.</strong> A swell with no dip and no head overcurrent is reported as a power-quality event, not a fault.</li>
+  </ul>
+  <h4>Scoring</h4>
+  <ol>
+    <li>Frozen engine on all switching windows: false alarms per type with Wilson intervals, plus the ρ separation plot (head ρ of switching windows against the 2.327 minimum of the no-dip faults).</li>
+    <li>Engine + R1–R3: on the switching test half, <strong>and</strong> re-scored on the fault test half and quiet windows. Detection, type and zone must stay 100 / 90 / 91; any change is reported.</li>
+  </ol>
+  <div class="cols">
+    <div><h4>Gaps a reviewer can raise</h4><ul>
+      <li>RMS envelopes, not EMT.</li>
+      <li>Parameters from the literature.</li>
+      <li>R1 relies on a model property.</li>
+      <li>No recloser.</li></ul></div>
+    <div><h4>Closing steps</h4><ul>
+      <li>Cite and sweep every parameter range.</li>
+      <li>Report the frozen engine first.</li>
+      <li>Name EMT (PSCAD or ATP) and field switching records as future work.</li></ul></div>
+  </div>
+</section>
+
+<!-- E2 -->
+<section class="card" id="e2">
+  <div class="card-head"><h3>E2. Why there are no hot-spot events, and what alerts do near the limit</h3>
+    <div class="meta"><span class="badge p1">Priority 1</span><span class="badge">ETA 6–7 h</span><span class="badge">Comment 2</span></div></div>
+  <h4>Measured by the thermal audit</h4>
+  <p>In-memory bisection on the v2 reference, nothing saved; E2 reproduces it. Under IS 1180 (main set) the first 98 °C
+  DT-day appears only when every DT current is scaled by <strong>f* = 1.336</strong>. At that point the peak phase is at
+  K<sub>p</sub> 1.438. The IS 2026-7 1.5 pu limit is reached at about <strong>1.39×</strong> (1.5 / 1.0764).</p>
+  <div class="table-wrap"><table>
+    <tr><th>Set</th><th>Ambient</th><th>f*</th><th>K<sub>p</sub> max at f*</th></tr>
+    <tr><td>main (IS 1180)</td><td>as is</td><td>1.336</td><td>1.438</td></tr>
+    <tr><td>main</td><td>+2 °C</td><td>1.309</td><td>1.408</td></tr>
+    <tr><td>table_e1 (55 K)</td><td>as is</td><td>1.183</td><td>1.274</td></tr>
+  </table></div>
+  <p>At the v2 peak (dt_634_1, 17 Jun 21:45): θ<sub>a</sub> 39.65 °C, top-oil rise 22.60 K, gradient 16.10 K,
+  K<sub>oil</sub> 0.652, K<sub>hs</sub> 0.801. The peak comes from heat plus sustained load, not from the maximum K.</p>
+  <h4>What E2 reports</h4>
+  <ol>
+    <li><strong>Event curve against growth year.</strong>
+      <ul>
+        <li>n = ⌈ln f / ln(1 + g)⌉ for three cited growth rates (CEA 20th Electric Power Survey, Delhi; low, central, high). At 5 % a year the first event comes in year 6; at 7 %, year 5.</li>
+        <li>Each year reports events at 98 / 120 / 140 °C, loss of life, and the <strong>1.5 pu check</strong> (it lives in <code>simulation.py:383</code>, not in the thermal code, so E2 must add it). Scaling stops at 1.5 pu.</li>
+        <li>Same curve at +2 °C.</li>
+      </ul></li>
+    <li><strong>Alerts near the limit.</strong>
+      <ul>
+        <li>At the largest scale below 1.5 pu, score day-ahead alerts: persistence, previous week and the residual LSTM retrained on the scaled data with the frozen v2 size (<code>frozen()</code> only reads the yaml).</li>
+        <li>The scaled <strong>reference state</strong> is recomputed per scenario, because <code>thermal_from_forecast</code> starts from it.</li>
+        <li>Precision, recall and lead time, with Wilson intervals. The event count is measured first; if it is under about 20 DT-days, report the count only and no alert metrics.</li>
+      </ul></li>
+    <li><strong>Rated-load exceedance (decision D3).</strong> DT-days with K<sub>hs</sub> &gt; 1.0 pu on <strong>unscaled</strong> v2 (K<sub>p</sub> max 1.076, so they exist), scored with the same forecasters. The threshold is the nameplate rating, not chosen from data. This is a real positive event set under IS 1180 with no scenario.</li>
+  </ol>
+  <h4>Implementation</h4>
+  <ul>
+    <li><code>inp["k"] = inp["k"] * f</code> immediately after <code>load_inputs()</code>; the parquet is untouched.</li>
+    <li>Own <code>OUT</code> folder (G2).</li>
+    <li>The ERA5 input stays the v2 file: grid point 28.50 N 77.25 E, 4.66–46.46 °C.</li>
+  </ul>
+  <div class="cols">
+    <div><h4>Gaps a reviewer can raise</h4><ul>
+      <li>At f* the DT is already at 1.44 pu, so a utility would have augmented it.</li>
+      <li>Uniform scaling keeps the 2024 shape.</li>
+      <li>Few events, so wide intervals.</li>
+      <li>GPU training is not bit-reproducible (mean of 3 seeds, as before).</li></ul></div>
+    <div><h4>Closing steps</h4><ul>
+      <li>State the finding plainly: under IS 1180, v2's DTs reach the ageing reference only within about 4 % of the IS 2026-7 loading limit. The absence of events is a property of the rating, not a gap in the engine.</li>
+      <li>Cite DT overload and failure statistics.</li>
+      <li>State the augmentation caveat.</li></ul></div>
+  </div>
+</section>
+
+<!-- E3 -->
+<section class="card" id="e3">
+  <div class="card-head"><h3>E3. Attack families outside Jokar h1–h6</h3>
+    <div class="meta"><span class="badge p2">Priority 2</span><span class="badge">ETA 8–9 h (about 3 h compute)</span><span class="badge">Comments 1, 4</span></div></div>
+  <h4>What</h4>
+  <p>A sealed injection 4 on the v2 population, with thieves at the same 8.53 % share, uniform over four new families:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Family</th><th>Behaviour</th></tr>
+    <tr><td>N1</td><td>Ramp: theft share grows over weeks</td></tr>
+    <tr><td>N2</td><td>Peak clipping</td></tr>
+    <tr><td>N3</td><td>Intermittent: a random 30–50 % of days</td></tr>
+    <tr><td>N4</td><td>Night-only, 22:00–06:00</td></tr>
+  </table></div>
+  <p>All four reduce energy.</p>
+  <h4>How (from the theft audit)</h4>
+  <ul>
+    <li><strong>New registry.</strong> Put N1–N4 in a new registry (<code>src/data_source/theft_families.py</code>) plus a copy of <code>assign_theft</code> that takes the kinds. <strong>Do not</strong> add them to <code>ATTACKS</code> (<code>theft_injector.py:40</code>), which also drives the Jokar training attacks and the tests.</li>
+    <li><strong>Streams.</strong> <code>theft.pick/v2_inj4</code> and <code>theft.attack/v2_inj4</code> (<code>theft_reinjection.stream_names</code>).</li>
+    <li><strong>Write.</strong> Call <code>theft_reinjection.write</code> with the <strong>v2</strong> base cache and <code>sweep=False</code>, into <code>results/year_2024_v2_inj4</code> (labels in <code>sealed/</code>). Takes about 2 min. Then the HES archive into <code>results/layer3_v2/ntl_inj4</code> (about 24 min). <code>build_hes_archive</code> has fixed targets and labels any non-v2 cache "injection 3", so it needs a parameterised copy.</li>
+    <li><strong>Leakage.</strong> Add the injection 4 paths to <code>src/analytics/leakage.py</code>. Do not touch the injection 3 files: their hashes are pinned by <code>test_leakage.py:197-223</code>.</li>
+    <li><strong>Detectors.</strong>
+      <ul>
+        <li>Stage 5 Jokar trained on <strong>all six</strong> attacks: the <code>circular</code> fold, update variant, frozen C, γ and q from <code>config/layer3_ntl_params_v2.yaml</code>, in a new parts directory (<code>_run_chunks</code> resumes from old parts). One fold rather than seven.</li>
+        <li>C1: <code>run_phase4b.engine_scores(hh_path, out_path, …)</code> with the new paths (7.6 s).</li>
+      </ul></li>
+    <li><strong>Balances.</strong> A new script around <code>ntl_engine.balance_estimates</code> (pure), with a freshly built <code>dt_ntl_lambda0</code> and ideal-meter table. Truth counts N1–N4 (<code>V.theft_truth</code> counts only h1–h4, so new scoring code is needed; <code>evaluate.py</code> must not be edited, G4).</li>
+    <li><strong>Metrics.</strong> Per family: AP, precision at 1 %, distinct thieves; and the balance amount error.</li>
+  </ul>
+  <div class="cols">
+    <div><h4>Gaps a reviewer can raise</h4><ul>
+      <li>Still synthetic and author-designed.</li>
+      <li>C1 assumes a step, so it should be weak on N1 and N3.</li>
+      <li>Same 56 sources.</li></ul></div>
+    <div><h4>Closing steps</h4><ul>
+      <li>Take each family from a published description, with a citation.</li>
+      <li>Report every family.</li>
+      <li>Stress that the balance estimate does not depend on the attack form.</li></ul></div>
+  </div>
+</section>
+
+<!-- E4 -->
+<section class="card" id="e4">
+  <div class="card-head"><h3>E4. C1 on real SGCC labels</h3>
+    <div class="meta"><span class="badge p3">Priority 3 · optional</span><span class="badge">ETA 4–5 h</span><span class="badge">Comment 4</span></div></div>
+  <ul>
+    <li><strong>Input.</strong> <code>data/fallback/SGCC_theft_detecton_data/data set.csv</code>, present locally: 42,372 consumers, 25.6 % missing values, 5 rows all missing, a maximum of 800,003 kWh.</li>
+    <li><strong>Split.</strong> The Zheng split: <code>zheng_cnn.random_split</code>, seed 20261030, 20 % test, 8,474 test rows.</li>
+    <li><strong>Pipeline.</strong>
+      <ul>
+        <li>Load with <code>sgcc.load_matrix</code> (raw kWh). Not <code>zheng_preprocess</code>: its rescaling to [0, 1] breaks C1's 0.1 kWh floor.</li>
+        <li>Peer groups: random groups from a new stream.</li>
+        <li>Score with <code>c1_scores(..., exclude=None)</code> and compare against <code>V.sgcc_full_flags</code>.</li>
+        <li>Never use the v1 pools.</li>
+      </ul></li>
+  </ul>
+  <div class="cols">
+    <div><h4>Gaps a reviewer can raise</h4><ul><li>Chinese data, daily resolution, labels of unknown quality, random peers.</li><li>Stage 5 cannot run (it needs 96 values a day).</li></ul></div>
+    <div><h4>Closing steps</h4><ul><li>Present it as a real-label sanity check, not validation.</li></ul></div>
+  </div>
+</section>
+
+<!-- E5 -->
+<section class="card" id="e5">
+  <div class="card-head"><h3>E5. Measurement non-idealities</h3>
+    <div class="meta"><span class="badge p2">Priority 2</span><span class="badge">ETA 5–6 h</span><span class="badge">Narrows comment 3</span></div></div>
+  <h4>Faults</h4>
+  <p>Perturb the full-precision records (<code>results/faults_2024_v2/event_records.npz</code>) of the test half, rebuild
+  documents into <code>results/revision/e5/</code>, and score with the frozen v2 parameters. The sweep covers:</p>
+  <ul>
+    <li>Gaussian RMS noise from 0.1 to 2 %;</li>
+    <li>gain drift up to the class limit;</li>
+    <li>1–3 DT bursts missing, and the feeder-head burst missing (which changes the type);</li>
+    <li>inter-meter timestamp jitter of 0–50 ms. This is critical: the coincidence window is 1 sample (10 ms).</li>
+  </ul>
+  <p>Notes:</p>
+  <ul>
+    <li>Noise inside the 50-sample pre-window moves ρ's denominator.</li>
+    <li>The stored validated documents are already quantised.</li>
+    <li><code>offline_pipeline.py:98-103</code> raises on a rejected document.</li>
+  </ul>
+  <h4>Balances</h4>
+  <p>Gain drift over the year (within class) and 1–10 % missing DT-days, through <code>balance_estimates</code> into a new folder.</p>
+  <h4>Reporting</h4>
+  <p>Breakpoints, not single values.</p>
+  <div class="cols">
+    <div><h4>Gaps a reviewer can raise</h4><ul><li>The noise models are assumed.</li></ul></div>
+    <div><h4>Closing steps</h4><ul><li>Take levels from IS 14697 / IS 16444.</li><li>Keep comment 3 as a limitation.</li></ul></div>
+  </div>
+</section>
+
+<!-- E6a -->
+<section class="card" id="e6">
+  <div class="card-head"><h3>E6a. Feeder and relay perturbations</h3>
+    <div class="meta"><span class="badge p3">Priority 3</span><span class="badge">ETA 6–8 h</span><span class="badge">Comment 6, in part</span></div></div>
+  <h4>What</h4>
+  <p>Re-simulate the 100 test-half faults and 100 quiet windows through the <code>build_event_records</code> path (pre-fault
+  from the v2 cache, which produced the stored bursts; do not mix with <code>run_faults</code>' population path). Score with
+  frozen v2 parameters.</p>
+  <p>Variants:</p>
+  <ul>
+    <li>line lengths × 0.5 and × 2;</li>
+    <li>source short-circuit level ± 50 %;</li>
+    <li>pre-fault load × 0.5 and × 1.3;</li>
+    <li>TMS 0.05 and 0.2;</li>
+    <li><strong>relay pickup re-derived from the v2 peak:</strong> Is 212.73 A, EF 53.18 A. This doubles as the check for <a href="#decisions">D1</a>.</li>
+  </ul>
+  <p>Each variant rebuilds its own network and sequence network per step. Compute is a few minutes per variant.</p>
+  <div class="note warn"><strong>Pitfall.</strong> <code>run_faults</code>' asserts (remote margin 1.5, pickup above the
+  maximum load) can stop a variant. Record that as a result; do not relax it.</div>
+  <div class="cols">
+    <div><h4>Gaps a reviewer can raise</h4><ul><li>Perturbations of one tree are not a second topology.</li></ul></div>
+    <div><h4>Closing steps</h4><ul><li>Call it a sensitivity analysis.</li><li>Name the IEEE 123-node feeder as next.</li></ul></div>
+  </div>
+</section>
+
+<!-- Dropped -->
+<section class="card" id="dropped">
+  <div class="card-head"><h3>Dropped or not feasible by 31 Dec (stated plainly)</h3>
+    <div class="meta"><span class="badge open">Not in this revision</span></div></div>
+  <ul>
+    <li><strong>Hardware or field validation.</strong> Not possible. The paper says so and cites what exists:
+      <ul>
+        <li>real eMARC, SGCC and ERA5 inputs;</li>
+        <li>the software-in-the-loop week (15,456 readings, 276 bursts, 173,546 consumer messages, all accounted for, none rejected);</li>
+        <li><a href="#e5">E5</a>.</li>
+      </ul></li>
+    <li><strong>E6b, a second weather year.</strong> Dropped. The v2 loads were generated from 2024 temperature (r = 0.561), so swapping the ambient breaks that coupling. <code>scripts/download_era5.py</code> is fixed to 2024 and overwrites the v2 ambient files. 2024 has 35,136 steps against 35,040 for other years, and <code>read_ambient</code> and <code>load_inputs</code> reject a mismatch.</li>
+    <li><strong>A second topology</strong> (IEEE 123-node: about 2–3 days) <strong>and a second load year</strong> (the generator is tied to the 2024 calendar and holidays).</li>
+  </ul>
+</section>
+
+<h2 id="corrections">5. Corrections to carry into the paper (checked against the files)</h2>
+<div class="table-wrap"><table>
+<tr><th>Topic</th><th>Correct wording</th><th>Source</th></tr>
+<tr><td>ρ margin</td><td>"smallest feeder-head ρ among no-dip faults 2.327 against ρ* 2.00" (margin 0.327, fault 152). 2.327 is not the margin.</td><td><code>F2</code> <code>addendum_g.rho_margin.min_head_rho_no_dip_faults</code></td></tr>
+<tr><td>v1 shape artefact</td><td>0.99989 against <strong>0.5102</strong>, same addendum J method. Do not pair it with 0.512, which is the Checkpoint V V1 band statistic.</td><td>v1 <code>results/layer3/ntl_inj2/summary.json</code> (the key exists in both files)</td></tr>
+<tr><td>ERA5 point</td><td>Grid point <strong>28.50 N 77.25 E</strong> (12 km from the 28.6 N 77.2 E target), 4.66–46.46 °C. The v1 paper was right; the final report's "28.6 N 77.2 E" is the target.</td><td><code>data/era5/era5_meta.json</code></td></tr>
+<tr><td>Relay text</td><td>"1.2 × highest feeder-head load current of the year" is <strong>false for v2</strong>: 218.3 A was the v1 year's peak. The v2 peak is 177.28 A, so Is = 1.478 × the v2 peak. Rewrite according to D1.</td><td><code>config/relay.yaml</code>; <code>results/faults_2024_v2/summary.json</code></td></tr>
+<tr><td>Precision at 1 %</td><td>Stage 5 on the development draw and C1 on injection 3 are both 0.29938. The injection 3 baseline is 0.3017. Keep them apart.</td><td><code>N2</code>, <code>P4</code></td></tr>
+<tr><td>Detector variant</td><td>AP 0.254 is the <strong>monthly-update</strong> variant (static 0.215)</td><td><code>N2</code> <code>jokar.update…</code></td></tr>
+<tr><td>Max DT loading</td><td>1.081 pu (true, dt_634_1) is in <code>checkpoint_v.json</code>, not in the thermal file. Metered K<sub>p</sub> max is 1.0764.</td><td><code>CV</code> <code>dt_peak_loading_vs_v1</code></td></tr>
+</table></div>
+
+<h2 id="branches">6. Branches and worktrees</h2>
+<p><strong>Yes, the experiments can run on separate branches.</strong> One <code>git worktree</code> per experiment, branched
+from <code>main</code> at 2ce6844 (the only worktree today):</p>
+<div class="table-wrap"><table>
+  <tr><th>Branch</th><th>Experiment</th><th>Writes to</th></tr>
+  <tr><td><code>revision/e0-numbers</code></td><td>E0</td><td><code>results/revision/e0/</code></td></tr>
+  <tr><td><code>revision/e1-switching</code></td><td>E1</td><td><code>results/revision/e1/</code></td></tr>
+  <tr><td><code>revision/e2-thermal</code></td><td>E2</td><td><code>results/revision/e2/</code></td></tr>
+  <tr><td><code>revision/e3-families</code></td><td>E3, E4</td><td><code>results/year_2024_v2_inj4/</code>, <code>results/layer3_v2/ntl_inj4/</code>, <code>results/revision/e3/</code>, <code>e4/</code></td></tr>
+  <tr><td><code>revision/e5-noise</code></td><td>E5</td><td><code>results/revision/e5/</code></td></tr>
+  <tr><td><code>revision/e6-perturb</code></td><td>E6a</td><td><code>results/revision/e6/</code></td></tr>
+</table></div>
+<h4>Inputs</h4>
+<p>A worktree has none of the git-ignored data.</p>
+<ul>
+  <li><strong>Junction</strong> the large inputs that are never written: <code>data/</code> (521 MB), <code>results/year_2024_v2/</code> (624 MB), <code>results/faults_2024_v2/</code>.</li>
+  <li><strong>Copy, don't junction,</strong> the ignored files needed from <code>results/layer3_v2/</code>: <code>source_groups_v2.parquet</code>, <code>lambda_true_*</code>, <code>ltech_*</code>, <code>reference_main.npz</code>, <code>fault/batch/bursts.jsonl.gz</code>. That folder is partly tracked, and a copy isolates writes.</li>
+  <li>G3 hash-checks the junctioned folders.</li>
+</ul>
+<h4>Merge</h4>
+<p>Each branch runs the full suite and G3 before merging into <code>revision/integration</code>.</p>
+<div class="note"><strong>What parallel work buys.</strong> Development speed, not compute. The machine has 8 cores and one
+GPU. E3's Jokar fit (CPU, hours) and E2's LSTM retrains (GPU) can overlap; E1, E5 and E6a are light.</div>
+<div class="note warn"><strong>Versioning.</strong> <code>docs/</code> is git-ignored, so this plan is untracked. Move it to
+<code>results/final/revision/</code>, which is tracked, if it should be versioned (decision D5).</div>
+
+<h2 id="schedule">7. Schedule (27–31 Dec)</h2>
+<ul class="timeline">
+  <li><span>Sat 27, evening</span><div>G3 guard and worktrees; E0; E1 and E2 code started</div></li>
+  <li><span>Sun 28</span><div>E1 set and pre-registration, run, R1–R3 test; E2 run and scoring; E3 registry, injection, HES; <strong>E3 Jokar overnight</strong></div></li>
+  <li><span>Mon 29</span><div>E3 scoring; E5; E6a; E4 only if everything else is done. <strong>Experiments frozen at end of day.</strong></div></li>
+  <li><span>Tue 30</span><div>Authors write the revision and response letter (no AI-generated text); Claude supplies tables, figures and numbers only</div></li>
+  <li><span>Wed 31</span><div>Page-limit cuts, PDF eXpress, similarity check, upload; half a day of buffer</div></li>
+</ul>
+<p>Order if time runs short: <span class="badge p1">P1</span> E0, E1, E2 → <span class="badge p2">P2</span> E3, E5 →
+<span class="badge p3">P3</span> E6a, E4.</p>
+
+<h2 id="decisions">8. Decisions for you</h2>
+<div class="table-wrap"><table>
+<tr><th></th><th>Decision</th><th>Options and recommendation</th></tr>
+<tr><td>D1</td><td>Relay</td><td>(a) Keep the frozen relay; state it honestly as a protection setting from the original load study, 1.48 × the v2 peak; E6a shows whether re-deriving it from v2 changes anything. <strong>Recommended:</strong> the relay sets only clearing time and burst length, not ρ or the zone rule.<br>(b) Re-derive the relay from v2 and re-run the primary v2 fault results. This is a second opening of the test half, and every pinned fault number would need re-checking.</td></tr>
+<tr><td>D2</td><td>v1 replication sentence for comment 6 (fault zone and balances)</td><td>Default: leave it out.</td></tr>
+<tr><td>D3</td><td>Rated-load exceedance as E2's second event set</td><td>Recommended: yes.</td></tr>
+<tr><td>D4</td><td>R1–R3 as E1's pre-registered rules</td><td>Recommended: yes, frozen before the test half.</td></tr>
+<tr><td>D5</td><td>Plan location</td><td>Keep it in <code>docs/</code> (untracked) or move it to <code>results/final/revision/</code>.</td></tr>
+</table></div>
+
+<h2 id="appendix">Appendix: v1 leftovers in code (none changes a paper number)</h2>
+<div class="table-wrap"><table>
+<tr><th>Where</th><th>What</th><th>Paper impact</th></tr>
+<tr><td><code>scripts/run_live.py:84</code>, <code>src/dashboard/trigger.py:69</code></td><td>Load <code>config/layer3_params.yaml</code> (ρ* 1.7)</td><td>None (dashboard and demo only)</td></tr>
+<tr><td><code>scripts/layer3_interval_addenda.py:320</code></td><td><code>V.load_labels()</code> with no path reads v1 <code>fault_events.parquet</code> for the v2 zone addendum</td><td>None: the event sets are identical row for row. Latent.</td></tr>
+<tr><td><code>src/dashboard/detail.py:238</code></td><td>v1 burst records</td><td>None</td></tr>
+<tr><td>Every <code>--dataset</code> default</td><td><code>v1</code></td><td>None today; a trap for new scripts (G1)</td></tr>
+<tr><td><code>config/relay.yaml</code></td><td>v1-derived pickup used in v2</td><td>Text only (section 5), and D1</td></tr>
+</table></div>
+<p>Recommended after the deadline: one small change that makes <code>v2</code> the default everywhere and passes explicit
+paths in the three places above.</p>
+
+<footer>Generated from <code>docs/paper_revision_plan.md</code>, 27 Dec 2026.</footer>
+</main>
+</div>
+</body>
+</html>

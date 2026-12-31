@@ -1,0 +1,74 @@
+{
+ "C1_detection": {
+  "value": {
+   "k": 100,
+   "n": 100,
+   "p": 1.0,
+   "lo": 0.9630051925239981,
+   "hi": 0.9999999999999999
+  },
+  "pass": true
+ },
+ "C2_quiet": {
+  "value": {
+   "k": 0,
+   "n": 100,
+   "p": 0.0,
+   "lo": 0.0,
+   "hi": 0.03699480747600191
+  },
+  "false_positives": 0,
+  "pass": true
+ },
+ "C3_zone_vs_baseline": {
+  "zone": {
+   "k": 87,
+   "n": 100,
+   "p": 0.87,
+   "lo": 0.7901947810519012,
+   "hi": 0.9224290614158575
+  },
+  "baseline": {
+   "k": 80,
+   "n": 100,
+   "p": 0.8,
+   "lo": 0.7111690380734977,
+   "hi": 0.8666340774409013
+  },
+  "mcnemar": {
+   "b": 14,
+   "c": 7,
+   "discordant": 21,
+   "p_two_sided": 0.18924713134765625
+  },
+  "p_one_sided": 0.09462356567382812,
+  "pass": false
+ },
+ "C4_type": {
+  "value": {
+   "k": 88,
+   "n": 100,
+   "p": 0.88,
+   "lo": 0.8018773199709163,
+   "hi": 0.9300066263473222
+  },
+  "pass": true
+ },
+ "C5_late_untyped": {
+  "late": {
+   "k": 0,
+   "ids": [],
+   "definition": "first alert onset at or after the breaker opening (t_event + t_clear)"
+  },
+  "untyped": {
+   "k": 0,
+   "ids": []
+  },
+  "late_or_untyped_ids": [],
+  "pass": true
+ },
+ "verdict": "FAIL",
+ "failing": [
+  "C3_zone_vs_baseline"
+ ]
+}

@@ -1,0 +1,81 @@
+{
+  "label": "after results, descriptive: Jokar static (ablation) bootstrap intervals, added after test_results.json was written; the committed scoring code computed none for static",
+  "result_of_record": "results/revision/e3/test_results.json",
+  "interval": "cluster bootstrap over the 56 source groups, 2000 resamples, stream revision.e3.inj4.boot, percentile 2.5-97.5; detectors paired on the same resample; Wilson for proportions",
+  "check": "point values of jokar_update and jokar_static equal test_results.json; the Jokar update macro AP interval equals the recorded one (same draw)",
+  "jokar_static": {
+    "macro": {
+      "average_precision": 0.09805558925363224,
+      "precision_at_1pct": 0.17240503323836656,
+      "recall_at_precision_0.5": 0.05679110647398174
+    },
+    "ci95": {
+      "macro_average_precision": [
+        0.07275223133335733,
+        0.139196056258522
+      ],
+      "macro_precision_at_1pct": [
+        0.14814322957673848,
+        0.22082041784366435
+      ],
+      "pooled_honest_day_rate_at_1pct": [
+        0.007939354782370987,
+        0.0086613368147196
+      ],
+      "per_family_average_precision": {
+        "N1": [
+          0.12225164046804132,
+          0.29452222588869514
+        ],
+        "N2": [
+          0.06060515672300451,
+          0.21513027291067127
+        ],
+        "N3": [
+          0.028584387534598174,
+          0.05086932346671367
+        ],
+        "N4": [
+          0.028785367204015425,
+          0.07067156388311625
+        ]
+      }
+    },
+    "per_family_average_precision": {
+      "N1": 0.19362874736647948,
+      "N2": 0.1231161539012859,
+      "N3": 0.034649228595644205,
+      "N4": 0.0408282271511194
+    },
+    "above_chance_rule": {
+      "N1": {
+        "ci95_low": 0.12225164046804132,
+        "prevalence": 0.023643695014662756,
+        "above_chance": true
+      },
+      "N2": {
+        "ci95_low": 0.06060515672300451,
+        "prevalence": 0.023106546854942234,
+        "above_chance": true
+      },
+      "N3": {
+        "ci95_low": 0.028584387534598174,
+        "prevalence": 0.022209985315712187,
+        "above_chance": true
+      },
+      "N4": {
+        "ci95_low": 0.028785367204015425,
+        "prevalence": 0.022209985315712187,
+        "above_chance": true
+      }
+    }
+  },
+  "static_minus_update_macro_ap": {
+    "point": -0.05790511004299927,
+    "ci95": [
+      -0.11041793704320439,
+      -0.01956210072692965
+    ]
+  },
+  "elapsed_s": 14.8
+}

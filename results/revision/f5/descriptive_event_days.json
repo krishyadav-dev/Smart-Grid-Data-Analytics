@@ -1,0 +1,406 @@
+{
+  "label": "after results, descriptive (not pre-registered; written after the gate failed)",
+  "alert_scale_f": 1.387,
+  "set": "main",
+  "threshold_c": 98.0,
+  "years": {
+    "2024": {
+      "events": [
+        {
+          "date_on_2024_calendar": "06-13",
+          "dt": "dt_634_1",
+          "first_cross_h": 23.255,
+          "carry_over_first_15min": false,
+          "ambient_max_c": 44.79,
+          "scaled_kp_max_pu": 1.1983
+        },
+        {
+          "date_on_2024_calendar": "06-14",
+          "dt": "dt_634_1",
+          "first_cross_h": 0.002,
+          "carry_over_first_15min": true,
+          "ambient_max_c": 43.91,
+          "scaled_kp_max_pu": 1.1476
+        },
+        {
+          "date_on_2024_calendar": "06-15",
+          "dt": "dt_634_1",
+          "first_cross_h": 23.622,
+          "carry_over_first_15min": false,
+          "ambient_max_c": 44.28,
+          "scaled_kp_max_pu": 1.0918
+        },
+        {
+          "date_on_2024_calendar": "06-16",
+          "dt": "dt_634_1",
+          "first_cross_h": 0.002,
+          "carry_over_first_15min": true,
+          "ambient_max_c": 44.99,
+          "scaled_kp_max_pu": 1.1225
+        },
+        {
+          "date_on_2024_calendar": "06-16",
+          "dt": "dt_692_1",
+          "first_cross_h": 23.563,
+          "carry_over_first_15min": false,
+          "ambient_max_c": 44.99,
+          "scaled_kp_max_pu": 1.2253
+        },
+        {
+          "date_on_2024_calendar": "06-17",
+          "dt": "dt_634_1",
+          "first_cross_h": 0.002,
+          "carry_over_first_15min": true,
+          "ambient_max_c": 45.6,
+          "scaled_kp_max_pu": 1.1219
+        },
+        {
+          "date_on_2024_calendar": "06-18",
+          "dt": "dt_634_1",
+          "first_cross_h": 0.002,
+          "carry_over_first_15min": true,
+          "ambient_max_c": 44.39,
+          "scaled_kp_max_pu": 1.1454
+        },
+        {
+          "date_on_2024_calendar": "08-16",
+          "dt": "dt_634_1",
+          "first_cross_h": 7.817,
+          "carry_over_first_15min": false,
+          "ambient_max_c": 32.41,
+          "scaled_kp_max_pu": 1.493
+        }
+      ],
+      "n": 8,
+      "check_equals_part1_counts": true
+    },
+    "2015": {
+      "events": [
+        {
+          "date_on_2024_calendar": "08-16",
+          "dt": "dt_634_1",
+          "first_cross_h": 7.878,
+          "carry_over_first_15min": false,
+          "ambient_max_c": 30.5,
+          "scaled_kp_max_pu": 1.493
+        }
+      ],
+      "n": 1,
+      "check_equals_part1_counts": true
+    },
+    "2016": {
+      "events": [
+        {
+          "date_on_2024_calendar": "08-16",
+          "dt": "dt_634_1",
+          "first_cross_h": 7.815,
+          "carry_over_first_15min": false,
+          "ambient_max_c": 35.06,
+          "scaled_kp_max_pu": 1.493
+        }
+      ],
+      "n": 1,
+      "check_equals_part1_counts": true
+    },
+    "2017": {
+      "events": [
+        {
+          "date_on_2024_calendar": "08-16",
+          "dt": "dt_634_1",
+          "first_cross_h": 7.793,
+          "carry_over_first_15min": false,
+          "ambient_max_c": 35.68,
+          "scaled_kp_max_pu": 1.493
+        }
+      ],
+      "n": 1,
+      "check_equals_part1_counts": true
+    },
+    "2018": {
+      "events": [
+        {
+          "date_on_2024_calendar": "06-13",
+          "dt": "dt_634_1",
+          "first_cross_h": 23.36,
+          "carry_over_first_15min": false,
+          "ambient_max_c": 40.31,
+          "scaled_kp_max_pu": 1.1983
+        },
+        {
+          "date_on_2024_calendar": "08-16",
+          "dt": "dt_634_1",
+          "first_cross_h": 7.825,
+          "carry_over_first_15min": false,
+          "ambient_max_c": 34.93,
+          "scaled_kp_max_pu": 1.493
+        }
+      ],
+      "n": 2,
+      "check_equals_part1_counts": true
+    },
+    "2019": {
+      "events": [
+        {
+          "date_on_2024_calendar": "06-13",
+          "dt": "dt_634_1",
+          "first_cross_h": 23.49,
+          "carry_over_first_15min": false,
+          "ambient_max_c": 40.54,
+          "scaled_kp_max_pu": 1.1983
+        },
+        {
+          "date_on_2024_calendar": "08-16",
+          "dt": "dt_634_1",
+          "first_cross_h": 7.837,
+          "carry_over_first_15min": false,
+          "ambient_max_c": 30.76,
+          "scaled_kp_max_pu": 1.493
+        },
+        {
+          "date_on_2024_calendar": "08-27",
+          "dt": "dt_634_1",
+          "first_cross_h": 7.995,
+          "carry_over_first_15min": false,
+          "ambient_max_c": 35.85,
+          "scaled_kp_max_pu": 1.4821
+        }
+      ],
+      "n": 3,
+      "check_equals_part1_counts": true
+    },
+    "2020": {
+      "events": [
+        {
+          "date_on_2024_calendar": "08-16",
+          "dt": "dt_634_1",
+          "first_cross_h": 7.817,
+          "carry_over_first_15min": false,
+          "ambient_max_c": 34.52,
+          "scaled_kp_max_pu": 1.493
+        }
+      ],
+      "n": 1,
+      "check_equals_part1_counts": true
+    },
+    "2021": {
+      "events": [
+        {
+          "date_on_2024_calendar": "08-16",
+          "dt": "dt_634_1",
+          "first_cross_h": 7.785,
+          "carry_over_first_15min": false,
+          "ambient_max_c": 36.68,
+          "scaled_kp_max_pu": 1.493
+        }
+      ],
+      "n": 1,
+      "check_equals_part1_counts": true
+    },
+    "2022": {
+      "events": [
+        {
+          "date_on_2024_calendar": "06-13",
+          "dt": "dt_634_1",
+          "first_cross_h": 23.265,
+          "carry_over_first_15min": false,
+          "ambient_max_c": 43.6,
+          "scaled_kp_max_pu": 1.1983
+        },
+        {
+          "date_on_2024_calendar": "06-14",
+          "dt": "dt_634_1",
+          "first_cross_h": 0.002,
+          "carry_over_first_15min": true,
+          "ambient_max_c": 39.89,
+          "scaled_kp_max_pu": 1.1476
+        },
+        {
+          "date_on_2024_calendar": "08-16",
+          "dt": "dt_634_1",
+          "first_cross_h": 7.798,
+          "carry_over_first_15min": false,
+          "ambient_max_c": 31.33,
+          "scaled_kp_max_pu": 1.493
+        },
+        {
+          "date_on_2024_calendar": "08-23",
+          "dt": "dt_634_1",
+          "first_cross_h": 8.98,
+          "carry_over_first_15min": false,
+          "ambient_max_c": 33.12,
+          "scaled_kp_max_pu": 1.3291
+        }
+      ],
+      "n": 4,
+      "check_equals_part1_counts": true
+    },
+    "2023": {
+      "events": [
+        {
+          "date_on_2024_calendar": "06-13",
+          "dt": "dt_634_1",
+          "first_cross_h": 23.407,
+          "carry_over_first_15min": false,
+          "ambient_max_c": 42.27,
+          "scaled_kp_max_pu": 1.1983
+        },
+        {
+          "date_on_2024_calendar": "08-16",
+          "dt": "dt_634_1",
+          "first_cross_h": 7.795,
+          "carry_over_first_15min": false,
+          "ambient_max_c": 35.55,
+          "scaled_kp_max_pu": 1.493
+        }
+      ],
+      "n": 2,
+      "check_equals_part1_counts": true
+    }
+  },
+  "pooled_2015_2023_by_calendar_day": {
+    "06-13": {
+      "years": [
+        2018,
+        2019,
+        2022,
+        2023
+      ],
+      "n": 4
+    },
+    "06-14": {
+      "years": [
+        2022
+      ],
+      "n": 1
+    },
+    "08-16": {
+      "years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "n": 9
+    },
+    "08-23": {
+      "years": [
+        2022
+      ],
+      "n": 1
+    },
+    "08-27": {
+      "years": [
+        2019
+      ],
+      "n": 1
+    }
+  },
+  "distinct_calendar_days_2015_2023": 5,
+  "pooled_2015_2023_events": 16,
+  "ambient_max_on_2024_event_days_c": {
+    "2024": {
+      "06-13": 44.79,
+      "06-14": 43.91,
+      "06-15": 44.28,
+      "06-16": 44.99,
+      "06-17": 45.6,
+      "06-18": 44.39,
+      "08-16": 32.41
+    },
+    "2015": {
+      "06-13": 38.65,
+      "06-14": 31.68,
+      "06-15": 35.08,
+      "06-16": 36.7,
+      "06-17": 38.52,
+      "06-18": 40.01,
+      "08-16": 30.5
+    },
+    "2016": {
+      "06-13": 40.07,
+      "06-14": 37.27,
+      "06-15": 36.79,
+      "06-16": 36.95,
+      "06-17": 37.89,
+      "06-18": 36.8,
+      "08-16": 35.06
+    },
+    "2017": {
+      "06-13": 41.21,
+      "06-14": 41.8,
+      "06-15": 38.82,
+      "06-16": 34.87,
+      "06-17": 34.32,
+      "06-18": 36.25,
+      "08-16": 35.68
+    },
+    "2018": {
+      "06-13": 40.31,
+      "06-14": 39.8,
+      "06-15": 38.04,
+      "06-16": 37.86,
+      "06-17": 36.85,
+      "06-18": 36.65,
+      "08-16": 34.93
+    },
+    "2019": {
+      "06-13": 40.54,
+      "06-14": 43.39,
+      "06-15": 43.47,
+      "06-16": 35.72,
+      "06-17": 35.97,
+      "06-18": 32.93,
+      "08-16": 30.76
+    },
+    "2020": {
+      "06-13": 37.47,
+      "06-14": 37.54,
+      "06-15": 40.72,
+      "06-16": 40.09,
+      "06-17": 40.2,
+      "06-18": 41.67,
+      "08-16": 34.52
+    },
+    "2021": {
+      "06-13": 34.79,
+      "06-14": 37.51,
+      "06-15": 37.36,
+      "06-16": 34.15,
+      "06-17": 35.92,
+      "06-18": 34.7,
+      "08-16": 36.68
+    },
+    "2022": {
+      "06-13": 43.6,
+      "06-14": 39.89,
+      "06-15": 41.86,
+      "06-16": 38.89,
+      "06-17": 34.84,
+      "06-18": 31.71,
+      "08-16": 31.33
+    },
+    "2023": {
+      "06-13": 42.27,
+      "06-14": 41.32,
+      "06-15": 38.51,
+      "06-16": 39.68,
+      "06-17": 38.92,
+      "06-18": 36.77,
+      "08-16": 35.55
+    }
+  },
+  "scaled_kp_max_dt_634_1_on_2024_event_days_pu": {
+    "06-13": 1.1983,
+    "06-14": 1.1476,
+    "06-15": 1.0918,
+    "06-16": 1.1225,
+    "06-17": 1.1219,
+    "06-18": 1.1454,
+    "08-16": 1.493
+  }
+}

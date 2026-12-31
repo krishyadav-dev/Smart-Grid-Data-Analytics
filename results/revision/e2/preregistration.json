@@ -1,0 +1,119 @@
+{
+  "experiment": "E2, reviewer comment 2 (plan section 4 E2; decision D3 approved)",
+  "registered": "2026-12-28 01:06:01",
+  "note": "written before any scaled thermal run, any event count at a scale > 1 and any alert scoring; the only data read is the v2 metered DT current maximum and the v2 acceptance loading maximum",
+  "dataset": "v2: results/year_2024_v2/meter_frame_metered.parquet, dts.parquet; ERA5 data/era5/era5_t2m_delhi_2024_ist_15min.parquet (grid point 28.50 N 77.25 E)",
+  "load_scaling": "inp['k'] = inp['k'] * f after load_inputs() (every DT, phase and step); ambient + shift",
+  "limit_check": {
+    "limit_pu": 1.5,
+    "source": "IS 2026 (Part 7):2009 = IEC 60076-7:2005 Table 4 (PDF p. 17), DTs, normal cyclic loading; src/data_source/simulation.py IS2026_7_NORMAL_CYCLIC_PU",
+    "rule": "a scale f passes if f * (metered K_p max) <= 1.5 and f * (true loading max) <= 1.5",
+    "metered_kp_max_pu": 1.076420704414081,
+    "true_loading_max_pu": 1.081,
+    "true_loading_source": "results/year_2024_v2/acceptance.json dt_loading_limit.max_loading_pu (3 decimals as stored)"
+  },
+  "part1": {
+    "what": "smallest f with at least one 98 degC DT-day (reference run, 2024 without 2024-01-01)",
+    "sets": [
+      {
+        "param_set": "main",
+        "ambient_shift_k": 0.0
+      },
+      {
+        "param_set": "main",
+        "ambient_shift_k": 2.0
+      },
+      {
+        "param_set": "table_e1",
+        "ambient_shift_k": 0.0
+      },
+      {
+        "param_set": "table_e1",
+        "ambient_shift_k": 2.0
+      }
+    ],
+    "method": "multisection on [1.0, 1.6], 7 interior points per round, stop at bracket width <= 0.0001",
+    "f_1p5_pu": {
+      "metered": 1.3935071982998342,
+      "true": 1.387604070305273
+    }
+  },
+  "part2": {
+    "growth_rates": {
+      "low_historical_10y": {
+        "v0": 5846.0,
+        "v1": 8656.0,
+        "years": 9,
+        "label": "low",
+        "source": "SLDC Delhi (Delhi Transco), Annual Report 2024-25, section xi 'Maximum demand in MW from 2015-16 to 2024-25' (chart), PDF p. 17: 5846 MW (2015-16) and 8656 MW (2024-25)",
+        "what": "realised Delhi peak demand, CAGR 2015-16 to 2024-25 (9 annual steps)",
+        "rate": 0.04457547798185191
+      },
+      "central_cea_20th_eps": {
+        "v0": 7329.0,
+        "v1": 12222.0,
+        "years": 10,
+        "label": "central",
+        "source": "CEA, Report on Twentieth Electric Power Survey of India, Vol. I, Nov. 2022, Table 2.11 'State/UT Wise Peak Electricity Demand - Ex Bus (in MW)', printed p. 39 (PDF p. 40), Delhi: 7329 MW (2021-22) and 12222 MW (2031-32)",
+        "what": "projected Delhi peak demand, CAGR 2021-22 to 2031-32 (10 annual steps)",
+        "rate": 0.05247007361783873
+      },
+      "high_realised_since_eps_base": {
+        "v0": 7323.0,
+        "v1": 8656.0,
+        "years": 3,
+        "label": "high",
+        "source": "SLDC Delhi, Annual Report 2024-25, section xi chart, PDF p. 17: 7323 MW (2021-22) and 8656 MW (2024-25)",
+        "what": "realised Delhi peak demand since the 20th EPS base year, CAGR 2021-22 to 2024-25 (3 steps)",
+        "rate": 0.05732719965885402
+      }
+    },
+    "growth_note": "System peak-demand growth is applied uniformly to every DT current; DT-level growth is not published.  The CEA 20th EPS energy-requirement CAGR for Delhi over the same years (Table 2.9, PDF p. 38: 31527 MU to 52792 MU) is 5.29 %, close to the peak-demand rate.",
+    "formula_sweep_rates": [
+      0.02,
+      0.03,
+      0.04,
+      0.05,
+      0.06,
+      0.07,
+      0.08,
+      0.09,
+      0.1
+    ],
+    "formula_sweep_note": "[our choice] first-event and stop years from the formula only (no simulation), to show the dependence on g",
+    "years": "n = 0, 1, ...; f_n = (1 + g)^n; stop at the first year failing the 1.5 pu check (reported, not simulated)",
+    "first_event_year_formula": "n = ceil(ln f* / ln(1 + g))",
+    "per_year": "event DT-days at 98 / 120 / 140 degC, loss of life (mean and max h per DT-day, worst DT's annual h), DT-days with K_hs > 1.0 pu, 1.5 pu check",
+    "param_sets": [
+      "main",
+      "table_e1"
+    ],
+    "ambient_shifts_k": [
+      0.0,
+      2.0
+    ]
+  },
+  "part3": {
+    "alert_scale_rule": "largest multiple of 0.001 passing the 1.5 pu check",
+    "alert_scale_f": 1.387,
+    "event": "test-origin DT-day (origins 2024-05-01..2024-12-30, 244 days) whose scaled reference theta_h exceeds 98 degC at any sub-step (v2 definition, run_layer3_thermal cmd_reference)",
+    "gate": "alert metrics only if the main-set event count >= 20 DT-days; else count only",
+    "primary": "main parameter set, 98 degC; table_e1 and 120 / 140 degC are secondary (reported, gated the same way on their own counts)",
+    "forecasters": {
+      "persistence": "K_p(D-1) of the scaled data",
+      "seasonal_naive": "K_p(D-7) of the scaled data (previous week)",
+      "lstm": "residual LSTM retrained on the scaled data with the frozen v2 size (residual 2x64, config/layer3_thermal_params_v2.yaml via frozen()), temperature input, the v2 test protocol: origins 2024-05-01..2024-12-30, monthly retrain at the first origin, seeds [20261028, 20261029, 20261030]; primary = seed-mean forecast, per-seed results also reported"
+    },
+    "alert": "a DT-day is alerted if the forecast trajectory (forecast K_p through the same parameter set, from the scaled reference state at 00:00, actual ambient) exceeds the threshold at any sub-step",
+    "metrics": "evaluate.event_metrics: detected, forecast-only DT-days, lead time (issue 00:00 to the reference's first crossing), crossing-time error; precision tp/(tp+fp) and recall tp/events with Wilson 95 % intervals (evaluate.wilson)"
+  },
+  "part4": {
+    "event": "test-origin DT-day of the UNSCALED v2 data with K_hs = max_p K_p > 1.0 pu at any 15-min step (metered current / i_rated_a); first crossing = start of the first such step",
+    "threshold_source": "nameplate rating (K = 1), not chosen from data (decision D3)",
+    "forecasters": "persistence, seasonal_naive and the frozen v2 test LSTM forecasts (results/layer3_v2/thermal/forecasts_test.npz: lstm seed-mean, its three seeds, lstm_no_temp), read only; these are the forecasts of the v2 test run itself, so no retraining is needed (deviation from the task text, stated in the report)",
+    "alert": "forecast K_hs > 1.0 pu at any step of the day",
+    "gate": "precision / recall only if >= 20 event DT-days; counts also for 2024 (without 2024-01-01)",
+    "metrics": "as part 3 (evaluate.event_metrics, Wilson 95 %)"
+  },
+  "scoring_code": "scripts/revision_e2_thermal.py (this commit)"
+}

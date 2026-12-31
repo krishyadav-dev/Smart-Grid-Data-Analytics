@@ -1,0 +1,49 @@
+{
+  "label": "balance engine on injection 4 (revision E3); engine inputs only, no labels",
+  "primary": "bottom-up sum_DT (B_DT - E^_offline,DT) at lambda_assumed = 0 (A2), offline estimate = neighbour ratio (A3); consumer index = head-end roster (Phase 4a)",
+  "runs": {
+    "real": {
+      "inputs": {
+        "frame": "results/year_2024_v2/meter_frame_metered.parquet",
+        "household_daily": "results/layer3_v2/ntl_inj4/hes_archive/household_daily.parquet",
+        "household_daily_sha256": "5a1de1e2e38dd94534e8bc6f973ffe7d55e3ea6b4bf0227f71aa9e0186423edc",
+        "ltech": "results/layer3_v2/ntl/ltech_real.parquet"
+      },
+      "g_hat": 1.0036778342082298,
+      "offline_rule_counts": {
+        "ratio_same_month_day_type": 13916,
+        "ratio_nearest_month_day_type": 8,
+        "ratio_all_online_days": 0,
+        "median_rule_no_ratio_days": 0,
+        "median_rule_no_online_neighbour": 0
+      },
+      "head_mwh_year": 10453.369812069343
+    },
+    "ideal": {
+      "inputs": {
+        "frame": "results/layer3_v2/ntl/ideal_meter/meter_frame_metered.parquet",
+        "household_daily": "results/revision/e3/ideal_meter/household_daily.parquet",
+        "household_daily_sha256": "3665ee10138328e099eea0e782a604c86f203ded5fd231c52adec9d09784eb4c",
+        "ltech": "results/layer3_v2/ntl/ltech_ideal.parquet"
+      },
+      "g_hat": 1.0000000092744403,
+      "offline_rule_counts": {
+        "ratio_same_month_day_type": 13916,
+        "ratio_nearest_month_day_type": 8,
+        "ratio_all_online_days": 0,
+        "median_rule_no_ratio_days": 0,
+        "median_rule_no_online_neighbour": 0
+      },
+      "head_mwh_year": 10489.748300696481
+    }
+  },
+  "files": [
+    "dt_ntl_lambda0_ideal.parquet",
+    "dt_ntl_lambda0_real.parquet",
+    "dt_un_netted_B_ideal.parquet",
+    "dt_un_netted_B_real.parquet",
+    "feeder_day_ideal.parquet",
+    "feeder_day_real.parquet"
+  ],
+  "elapsed_s": 12.4
+}

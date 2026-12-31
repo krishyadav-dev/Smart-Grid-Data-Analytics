@@ -1,0 +1,79 @@
+{
+  "label": "F2 development diagnostic (streams revision.f2.dev/hh_episodes/*): imputed vs would-have-metered energy on the extra offline household-days; *_bias_pct_of_theft = the shift this causes in the annual theft estimate, in % of the h1-h4 truth (positive = estimate too high)",
+  "truth_mwh": 169.77755877288124,
+  "rows": [
+    {
+      "level_pct": 5.0,
+      "seed": 0,
+      "extra_household_days": 107171,
+      "would_have_metered_mwh": 511.5195411888269,
+      "frozen_median_of_ratios_mwh": 509.441682971457,
+      "ratio_of_sums_mwh": 511.17492530714503,
+      "frozen_bias_pct_of_offline": -0.40621287166092224,
+      "ratio_of_sums_bias_pct_of_offline": -0.06737101008515735,
+      "frozen_bias_pct_of_theft": 1.2238709476024145,
+      "ratio_of_sums_bias_pct_of_theft": 0.2029808204174279
+    },
+    {
+      "level_pct": 5.0,
+      "seed": 1,
+      "extra_household_days": 107228,
+      "would_have_metered_mwh": 507.337833577184,
+      "frozen_median_of_ratios_mwh": 505.3997681081786,
+      "ratio_of_sums_mwh": 507.36952556700885,
+      "frozen_bias_pct_of_offline": -0.38200688786411763,
+      "ratio_of_sums_bias_pct_of_offline": 0.006246723135423351,
+      "frozen_bias_pct_of_theft": 1.1415321807036176,
+      "ratio_of_sums_bias_pct_of_theft": -0.01866677201267649
+    },
+    {
+      "level_pct": 10.0,
+      "seed": 0,
+      "extra_household_days": 219583,
+      "would_have_metered_mwh": 1042.9701307951834,
+      "frozen_median_of_ratios_mwh": 1036.5558798804743,
+      "ratio_of_sums_mwh": 1041.1120930923641,
+      "frozen_bias_pct_of_offline": -0.6149985244370071,
+      "ratio_of_sums_bias_pct_of_offline": -0.17814869745144718,
+      "frozen_bias_pct_of_theft": 3.7780322447030357,
+      "ratio_of_sums_bias_pct_of_theft": 1.0943953466222538
+    },
+    {
+      "level_pct": 10.0,
+      "seed": 1,
+      "extra_household_days": 219079,
+      "would_have_metered_mwh": 1043.5744528006305,
+      "frozen_median_of_ratios_mwh": 1039.6501799558926,
+      "ratio_of_sums_mwh": 1043.818643370387,
+      "frozen_bias_pct_of_offline": -0.3760414826375289,
+      "ratio_of_sums_bias_pct_of_offline": 0.0233994392159708,
+      "frozen_bias_pct_of_theft": 2.3114202330990277,
+      "ratio_of_sums_bias_pct_of_theft": -0.1438297096044052
+    },
+    {
+      "level_pct": 20.0,
+      "seed": 0,
+      "extra_household_days": 450447,
+      "would_have_metered_mwh": 2136.778357911303,
+      "frozen_median_of_ratios_mwh": 2127.390970156437,
+      "ratio_of_sums_mwh": 2136.1393652149077,
+      "frozen_bias_pct_of_offline": -0.43932435575779455,
+      "ratio_of_sums_bias_pct_of_offline": -0.02990449121825855,
+      "frozen_bias_pct_of_theft": 5.52922766867188,
+      "ratio_of_sums_bias_pct_of_theft": 0.37637052918757236
+    },
+    {
+      "level_pct": 20.0,
+      "seed": 1,
+      "extra_household_days": 450449,
+      "would_have_metered_mwh": 2143.3390650296365,
+      "frozen_median_of_ratios_mwh": 2133.42054154391,
+      "ratio_of_sums_mwh": 2141.7677411804766,
+      "frozen_bias_pct_of_offline": -0.4627603559117342,
+      "ratio_of_sums_bias_pct_of_offline": -0.07331195865354724,
+      "frozen_bias_pct_of_theft": 5.842069798514902,
+      "ratio_of_sums_bias_pct_of_theft": 0.9255191678553235
+    }
+  ],
+  "elapsed_s": 143.2
+}

@@ -1,0 +1,6 @@
+{
+ "opened_utc": "2026-12-28T17:20:25+00:00",
+ "prereg_commit": "fce6a719a0e576451aef04252d6a82d2b4a06c57",
+ "head": "fce6a719a0e576451aef04252d6a82d2b4a06c57",
+ "what": "sealed labels (events.csv, labels.parquet) read for scoring"
+}

@@ -1,0 +1,826 @@
+{
+ "package": "f7b",
+ "round": 2,
+ "of": "f7",
+ "reviewer_comment": 6,
+ "status": "round 2 of F7: an extension designed AFTER the round-1 (f7) sealed results were seen; the round-1 result stays the result of record for f7; round 2 is reported next to it",
+ "development_data": "123-node development draw revision.f7b.dev (300 faults + 20 quiet), 13-node tune half (config/fault_split.yaml faults_tune), 13-node development draws revision.f7b.dev13 (150 faults + 10 quiet) on base / lines x0.5 / lines x2, E5 noise on the development records (revision.f7b.dev.noise.*); dev/curves.json, dev/build_info.json",
+ "solution_log": "results/revision/f7b/solution_log.md",
+ "rule": {
+  "name": "F7b zone rule (src/revision/f7b_zone.py answer_f7b), applied to the first alert of every detected fault of the frozen engine (engine unchanged)",
+  "model": "positive-sequence Thevenin matrix of the solved network model: r[k][j] = |Z1[j,k]| / |Z1[k,k]|; for every fault bus k the ideal relative-margin interval [lo_k, hi_k) giving zone(k) (f7b_zone.intervals); feeder separation s* = min_k hi_k",
+  "margin": "candidate n: eps_n = (lo_n + s*) / 2 (eps_n = lo_n if lo_n >= s*)",
+  "walk": "candidates = buses on the deepest DT's path to the root, deepest first; answer = zone of the first candidate whose set {DT: dip >= D (1 - eps_n)} has its most upstream common node in zone(n); fallback eps_global = middle of [max lo, min hi]",
+  "parameters": {
+   "lambda": 0.5,
+   "cap_x_hi_min": 1.0
+  },
+  "selection_on_dev": {
+   "rule": "largest minimum accuracy (proportion) over the noise-free development sets ['n123_dev', 'n13_tune_half', 'n13_dev_base', 'n13_dev_lines_x0.5', 'n13_dev_lines_x2']",
+   "best": "f7b",
+   "min_accuracy": {
+    "frozen": 0.8466666666666667,
+    "frozen_recomputed": 0.8466666666666667,
+    "f6_eps": 0.84,
+    "f6_corrected_eps": 0.9733333333333334,
+    "global_eps": 0.96,
+    "scaled_delta": 0.8533333333333334,
+    "local_mid": 0.96,
+    "f7b": 0.98,
+    "local_0.25_None": 0.94,
+    "local_0.25_1": 0.9266666666666666,
+    "local_0.25_2": 0.94,
+    "local_0.25_4": 0.94,
+    "local_0.33_None": 0.96,
+    "local_0.33_1": 0.96,
+    "local_0.33_2": 0.96,
+    "local_0.33_4": 0.96,
+    "local_0.5_None": 0.96,
+    "local_0.5_1": 0.98,
+    "local_0.5_2": 0.96,
+    "local_0.5_4": 0.96,
+    "local_0.67_None": 0.91,
+    "local_0.67_1": 0.96,
+    "local_0.67_2": 0.95,
+    "local_0.67_4": 0.92
+   }
+  },
+  "values_123": {
+   "s_star": 0.025793435394,
+   "s_star_bus": "93",
+   "eps_global": 0.023852146737,
+   "intervals": {
+    "1": {
+     "lo": 0.02191085808,
+     "hi": 1.0,
+     "zone": "Z01"
+    },
+    "2": {
+     "lo": 0.0,
+     "hi": 0.058711723114,
+     "zone": "Z02"
+    },
+    "3": {
+     "lo": 0.0,
+     "hi": 0.09120433488,
+     "zone": "Z03"
+    },
+    "4": {
+     "lo": 0.0,
+     "hi": 0.170858675819,
+     "zone": "Z03"
+    },
+    "5": {
+     "lo": 0.0,
+     "hi": 0.215599915357,
+     "zone": "Z03"
+    },
+    "6": {
+     "lo": 0.0,
+     "hi": 0.294443930517,
+     "zone": "Z03"
+    },
+    "7": {
+     "lo": 0.020569658352,
+     "hi": 0.100465525525,
+     "zone": "Z04"
+    },
+    "8": {
+     "lo": 0.019673022332,
+     "hi": 0.070626975835,
+     "zone": "Z05"
+    },
+    "9": {
+     "lo": 0.0,
+     "hi": 0.073429877001,
+     "zone": "Z06"
+    },
+    "10": {
+     "lo": 0.0,
+     "hi": 0.289920400613,
+     "zone": "Z06"
+    },
+    "11": {
+     "lo": 0.0,
+     "hi": 0.289920320988,
+     "zone": "Z06"
+    },
+    "12": {
+     "lo": 0.0,
+     "hi": 0.073428108921,
+     "zone": "Z07"
+    },
+    "13": {
+     "lo": 0.018280115377,
+     "hi": 0.089756042592,
+     "zone": "Z08"
+    },
+    "14": {
+     "lo": 0.0,
+     "hi": 0.220053599282,
+     "zone": "Z06"
+    },
+    "15": {
+     "lo": 0.0,
+     "hi": 0.078924001751,
+     "zone": "Z10"
+    },
+    "16": {
+     "lo": 0.0,
+     "hi": 0.201924475616,
+     "zone": "Z10"
+    },
+    "17": {
+     "lo": 0.0,
+     "hi": 0.194540292454,
+     "zone": "Z10"
+    },
+    "18": {
+     "lo": 0.0,
+     "hi": 0.149974760313,
+     "zone": "Z09"
+    },
+    "19": {
+     "lo": 0.0,
+     "hi": 0.221002822298,
+     "zone": "Z09"
+    },
+    "20": {
+     "lo": 0.0,
+     "hi": 0.300858735935,
+     "zone": "Z09"
+    },
+    "21": {
+     "lo": 0.0,
+     "hi": 0.198556735791,
+     "zone": "Z09"
+    },
+    "22": {
+     "lo": 0.0,
+     "hi": 0.324386295384,
+     "zone": "Z09"
+    },
+    "23": {
+     "lo": 0.0,
+     "hi": 0.23508533103,
+     "zone": "Z09"
+    },
+    "24": {
+     "lo": 0.0,
+     "hi": 0.355826092512,
+     "zone": "Z09"
+    },
+    "25": {
+     "lo": 0.0,
+     "hi": 0.27167903601,
+     "zone": "Z09"
+    },
+    "26": {
+     "lo": 0.0,
+     "hi": 0.316660269466,
+     "zone": "Z09"
+    },
+    "27": {
+     "lo": 0.0,
+     "hi": 0.348323930607,
+     "zone": "Z09"
+    },
+    "28": {
+     "lo": 0.0,
+     "hi": 0.296207127668,
+     "zone": "Z09"
+    },
+    "29": {
+     "lo": 0.0,
+     "hi": 0.330101798552,
+     "zone": "Z09"
+    },
+    "30": {
+     "lo": 0.0,
+     "hi": 0.365798626614,
+     "zone": "Z09"
+    },
+    "31": {
+     "lo": 0.0,
+     "hi": 0.359951005983,
+     "zone": "Z09"
+    },
+    "32": {
+     "lo": 0.0,
+     "hi": 0.411414158527,
+     "zone": "Z09"
+    },
+    "33": {
+     "lo": 0.0,
+     "hi": 0.431561670087,
+     "zone": "Z09"
+    },
+    "34": {
+     "lo": 0.0,
+     "hi": 0.041424477245,
+     "zone": "Z10"
+    },
+    "35": {
+     "lo": 0.0,
+     "hi": 0.209869737976,
+     "zone": "Z09"
+    },
+    "36": {
+     "lo": 0.0,
+     "hi": 0.302233367825,
+     "zone": "Z09"
+    },
+    "37": {
+     "lo": 0.0,
+     "hi": 0.361153657619,
+     "zone": "Z09"
+    },
+    "38": {
+     "lo": 0.0,
+     "hi": 0.351865999905,
+     "zone": "Z09"
+    },
+    "39": {
+     "lo": 0.0,
+     "hi": 0.408679973043,
+     "zone": "Z09"
+    },
+    "40": {
+     "lo": 0.0,
+     "hi": 0.245419227652,
+     "zone": "Z09"
+    },
+    "41": {
+     "lo": 0.0,
+     "hi": 0.318741809587,
+     "zone": "Z09"
+    },
+    "42": {
+     "lo": 0.0,
+     "hi": 0.277968807127,
+     "zone": "Z09"
+    },
+    "43": {
+     "lo": 0.0,
+     "hi": 0.378197837552,
+     "zone": "Z09"
+    },
+    "44": {
+     "lo": 0.0,
+     "hi": 0.302090466701,
+     "zone": "Z09"
+    },
+    "45": {
+     "lo": 0.0,
+     "hi": 0.342364644029,
+     "zone": "Z09"
+    },
+    "46": {
+     "lo": 0.0,
+     "hi": 0.396427387653,
+     "zone": "Z09"
+    },
+    "47": {
+     "lo": 0.0,
+     "hi": 0.330104151448,
+     "zone": "Z09"
+    },
+    "48": {
+     "lo": 0.0,
+     "hi": 0.34587346826,
+     "zone": "Z09"
+    },
+    "49": {
+     "lo": 0.0,
+     "hi": 0.355989817609,
+     "zone": "Z09"
+    },
+    "50": {
+     "lo": 0.0,
+     "hi": 0.379977463876,
+     "zone": "Z09"
+    },
+    "51": {
+     "lo": 0.0,
+     "hi": 0.402265600626,
+     "zone": "Z09"
+    },
+    "52": {
+     "lo": 0.016564825014,
+     "hi": 0.104039048982,
+     "zone": "Z11"
+    },
+    "53": {
+     "lo": 0.015680173569,
+     "hi": 0.057814517689,
+     "zone": "Z12"
+    },
+    "54": {
+     "lo": 0.015126532105,
+     "hi": 0.04084621808,
+     "zone": "Z13"
+    },
+    "55": {
+     "lo": 0.0,
+     "hi": 0.038802192221,
+     "zone": "Z14"
+    },
+    "56": {
+     "lo": 0.0,
+     "hi": 0.087603212107,
+     "zone": "Z14"
+    },
+    "57": {
+     "lo": 0.013579262828,
+     "hi": 0.080970254414,
+     "zone": "Z15"
+    },
+    "58": {
+     "lo": 0.0,
+     "hi": 0.067344742457,
+     "zone": "Z16"
+    },
+    "59": {
+     "lo": 0.0,
+     "hi": 0.139078716838,
+     "zone": "Z16"
+    },
+    "60": {
+     "lo": 0.010226098173,
+     "hi": 0.137232866406,
+     "zone": "Z17"
+    },
+    "61": {
+     "lo": 0.010226098173,
+     "hi": 0.137232866406,
+     "zone": "Z17"
+    },
+    "62": {
+     "lo": 0.0,
+     "hi": 0.039811736909,
+     "zone": "Z18"
+    },
+    "63": {
+     "lo": 0.0,
+     "hi": 0.073508689272,
+     "zone": "Z18"
+    },
+    "64": {
+     "lo": 0.0,
+     "hi": 0.136947770426,
+     "zone": "Z18"
+    },
+    "65": {
+     "lo": 0.0,
+     "hi": 0.206554049333,
+     "zone": "Z18"
+    },
+    "66": {
+     "lo": 0.0,
+     "hi": 0.254406196702,
+     "zone": "Z18"
+    },
+    "67": {
+     "lo": 0.008711264516,
+     "hi": 0.064885642282,
+     "zone": "Z19"
+    },
+    "68": {
+     "lo": 0.0,
+     "hi": 0.046709449311,
+     "zone": "Z20"
+    },
+    "69": {
+     "lo": 0.0,
+     "hi": 0.115633142577,
+     "zone": "Z20"
+    },
+    "70": {
+     "lo": 0.0,
+     "hi": 0.187132505683,
+     "zone": "Z20"
+    },
+    "71": {
+     "lo": 0.0,
+     "hi": 0.240287128217,
+     "zone": "Z20"
+    },
+    "72": {
+     "lo": 0.007558042766,
+     "hi": 0.04989896862,
+     "zone": "Z21"
+    },
+    "73": {
+     "lo": 0.0,
+     "hi": 0.064720032989,
+     "zone": "Z23"
+    },
+    "74": {
+     "lo": 0.0,
+     "hi": 0.145481670385,
+     "zone": "Z23"
+    },
+    "75": {
+     "lo": 0.0,
+     "hi": 0.224376563923,
+     "zone": "Z23"
+    },
+    "76": {
+     "lo": 0.00536014314,
+     "hi": 0.036643765073,
+     "zone": "Z24"
+    },
+    "77": {
+     "lo": 0.0,
+     "hi": 0.060382914324,
+     "zone": "Z25"
+    },
+    "78": {
+     "lo": 0.0,
+     "hi": 0.073190705886,
+     "zone": "Z25"
+    },
+    "79": {
+     "lo": 0.0,
+     "hi": 0.096273405846,
+     "zone": "Z25"
+    },
+    "80": {
+     "lo": 0.0,
+     "hi": 0.129495403907,
+     "zone": "Z25"
+    },
+    "81": {
+     "lo": 0.0,
+     "hi": 0.179261916344,
+     "zone": "Z25"
+    },
+    "82": {
+     "lo": 0.0,
+     "hi": 0.203198955504,
+     "zone": "Z25"
+    },
+    "83": {
+     "lo": 0.0,
+     "hi": 0.22575370907,
+     "zone": "Z25"
+    },
+    "84": {
+     "lo": 0.0,
+     "hi": 0.288778354235,
+     "zone": "Z25"
+    },
+    "85": {
+     "lo": 0.0,
+     "hi": 0.352546501786,
+     "zone": "Z25"
+    },
+    "86": {
+     "lo": 0.000736581001,
+     "hi": 0.088164436307,
+     "zone": "Z26"
+    },
+    "87": {
+     "lo": 0.000275601246,
+     "hi": 0.057176984404,
+     "zone": "Z27"
+    },
+    "88": {
+     "lo": 0.0,
+     "hi": 0.039312352894,
+     "zone": "Z28"
+    },
+    "89": {
+     "lo": 9.6014037e-05,
+     "hi": 0.033642726888,
+     "zone": "Z29"
+    },
+    "90": {
+     "lo": 0.0,
+     "hi": 0.048843576197,
+     "zone": "Z30"
+    },
+    "91": {
+     "lo": 0.000120268687,
+     "hi": 0.026683537539,
+     "zone": "Z31"
+    },
+    "92": {
+     "lo": 0.0,
+     "hi": 0.063005721818,
+     "zone": "Z32"
+    },
+    "93": {
+     "lo": 4.71181e-07,
+     "hi": 0.025793435394,
+     "zone": "Z33"
+    },
+    "94": {
+     "lo": 0.0,
+     "hi": 0.056574389406,
+     "zone": "Z34"
+    },
+    "95": {
+     "lo": 0.0,
+     "hi": 0.033408973361,
+     "zone": "Z35"
+    },
+    "96": {
+     "lo": 0.0,
+     "hi": 0.072476718801,
+     "zone": "Z35"
+    },
+    "97": {
+     "lo": 0.0,
+     "hi": 0.029498301112,
+     "zone": "Z22"
+    },
+    "98": {
+     "lo": 0.0,
+     "hi": 0.068417696038,
+     "zone": "Z22"
+    },
+    "99": {
+     "lo": 0.0,
+     "hi": 0.13770760126,
+     "zone": "Z22"
+    },
+    "100": {
+     "lo": 0.0,
+     "hi": 0.171369586035,
+     "zone": "Z22"
+    },
+    "101": {
+     "lo": 0.0,
+     "hi": 0.065020768297,
+     "zone": "Z22"
+    },
+    "102": {
+     "lo": 0.0,
+     "hi": 0.119004454964,
+     "zone": "Z22"
+    },
+    "103": {
+     "lo": 0.0,
+     "hi": 0.188720125809,
+     "zone": "Z22"
+    },
+    "104": {
+     "lo": 0.0,
+     "hi": 0.31089891274,
+     "zone": "Z22"
+    },
+    "105": {
+     "lo": 0.0,
+     "hi": 0.101242761736,
+     "zone": "Z22"
+    },
+    "106": {
+     "lo": 0.0,
+     "hi": 0.151408839936,
+     "zone": "Z22"
+    },
+    "107": {
+     "lo": 0.0,
+     "hi": 0.260980049894,
+     "zone": "Z22"
+    },
+    "108": {
+     "lo": 0.0,
+     "hi": 0.140628384144,
+     "zone": "Z22"
+    },
+    "109": {
+     "lo": 0.0,
+     "hi": 0.229117200598,
+     "zone": "Z22"
+    },
+    "110": {
+     "lo": 0.0,
+     "hi": 0.280154911265,
+     "zone": "Z22"
+    },
+    "111": {
+     "lo": 0.0,
+     "hi": 0.363184709313,
+     "zone": "Z22"
+    },
+    "112": {
+     "lo": 0.0,
+     "hi": 0.299755153342,
+     "zone": "Z22"
+    },
+    "113": {
+     "lo": 0.0,
+     "hi": 0.372774265264,
+     "zone": "Z22"
+    },
+    "114": {
+     "lo": 0.0,
+     "hi": 0.41148210398,
+     "zone": "Z22"
+    },
+    "135": {
+     "lo": 0.0,
+     "hi": 0.149974760313,
+     "zone": "Z09"
+    },
+    "151": {
+     "lo": 0.0,
+     "hi": 0.402265600626,
+     "zone": "Z09"
+    },
+    "152": {
+     "lo": 0.018280115377,
+     "hi": 0.089756042592,
+     "zone": "Z08"
+    },
+    "160": {
+     "lo": 0.010226098173,
+     "hi": 0.137232866406,
+     "zone": "Z17"
+    },
+    "197": {
+     "lo": 0.0,
+     "hi": 0.029498301112,
+     "zone": "Z22"
+    },
+    "250": {
+     "lo": 0.0,
+     "hi": 0.365798626614,
+     "zone": "Z09"
+    },
+    "300": {
+     "lo": 0.0,
+     "hi": 0.140628384144,
+     "zone": "Z22"
+    },
+    "450": {
+     "lo": 0.0,
+     "hi": 0.171369586035,
+     "zone": "Z22"
+    }
+   },
+   "f6_s_min": 0.001496547007075022,
+   "f6_s_min_bus": "160",
+   "f6_eps": 0.000748273503537511
+  },
+  "values_13": {
+   "s_star": 0.055245709945,
+   "s_star_bus": "675",
+   "eps_global": 0.032085720833,
+   "intervals": {
+    "632": {
+     "lo": 0.008925731721,
+     "hi": 1.0,
+     "zone": "A"
+    },
+    "633": {
+     "lo": 0.0,
+     "hi": 0.106706438357,
+     "zone": "B"
+    },
+    "645": {
+     "lo": 0.0,
+     "hi": 0.141610283673,
+     "zone": "C"
+    },
+    "646": {
+     "lo": 0.0,
+     "hi": 0.217132730059,
+     "zone": "C"
+    },
+    "670": {
+     "lo": 0.00632597784,
+     "hi": 0.114567513006,
+     "zone": "D"
+    },
+    "671": {
+     "lo": 0.000627055877,
+     "hi": 0.18009381442,
+     "zone": "E"
+    },
+    "680": {
+     "lo": 0.000627055877,
+     "hi": 0.18009381442,
+     "zone": "E"
+    },
+    "684": {
+     "lo": 0.0,
+     "hi": 0.070596731631,
+     "zone": "G"
+    },
+    "611": {
+     "lo": 0.0,
+     "hi": 0.134865011076,
+     "zone": "G"
+    },
+    "652": {
+     "lo": 0.0,
+     "hi": 0.206118091081,
+     "zone": "G"
+    },
+    "692": {
+     "lo": 0.000627055877,
+     "hi": 0.18009381442,
+     "zone": "E"
+    },
+    "675": {
+     "lo": 0.0,
+     "hi": 0.055245709945,
+     "zone": "F"
+    }
+   },
+   "f6_eps": 0.027622854972492006
+  }
+ },
+ "sample_size": {
+  "n_faults_123": 100,
+  "n_quiet_123": 100,
+  "rule": "smallest n of the grid (50, 75, 100, 150, 200, 300) with power >= 0.80 of the exact one-sided McNemar test at alpha 0.05 under the CONSERVATIVE development effect (Wilson 95 % lower bound of the F7b-only rate, upper bound of the baseline-only rate, 123-node development draw), and not below the round-1 n of 100 (so C1-C5 keep their round-1 numbers)",
+  "power": {
+   "p_b": 0.15666666666666668,
+   "p_c": 0.0,
+   "curve": {
+    "50": 0.9097205260336786,
+    "75": 0.9943887408903798,
+    "100": 0.9997652666160158,
+    "150": 0.9999997770178765,
+    "200": 0.9999999998628669,
+    "300": 0.9999999999974585
+   },
+   "conservative": {
+    "p_b_wilson_lo": 0.11990622028482688,
+    "p_c_wilson_hi": 0.012643429997735661,
+    "curve": {
+     "50": 0.5373170903705453,
+     "75": 0.7846093013893881,
+     "100": 0.9086894982019516,
+     "150": 0.986243440324998,
+     "200": 0.9980450328295978,
+     "300": 0.9999683652664515
+    }
+   },
+   "frozen_on_dev_for_reference": {
+    "k": 266,
+    "n": 300,
+    "b": 35,
+    "c": 19,
+    "p_one_sided": 0.02011178204785835
+   },
+   "frozen_curve": {
+    "50": 0.12669943393124353,
+    "75": 0.20609113920389396,
+    "100": 0.2747461043866003,
+    "150": 0.3923448964250283,
+    "200": 0.4992285428337069,
+    "300": 0.6644839455194396
+   }
+  },
+  "heavy_queue": "round-1 seal-and-score 253 s for 2 x 200 events; dev 123-node build 430 s for 320 events"
+ },
+ "sealed_sets": {
+  "n123": {
+   "stream": "revision.f7b.sealed123",
+   "faults": 100,
+   "quiet": 100,
+   "event_id_offset": 12000,
+   "path": "f7b_data.draw_123 / build_123 (round-1 f7_run path), frozen engine"
+  },
+  "n13": {
+   "stream": "revision.f7b.sealed13",
+   "faults": 100,
+   "quiet": 100,
+   "event_id_offset": 14000,
+   "path": "f7b_data.draw_13 / build_13 (F1 fresh-draw path, E6a base variant)"
+  },
+  "streams_used_before": "revision.f7.faults, revision.f7.zone.bootstrap*, revision.f7.dryrun.* (round 1); revision.f7b.dev, revision.f7b.dev13, revision.f7b.dev.noise.*, revision.f7b.smoke.*, revision.f7b.dryrun.* (this round, development / smoke / pipeline dry run only; the dry run wrote outside the repository and no score of it was used)",
+  "bootstrap_streams": "revision.f7b.zone.bootstrap.<rule>, revision.f7b.zone.bootstrap.n13.<rule>, revision.f7b.zone.bootstrap.frozen_engine, revision.f7b.zone.bootstrap.n13.frozen_engine, revision.f7b.zone.bootstrap.g11.<rule>, revision.f7b.zone.bootstrap.g11.n13.<rule>, revision.f7b.zone.bootstrap.round1.<rule>"
+ },
+ "criteria_primary": {
+  "basis": "round-1 F7 criteria C1-C5 unchanged (results/revision/f7/preregistration.json criteria; code scripts/revision_f7.py evaluate_criteria, called unchanged), on the NEW 123-node sealed draw (revision.f7b.sealed123, 100 faults + 100 quiet windows, the round-1 sizes): C1 100/100 detected; C2 0/100 quiet windows with an alarm and 0 false-positive alerts; C3 zone accuracy of the F7b rule above the deepest-single-DT baseline on the same detected faults, exact one-sided McNemar p < 0.05; C4 4-class type accuracy >= 81/100; C5 late or untyped first alerts <= 1. C1, C2, C4, C5 are properties of the frozen engine (F7b changes only the zone answer of the same events)",
+  "N1_no_regression_13node": "13-node sealed draw (revision.f7b.sealed13, 100 faults + 100 quiet): F7b zone correct count >= frozen engine zone correct count on the same detected faults",
+  "verdict": "PASS if C1-C5 on the 123-node draw and N1 all pass; otherwise FAIL with the failing criteria"
+ },
+ "comparisons": {
+  "frozen_engine": "frozen engine delta 1.75 pp, criteria C1-C5 on the same new draws (the round-1 method of record)",
+  "f6_eps": "F6 epsilon rule: relative margin kappa x s_min with F6's separation (f1_rules.zone_separations; kappa 0.5), zone answer on the same first alerts (123-node eps 0.00075; 13-node 0.0276)",
+  "f1_final_rule_set": "full F1 final rule set on the 123-node sealed documents, parameters transferred by the F1 rules (round-1 secondary, descriptive)",
+  "round1_sealed_rescored": "the round-1 F7 sealed draw (revision.f7.faults; seen) re-scored with F7b: descriptive only, no claim"
+ },
+ "g11": {
+  "model_line_factor": "the rule's network MODEL with every line length x f, f in [0.25, 0.5, 0.67, 0.8, 0.9, 1.1, 1.25, 1.5, 2.0, 4.0] (data unchanged): F7b zone accuracy and C3 p on the 123-node sealed draw",
+  "model_line_sigma": "model line lengths x (1 + sigma N(0,1)) per line, sigma in [0.1, 0.2, 0.3, 0.5], seeds [0, 1, 2], streams revision.f7b.g11.lines.<sigma>.<seed>",
+  "measurement_noise": "E5 noise model (multiplicative Gaussian on every V and I sample) at [0.1, 0.25, 0.5, 1.0, 2.0, 5.0] % on the 123-node sealed records (streams revision.f7b.g11.noise.123.<level>) and [0.5, 2.0] % on the 13-node sealed records (revision.f7b.g11.noise.13.<level>): frozen, F6-eps, F7b, baseline",
+  "load_x1.3": "123-node sealed events re-simulated with pre-fault DT load x 1.3 (model at nominal load)",
+  "breaking_point": "smallest perturbation at which F7b no longer beats the baseline at one-sided p < 0.05 or falls below the frozen engine"
+ },
+ "code": [
+  "src/revision/f7b_zone.py",
+  "src/revision/f7b_data.py",
+  "scripts/revision_f7b.py",
+  "tests/revision/test_f7b.py"
+ ],
+ "written_utc": "2026-12-28T19:29:17+00:00",
+ "head": "249157ab28b76a08157fd0be0de43bd861c8df47"
+}

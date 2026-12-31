@@ -1,0 +1,22 @@
+{
+  "sealed": "2026-12-29 00:16:56",
+  "preregistration_commit": "02ff6cd1c45760e6491ebc544a6e9103765eff2e",
+  "preregistration_sha256": "4f12c5d2da8ca66fd086edf9a6e1778e5f9f64708b5116582875c62c5d9337d2",
+  "cds_job_id": "58b01a09-b605-4792-b848-f693bbd479a7",
+  "request": {
+    "variable": [
+      "2m_temperature"
+    ],
+    "location": {
+      "longitude": 77.25,
+      "latitude": 28.5
+    },
+    "date": [
+      "1991-12-31/2015-12-31"
+    ],
+    "data_format": "netcdf"
+  },
+  "retrieved_utc": "2026-12-28T18:46:56+00:00",
+  "nc_file": "data/era5_years_f5b/timeseries/unzipped/reanalysis-era5-single-levels-timeseries-sfcyioym9r8.nc",
+  "nc_sha256": "dccc8306d6a099e67594a1f94bc938b2cca82b27317c9768772508be08ab9a58"
+}

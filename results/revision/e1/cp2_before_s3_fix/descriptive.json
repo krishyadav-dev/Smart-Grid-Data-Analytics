@@ -1,0 +1,171 @@
+{
+  "label": "after results, descriptive",
+  "S1": {
+    "windows": 60,
+    "frozen_alarms": 60,
+    "head_rho_min": 2.2015836913486626,
+    "head_rho_max": 17.843257443082294,
+    "first_sample_inrush_a_min": 94.73793053520677,
+    "first_sample_inrush_a_max": 824.1806308652178,
+    "head_rho_of_smallest_inrush": 2.521835540498921,
+    "dt_u_min_pct_range": [
+      37.84991399655986,
+      93.87015480619225
+    ],
+    "head_u_min_pct_range": [
+      74.50999472511553,
+      98.63999307179354
+    ]
+  },
+  "S2": {
+    "windows": 60,
+    "frozen_alarms": 47,
+    "frozen_alarms_by_starter": {
+      "DOL": 28,
+      "star-delta": 19
+    },
+    "own_dt_rho_range": [
+      1.1504601840736306,
+      26.813682678311523
+    ],
+    "largest_own_dt_rho_without_alarm": 1.9991770136329503,
+    "smallest_own_dt_rho_with_alarm": 2.116857169408046,
+    "start_kva_over_dt_kva_without_alarm_max": 0.4656012,
+    "start_kva_over_dt_kva_with_alarm_min": 0.10371942460317458,
+    "own_dt_u_pre_min_pct_range": [
+      98.5499419976799,
+      102.2400896035842
+    ],
+    "rules_alarms_all_halves": [
+      {
+        "event_id": 1064,
+        "half": "test",
+        "dt": "dt_692_1",
+        "starter": "DOL",
+        "kw": 72.08,
+        "k_start": 7.582,
+        "dt_u_pre_min": 99.56998279931206,
+        "dt_u_min": 84.55018200728028
+      },
+      {
+        "event_id": 1066,
+        "half": "test",
+        "dt": "dt_645_1",
+        "starter": "DOL",
+        "kw": 72.76,
+        "k_start": 7.879,
+        "dt_u_pre_min": 100.74002960118405,
+        "dt_u_min": 85.3598143925757
+      },
+      {
+        "event_id": 1075,
+        "half": "tune",
+        "dt": "dt_692_1",
+        "starter": "DOL",
+        "kw": 67.0,
+        "k_start": 5.97,
+        "dt_u_pre_min": 100.81003240129604,
+        "dt_u_min": 89.75999039961597
+      },
+      {
+        "event_id": 1079,
+        "half": "test",
+        "dt": "dt_652_1",
+        "starter": "DOL",
+        "kw": 44.22,
+        "k_start": 7.794,
+        "dt_u_pre_min": 99.08996359854393,
+        "dt_u_min": 84.80019200768031
+      }
+    ],
+    "rules_alarm_mechanism": "IS 17036 dip at the motor's own DT meter (R1 removes the current rise)"
+  },
+  "S3": {
+    "de_energising_alarms": 0,
+    "de_energising_windows": 29,
+    "energising": {
+      "Cap_611": {
+        "energising_windows": 17,
+        "frozen_alarms": 12,
+        "head_current_rise": 3,
+        "swell_windows": 11,
+        "smallest_k_cap_with_head_rise": 14.032,
+        "largest_k_cap_without_head_rise": 19.845,
+        "smallest_overshoot_with_swell": 0.0815,
+        "largest_overshoot_without_swell": 0.0621,
+        "alarms_R1_R3": 3
+      },
+      "Cap_675": {
+        "energising_windows": 14,
+        "frozen_alarms": 13,
+        "head_current_rise": 12,
+        "swell_windows": 7,
+        "smallest_k_cap_with_head_rise": 6.66,
+        "largest_k_cap_without_head_rise": 3.606,
+        "smallest_overshoot_with_swell": 0.1125,
+        "largest_overshoot_without_swell": 0.0742,
+        "alarms_R1_R3": 12
+      }
+    }
+  },
+  "S4": {
+    "windows": 60,
+    "frozen_alarms": 60,
+    "head_u_min_pct_range": [
+      97.22999283560468,
+      102.2100033853736
+    ],
+    "mechanism": "every DT meter: dead pre-window -> IS 17036 interruption; head: i_pre = 0, no rise, no dip"
+  },
+  "S5": {
+    "tap_alarms": 0,
+    "block_alarms": 2,
+    "block_alarm_windows": [
+      {
+        "event_id": 1246,
+        "dt": "dt_611_1",
+        "share": 0.25,
+        "m": 3.09,
+        "dt_rho_max": 2.030048478769641
+      },
+      {
+        "event_id": 1266,
+        "dt": "dt_645_1",
+        "share": 0.25,
+        "m": 3.326,
+        "dt_rho_max": 2.108712256224858
+      }
+    ],
+    "block_dt_rho_range": [
+      1.0940493173018135,
+      2.108712256224858
+    ]
+  },
+  "rules_residual_events": {
+    "S1_inrush": {
+      "events": 60,
+      "with_head_detection": 60,
+      "head_by_current_rise_only": 38,
+      "types": {
+        "3PH": 59,
+        "LL": 1
+      }
+    },
+    "S2_motor": {
+      "events": 4,
+      "with_head_detection": 0,
+      "head_by_current_rise_only": 0,
+      "types": {
+        "undetermined": 4
+      }
+    },
+    "S3_capacitor": {
+      "events": 15,
+      "with_head_detection": 15,
+      "head_by_current_rise_only": 7,
+      "types": {
+        "3PH": 15
+      }
+    }
+  }
+}

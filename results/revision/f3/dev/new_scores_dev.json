@@ -1,0 +1,30 @@
+{
+  "file": "results/revision/f3/dev/new_scores_dev.npz",
+  "sha256": "3bbd47dce7a50f131e1949f90de44b95a2ba00eb6ce47a760028620b1f636e6d",
+  "ami": "results/layer3_v2/ntl/hes_archive/ami",
+  "daily": "results/layer3_v2/ntl/hes_archive/household_daily.parquet",
+  "daily_sha256": "6398ca9f2ad5799e9df1bd32023ed21d4bd1144a04f171d8bc9b8e658bfcdfe6",
+  "scores": [
+    "block",
+    "peak",
+    "frac"
+  ],
+  "cutoffs": [
+    "2024-07-31",
+    "2024-08-31",
+    "2024-09-30",
+    "2024-10-31",
+    "2024-11-30",
+    "2024-12-31"
+  ],
+  "settings": {
+    "block_hours": 4,
+    "eps_share": 0.01,
+    "eps_ratio": 0.01,
+    "frac_tau": 0.5,
+    "frac_window_days": 46,
+    "min_segment_days": 14
+  },
+  "elapsed_s": 24.9,
+  "label": "F3 scores on dev (development data)"
+}

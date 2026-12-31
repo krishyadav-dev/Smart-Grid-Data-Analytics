@@ -1,0 +1,13 @@
+{
+ "source": "datastore_search distinct Timestamp sorted, resource ebd4572e-d75f-473d-8642-b1ccd758ea1c (substation 720256)",
+ "retrieved": "2026-12-28",
+ "timestamps": [
+  "2026-01-16T00:10:00",
+  "2026-01-16T00:20:00",
+  "2026-01-16T00:30:00",
+  "2026-01-16T00:40:00",
+  "2026-01-16T00:50:00",
+  "2026-01-16T01:00:00"
+ ],
+ "total_rows_in_resource": null
+}

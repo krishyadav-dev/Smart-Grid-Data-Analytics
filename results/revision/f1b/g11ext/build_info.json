@@ -1,0 +1,61 @@
+{
+ "streams": {
+  "inrush": "revision.f1b.g11ext.inrush",
+  "rf": "revision.f1b.g11ext.rf",
+  "rf_noise": "revision.f1b.g11ext.rf_noise.{level}"
+ },
+ "inrush": {
+  "windows": 96,
+  "documents": 1344,
+  "tau_s": [
+   0.02,
+   0.03,
+   0.05,
+   0.07,
+   1.5,
+   2.0,
+   3.0,
+   5.0
+  ],
+  "severity": [
+   0.25,
+   0.5,
+   1.0,
+   1.5
+  ],
+  "repeats": 3
+ },
+ "rf": {
+  "events": 70,
+  "documents": 980,
+  "not_cleared": 52,
+  "not_cleared_per_rf": {
+   "50": 0,
+   "100": 2,
+   "200": 10,
+   "400": 10,
+   "800": 10,
+   "1600": 10,
+   "3200": 10
+  },
+  "class_mismatches": 0
+ },
+ "rf_noise": {
+  "0.5": {
+   "documents": 980,
+   "rejected": 0,
+   "stream": "revision.f1b.g11ext.rf_noise.0.5"
+  },
+  "2": {
+   "documents": 980,
+   "rejected": 0,
+   "stream": "revision.f1b.g11ext.rf_noise.2"
+  },
+  "5": {
+   "documents": 980,
+   "rejected": 0,
+   "stream": "revision.f1b.g11ext.rf_noise.5"
+  }
+ },
+ "run_s": 274.0
+}

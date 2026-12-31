@@ -1,0 +1,1385 @@
+{
+  "definition": {
+    "growth_rates": {
+      "low_historical_10y": {
+        "v0": 5846.0,
+        "v1": 8656.0,
+        "years": 9,
+        "label": "low",
+        "source": "SLDC Delhi (Delhi Transco), Annual Report 2024-25, section xi 'Maximum demand in MW from 2015-16 to 2024-25' (chart), PDF p. 17: 5846 MW (2015-16) and 8656 MW (2024-25)",
+        "what": "realised Delhi peak demand, CAGR 2015-16 to 2024-25 (9 annual steps)",
+        "rate": 0.04457547798185191
+      },
+      "central_cea_20th_eps": {
+        "v0": 7329.0,
+        "v1": 12222.0,
+        "years": 10,
+        "label": "central",
+        "source": "CEA, Report on Twentieth Electric Power Survey of India, Vol. I, Nov. 2022, Table 2.11 'State/UT Wise Peak Electricity Demand - Ex Bus (in MW)', printed p. 39 (PDF p. 40), Delhi: 7329 MW (2021-22) and 12222 MW (2031-32)",
+        "what": "projected Delhi peak demand, CAGR 2021-22 to 2031-32 (10 annual steps)",
+        "rate": 0.05247007361783873
+      },
+      "high_realised_since_eps_base": {
+        "v0": 7323.0,
+        "v1": 8656.0,
+        "years": 3,
+        "label": "high",
+        "source": "SLDC Delhi, Annual Report 2024-25, section xi chart, PDF p. 17: 7323 MW (2021-22) and 8656 MW (2024-25)",
+        "what": "realised Delhi peak demand since the 20th EPS base year, CAGR 2021-22 to 2024-25 (3 steps)",
+        "rate": 0.05732719965885402
+      }
+    },
+    "growth_note": "System peak-demand growth is applied uniformly to every DT current; DT-level growth is not published.  The CEA 20th EPS energy-requirement CAGR for Delhi over the same years (Table 2.9, PDF p. 38: 31527 MU to 52792 MU) is 5.29 %, close to the peak-demand rate.",
+    "formula_sweep_rates": [
+      0.02,
+      0.03,
+      0.04,
+      0.05,
+      0.06,
+      0.07,
+      0.08,
+      0.09,
+      0.1
+    ],
+    "formula_sweep_note": "[our choice] first-event and stop years from the formula only (no simulation), to show the dependence on g",
+    "years": "n = 0, 1, ...; f_n = (1 + g)^n; stop at the first year failing the 1.5 pu check (reported, not simulated)",
+    "first_event_year_formula": "n = ceil(ln f* / ln(1 + g))",
+    "per_year": "event DT-days at 98 / 120 / 140 degC, loss of life (mean and max h per DT-day, worst DT's annual h), DT-days with K_hs > 1.0 pu, 1.5 pu check",
+    "param_sets": [
+      "main",
+      "table_e1"
+    ],
+    "ambient_shifts_k": [
+      0.0,
+      2.0
+    ]
+  },
+  "f_star_used": {
+    "main+0K": 1.3355957031249999,
+    "main+2K": 1.3084228515624998,
+    "table_e1+0K": 1.183270263671875,
+    "table_e1+2K": 1.1539916992187498
+  },
+  "curves": {
+    "low_historical_10y": {
+      "rate": 0.04457547798185191,
+      "source": "SLDC Delhi (Delhi Transco), Annual Report 2024-25, section xi 'Maximum demand in MW from 2015-16 to 2024-25' (chart), PDF p. 17: 5846 MW (2015-16) and 8656 MW (2024-25)",
+      "years": [
+        {
+          "year": 0,
+          "f": 1.0,
+          "kp_max_pu": 1.076420704414081,
+          "true_loading_max_pu": 1.081,
+          "within_1p5_pu": true,
+          "dt_days_k_hs_over_1pu": 8,
+          "main_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 78.348370206348,
+            "lol_mean_h_per_dt_day": 0.05963275320703041,
+            "lol_max_h_per_dt_day": 1.2436522300501691,
+            "lol_max_dt_annual_h": 40.53755841400965
+          },
+          "table_e1_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 86.05507285837041,
+            "lol_mean_h_per_dt_day": 0.1089669532593127,
+            "lol_max_h_per_dt_day": 2.9315533293089153,
+            "lol_max_dt_annual_h": 81.05692630066926
+          },
+          "main_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 80.34837020634798,
+            "lol_mean_h_per_dt_day": 0.07513256102872361,
+            "lol_max_h_per_dt_day": 1.5669036233889093,
+            "lol_max_dt_annual_h": 51.074123157153814
+          },
+          "table_e1_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 88.05507285837041,
+            "lol_mean_h_per_dt_day": 0.13728975815431887,
+            "lol_max_h_per_dt_day": 3.6935257484857003,
+            "lol_max_dt_annual_h": 102.12532768599064
+          }
+        },
+        {
+          "year": 1,
+          "f": 1.044575477981852,
+          "kp_max_pu": 1.1244026718229003,
+          "true_loading_max_pu": 1.1291860916983818,
+          "within_1p5_pu": true,
+          "dt_days_k_hs_over_1pu": 18,
+          "main_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 80.60341893523132,
+            "lol_mean_h_per_dt_day": 0.06663705591936053,
+            "lol_max_h_per_dt_day": 1.5587162077943866,
+            "lol_max_dt_annual_h": 47.66006289485474
+          },
+          "table_e1_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 88.8166475787715,
+            "lol_mean_h_per_dt_day": 0.12573879779128783,
+            "lol_max_h_per_dt_day": 3.8496291652937336,
+            "lol_max_dt_annual_h": 99.19145040039865
+          },
+          "main_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 82.60341893523132,
+            "lol_mean_h_per_dt_day": 0.08395742945582409,
+            "lol_max_h_per_dt_day": 1.9638593610124593,
+            "lol_max_dt_annual_h": 60.04791648054105
+          },
+          "table_e1_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 90.8166475787715,
+            "lol_mean_h_per_dt_day": 0.15842095812571855,
+            "lol_max_h_per_dt_day": 4.850228819642805,
+            "lol_max_dt_annual_h": 124.97339632906548
+          }
+        },
+        {
+          "year": 2,
+          "f": 1.0911379292010144,
+          "kp_max_pu": 1.1745234583634776,
+          "true_loading_max_pu": 1.1795201014662966,
+          "within_1p5_pu": true,
+          "dt_days_k_hs_over_1pu": 52,
+          "main_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 83.02652285426862,
+            "lol_mean_h_per_dt_day": 0.07535483918445932,
+            "lol_max_h_per_dt_day": 1.9885701508239872,
+            "lol_max_dt_annual_h": 56.91976182202653
+          },
+          "table_e1_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 91.81698626690309,
+            "lol_mean_h_per_dt_day": 0.14744932077149592,
+            "lol_max_h_per_dt_day": 5.165741245535794,
+            "lol_max_dt_annual_h": 123.83122148491614
+          },
+          "main_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 85.02652285426862,
+            "lol_mean_h_per_dt_day": 0.09494114809994332,
+            "lol_max_h_per_dt_day": 2.5054413922157632,
+            "lol_max_dt_annual_h": 71.71440607457373
+          },
+          "table_e1_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 93.81698626690309,
+            "lol_mean_h_per_dt_day": 0.1857745030327091,
+            "lol_max_h_per_dt_day": 6.508426133560706,
+            "lol_max_dt_annual_h": 156.01756258304007
+          }
+        },
+        {
+          "year": 3,
+          "f": 1.1397759239392777,
+          "kp_max_pu": 1.2268784029209274,
+          "true_loading_max_pu": 1.2320977737783592,
+          "within_1p5_pu": true,
+          "dt_days_k_hs_over_1pu": 101,
+          "main_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 85.78992092080387,
+            "lol_mean_h_per_dt_day": 0.0863628290823928,
+            "lol_max_h_per_dt_day": 2.5860272533686257,
+            "lol_max_dt_annual_h": 69.16539019441088
+          },
+          "table_e1_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 95.04125477922284,
+            "lol_mean_h_per_dt_day": 0.176086434227661,
+            "lol_max_h_per_dt_day": 7.134027456729266,
+            "lol_max_dt_annual_h": 158.0329735733115
+          },
+          "main_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 87.78992092080387,
+            "lol_mean_h_per_dt_day": 0.10881034628937984,
+            "lol_max_h_per_dt_day": 3.2581901721209543,
+            "lol_max_dt_annual_h": 87.14293103013085
+          },
+          "table_e1_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 97.04125477922284,
+            "lol_mean_h_per_dt_day": 0.22185500508435918,
+            "lol_max_h_per_dt_day": 8.988311363261191,
+            "lol_max_dt_annual_h": 199.10906998249501
+          }
+        },
+        {
+          "year": 4,
+          "f": 1.1905819805410778,
+          "kp_max_pu": 1.2815670941567385,
+          "true_loading_max_pu": 1.2870191209649051,
+          "within_1p5_pu": true,
+          "dt_days_k_hs_over_1pu": 170,
+          "main_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 88.77136830789,
+            "lol_mean_h_per_dt_day": 0.10048789077620655,
+            "lol_max_h_per_dt_day": 3.4504398077184297,
+            "lol_max_dt_annual_h": 85.6661502090714
+          },
+          "table_e1_ambient+0K": {
+            "event_dt_days": {
+              "98": 4,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 4,
+            "theta_h_max_c": 98.50567156850892,
+            "lol_mean_h_per_dt_day": 0.21466058915491237,
+            "lol_max_h_per_dt_day": 10.13344878453371,
+            "lol_max_dt_annual_h": 206.632863651874
+          },
+          "main_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 90.77136830789,
+            "lol_mean_h_per_dt_day": 0.1266068088484795,
+            "lol_max_h_per_dt_day": 4.347281745139669,
+            "lol_max_dt_annual_h": 107.93258591186519
+          },
+          "table_e1_ambient+2K": {
+            "event_dt_days": {
+              "98": 8,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 7,
+            "theta_h_max_c": 100.50567156850892,
+            "lol_mean_h_per_dt_day": 0.2704553948591092,
+            "lol_max_h_per_dt_day": 12.767345431665639,
+            "lol_max_dt_annual_h": 260.34109451505344
+          }
+        },
+        {
+          "year": 5,
+          "f": 1.2436527414002763,
+          "kp_max_pu": 1.3386935599445884,
+          "true_loading_max_pu": 1.3443886134536986,
+          "within_1p5_pu": true,
+          "dt_days_k_hs_over_1pu": 278,
+          "main_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 91.97346636899525,
+            "lol_mean_h_per_dt_day": 0.11894060884018198,
+            "lol_max_h_per_dt_day": 4.719654726883229,
+            "lol_max_dt_annual_h": 108.36232239389015
+          },
+          "table_e1_ambient+0K": {
+            "event_dt_days": {
+              "98": 14,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 8,
+            "theta_h_max_c": 102.2276167407925,
+            "lol_mean_h_per_dt_day": 0.26784888237934473,
+            "lol_max_h_per_dt_day": 14.809760390985563,
+            "lol_max_dt_annual_h": 277.48821350372504
+          },
+          "main_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 93.97346636899525,
+            "lol_mean_h_per_dt_day": 0.14985577676505749,
+            "lol_max_h_per_dt_day": 5.94639233863602,
+            "lol_max_dt_annual_h": 136.52797099955666
+          },
+          "table_e1_ambient+2K": {
+            "event_dt_days": {
+              "98": 18,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 9,
+            "theta_h_max_c": 104.2276167407925,
+            "lol_mean_h_per_dt_day": 0.33746844510055246,
+            "lol_max_h_per_dt_day": 18.659128860502037,
+            "lol_max_dt_annual_h": 349.6132412910654
+          }
+        },
+        {
+          "year": 6,
+          "f": 1.299089156791634,
+          "kp_max_pu": 1.3983664652503454,
+          "true_loading_max_pu": 1.4043153784917564,
+          "within_1p5_pu": true,
+          "dt_days_k_hs_over_1pu": 404,
+          "main_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 95.41217842087188,
+            "lol_mean_h_per_dt_day": 0.14353419452315547,
+            "lol_max_h_per_dt_day": 6.62030938699759,
+            "lol_max_dt_annual_h": 140.2915390344158
+          },
+          "table_e1_ambient+0K": {
+            "event_dt_days": {
+              "98": 25,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 12,
+            "theta_h_max_c": 106.23400734917588,
+            "lol_mean_h_per_dt_day": 0.343122933989877,
+            "lol_max_h_per_dt_day": 22.321760929882238,
+            "lol_max_dt_annual_h": 383.73660070032594
+          },
+          "main_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 97.41217842087188,
+            "lol_mean_h_per_dt_day": 0.180841753059429,
+            "lol_max_h_per_dt_day": 8.341067153494889,
+            "lol_max_dt_annual_h": 176.75626315160895
+          },
+          "table_e1_ambient+2K": {
+            "event_dt_days": {
+              "98": 39,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 18,
+            "theta_h_max_c": 108.23400734917588,
+            "lol_mean_h_per_dt_day": 0.4323078072355349,
+            "lol_max_h_per_dt_day": 28.1236564662796,
+            "lol_max_dt_annual_h": 483.4778208374446
+          }
+        },
+        {
+          "year": 7,
+          "f": 1.3569966768966621,
+          "kp_max_pu": 1.4606993188326722,
+          "true_loading_max_pu": 1.4669134077252917,
+          "within_1p5_pu": true,
+          "dt_days_k_hs_over_1pu": 542,
+          "main_ambient+0K": {
+            "event_dt_days": {
+              "98": 5,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 5,
+            "theta_h_max_c": 99.6614433912944,
+            "lol_mean_h_per_dt_day": 0.17705265491122738,
+            "lol_max_h_per_dt_day": 9.54287277646686,
+            "lol_max_dt_annual_h": 186.333297341076
+          },
+          "table_e1_ambient+0K": {
+            "event_dt_days": {
+              "98": 52,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 22,
+            "theta_h_max_c": 110.86994031890438,
+            "lol_mean_h_per_dt_day": 0.45278606935905935,
+            "lol_max_h_per_dt_day": 34.785843741763436,
+            "lol_max_dt_annual_h": 548.0370740785453
+          },
+          "main_ambient+2K": {
+            "event_dt_days": {
+              "98": 8,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 7,
+            "theta_h_max_c": 101.6614433912944,
+            "lol_mean_h_per_dt_day": 0.22307236686242826,
+            "lol_max_h_per_dt_day": 12.023266287539329,
+            "lol_max_dt_annual_h": 234.76524361634216
+          },
+          "table_e1_ambient+2K": {
+            "event_dt_days": {
+              "98": 85,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 37,
+            "theta_h_max_c": 112.86994031890438,
+            "lol_mean_h_per_dt_day": 0.570474699884639,
+            "lol_max_h_per_dt_day": 43.82741676860159,
+            "lol_max_dt_annual_h": 690.4834457543543
+          }
+        },
+        {
+          "year": 8,
+          "f": 1.4174854523891156,
+          "kp_max_pu": 1.5258106891574041,
+          "true_loading_max_pu": 1.532301774032634,
+          "within_1p5_pu": false
+        }
+      ],
+      "first_98c_event_year": {
+        "main_ambient+0K": {
+          "formula_year": 7,
+          "curve_year": 7
+        },
+        "main_ambient+2K": {
+          "formula_year": 7,
+          "curve_year": 7
+        },
+        "table_e1_ambient+0K": {
+          "formula_year": 4,
+          "curve_year": 4
+        },
+        "table_e1_ambient+2K": {
+          "formula_year": 4,
+          "curve_year": 4
+        }
+      },
+      "stop_year_over_1p5_pu": 8
+    },
+    "central_cea_20th_eps": {
+      "rate": 0.05247007361783873,
+      "source": "CEA, Report on Twentieth Electric Power Survey of India, Vol. I, Nov. 2022, Table 2.11 'State/UT Wise Peak Electricity Demand - Ex Bus (in MW)', printed p. 39 (PDF p. 40), Delhi: 7329 MW (2021-22) and 12222 MW (2031-32)",
+      "years": [
+        {
+          "year": 0,
+          "f": 1.0,
+          "kp_max_pu": 1.076420704414081,
+          "true_loading_max_pu": 1.081,
+          "within_1p5_pu": true,
+          "dt_days_k_hs_over_1pu": 8,
+          "main_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 78.348370206348,
+            "lol_mean_h_per_dt_day": 0.05963275320703041,
+            "lol_max_h_per_dt_day": 1.2436522300501691,
+            "lol_max_dt_annual_h": 40.53755841400965
+          },
+          "table_e1_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 86.05507285837041,
+            "lol_mean_h_per_dt_day": 0.1089669532593127,
+            "lol_max_h_per_dt_day": 2.9315533293089153,
+            "lol_max_dt_annual_h": 81.05692630066926
+          },
+          "main_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 80.34837020634798,
+            "lol_mean_h_per_dt_day": 0.07513256102872361,
+            "lol_max_h_per_dt_day": 1.5669036233889093,
+            "lol_max_dt_annual_h": 51.074123157153814
+          },
+          "table_e1_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 88.05507285837041,
+            "lol_mean_h_per_dt_day": 0.13728975815431887,
+            "lol_max_h_per_dt_day": 3.6935257484857003,
+            "lol_max_dt_annual_h": 102.12532768599064
+          }
+        },
+        {
+          "year": 1,
+          "f": 1.0524700736178387,
+          "kp_max_pu": 1.1329005780184536,
+          "true_loading_max_pu": 1.1377201495808835,
+          "within_1p5_pu": true,
+          "dt_days_k_hs_over_1pu": 21,
+          "main_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 81.00943168824259,
+            "lol_mean_h_per_dt_day": 0.06800618038146732,
+            "lol_max_h_per_dt_day": 1.6235359192189764,
+            "lol_max_dt_annual_h": 49.08648703622527
+          },
+          "table_e1_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 89.31932960205978,
+            "lol_mean_h_per_dt_day": 0.12908868524879177,
+            "lol_max_h_per_dt_day": 4.0436856222782565,
+            "lol_max_dt_annual_h": 102.9121771013526
+          },
+          "main_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 83.00943168824259,
+            "lol_mean_h_per_dt_day": 0.08568241818555841,
+            "lol_max_h_per_dt_day": 2.0455270798844105,
+            "lol_max_dt_annual_h": 61.84509828233206
+          },
+          "table_e1_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 91.31932960205978,
+            "lol_mean_h_per_dt_day": 0.16264155184820656,
+            "lol_max_h_per_dt_day": 5.094724634665628,
+            "lol_max_dt_annual_h": 129.66121822050306
+          }
+        },
+        {
+          "year": 2,
+          "f": 1.107693255861139,
+          "kp_max_pu": 1.192343954748774,
+          "true_loading_max_pu": 1.1974164095858912,
+          "within_1p5_pu": true,
+          "dt_days_k_hs_over_1pu": 63,
+          "main_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 83.95029594588993,
+            "lol_mean_h_per_dt_day": 0.07886136588346543,
+            "lol_max_h_per_dt_day": 2.172520084412122,
+            "lol_max_dt_annual_h": 60.757026045497845
+          },
+          "table_e1_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 92.90420526509752,
+            "lol_mean_h_per_dt_day": 0.15642838725832917,
+            "lol_max_h_per_dt_day": 5.751582817700014,
+            "lol_max_dt_annual_h": 134.3614968220188
+          },
+          "main_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 85.95029594588993,
+            "lol_mean_h_per_dt_day": 0.09935909490003948,
+            "lol_max_h_per_dt_day": 2.7372037856702165,
+            "lol_max_dt_annual_h": 76.54905604373371
+          },
+          "table_e1_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 94.90420526509752,
+            "lol_mean_h_per_dt_day": 0.19708741790787587,
+            "lol_max_h_per_dt_day": 7.2465402622339194,
+            "lol_max_dt_annual_h": 169.28487814144452
+          }
+        },
+        {
+          "year": 3,
+          "f": 1.1658140025421564,
+          "kp_max_pu": 1.2549063298322272,
+          "true_loading_max_pu": 1.260244936748071,
+          "within_1p5_pu": true,
+          "dt_days_k_hs_over_1pu": 136,
+          "main_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 87.30754362154369,
+            "lol_mean_h_per_dt_day": 0.0932242624901467,
+            "lol_max_h_per_dt_day": 2.9919531897555696,
+            "lol_max_dt_annual_h": 77.07772902703732
+          },
+          "table_e1_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 96.80458259265814,
+            "lol_mean_h_per_dt_day": 0.19457895918341192,
+            "lol_max_h_per_dt_day": 8.527017791751588,
+            "lol_max_dt_annual_h": 181.00200039333262
+          },
+          "main_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 89.30754362154369,
+            "lol_mean_h_per_dt_day": 0.11745521067226089,
+            "lol_max_h_per_dt_day": 3.769624804073151,
+            "lol_max_dt_annual_h": 97.1118532792574
+          },
+          "table_e1_ambient+2K": {
+            "event_dt_days": {
+              "98": 4,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 4,
+            "theta_h_max_c": 98.80458259265814,
+            "lol_mean_h_per_dt_day": 0.24515412654181606,
+            "lol_max_h_per_dt_day": 10.74336920865592,
+            "lol_max_dt_annual_h": 228.04823036863976
+          }
+        },
+        {
+          "year": 4,
+          "f": 1.2269843490802506,
+          "kp_max_pu": 1.320751357342016,
+          "true_loading_max_pu": 1.3263700813557509,
+          "within_1p5_pu": true,
+          "dt_days_k_hs_over_1pu": 246,
+          "main_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 90.95820299757898,
+            "lol_mean_h_per_dt_day": 0.11267467678221994,
+            "lol_max_h_per_dt_day": 4.272597245959377,
+            "lol_max_dt_annual_h": 100.52298597600974
+          },
+          "table_e1_ambient+0K": {
+            "event_dt_days": {
+              "98": 9,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 7,
+            "theta_h_max_c": 101.04741260974194,
+            "lol_mean_h_per_dt_day": 0.249452562716234,
+            "lol_max_h_per_dt_day": 13.12741985336726,
+            "lol_max_dt_annual_h": 252.53437001818597
+          },
+          "main_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 92.95820299757898,
+            "lol_mean_h_per_dt_day": 0.14196119706802005,
+            "lol_max_h_per_dt_day": 5.383135207907083,
+            "lol_max_dt_annual_h": 126.65102602946179
+          },
+          "table_e1_ambient+2K": {
+            "event_dt_days": {
+              "98": 17,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 8,
+            "theta_h_max_c": 103.04741260974194,
+            "lol_mean_h_per_dt_day": 0.3142905347164042,
+            "lol_max_h_per_dt_day": 16.539512604065294,
+            "lol_max_dt_annual_h": 318.17336860785343
+          }
+        },
+        {
+          "year": 5,
+          "f": 1.291364308204427,
+          "kp_max_pu": 1.3900512782926118,
+          "true_loading_max_pu": 1.3959648171689856,
+          "within_1p5_pu": true,
+          "dt_days_k_hs_over_1pu": 386,
+          "main_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 94.92732428690988,
+            "lol_mean_h_per_dt_day": 0.13971941499793092,
+            "lol_max_h_per_dt_day": 6.311049865617423,
+            "lol_max_dt_annual_h": 135.2265054117292
+          },
+          "table_e1_ambient+0K": {
+            "event_dt_days": {
+              "98": 22,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 11,
+            "theta_h_max_c": 105.66434019587811,
+            "lol_mean_h_per_dt_day": 0.3311416558018911,
+            "lol_max_h_per_dt_day": 21.06351513413609,
+            "lol_max_dt_annual_h": 366.422689351662
+          },
+          "main_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 96.92732428690988,
+            "lol_mean_h_per_dt_day": 0.1760354320348906,
+            "lol_max_h_per_dt_day": 7.951424572627602,
+            "lol_max_dt_annual_h": 170.37472067196032
+          },
+          "table_e1_ambient+2K": {
+            "event_dt_days": {
+              "98": 31,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 15,
+            "theta_h_max_c": 107.66434019587811,
+            "lol_mean_h_per_dt_day": 0.41721234264184526,
+            "lol_max_h_per_dt_day": 26.538366102277283,
+            "lol_max_dt_annual_h": 461.6636594732491
+          }
+        },
+        {
+          "year": 6,
+          "f": 1.359122288523363,
+          "kp_max_pu": 1.4629873711971961,
+          "true_loading_max_pu": 1.4692111938937553,
+          "within_1p5_pu": true,
+          "dt_days_k_hs_over_1pu": 545,
+          "main_ambient+0K": {
+            "event_dt_days": {
+              "98": 5,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 5,
+            "theta_h_max_c": 99.82727801996543,
+            "lol_mean_h_per_dt_day": 0.17847037260823514,
+            "lol_max_h_per_dt_day": 9.674098851201839,
+            "lol_max_dt_annual_h": 188.33647202400303
+          },
+          "table_e1_ambient+0K": {
+            "event_dt_days": {
+              "98": 53,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 23,
+            "theta_h_max_c": 111.0590143321527,
+            "lol_mean_h_per_dt_day": 0.45758854538162175,
+            "lol_max_h_per_dt_day": 35.36729080690916,
+            "lol_max_dt_annual_h": 555.445601560962
+          },
+          "main_ambient+2K": {
+            "event_dt_days": {
+              "98": 9,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 7,
+            "theta_h_max_c": 101.82727801996543,
+            "lol_mean_h_per_dt_day": 0.22485857923169686,
+            "lol_max_h_per_dt_day": 12.188600781393012,
+            "lol_max_dt_annual_h": 237.28908556597852
+          },
+          "table_e1_ambient+2K": {
+            "event_dt_days": {
+              "98": 87,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 38,
+            "theta_h_max_c": 113.0590143321527,
+            "lol_mean_h_per_dt_day": 0.5765254405170808,
+            "lol_max_h_per_dt_day": 44.55999416537829,
+            "lol_max_dt_annual_h": 699.8176054781765
+          }
+        },
+        {
+          "year": 7,
+          "f": 1.430435535057829,
+          "kp_max_pu": 1.5397504262658812,
+          "true_loading_max_pu": 1.5463008133975131,
+          "within_1p5_pu": false
+        }
+      ],
+      "first_98c_event_year": {
+        "main_ambient+0K": {
+          "formula_year": 6,
+          "curve_year": 6
+        },
+        "main_ambient+2K": {
+          "formula_year": 6,
+          "curve_year": 6
+        },
+        "table_e1_ambient+0K": {
+          "formula_year": 4,
+          "curve_year": 4
+        },
+        "table_e1_ambient+2K": {
+          "formula_year": 3,
+          "curve_year": 3
+        }
+      },
+      "stop_year_over_1p5_pu": 7
+    },
+    "high_realised_since_eps_base": {
+      "rate": 0.05732719965885402,
+      "source": "SLDC Delhi, Annual Report 2024-25, section xi chart, PDF p. 17: 7323 MW (2021-22) and 8656 MW (2024-25)",
+      "years": [
+        {
+          "year": 0,
+          "f": 1.0,
+          "kp_max_pu": 1.076420704414081,
+          "true_loading_max_pu": 1.081,
+          "within_1p5_pu": true,
+          "dt_days_k_hs_over_1pu": 8,
+          "main_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 78.348370206348,
+            "lol_mean_h_per_dt_day": 0.05963275320703041,
+            "lol_max_h_per_dt_day": 1.2436522300501691,
+            "lol_max_dt_annual_h": 40.53755841400965
+          },
+          "table_e1_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 86.05507285837041,
+            "lol_mean_h_per_dt_day": 0.1089669532593127,
+            "lol_max_h_per_dt_day": 2.9315533293089153,
+            "lol_max_dt_annual_h": 81.05692630066926
+          },
+          "main_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 80.34837020634798,
+            "lol_mean_h_per_dt_day": 0.07513256102872361,
+            "lol_max_h_per_dt_day": 1.5669036233889093,
+            "lol_max_dt_annual_h": 51.074123157153814
+          },
+          "table_e1_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 88.05507285837041,
+            "lol_mean_h_per_dt_day": 0.13728975815431887,
+            "lol_max_h_per_dt_day": 3.6935257484857003,
+            "lol_max_dt_annual_h": 102.12532768599064
+          }
+        },
+        {
+          "year": 1,
+          "f": 1.057327199658854,
+          "kp_max_pu": 1.1381288890529513,
+          "true_loading_max_pu": 1.1429707028312213,
+          "within_1p5_pu": true,
+          "dt_days_k_hs_over_1pu": 24,
+          "main_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 81.26021271811172,
+            "lol_mean_h_per_dt_day": 0.06886948865070752,
+            "lol_max_h_per_dt_day": 1.6649346854005116,
+            "lol_max_dt_annual_h": 49.9914159736419
+          },
+          "table_e1_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 89.62983089888121,
+            "lol_mean_h_per_dt_day": 0.13121264386613585,
+            "lol_max_h_per_dt_day": 4.168484175541767,
+            "lol_max_dt_annual_h": 105.28724978945897
+          },
+          "main_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 83.26021271811172,
+            "lol_mean_h_per_dt_day": 0.08677011844652248,
+            "lol_max_h_per_dt_day": 2.097686256836203,
+            "lol_max_dt_annual_h": 62.98523729924229
+          },
+          "table_e1_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 91.62983089888121,
+            "lol_mean_h_per_dt_day": 0.16531757201930397,
+            "lol_max_h_per_dt_day": 5.251960958918749,
+            "lol_max_dt_annual_h": 132.65362229527892
+          }
+        },
+        {
+          "year": 2,
+          "f": 1.1179408071384342,
+          "kp_max_pu": 1.2033746311131996,
+          "true_loading_max_pu": 1.2084940125166475,
+          "within_1p5_pu": true,
+          "dt_days_k_hs_over_1pu": 76,
+          "main_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 84.53423219105132,
+            "lol_mean_h_per_dt_day": 0.08115177268572245,
+            "lol_max_h_per_dt_day": 2.2959386040041223,
+            "lol_max_dt_annual_h": 63.29621472838169
+          },
+          "table_e1_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 93.58249897520284,
+            "lol_mean_h_per_dt_day": 0.16236661827453167,
+            "lol_max_h_per_dt_day": 6.157994467086771,
+            "lol_max_dt_annual_h": 141.4256598053776
+          },
+          "main_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 86.53423219105132,
+            "lol_mean_h_per_dt_day": 0.10224482664302552,
+            "lol_max_h_per_dt_day": 2.8927013764510443,
+            "lol_max_dt_annual_h": 79.74823331495399
+          },
+          "table_e1_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 95.58249897520284,
+            "lol_mean_h_per_dt_day": 0.204569120164328,
+            "lol_max_h_per_dt_day": 7.758586854218783,
+            "lol_max_dt_annual_h": 178.18516578406647
+          }
+        },
+        {
+          "year": 3,
+          "f": 1.1820292229960396,
+          "kp_max_pu": 1.2723607288554257,
+          "true_loading_max_pu": 1.2777735900587188,
+          "within_1p5_pu": true,
+          "dt_days_k_hs_over_1pu": 159,
+          "main_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 88.26367015349139,
+            "lol_mean_h_per_dt_day": 0.0978925882386144,
+            "lol_max_h_per_dt_day": 3.2838220560837525,
+            "lol_max_dt_annual_h": 82.5734647698361
+          },
+          "table_e1_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 97.91565433403657,
+            "lol_mean_h_per_dt_day": 0.20742735345511684,
+            "lol_max_h_per_dt_day": 9.544034488272851,
+            "lol_max_dt_annual_h": 197.3228857162585
+          },
+          "main_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 90.26367015349138,
+            "lol_mean_h_per_dt_day": 0.12333693255052154,
+            "lol_max_h_per_dt_day": 4.137356532568987,
+            "lol_max_dt_annual_h": 104.03604642626917
+          },
+          "table_e1_ambient+2K": {
+            "event_dt_days": {
+              "98": 6,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 6,
+            "theta_h_max_c": 99.91565433403657,
+            "lol_mean_h_per_dt_day": 0.2613420889420858,
+            "lol_max_h_per_dt_day": 12.02472995269761,
+            "lol_max_dt_annual_h": 248.61125733991486
+          }
+        },
+        {
+          "year": 4,
+          "f": 1.2497916482653337,
+          "kp_max_pu": 1.345301606396606,
+          "true_loading_max_pu": 1.3510247717748256,
+          "within_1p5_pu": true,
+          "dt_days_k_hs_over_1pu": 290,
+          "main_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 92.34957241963475,
+            "lol_mean_h_per_dt_day": 0.12136846124158768,
+            "lol_max_h_per_dt_day": 4.897119750937869,
+            "lol_max_dt_annual_h": 111.43413303564608
+          },
+          "table_e1_ambient+0K": {
+            "event_dt_days": {
+              "98": 14,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 8,
+            "theta_h_max_c": 102.66485148448858,
+            "lol_mean_h_per_dt_day": 0.2750657532227471,
+            "lol_max_h_per_dt_day": 15.487309142810226,
+            "lol_max_dt_annual_h": 287.39581589571577
+          },
+          "main_ambient+2K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 94.34957241963475,
+            "lol_mean_h_per_dt_day": 0.15291467911162634,
+            "lol_max_h_per_dt_day": 6.169984258062561,
+            "lol_max_dt_annual_h": 140.3982098883963
+          },
+          "table_e1_ambient+2K": {
+            "event_dt_days": {
+              "98": 20,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 9,
+            "theta_h_max_c": 104.66485148448858,
+            "lol_mean_h_per_dt_day": 0.3465611325905277,
+            "lol_max_h_per_dt_day": 19.51278679525593,
+            "lol_max_dt_annual_h": 362.0960380987243
+          }
+        },
+        {
+          "year": 5,
+          "f": 1.3214387036174087,
+          "kp_max_pu": 1.422423980187881,
+          "true_loading_max_pu": 1.4284752386104187,
+          "within_1p5_pu": true,
+          "dt_days_k_hs_over_1pu": 461,
+          "main_ambient+0K": {
+            "event_dt_days": {
+              "98": 0,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 0,
+            "theta_h_max_c": 96.91139087880134,
+            "lol_mean_h_per_dt_day": 0.15538403608841567,
+            "lol_max_h_per_dt_day": 7.612548073440791,
+            "lol_max_dt_annual_h": 156.2646842559584
+          },
+          "table_e1_ambient+0K": {
+            "event_dt_days": {
+              "98": 32,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 15,
+            "theta_h_max_c": 107.89434166587922,
+            "lol_mean_h_per_dt_day": 0.3810130024483924,
+            "lol_max_h_per_dt_day": 26.44239463904771,
+            "lol_max_dt_annual_h": 439.3742257567751
+          },
+          "main_ambient+2K": {
+            "event_dt_days": {
+              "98": 5,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 5,
+            "theta_h_max_c": 98.91139087880134,
+            "lol_mean_h_per_dt_day": 0.1957716178854195,
+            "lol_max_h_per_dt_day": 9.591209561064716,
+            "lol_max_dt_annual_h": 196.8811650492579
+          },
+          "table_e1_ambient+2K": {
+            "event_dt_days": {
+              "98": 49,
+              "120": 0,
+              "140": 0
+            },
+            "event_days_any_dt_98": 19,
+            "theta_h_max_c": 109.89434166587922,
+            "lol_mean_h_per_dt_day": 0.4800463020683764,
+            "lol_max_h_per_dt_day": 33.31532961536357,
+            "lol_max_dt_annual_h": 553.5768358122234
+          }
+        },
+        {
+          "year": 6,
+          "f": 1.3971930840166211,
+          "kp_max_pu": 1.5039675636996535,
+          "true_loading_max_pu": 1.5103657238219674,
+          "within_1p5_pu": false
+        }
+      ],
+      "first_98c_event_year": {
+        "main_ambient+0K": {
+          "formula_year": 6,
+          "curve_year": null
+        },
+        "main_ambient+2K": {
+          "formula_year": 5,
+          "curve_year": 5
+        },
+        "table_e1_ambient+0K": {
+          "formula_year": 4,
+          "curve_year": 4
+        },
+        "table_e1_ambient+2K": {
+          "formula_year": 3,
+          "curve_year": 3
+        }
+      },
+      "stop_year_over_1p5_pu": 6
+    }
+  },
+  "formula_sweep": {
+    "0.02": {
+      "first_event_year_main_as_is": 15,
+      "first_event_year_main_plus2K": 14,
+      "first_year_over_1p5_pu": 17
+    },
+    "0.03": {
+      "first_event_year_main_as_is": 10,
+      "first_event_year_main_plus2K": 10,
+      "first_year_over_1p5_pu": 12
+    },
+    "0.04": {
+      "first_event_year_main_as_is": 8,
+      "first_event_year_main_plus2K": 7,
+      "first_year_over_1p5_pu": 9
+    },
+    "0.05": {
+      "first_event_year_main_as_is": 6,
+      "first_event_year_main_plus2K": 6,
+      "first_year_over_1p5_pu": 7
+    },
+    "0.06": {
+      "first_event_year_main_as_is": 5,
+      "first_event_year_main_plus2K": 5,
+      "first_year_over_1p5_pu": 6
+    },
+    "0.07": {
+      "first_event_year_main_as_is": 5,
+      "first_event_year_main_plus2K": 4,
+      "first_year_over_1p5_pu": 5
+    },
+    "0.08": {
+      "first_event_year_main_as_is": 4,
+      "first_event_year_main_plus2K": 4,
+      "first_year_over_1p5_pu": 5
+    },
+    "0.09": {
+      "first_event_year_main_as_is": 4,
+      "first_event_year_main_plus2K": 4,
+      "first_year_over_1p5_pu": 4
+    },
+    "0.10": {
+      "first_event_year_main_as_is": 4,
+      "first_event_year_main_plus2K": 3,
+      "first_year_over_1p5_pu": 4
+    }
+  },
+  "elapsed_s": 146.8
+}

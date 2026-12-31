@@ -1,0 +1,62 @@
+{
+  "label": "E4 pre-registration (design.md); frozen before any C1 score on SGCC and before any label was read",
+  "frozen_at": "2026-12-28T00:53:17",
+  "design_md": "results/revision/e4/design.md",
+  "script": "scripts/revision_e4_sgcc_c1.py",
+  "script_sha256_lf": "86f06f6625df0b6a5d28f942b85e8886686c8c1235daf31ab110fe2ad9702fb9",
+  "frozen_c1": {
+    "configuration": "C1__t__whole",
+    "score": "t",
+    "window": "whole",
+    "settings": {
+      "eps_kwh": 0.1,
+      "min_segment_days": 14,
+      "windows_days": {
+        "w28": 28,
+        "w56": 56,
+        "whole": null
+      },
+      "u_factor": 2.0,
+      "k_bound": 0.1,
+      "se2_floor": 1e-12,
+      "engine_module": "src/analytics/ntl_step.py"
+    },
+    "file_sha256": "41ce822128cb834c7b1dc1b6084130756669cc2d34f3dd8d500cfe35b76c8965"
+  },
+  "data_facts": {
+    "file": "results/revision/e4/data_facts.json",
+    "sha256_lf": "d5ea37af9df456a7ffad164eee4d97450e4a9df6a6b4c5282eaa4018bd9c5cf1"
+  },
+  "split": {
+    "rule": "zheng_cnn.random_split(42372), rng 20261030, 20 % test",
+    "test_rows": 8474,
+    "checked_against": "results/layer3/sgcc_full/test_scores.npz test_rows"
+  },
+  "settings": {
+    "group_size": 448,
+    "sens_group_sizes": [
+      50,
+      2000
+    ],
+    "n_draws": 20,
+    "n_sens_draws": 5,
+    "peer_stream": "revision.e4.peers/g{size}/{draw}",
+    "boot_stream": "revision.e4.boot",
+    "n_boot": 2000,
+    "top_shares": [
+      0.01,
+      0.05
+    ],
+    "variants": [
+      "raw",
+      "cleaned"
+    ],
+    "primary": "raw|g448|t|whole",
+    "secondary": "cleaned|g448|t|whole",
+    "exclude": null
+  },
+  "reading_rules": {
+    "signal": "raw draw-0 AUC 95 % interval above 0.5 and AP 95 % interval above the test thief share",
+    "vs_cnn": "per seed, paired-difference 95 % interval of AUC (and AP): below / above / not distinguished"
+  }
+}

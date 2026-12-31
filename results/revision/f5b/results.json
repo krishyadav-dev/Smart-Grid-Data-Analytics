@@ -1,0 +1,715 @@
+{
+  "package": "F5b (round 2 of F5)",
+  "files": {
+    "cause": "results/revision/f5b/cause_analysis.json",
+    "dev": "results/revision/f5b/dev_sweep.json",
+    "design": "results/revision/f5b/design_years.json",
+    "valid": "results/revision/f5b/era5_f5b_validation.json",
+    "meta": "results/revision/f5b/era5_years_f5b_meta.json",
+    "counts": "results/revision/f5b/part1_counts.json",
+    "sweep": "results/revision/f5b/part1_g11_sweeps.json",
+    "scores": "results/revision/f5b/part2_scores.json",
+    "r1": "results/revision/f5/part1_counts.json",
+    "review_audit": "results/revision/f5b/review_audit.json"
+  },
+  "headline": [
+    {
+      "name": "round 1: pooled 2015-2023 main 98 (result of record for f5)",
+      "value": 16,
+      "source": "results/revision/f5/part1_counts.json pooled_2015_2023.main.98.test_origins"
+    },
+    {
+      "name": "cause: load-only rise max (K), main, f = 1.387",
+      "value": 73.66707704014208,
+      "source": "results/revision/f5b/dev_sweep.json load_only_rise.main.rise_max_k"
+    },
+    {
+      "name": "cause: ceiling DT-days with constant ambient 40 degC (main 98)",
+      "value": 51,
+      "source": "results/revision/f5b/dev_sweep.json load_only_rise.main.ceiling_constant_ambient.40.dt_days"
+    },
+    {
+      "name": "cause: ceiling distinct days with constant ambient 40 degC (main 98)",
+      "value": 34,
+      "source": "results/revision/f5b/dev_sweep.json load_only_rise.main.ceiling_constant_ambient.40.distinct_days"
+    },
+    {
+      "name": "cause: ceiling DT-days with constant ambient 44 degC (main 98)",
+      "value": 139,
+      "source": "results/revision/f5b/dev_sweep.json load_only_rise.main.ceiling_constant_ambient.44.dt_days"
+    },
+    {
+      "name": "cause: ceiling distinct days with constant ambient 44 degC (main 98)",
+      "value": 62,
+      "source": "results/revision/f5b/dev_sweep.json load_only_rise.main.ceiling_constant_ambient.44.distinct_days"
+    },
+    {
+      "name": "design: chosen number of new years",
+      "value": 23,
+      "source": "results/revision/f5b/design_years.json result.chosen_n_years"
+    },
+    {
+      "name": "design: chosen years",
+      "value": [
+        1992,
+        1993,
+        1994,
+        1995,
+        1996,
+        1997,
+        1998,
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014
+      ],
+      "source": "results/revision/f5b/design_years.json chosen_years"
+    },
+    {
+      "name": "seal: validation passed",
+      "value": true,
+      "source": "results/revision/f5b/era5_f5b_validation.json passed"
+    },
+    {
+      "name": "R0 reproduction passed",
+      "value": true,
+      "source": "results/revision/f5b/part1_counts.json R0_reproduction.passed"
+    },
+    {
+      "name": "main 98 events, weather year 1992",
+      "value": 1,
+      "source": "results/revision/f5b/part1_counts.json years.1992.main.98.test_origins"
+    },
+    {
+      "name": "main 98 events, weather year 1993",
+      "value": 4,
+      "source": "results/revision/f5b/part1_counts.json years.1993.main.98.test_origins"
+    },
+    {
+      "name": "main 98 events, weather year 1994",
+      "value": 1,
+      "source": "results/revision/f5b/part1_counts.json years.1994.main.98.test_origins"
+    },
+    {
+      "name": "main 98 events, weather year 1995",
+      "value": 8,
+      "source": "results/revision/f5b/part1_counts.json years.1995.main.98.test_origins"
+    },
+    {
+      "name": "main 98 events, weather year 1996",
+      "value": 1,
+      "source": "results/revision/f5b/part1_counts.json years.1996.main.98.test_origins"
+    },
+    {
+      "name": "main 98 events, weather year 1997",
+      "value": 1,
+      "source": "results/revision/f5b/part1_counts.json years.1997.main.98.test_origins"
+    },
+    {
+      "name": "main 98 events, weather year 1998",
+      "value": 1,
+      "source": "results/revision/f5b/part1_counts.json years.1998.main.98.test_origins"
+    },
+    {
+      "name": "main 98 events, weather year 1999",
+      "value": 2,
+      "source": "results/revision/f5b/part1_counts.json years.1999.main.98.test_origins"
+    },
+    {
+      "name": "main 98 events, weather year 2000",
+      "value": 1,
+      "source": "results/revision/f5b/part1_counts.json years.2000.main.98.test_origins"
+    },
+    {
+      "name": "main 98 events, weather year 2001",
+      "value": 1,
+      "source": "results/revision/f5b/part1_counts.json years.2001.main.98.test_origins"
+    },
+    {
+      "name": "main 98 events, weather year 2002",
+      "value": 2,
+      "source": "results/revision/f5b/part1_counts.json years.2002.main.98.test_origins"
+    },
+    {
+      "name": "main 98 events, weather year 2003",
+      "value": 2,
+      "source": "results/revision/f5b/part1_counts.json years.2003.main.98.test_origins"
+    },
+    {
+      "name": "main 98 events, weather year 2004",
+      "value": 1,
+      "source": "results/revision/f5b/part1_counts.json years.2004.main.98.test_origins"
+    },
+    {
+      "name": "main 98 events, weather year 2005",
+      "value": 2,
+      "source": "results/revision/f5b/part1_counts.json years.2005.main.98.test_origins"
+    },
+    {
+      "name": "main 98 events, weather year 2006",
+      "value": 1,
+      "source": "results/revision/f5b/part1_counts.json years.2006.main.98.test_origins"
+    },
+    {
+      "name": "main 98 events, weather year 2007",
+      "value": 1,
+      "source": "results/revision/f5b/part1_counts.json years.2007.main.98.test_origins"
+    },
+    {
+      "name": "main 98 events, weather year 2008",
+      "value": 1,
+      "source": "results/revision/f5b/part1_counts.json years.2008.main.98.test_origins"
+    },
+    {
+      "name": "main 98 events, weather year 2009",
+      "value": 1,
+      "source": "results/revision/f5b/part1_counts.json years.2009.main.98.test_origins"
+    },
+    {
+      "name": "main 98 events, weather year 2010",
+      "value": 1,
+      "source": "results/revision/f5b/part1_counts.json years.2010.main.98.test_origins"
+    },
+    {
+      "name": "main 98 events, weather year 2011",
+      "value": 1,
+      "source": "results/revision/f5b/part1_counts.json years.2011.main.98.test_origins"
+    },
+    {
+      "name": "main 98 events, weather year 2012",
+      "value": 6,
+      "source": "results/revision/f5b/part1_counts.json years.2012.main.98.test_origins"
+    },
+    {
+      "name": "main 98 events, weather year 2013",
+      "value": 1,
+      "source": "results/revision/f5b/part1_counts.json years.2013.main.98.test_origins"
+    },
+    {
+      "name": "main 98 events, weather year 2014",
+      "value": 3,
+      "source": "results/revision/f5b/part1_counts.json years.2014.main.98.test_origins"
+    },
+    {
+      "name": "pooled new years main 98",
+      "value": 44,
+      "source": "results/revision/f5b/part1_counts.json pooled_new_years.main.98.test_origins"
+    },
+    {
+      "name": "pooled new years main 98 starting >= 15 min",
+      "value": 38,
+      "source": "results/revision/f5b/part1_counts.json pooled_new_years.main.98.test_origins_start_after_15min"
+    },
+    {
+      "name": "pooled new years main 120",
+      "value": 0,
+      "source": "results/revision/f5b/part1_counts.json pooled_new_years.main.120.test_origins"
+    },
+    {
+      "name": "pooled new years table_e1 98",
+      "value": 1345,
+      "source": "results/revision/f5b/part1_counts.json pooled_new_years.table_e1.98.test_origins"
+    },
+    {
+      "name": "pooled new years table_e1 98 starting >= 15 min",
+      "value": 988,
+      "source": "results/revision/f5b/part1_counts.json pooled_new_years.table_e1.98.test_origins_start_after_15min"
+    },
+    {
+      "name": "pooled new years table_e1 120",
+      "value": 0,
+      "source": "results/revision/f5b/part1_counts.json pooled_new_years.table_e1.120.test_origins"
+    },
+    {
+      "name": "P1 (S6) primary passed",
+      "value": true,
+      "source": "results/revision/f5b/part1_counts.json P1_S6_primary.passed"
+    },
+    {
+      "name": "P2 (S7) count primary passed",
+      "value": true,
+      "source": "results/revision/f5b/part1_counts.json P2_S7_count_primary.passed"
+    },
+    {
+      "name": "secondary A (all years) passed",
+      "value": true,
+      "source": "results/revision/f5b/part1_counts.json secondary_A_all_years.passed"
+    },
+    {
+      "name": "secondary A pooled main 98 all years",
+      "value": 60,
+      "source": "results/revision/f5b/part1_counts.json secondary_A_all_years.pooled_main_98"
+    },
+    {
+      "name": "secondary B distinct (day, DT) units carry-over-free",
+      "value": 8,
+      "source": "results/revision/f5b/part1_counts.json secondary_B_independent_units.distinct_day_dt_units_carryover_free"
+    },
+    {
+      "name": "secondary B passed",
+      "value": false,
+      "source": "results/revision/f5b/part1_counts.json secondary_B_independent_units.passed"
+    },
+    {
+      "name": "leave-one-year-out minimum",
+      "value": 36,
+      "source": "results/revision/f5b/part1_counts.json leave_one_year_out_min"
+    },
+    {
+      "name": "P2 (S7) scored block events",
+      "value": 38,
+      "source": "results/revision/f5b/part2_scores.json P2_S7_primary.pooled_main_98_carryover_free_events"
+    },
+    {
+      "name": "P2 (S7) passed (scored block)",
+      "value": true,
+      "source": "results/revision/f5b/part2_scores.json P2_S7_primary.passed"
+    },
+    {
+      "name": "main 98 original_all_events persistence detected",
+      "value": 9,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.persistence.detected"
+    },
+    {
+      "name": "main 98 original_all_events persistence forecast-only DT-days",
+      "value": 30,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.persistence.forecast_only_dt_days"
+    },
+    {
+      "name": "main 98 original_all_events persistence precision",
+      "value": 0.23076923076923078,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.persistence.precision.p"
+    },
+    {
+      "name": "main 98 original_all_events persistence precision lo",
+      "value": 0.1264566242878376,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.persistence.precision.lo"
+    },
+    {
+      "name": "main 98 original_all_events persistence precision hi",
+      "value": 0.38336560457382957,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.persistence.precision.hi"
+    },
+    {
+      "name": "main 98 original_all_events persistence recall",
+      "value": 0.20454545454545456,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.persistence.recall.p"
+    },
+    {
+      "name": "main 98 original_all_events persistence recall lo",
+      "value": 0.11153127823467596,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.persistence.recall.lo"
+    },
+    {
+      "name": "main 98 original_all_events persistence recall hi",
+      "value": 0.34500863681833227,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.persistence.recall.hi"
+    },
+    {
+      "name": "main 98 original_all_events persistence lead time median h",
+      "value": 0.0016666666666666668,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.persistence.lead_time_h.median"
+    },
+    {
+      "name": "main 98 original_all_events seasonal_naive detected",
+      "value": 10,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.seasonal_naive.detected"
+    },
+    {
+      "name": "main 98 original_all_events seasonal_naive forecast-only DT-days",
+      "value": 32,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.seasonal_naive.forecast_only_dt_days"
+    },
+    {
+      "name": "main 98 original_all_events seasonal_naive precision",
+      "value": 0.23809523809523808,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.seasonal_naive.precision.p"
+    },
+    {
+      "name": "main 98 original_all_events seasonal_naive precision lo",
+      "value": 0.13480820811018188,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.seasonal_naive.precision.lo"
+    },
+    {
+      "name": "main 98 original_all_events seasonal_naive precision hi",
+      "value": 0.38527835082318873,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.seasonal_naive.precision.hi"
+    },
+    {
+      "name": "main 98 original_all_events seasonal_naive recall",
+      "value": 0.22727272727272727,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.seasonal_naive.recall.p"
+    },
+    {
+      "name": "main 98 original_all_events seasonal_naive recall lo",
+      "value": 0.12841810830185085,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.seasonal_naive.recall.lo"
+    },
+    {
+      "name": "main 98 original_all_events seasonal_naive recall hi",
+      "value": 0.36992642867015674,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.seasonal_naive.recall.hi"
+    },
+    {
+      "name": "main 98 original_all_events seasonal_naive lead time median h",
+      "value": 0.0016666666666666668,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.seasonal_naive.lead_time_h.median"
+    },
+    {
+      "name": "main 98 original_all_events lstm detected",
+      "value": 9,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.lstm.detected"
+    },
+    {
+      "name": "main 98 original_all_events lstm forecast-only DT-days",
+      "value": 12,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.lstm.forecast_only_dt_days"
+    },
+    {
+      "name": "main 98 original_all_events lstm precision",
+      "value": 0.42857142857142855,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.lstm.precision.p"
+    },
+    {
+      "name": "main 98 original_all_events lstm precision lo",
+      "value": 0.24469699486521043,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.lstm.precision.lo"
+    },
+    {
+      "name": "main 98 original_all_events lstm precision hi",
+      "value": 0.6345378370296754,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.lstm.precision.hi"
+    },
+    {
+      "name": "main 98 original_all_events lstm recall",
+      "value": 0.20454545454545456,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.lstm.recall.p"
+    },
+    {
+      "name": "main 98 original_all_events lstm recall lo",
+      "value": 0.11153127823467596,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.lstm.recall.lo"
+    },
+    {
+      "name": "main 98 original_all_events lstm recall hi",
+      "value": 0.34500863681833227,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.lstm.recall.hi"
+    },
+    {
+      "name": "main 98 original_all_events lstm lead time median h",
+      "value": 0.0016666666666666668,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.lstm.lead_time_h.median"
+    },
+    {
+      "name": "main 98 original_all_events lstm_no_temp detected",
+      "value": 9,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.lstm_no_temp.detected"
+    },
+    {
+      "name": "main 98 original_all_events lstm_no_temp forecast-only DT-days",
+      "value": 10,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.lstm_no_temp.forecast_only_dt_days"
+    },
+    {
+      "name": "main 98 original_all_events lstm_no_temp precision",
+      "value": 0.47368421052631576,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.lstm_no_temp.precision.p"
+    },
+    {
+      "name": "main 98 original_all_events lstm_no_temp precision lo",
+      "value": 0.27329505487448547,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.lstm_no_temp.precision.lo"
+    },
+    {
+      "name": "main 98 original_all_events lstm_no_temp precision hi",
+      "value": 0.6829251748817489,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.lstm_no_temp.precision.hi"
+    },
+    {
+      "name": "main 98 original_all_events lstm_no_temp recall",
+      "value": 0.20454545454545456,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.lstm_no_temp.recall.p"
+    },
+    {
+      "name": "main 98 original_all_events lstm_no_temp recall lo",
+      "value": 0.11153127823467596,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.lstm_no_temp.recall.lo"
+    },
+    {
+      "name": "main 98 original_all_events lstm_no_temp recall hi",
+      "value": 0.34500863681833227,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.lstm_no_temp.recall.hi"
+    },
+    {
+      "name": "main 98 original_all_events lstm_no_temp lead time median h",
+      "value": 0.0016666666666666668,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.original_all_events.models.lstm_no_temp.lead_time_h.median"
+    },
+    {
+      "name": "main 98 carryover_free persistence detected",
+      "value": 3,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.persistence.detected"
+    },
+    {
+      "name": "main 98 carryover_free persistence forecast-only DT-days",
+      "value": 30,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.persistence.forecast_only_dt_days"
+    },
+    {
+      "name": "main 98 carryover_free persistence precision",
+      "value": 0.09090909090909091,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.persistence.precision.p"
+    },
+    {
+      "name": "main 98 carryover_free persistence precision lo",
+      "value": 0.03140337104926305,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.persistence.precision.lo"
+    },
+    {
+      "name": "main 98 carryover_free persistence precision hi",
+      "value": 0.23572943534351032,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.persistence.precision.hi"
+    },
+    {
+      "name": "main 98 carryover_free persistence recall",
+      "value": 0.07894736842105263,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.persistence.recall.p"
+    },
+    {
+      "name": "main 98 carryover_free persistence recall lo",
+      "value": 0.02721410139426493,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.persistence.recall.lo"
+    },
+    {
+      "name": "main 98 carryover_free persistence recall hi",
+      "value": 0.2079967892026529,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.persistence.recall.hi"
+    },
+    {
+      "name": "main 98 carryover_free persistence lead time median h",
+      "value": 23.663333333333334,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.persistence.lead_time_h.median"
+    },
+    {
+      "name": "main 98 carryover_free seasonal_naive detected",
+      "value": 4,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.seasonal_naive.detected"
+    },
+    {
+      "name": "main 98 carryover_free seasonal_naive forecast-only DT-days",
+      "value": 32,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.seasonal_naive.forecast_only_dt_days"
+    },
+    {
+      "name": "main 98 carryover_free seasonal_naive precision",
+      "value": 0.1111111111111111,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.seasonal_naive.precision.p"
+    },
+    {
+      "name": "main 98 carryover_free seasonal_naive precision lo",
+      "value": 0.04406568908741834,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.seasonal_naive.precision.lo"
+    },
+    {
+      "name": "main 98 carryover_free seasonal_naive precision hi",
+      "value": 0.2531512901503632,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.seasonal_naive.precision.hi"
+    },
+    {
+      "name": "main 98 carryover_free seasonal_naive recall",
+      "value": 0.10526315789473684,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.seasonal_naive.recall.p"
+    },
+    {
+      "name": "main 98 carryover_free seasonal_naive recall lo",
+      "value": 0.041701897932665793,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.seasonal_naive.recall.lo"
+    },
+    {
+      "name": "main 98 carryover_free seasonal_naive recall hi",
+      "value": 0.24130831200194466,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.seasonal_naive.recall.hi"
+    },
+    {
+      "name": "main 98 carryover_free seasonal_naive lead time median h",
+      "value": 8.963333333333333,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.seasonal_naive.lead_time_h.median"
+    },
+    {
+      "name": "main 98 carryover_free lstm detected",
+      "value": 3,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.lstm.detected"
+    },
+    {
+      "name": "main 98 carryover_free lstm forecast-only DT-days",
+      "value": 12,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.lstm.forecast_only_dt_days"
+    },
+    {
+      "name": "main 98 carryover_free lstm precision",
+      "value": 0.2,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.lstm.precision.p"
+    },
+    {
+      "name": "main 98 carryover_free lstm precision lo",
+      "value": 0.07047420643610414,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.lstm.precision.lo"
+    },
+    {
+      "name": "main 98 carryover_free lstm precision hi",
+      "value": 0.4518593533465045,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.lstm.precision.hi"
+    },
+    {
+      "name": "main 98 carryover_free lstm recall",
+      "value": 0.07894736842105263,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.lstm.recall.p"
+    },
+    {
+      "name": "main 98 carryover_free lstm recall lo",
+      "value": 0.02721410139426493,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.lstm.recall.lo"
+    },
+    {
+      "name": "main 98 carryover_free lstm recall hi",
+      "value": 0.2079967892026529,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.lstm.recall.hi"
+    },
+    {
+      "name": "main 98 carryover_free lstm lead time median h",
+      "value": 23.663333333333334,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.lstm.lead_time_h.median"
+    },
+    {
+      "name": "main 98 carryover_free lstm_no_temp detected",
+      "value": 3,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.lstm_no_temp.detected"
+    },
+    {
+      "name": "main 98 carryover_free lstm_no_temp forecast-only DT-days",
+      "value": 10,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.lstm_no_temp.forecast_only_dt_days"
+    },
+    {
+      "name": "main 98 carryover_free lstm_no_temp precision",
+      "value": 0.23076923076923078,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.lstm_no_temp.precision.p"
+    },
+    {
+      "name": "main 98 carryover_free lstm_no_temp precision lo",
+      "value": 0.08179379092465713,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.lstm_no_temp.precision.lo"
+    },
+    {
+      "name": "main 98 carryover_free lstm_no_temp precision hi",
+      "value": 0.5025687399512693,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.lstm_no_temp.precision.hi"
+    },
+    {
+      "name": "main 98 carryover_free lstm_no_temp recall",
+      "value": 0.07894736842105263,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.lstm_no_temp.recall.p"
+    },
+    {
+      "name": "main 98 carryover_free lstm_no_temp recall lo",
+      "value": 0.02721410139426493,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.lstm_no_temp.recall.lo"
+    },
+    {
+      "name": "main 98 carryover_free lstm_no_temp recall hi",
+      "value": 0.2079967892026529,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.lstm_no_temp.recall.hi"
+    },
+    {
+      "name": "main 98 carryover_free lstm_no_temp lead time median h",
+      "value": 23.663333333333334,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.models.lstm_no_temp.lead_time_h.median"
+    },
+    {
+      "name": "claim lstm vs persistence shown better",
+      "value": false,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.claims.lstm_vs_persistence.shown_better"
+    },
+    {
+      "name": "claim lstm vs persistence F1 diff CI",
+      "value": {
+        "lo": -0.041508128675198874,
+        "hi": 0.12717267945400737,
+        "n_finite": 9998
+      },
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.claims.lstm_vs_persistence.f1_diff_ci"
+    },
+    {
+      "name": "claim lstm vs seasonal_naive shown better",
+      "value": false,
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.claims.lstm_vs_seasonal_naive.shown_better"
+    },
+    {
+      "name": "claim lstm vs seasonal_naive F1 diff CI",
+      "value": {
+        "lo": -0.15476257356875334,
+        "hi": 0.3333333333333333,
+        "n_finite": 9999
+      },
+      "source": "results/revision/f5b/part2_scores.json sets.main.98.carryover_free.claims.lstm_vs_seasonal_naive.f1_diff_ci"
+    },
+    {
+      "name": "G11 smallest grid f with pooled new main 98 >= 20",
+      "value": 1.36,
+      "source": "results/revision/f5b/part1_g11_sweeps.json smallest_grid_f_with_pooled_main_98_ge_gate"
+    },
+    {
+      "name": "G11 largest cooling with pooled new main 98 >= 20 (K)",
+      "value": -2.0,
+      "source": "results/revision/f5b/part1_g11_sweeps.json largest_cooling_with_pooled_main_98_ge_gate_k"
+    },
+    {
+      "name": "review: P1/P2 informative (N set from round-1 sealed counts)",
+      "value": false,
+      "source": "results/revision/f5b/review_audit.json finding_1_sample_size_from_round1_sealed_counts.P1_P2_informative"
+    },
+    {
+      "name": "review: design pass probability at N = 23 (Poisson, binding)",
+      "value": 0.9541367570515066,
+      "source": "results/revision/f5b/review_audit.json finding_1_sample_size_from_round1_sealed_counts.design_pass_probability_at_chosen_n.p_poisson"
+    },
+    {
+      "name": "review: design expected events at N = 23, all / starting >= 15 min",
+      "value": {
+        "all_events": 30.666666666666664,
+        "starting_ge_15min": 28.111111111111114,
+        "basis": "N x mean of per_year_dev_counts_at_allowance (-1 K)"
+      },
+      "source": "results/revision/f5b/review_audit.json finding_1_sample_size_from_round1_sealed_counts.design_expected_events_at_chosen_n"
+    },
+    {
+      "name": "review: preregistration pooled years consistent with code and outputs (1992-2014 only)",
+      "value": true,
+      "source": "results/revision/f5b/review_audit.json finding_2_preregistration_text_erratum.pooled_years_consistent"
+    },
+    {
+      "name": "review: scores recomputed from committed daycross_sparse.json equal part2_scores.json sets",
+      "value": true,
+      "source": "results/revision/f5b/review_audit.json finding_3_raw_arrays_committed.rescore_from_committed_json_equal"
+    }
+  ],
+  "verdict_reading_after_review": {
+    "primary_P1_P2": "PASS by construction (N set from round-1 sealed-year counts; design pass probability 0.954); not informative about S6",
+    "primary_P3": "LSTM not shown better than persistence or previous week",
+    "secondary_B": "FAIL (8 < 20 distinct (day, DT) units)",
+    "round1_result_of_record": "FAIL (16 < 20)",
+    "source": "results/revision/f5b/review_audit.json"
+  }
+}

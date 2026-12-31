@@ -1,0 +1,4650 @@
+{
+  "label": "F3 sealed test on injection 5 (N1-N4 re-drawn, N5 offset, N6 peak-to-off-peak shift), labels opened once after the pre-registration was committed and tagged",
+  "opened": {
+    "opened_at": "2026-12-28T19:46:33",
+    "preregistration_commit": "5930548",
+    "preregistration_tag": "revision-f3-cp1",
+    "head_commit": "2e3ebea",
+    "inputs_sha256": {
+      "results/layer3_v2/ntl_inj5/jokar_test_circular.npz": "65643f4387d013c8e93205f778be964914ad0a518d1d878ceda6fefd26fb3d32",
+      "results/layer3_v2/ntl_inj5/c1_scores.npz": "4a5d28cfc0db54dd1c1eb862e2413c93628a169cf36c67fe1aff0c50e1037369",
+      "results/layer3_v2/ntl_inj5/new_scores.npz": "987bec00bd1d01cbe96314a96e794abebcbeedbe1bc247ceeebe8f98c671368a",
+      "results/layer3_v2/ntl_inj5/sealed.json": "91f268bc94d296de6b71d667404ca7c271b47df82cc8fd2cda5d4c27c71e2c1c",
+      "results/layer3_v2/ntl_inj5/hes_archive/household_daily.parquet": "6737bec793e36e2bcdf7cb0820548ce2f26e20b03378fa309850ba3121e6896f"
+    },
+    "scoring_code_sha256": "850b5eafcd74411ce01ddfa2892d87600adef54628c1385b5ce0cfddb664bd61",
+    "preregistration_sha256": "6787bacf3c159c302e99af562b62f39e7da13769738c1de176d7837098cd5b9f"
+  },
+  "detectors": {
+    "jokar_update": {
+      "label": "Stage 5 Jokar, fold circular (trained on h1-h6), variant update",
+      "per_family": {
+        "N1": {
+          "average_precision": 0.3790870419509289,
+          "recall_at_precision_0.5": 0.3170731707317073,
+          "positives": 82,
+          "scored": 5409,
+          "prevalence": 0.015159918654095026,
+          "ap_over_prevalence": 25.005875730641154,
+          "budget_1pct": {
+            "tp": 156,
+            "inspected": 324,
+            "precision": 0.48148148148148145,
+            "thieves_found": 49,
+            "honest_day_rate": 0.005268651931976032,
+            "inspections_per_thief": 6.612244897959184
+          },
+          "precision_at_1pct_wilson": {
+            "k": 156,
+            "n": 324,
+            "p": 0.48148148148148145,
+            "lo": 0.42761066021933947,
+            "hi": 0.5357862973357724
+          },
+          "ap_ci95": [
+            0.28748751177171444,
+            0.5375166194740465
+          ],
+          "above_chance_rule": true
+        },
+        "N2": {
+          "average_precision": 0.08597862374635429,
+          "recall_at_precision_0.5": 0.03296703296703297,
+          "positives": 91,
+          "scored": 5418,
+          "prevalence": 0.016795865633074936,
+          "ap_over_prevalence": 5.11903498305217,
+          "budget_1pct": {
+            "tp": 44,
+            "inspected": 324,
+            "precision": 0.13580246913580246,
+            "thieves_found": 24,
+            "honest_day_rate": 0.008766017606010043,
+            "inspections_per_thief": 13.5
+          },
+          "precision_at_1pct_wilson": {
+            "k": 44,
+            "n": 324,
+            "p": 0.13580246913580246,
+            "lo": 0.10274151814235048,
+            "hi": 0.17739864710818515
+          },
+          "ap_ci95": [
+            0.040685494136318015,
+            0.19980405451694463
+          ],
+          "above_chance_rule": true
+        },
+        "N3": {
+          "average_precision": 0.07106979994128734,
+          "recall_at_precision_0.5": 0.03529411764705882,
+          "positives": 85,
+          "scored": 5412,
+          "prevalence": 0.015705838876570583,
+          "ap_over_prevalence": 4.525055968026437,
+          "budget_1pct": {
+            "tp": 16,
+            "inspected": 324,
+            "precision": 0.04938271604938271,
+            "thieves_found": 14,
+            "honest_day_rate": 0.00965063330675719,
+            "inspections_per_thief": 23.142857142857142
+          },
+          "precision_at_1pct_wilson": {
+            "k": 16,
+            "n": 324,
+            "p": 0.04938271604938271,
+            "lo": 0.030622082899933182,
+            "hi": 0.07870388427445836
+          },
+          "ap_ci95": [
+            0.048013173116458696,
+            0.12903409602514765
+          ],
+          "above_chance_rule": true
+        },
+        "N4": {
+          "average_precision": 0.01282344002786651,
+          "recall_at_precision_0.5": 0.0,
+          "positives": 80,
+          "scored": 5407,
+          "prevalence": 0.014795635287590161,
+          "ap_over_prevalence": 0.8667042528834277,
+          "budget_1pct": {
+            "tp": 4,
+            "inspected": 324,
+            "precision": 0.012345679012345678,
+            "thieves_found": 4,
+            "honest_day_rate": 0.010021534895572195,
+            "inspections_per_thief": 81.0
+          },
+          "precision_at_1pct_wilson": {
+            "k": 4,
+            "n": 324,
+            "p": 0.012345679012345678,
+            "lo": 0.0048111045985326905,
+            "hi": 0.031308777686082805
+          },
+          "ap_ci95": [
+            0.011183552817883248,
+            0.01730485906210846
+          ],
+          "above_chance_rule": false
+        },
+        "N5": {
+          "average_precision": 0.044430802538952444,
+          "recall_at_precision_0.5": 0.0,
+          "positives": 75,
+          "scored": 5402,
+          "prevalence": 0.013883746760459089,
+          "ap_over_prevalence": 3.200202604205615,
+          "budget_1pct": {
+            "tp": 44,
+            "inspected": 324,
+            "precision": 0.13580246913580246,
+            "thieves_found": 23,
+            "honest_day_rate": 0.008774237031800958,
+            "inspections_per_thief": 14.08695652173913
+          },
+          "precision_at_1pct_wilson": {
+            "k": 44,
+            "n": 324,
+            "p": 0.13580246913580246,
+            "lo": 0.10274151814235048,
+            "hi": 0.17739864710818515
+          },
+          "ap_ci95": [
+            0.02535634666492076,
+            0.14528134439147108
+          ],
+          "above_chance_rule": true
+        },
+        "N6": {
+          "average_precision": 0.16174646025294048,
+          "recall_at_precision_0.5": 0.13095238095238096,
+          "positives": 84,
+          "scored": 5411,
+          "prevalence": 0.015523932729624839,
+          "ap_over_prevalence": 10.419167814626915,
+          "budget_1pct": {
+            "tp": 66,
+            "inspected": 324,
+            "precision": 0.2037037037037037,
+            "thieves_found": 28,
+            "honest_day_rate": 0.008083805265364162,
+            "inspections_per_thief": 11.571428571428571
+          },
+          "precision_at_1pct_wilson": {
+            "k": 66,
+            "n": 324,
+            "p": 0.2037037037037037,
+            "lo": 0.16344020504759055,
+            "hi": 0.25091111583420117
+          },
+          "ap_ci95": [
+            0.10246496235680376,
+            0.2796961981143281
+          ],
+          "above_chance_rule": true
+        }
+      },
+      "family_sets": {
+        "all_six": {
+          "families": [
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5",
+            "N6"
+          ],
+          "macro_average_precision": 0.12585602807638832,
+          "macro_average_precision_ci95": [
+            0.1074109146703431,
+            0.197959100183957
+          ],
+          "macro_precision_at_1pct": 0.16975308641975306,
+          "macro_precision_at_1pct_ci95": [
+            0.13888888888888892,
+            0.20844106642649135
+          ],
+          "pooled_thieves_found_at_1pct": 142,
+          "pooled_precision_at_1pct": {
+            "k": 330,
+            "n": 1944,
+            "p": 0.1697530864197531,
+            "lo": 0.1537195384989029,
+            "hi": 0.18708928291655508
+          }
+        },
+        "redrawn_n1_n4": {
+          "families": [
+            "N1",
+            "N2",
+            "N3",
+            "N4"
+          ],
+          "macro_average_precision": 0.13723972641660925,
+          "macro_average_precision_ci95": [
+            0.11367298467131688,
+            0.20445428934551566
+          ],
+          "macro_precision_at_1pct": 0.16975308641975306,
+          "macro_precision_at_1pct_ci95": [
+            0.13586806249807404,
+            0.2148846205657983
+          ],
+          "pooled_thieves_found_at_1pct": 91,
+          "pooled_precision_at_1pct": {
+            "k": 220,
+            "n": 1296,
+            "p": 0.1697530864197531,
+            "lo": 0.15029671010310627,
+            "hi": 0.1911615106524073
+          }
+        },
+        "new_forms_n5_n6": {
+          "families": [
+            "N5",
+            "N6"
+          ],
+          "macro_average_precision": 0.10308863139594646,
+          "macro_average_precision_ci95": [
+            0.07652689972385388,
+            0.20149573805394771
+          ],
+          "macro_precision_at_1pct": 0.16975308641975306,
+          "macro_precision_at_1pct_ci95": [
+            0.1297463487741935,
+            0.21913810014114068
+          ],
+          "pooled_thieves_found_at_1pct": 51,
+          "pooled_precision_at_1pct": {
+            "k": 110,
+            "n": 648,
+            "p": 0.1697530864197531,
+            "lo": 0.1428135036217483,
+            "hi": 0.20058526074063668
+          }
+        }
+      },
+      "all_families_one_target": {
+        "label": "every thief of the listed families positive at once (descriptive)",
+        "average_precision": 0.2773650916071153,
+        "recall_at_precision_0.5": 0.13279678068410464,
+        "positives": 497,
+        "scored": 5824,
+        "prevalence": 0.08533653846153846,
+        "ap_over_prevalence": 3.2502500875650693,
+        "budget_1pct": {
+          "tp": 232,
+          "inspected": 343,
+          "precision": 0.6763848396501457,
+          "thieves_found": 97,
+          "honest_day_rate": 0.003484009107123776,
+          "inspections_per_thief": 3.536082474226804
+        },
+        "precision_at_1pct_wilson": {
+          "k": 232,
+          "n": 343,
+          "p": 0.6763848396501457,
+          "lo": 0.6251543050121632,
+          "hi": 0.7237081151819541
+        }
+      },
+      "honest_day_flag_rate_b": {
+        "definition": "(b) honest households' scored online July-December days flagged",
+        "k": 221913,
+        "n": 973304,
+        "p": 0.22799967944239416,
+        "lo": 0.22716724999241622,
+        "hi": 0.22883425603716384
+      }
+    },
+    "jokar_static": {
+      "label": "Stage 5 Jokar, fold circular (trained on h1-h6), variant static",
+      "per_family": {
+        "N1": {
+          "average_precision": 0.24953473011144445,
+          "recall_at_precision_0.5": 0.2073170731707317,
+          "positives": 82,
+          "scored": 5409,
+          "prevalence": 0.015159918654095026,
+          "ap_over_prevalence": 16.460162867961014,
+          "budget_1pct": {
+            "tp": 110,
+            "inspected": 324,
+            "precision": 0.3395061728395062,
+            "thieves_found": 53,
+            "honest_day_rate": 0.006690612593804197,
+            "inspections_per_thief": 6.113207547169812
+          },
+          "precision_at_1pct_wilson": {
+            "k": 110,
+            "n": 324,
+            "p": 0.3395061728395062,
+            "lo": 0.29009189735651725,
+            "hi": 0.3926817347877866
+          },
+          "ap_ci95": [
+            0.16172981675399484,
+            0.36642446893995206
+          ],
+          "above_chance_rule": true
+        },
+        "N2": {
+          "average_precision": 0.0272380434516764,
+          "recall_at_precision_0.5": 0.01098901098901099,
+          "positives": 91,
+          "scored": 5418,
+          "prevalence": 0.016795865633074936,
+          "ap_over_prevalence": 1.6217112024305795,
+          "budget_1pct": {
+            "tp": 20,
+            "inspected": 324,
+            "precision": 0.06172839506172839,
+            "thieves_found": 13,
+            "honest_day_rate": 0.009505765927192326,
+            "inspections_per_thief": 24.923076923076923
+          },
+          "precision_at_1pct_wilson": {
+            "k": 20,
+            "n": 324,
+            "p": 0.06172839506172839,
+            "lo": 0.04031123732017748,
+            "hi": 0.09341675815080606
+          },
+          "ap_ci95": [
+            0.01746289641565559,
+            0.060115410190537386
+          ],
+          "above_chance_rule": true
+        },
+        "N3": {
+          "average_precision": 0.035631187850655485,
+          "recall_at_precision_0.5": 0.0,
+          "positives": 85,
+          "scored": 5412,
+          "prevalence": 0.015705838876570583,
+          "ap_over_prevalence": 2.2686586899735,
+          "budget_1pct": {
+            "tp": 12,
+            "inspected": 324,
+            "precision": 0.037037037037037035,
+            "thieves_found": 10,
+            "honest_day_rate": 0.009761595554934532,
+            "inspections_per_thief": 32.4
+          },
+          "precision_at_1pct_wilson": {
+            "k": 12,
+            "n": 324,
+            "p": 0.037037037037037035,
+            "lo": 0.02131130491197529,
+            "hi": 0.06361263396582423
+          },
+          "ap_ci95": [
+            0.028351138337072264,
+            0.05742657537307811
+          ],
+          "above_chance_rule": true
+        },
+        "N4": {
+          "average_precision": 0.034328173394079495,
+          "recall_at_precision_0.5": 0.0125,
+          "positives": 80,
+          "scored": 5407,
+          "prevalence": 0.014795635287590161,
+          "ap_over_prevalence": 2.3201554192723477,
+          "budget_1pct": {
+            "tp": 14,
+            "inspected": 324,
+            "precision": 0.043209876543209874,
+            "thieves_found": 10,
+            "honest_day_rate": 0.009692757863935626,
+            "inspections_per_thief": 32.4
+          },
+          "precision_at_1pct_wilson": {
+            "k": 14,
+            "n": 324,
+            "p": 0.043209876543209874,
+            "lo": 0.025910787339700897,
+            "hi": 0.07121416568639463
+          },
+          "ap_ci95": [
+            0.01669667242366121,
+            0.0674813475165638
+          ],
+          "above_chance_rule": true
+        },
+        "N5": {
+          "average_precision": 0.28028154637420133,
+          "recall_at_precision_0.5": 0.24,
+          "positives": 75,
+          "scored": 5402,
+          "prevalence": 0.013883746760459089,
+          "ap_over_prevalence": 20.187745513512475,
+          "budget_1pct": {
+            "tp": 83,
+            "inspected": 324,
+            "precision": 0.25617283950617287,
+            "thieves_found": 45,
+            "honest_day_rate": 0.007541323163163821,
+            "inspections_per_thief": 7.2
+          },
+          "precision_at_1pct_wilson": {
+            "k": 83,
+            "n": 324,
+            "p": 0.25617283950617287,
+            "lo": 0.2116909745932572,
+            "hi": 0.3063689665490506
+          },
+          "ap_ci95": [
+            0.19682345484972869,
+            0.4021926433024687
+          ],
+          "above_chance_rule": true
+        },
+        "N6": {
+          "average_precision": 0.10503844434855424,
+          "recall_at_precision_0.5": 0.05952380952380952,
+          "positives": 84,
+          "scored": 5411,
+          "prevalence": 0.015523932729624839,
+          "ap_over_prevalence": 6.766226456786035,
+          "budget_1pct": {
+            "tp": 52,
+            "inspected": 324,
+            "precision": 0.16049382716049382,
+            "thieves_found": 28,
+            "honest_day_rate": 0.008501968552476924,
+            "inspections_per_thief": 11.571428571428571
+          },
+          "precision_at_1pct_wilson": {
+            "k": 52,
+            "n": 324,
+            "p": 0.16049382716049382,
+            "lo": 0.12453918785829117,
+            "hi": 0.20440503398542853
+          },
+          "ap_ci95": [
+            0.051292899747687505,
+            0.19659597758913042
+          ],
+          "above_chance_rule": true
+        }
+      },
+      "family_sets": {
+        "all_six": {
+          "families": [
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5",
+            "N6"
+          ],
+          "macro_average_precision": 0.12200868758843525,
+          "macro_average_precision_ci95": [
+            0.09978390968108664,
+            0.1660957817760721
+          ],
+          "macro_precision_at_1pct": 0.14969135802469136,
+          "macro_precision_at_1pct_ci95": [
+            0.12910998701904688,
+            0.19804526748971193
+          ],
+          "pooled_thieves_found_at_1pct": 159,
+          "pooled_precision_at_1pct": {
+            "k": 291,
+            "n": 1944,
+            "p": 0.14969135802469136,
+            "lo": 0.13452315310486918,
+            "hi": 0.16624134437788302
+          }
+        },
+        "redrawn_n1_n4": {
+          "families": [
+            "N1",
+            "N2",
+            "N3",
+            "N4"
+          ],
+          "macro_average_precision": 0.08668303370196397,
+          "macro_average_precision_ci95": [
+            0.06574136617260638,
+            0.12286183896075514
+          ],
+          "macro_precision_at_1pct": 0.12037037037037038,
+          "macro_precision_at_1pct_ci95": [
+            0.09864389529882774,
+            0.16212459877990018
+          ],
+          "pooled_thieves_found_at_1pct": 86,
+          "pooled_precision_at_1pct": {
+            "k": 156,
+            "n": 1296,
+            "p": 0.12037037037037036,
+            "lo": 0.10376709244708843,
+            "hi": 0.13921759122513744
+          }
+        },
+        "new_forms_n5_n6": {
+          "families": [
+            "N5",
+            "N6"
+          ],
+          "macro_average_precision": 0.1926599953613778,
+          "macro_average_precision_ci95": [
+            0.14146013098962817,
+            0.2796400338037303
+          ],
+          "macro_precision_at_1pct": 0.20833333333333334,
+          "macro_precision_at_1pct_ci95": [
+            0.16509433962264153,
+            0.2911711021938557
+          ],
+          "pooled_thieves_found_at_1pct": 73,
+          "pooled_precision_at_1pct": {
+            "k": 135,
+            "n": 648,
+            "p": 0.20833333333333334,
+            "lo": 0.178827816897783,
+            "hi": 0.2412766992914262
+          }
+        }
+      },
+      "all_families_one_target": {
+        "label": "every thief of the listed families positive at once (descriptive)",
+        "average_precision": 0.24929308284518964,
+        "recall_at_precision_0.5": 0.1227364185110664,
+        "positives": 497,
+        "scored": 5824,
+        "prevalence": 0.08533653846153846,
+        "ap_over_prevalence": 2.9212935905239124,
+        "budget_1pct": {
+          "tp": 156,
+          "inspected": 343,
+          "precision": 0.45481049562682213,
+          "thieves_found": 81,
+          "honest_day_rate": 0.0058481214502354864,
+          "inspections_per_thief": 4.234567901234568
+        },
+        "precision_at_1pct_wilson": {
+          "k": 156,
+          "n": 343,
+          "p": 0.45481049562682213,
+          "lo": 0.402902809125949,
+          "hi": 0.5077192154524175
+        }
+      },
+      "honest_day_flag_rate_b": {
+        "definition": "(b) honest households' scored online July-December days flagged",
+        "k": 519493,
+        "n": 973304,
+        "p": 0.5337417702999269,
+        "lo": 0.5327505546056058,
+        "hi": 0.534732719639906
+      }
+    },
+    "c1": {
+      "label": "Phase 4b C1 (frozen, C1__t__whole)",
+      "per_family": {
+        "N1": {
+          "average_precision": 0.4924261518463572,
+          "recall_at_precision_0.5": 0.4268292682926829,
+          "positives": 82,
+          "scored": 5409,
+          "prevalence": 0.015159918654095026,
+          "ap_over_prevalence": 32.48211043093837,
+          "budget_1pct": {
+            "tp": 136,
+            "inspected": 324,
+            "precision": 0.41975308641975306,
+            "thieves_found": 34,
+            "honest_day_rate": 0.005900520289652565,
+            "inspections_per_thief": 9.529411764705882
+          },
+          "precision_at_1pct_wilson": {
+            "k": 136,
+            "n": 324,
+            "p": 0.41975308641975306,
+            "lo": 0.3672622392835089,
+            "hi": 0.47412457678864295
+          },
+          "ap_ci95": [
+            0.3745457155925792,
+            0.7007370477541106
+          ],
+          "above_chance_rule": true
+        },
+        "N2": {
+          "average_precision": 0.053472250985770776,
+          "recall_at_precision_0.5": 0.02197802197802198,
+          "positives": 91,
+          "scored": 5418,
+          "prevalence": 0.016795865633074936,
+          "ap_over_prevalence": 3.1836555586912754,
+          "budget_1pct": {
+            "tp": 10,
+            "inspected": 324,
+            "precision": 0.030864197530864196,
+            "thieves_found": 5,
+            "honest_day_rate": 0.009846872097515268,
+            "inspections_per_thief": 64.8
+          },
+          "precision_at_1pct_wilson": {
+            "k": 10,
+            "n": 324,
+            "p": 0.030864197530864196,
+            "lo": 0.016849423300918206,
+            "hi": 0.05587350142858531
+          },
+          "ap_ci95": [
+            0.03922046658496202,
+            0.12298718410002599
+          ],
+          "above_chance_rule": true
+        },
+        "N3": {
+          "average_precision": 0.027379440779135244,
+          "recall_at_precision_0.5": 0.0,
+          "positives": 85,
+          "scored": 5412,
+          "prevalence": 0.015705838876570583,
+          "ap_over_prevalence": 1.7432650999609405,
+          "budget_1pct": {
+            "tp": 4,
+            "inspected": 324,
+            "precision": 0.012345679012345678,
+            "thieves_found": 1,
+            "honest_day_rate": 0.010024617180243788,
+            "inspections_per_thief": 324.0
+          },
+          "precision_at_1pct_wilson": {
+            "k": 4,
+            "n": 324,
+            "p": 0.012345679012345678,
+            "lo": 0.0048111045985326905,
+            "hi": 0.031308777686082805
+          },
+          "ap_ci95": [
+            0.022947639125460956,
+            0.05783663923750471
+          ],
+          "above_chance_rule": true
+        },
+        "N4": {
+          "average_precision": 0.03364310334946308,
+          "recall_at_precision_0.5": 0.0,
+          "positives": 80,
+          "scored": 5407,
+          "prevalence": 0.014795635287590161,
+          "ap_over_prevalence": 2.273853247631836,
+          "budget_1pct": {
+            "tp": 8,
+            "inspected": 324,
+            "precision": 0.024691358024691357,
+            "thieves_found": 2,
+            "honest_day_rate": 0.009913654932066446,
+            "inspections_per_thief": 162.0
+          },
+          "precision_at_1pct_wilson": {
+            "k": 8,
+            "n": 324,
+            "p": 0.024691358024691357,
+            "lo": 0.012563322739889055,
+            "hi": 0.047958587841318456
+          },
+          "ap_ci95": [
+            0.027726999666723817,
+            0.08423067496044119
+          ],
+          "above_chance_rule": true
+        },
+        "N5": {
+          "average_precision": 0.2791572558824574,
+          "recall_at_precision_0.5": 0.21333333333333335,
+          "positives": 75,
+          "scored": 5402,
+          "prevalence": 0.013883746760459089,
+          "ap_over_prevalence": 20.10676661702713,
+          "budget_1pct": {
+            "tp": 47,
+            "inspected": 324,
+            "precision": 0.14506172839506173,
+            "thieves_found": 19,
+            "honest_day_rate": 0.008688960489220222,
+            "inspections_per_thief": 17.05263157894737
+          },
+          "precision_at_1pct_wilson": {
+            "k": 47,
+            "n": 324,
+            "p": 0.14506172839506173,
+            "lo": 0.11087331789198912,
+            "hi": 0.18756836858099057
+          },
+          "ap_ci95": [
+            0.1676430076597134,
+            0.5009286784315929
+          ],
+          "above_chance_rule": true
+        },
+        "N6": {
+          "average_precision": 0.01623383226939261,
+          "recall_at_precision_0.5": 0.0,
+          "positives": 84,
+          "scored": 5411,
+          "prevalence": 0.015523932729624839,
+          "ap_over_prevalence": 1.0457293620200405,
+          "budget_1pct": {
+            "tp": 4,
+            "inspected": 324,
+            "precision": 0.012345679012345678,
+            "thieves_found": 1,
+            "honest_day_rate": 0.010023589752019923,
+            "inspections_per_thief": 324.0
+          },
+          "precision_at_1pct_wilson": {
+            "k": 4,
+            "n": 324,
+            "p": 0.012345679012345678,
+            "lo": 0.0048111045985326905,
+            "hi": 0.031308777686082805
+          },
+          "ap_ci95": [
+            0.013429430167774606,
+            0.0217447636102513
+          ],
+          "above_chance_rule": false
+        }
+      },
+      "family_sets": {
+        "all_six": {
+          "families": [
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5",
+            "N6"
+          ],
+          "macro_average_precision": 0.15038533918542937,
+          "macro_average_precision_ci95": [
+            0.12077445705854965,
+            0.23052940416121986
+          ],
+          "macro_precision_at_1pct": 0.10751028806584362,
+          "macro_precision_at_1pct_ci95": [
+            0.08325044766101468,
+            0.19084362139917696
+          ],
+          "pooled_thieves_found_at_1pct": 62,
+          "pooled_precision_at_1pct": {
+            "k": 209,
+            "n": 1944,
+            "p": 0.10751028806584362,
+            "lo": 0.09450617376645834,
+            "hi": 0.122062565703938
+          }
+        },
+        "redrawn_n1_n4": {
+          "families": [
+            "N1",
+            "N2",
+            "N3",
+            "N4"
+          ],
+          "macro_average_precision": 0.15173023674018157,
+          "macro_average_precision_ci95": [
+            0.12302139392701415,
+            0.22734765788236072
+          ],
+          "macro_precision_at_1pct": 0.12191358024691358,
+          "macro_precision_at_1pct_ci95": [
+            0.09330674625137322,
+            0.2017608638822033
+          ],
+          "pooled_thieves_found_at_1pct": 42,
+          "pooled_precision_at_1pct": {
+            "k": 158,
+            "n": 1296,
+            "p": 0.12191358024691358,
+            "lo": 0.1052088111623697,
+            "hi": 0.14085317054370894
+          }
+        },
+        "new_forms_n5_n6": {
+          "families": [
+            "N5",
+            "N6"
+          ],
+          "macro_average_precision": 0.147695544075925,
+          "macro_average_precision_ci95": [
+            0.09222451387880916,
+            0.25912219136740294
+          ],
+          "macro_precision_at_1pct": 0.0787037037037037,
+          "macro_precision_at_1pct_ci95": [
+            0.040880503144654086,
+            0.18468052680009195
+          ],
+          "pooled_thieves_found_at_1pct": 20,
+          "pooled_precision_at_1pct": {
+            "k": 51,
+            "n": 648,
+            "p": 0.0787037037037037,
+            "lo": 0.06036603037397818,
+            "hi": 0.10200715967710174
+          }
+        }
+      },
+      "all_families_one_target": {
+        "label": "every thief of the listed families positive at once (descriptive)",
+        "average_precision": 0.2860618680756284,
+        "recall_at_precision_0.5": 0.13078470824949698,
+        "positives": 497,
+        "scored": 5824,
+        "prevalence": 0.08533653846153846,
+        "ap_over_prevalence": 3.352161608998913,
+        "budget_1pct": {
+          "tp": 184,
+          "inspected": 343,
+          "precision": 0.5364431486880467,
+          "thieves_found": 54,
+          "honest_day_rate": 0.004991246311532676,
+          "inspections_per_thief": 6.351851851851852
+        },
+        "precision_at_1pct_wilson": {
+          "k": 184,
+          "n": 343,
+          "p": 0.5364431486880467,
+          "lo": 0.48355674460587367,
+          "hi": 0.5885222678309275
+        }
+      }
+    },
+    "block": {
+      "label": "F3 score block (src/revision/theft_general.py)",
+      "per_family": {
+        "N1": {
+          "average_precision": 0.015554275529924019,
+          "recall_at_precision_0.5": 0.0,
+          "positives": 82,
+          "scored": 5409,
+          "prevalence": 0.015159918654095026,
+          "ap_over_prevalence": 1.0260131261141345,
+          "budget_1pct": {
+            "tp": 6,
+            "inspected": 324,
+            "precision": 0.018518518518518517,
+            "thieves_found": 1,
+            "honest_day_rate": 0.009945505207006239,
+            "inspections_per_thief": 324.0
+          },
+          "precision_at_1pct_wilson": {
+            "k": 6,
+            "n": 324,
+            "p": 0.018518518518518517,
+            "lo": 0.008514036540127189,
+            "hi": 0.03980685989278432
+          },
+          "ap_ci95": [
+            0.012860594445958603,
+            0.020070644881904583
+          ],
+          "above_chance_rule": false
+        },
+        "N2": {
+          "average_precision": 0.021164912189785768,
+          "recall_at_precision_0.5": 0.0,
+          "positives": 91,
+          "scored": 5418,
+          "prevalence": 0.016795865633074936,
+          "ap_over_prevalence": 1.2601263103764757,
+          "budget_1pct": {
+            "tp": 13,
+            "inspected": 324,
+            "precision": 0.040123456790123455,
+            "thieves_found": 3,
+            "honest_day_rate": 0.009724608138875419,
+            "inspections_per_thief": 108.0
+          },
+          "precision_at_1pct_wilson": {
+            "k": 13,
+            "n": 324,
+            "p": 0.040123456790123455,
+            "lo": 0.02359567369702648,
+            "hi": 0.06742877225492105
+          },
+          "ap_ci95": [
+            0.01587769883855746,
+            0.05676777134350753
+          ],
+          "above_chance_rule": false
+        },
+        "N3": {
+          "average_precision": 0.016110316620158174,
+          "recall_at_precision_0.5": 0.0,
+          "positives": 85,
+          "scored": 5412,
+          "prevalence": 0.015705838876570583,
+          "ap_over_prevalence": 1.0257533358623063,
+          "budget_1pct": {
+            "tp": 6,
+            "inspected": 324,
+            "precision": 0.018518518518518517,
+            "thieves_found": 1,
+            "honest_day_rate": 0.009945505207006239,
+            "inspections_per_thief": 324.0
+          },
+          "precision_at_1pct_wilson": {
+            "k": 6,
+            "n": 324,
+            "p": 0.018518518518518517,
+            "lo": 0.008514036540127189,
+            "hi": 0.03980685989278432
+          },
+          "ap_ci95": [
+            0.013193409001328728,
+            0.02113147479213942
+          ],
+          "above_chance_rule": false
+        },
+        "N4": {
+          "average_precision": 0.5582785152059787,
+          "recall_at_precision_0.5": 0.55,
+          "positives": 80,
+          "scored": 5407,
+          "prevalence": 0.014795635287590161,
+          "ap_over_prevalence": 37.732649146484086,
+          "budget_1pct": {
+            "tp": 142,
+            "inspected": 324,
+            "precision": 0.4382716049382716,
+            "thieves_found": 37,
+            "honest_day_rate": 0.005687842647312659,
+            "inspections_per_thief": 8.756756756756756
+          },
+          "precision_at_1pct_wilson": {
+            "k": 142,
+            "n": 324,
+            "p": 0.4382716049382716,
+            "lo": 0.38527959582680715,
+            "hi": 0.49271026269023277
+          },
+          "ap_ci95": [
+            0.45498609633290965,
+            0.7093324397804562
+          ],
+          "above_chance_rule": true
+        },
+        "N5": {
+          "average_precision": 0.31913592220721115,
+          "recall_at_precision_0.5": 0.22666666666666666,
+          "positives": 75,
+          "scored": 5402,
+          "prevalence": 0.013883746760459089,
+          "ap_over_prevalence": 22.98629669017806,
+          "budget_1pct": {
+            "tp": 58,
+            "inspected": 324,
+            "precision": 0.17901234567901234,
+            "thieves_found": 21,
+            "honest_day_rate": 0.008322168613300675,
+            "inspections_per_thief": 15.428571428571429
+          },
+          "precision_at_1pct_wilson": {
+            "k": 58,
+            "n": 324,
+            "p": 0.17901234567901234,
+            "lo": 0.14110488782489025,
+            "hi": 0.22444237646371742
+          },
+          "ap_ci95": [
+            0.19231613600022576,
+            0.5158644865332768
+          ],
+          "above_chance_rule": true
+        },
+        "N6": {
+          "average_precision": 0.35203018513216944,
+          "recall_at_precision_0.5": 0.32142857142857145,
+          "positives": 84,
+          "scored": 5411,
+          "prevalence": 0.015523932729624839,
+          "ap_over_prevalence": 22.676611092263915,
+          "budget_1pct": {
+            "tp": 86,
+            "inspected": 324,
+            "precision": 0.2654320987654321,
+            "thieves_found": 28,
+            "honest_day_rate": 0.007444744910120579,
+            "inspections_per_thief": 11.571428571428571
+          },
+          "precision_at_1pct_wilson": {
+            "k": 86,
+            "n": 324,
+            "p": 0.2654320987654321,
+            "lo": 0.2203029958572632,
+            "hi": 0.3160584665074886
+          },
+          "ap_ci95": [
+            0.25042542567217774,
+            0.5071058572489985
+          ],
+          "above_chance_rule": true
+        }
+      },
+      "family_sets": {
+        "all_six": {
+          "families": [
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5",
+            "N6"
+          ],
+          "macro_average_precision": 0.21371235448087122,
+          "macro_average_precision_ci95": [
+            0.17810413594034633,
+            0.28548817472564664
+          ],
+          "macro_precision_at_1pct": 0.15997942386831276,
+          "macro_precision_at_1pct_ci95": [
+            0.1229417141500475,
+            0.2358511756176565
+          ],
+          "pooled_thieves_found_at_1pct": 91,
+          "pooled_precision_at_1pct": {
+            "k": 311,
+            "n": 1944,
+            "p": 0.15997942386831276,
+            "lo": 0.1443561480284371,
+            "hi": 0.17694390018903605
+          }
+        },
+        "redrawn_n1_n4": {
+          "families": [
+            "N1",
+            "N2",
+            "N3",
+            "N4"
+          ],
+          "macro_average_precision": 0.15277700488646168,
+          "macro_average_precision_ci95": [
+            0.1272058228639482,
+            0.1944626935694525
+          ],
+          "macro_precision_at_1pct": 0.12885802469135801,
+          "macro_precision_at_1pct_ci95": [
+            0.09895494857564603,
+            0.1812212307160508
+          ],
+          "pooled_thieves_found_at_1pct": 42,
+          "pooled_precision_at_1pct": {
+            "k": 167,
+            "n": 1296,
+            "p": 0.12885802469135801,
+            "lo": 0.11170767306642479,
+            "hi": 0.14820214979199112
+          }
+        },
+        "new_forms_n5_n6": {
+          "families": [
+            "N5",
+            "N6"
+          ],
+          "macro_average_precision": 0.3355830536696903,
+          "macro_average_precision_ci95": [
+            0.2535816251312226,
+            0.48896537797491124
+          ],
+          "macro_precision_at_1pct": 0.2222222222222222,
+          "macro_precision_at_1pct_ci95": [
+            0.14811868686868687,
+            0.36939550607091826
+          ],
+          "pooled_thieves_found_at_1pct": 49,
+          "pooled_precision_at_1pct": {
+            "k": 144,
+            "n": 648,
+            "p": 0.2222222222222222,
+            "lo": 0.19190147618146278,
+            "hi": 0.2558171106654031
+          }
+        }
+      },
+      "all_families_one_target": {
+        "label": "every thief of the listed families positive at once (descriptive)",
+        "average_precision": 0.338555199878995,
+        "recall_at_precision_0.5": 0.2515090543259557,
+        "positives": 497,
+        "scored": 5824,
+        "prevalence": 0.08533653846153846,
+        "ap_over_prevalence": 3.967294736610195,
+        "budget_1pct": {
+          "tp": 236,
+          "inspected": 343,
+          "precision": 0.6880466472303207,
+          "thieves_found": 65,
+          "honest_day_rate": 0.003344278868678234,
+          "inspections_per_thief": 5.276923076923077
+        },
+        "precision_at_1pct_wilson": {
+          "k": 236,
+          "n": 343,
+          "p": 0.6880466472303207,
+          "lo": 0.6371615700316744,
+          "hi": 0.7347661341422194
+        }
+      }
+    },
+    "peak": {
+      "label": "F3 score peak (src/revision/theft_general.py)",
+      "per_family": {
+        "N1": {
+          "average_precision": 0.016201725027671095,
+          "recall_at_precision_0.5": 0.0,
+          "positives": 82,
+          "scored": 5409,
+          "prevalence": 0.015159918654095026,
+          "ap_over_prevalence": 1.0687211057886945,
+          "budget_1pct": {
+            "tp": 8,
+            "inspected": 324,
+            "precision": 0.024691358024691357,
+            "thieves_found": 3,
+            "honest_day_rate": 0.009890024082917568,
+            "inspections_per_thief": 108.0
+          },
+          "precision_at_1pct_wilson": {
+            "k": 8,
+            "n": 324,
+            "p": 0.024691358024691357,
+            "lo": 0.012563322739889055,
+            "hi": 0.047958587841318456
+          },
+          "ap_ci95": [
+            0.013842780904611846,
+            0.03871377345053093
+          ],
+          "above_chance_rule": false
+        },
+        "N2": {
+          "average_precision": 0.6159407048359303,
+          "recall_at_precision_0.5": 0.5934065934065934,
+          "positives": 91,
+          "scored": 5418,
+          "prevalence": 0.016795865633074936,
+          "ap_over_prevalence": 36.67216196484693,
+          "budget_1pct": {
+            "tp": 212,
+            "inspected": 324,
+            "precision": 0.654320987654321,
+            "thieves_found": 52,
+            "honest_day_rate": 0.0035076399562726547,
+            "inspections_per_thief": 6.230769230769231
+          },
+          "precision_at_1pct_wilson": {
+            "k": 212,
+            "n": 324,
+            "p": 0.654320987654321,
+            "lo": 0.6009988614619072,
+            "hi": 0.704026492245493
+          },
+          "ap_ci95": [
+            0.5191237858352173,
+            0.7973415234476141
+          ],
+          "above_chance_rule": true
+        },
+        "N3": {
+          "average_precision": 0.018641197635347828,
+          "recall_at_precision_0.5": 0.0,
+          "positives": 85,
+          "scored": 5412,
+          "prevalence": 0.015705838876570583,
+          "ap_over_prevalence": 1.18689601885297,
+          "budget_1pct": {
+            "tp": 6,
+            "inspected": 324,
+            "precision": 0.018518518518518517,
+            "thieves_found": 3,
+            "honest_day_rate": 0.009952697204573289,
+            "inspections_per_thief": 108.0
+          },
+          "precision_at_1pct_wilson": {
+            "k": 6,
+            "n": 324,
+            "p": 0.018518518518518517,
+            "lo": 0.008514036540127189,
+            "hi": 0.03980685989278432
+          },
+          "ap_ci95": [
+            0.013768728241321155,
+            0.037691091664398435
+          ],
+          "above_chance_rule": false
+        },
+        "N4": {
+          "average_precision": 0.011018286286440837,
+          "recall_at_precision_0.5": 0.0,
+          "positives": 80,
+          "scored": 5407,
+          "prevalence": 0.014795635287590161,
+          "ap_over_prevalence": 0.74469842438482,
+          "budget_1pct": {
+            "tp": 0,
+            "inspected": 324,
+            "precision": 0.0,
+            "thieves_found": 0,
+            "honest_day_rate": 0.010138661713092724,
+            "inspections_per_thief": null
+          },
+          "precision_at_1pct_wilson": {
+            "k": 0,
+            "n": 324,
+            "p": 0.0,
+            "lo": 0.0,
+            "hi": 0.011717853988023486
+          },
+          "ap_ci95": [
+            0.009165857461907826,
+            0.01373843820232035
+          ],
+          "above_chance_rule": false
+        },
+        "N5": {
+          "average_precision": 0.00908387018266526,
+          "recall_at_precision_0.5": 0.0,
+          "positives": 75,
+          "scored": 5402,
+          "prevalence": 0.013883746760459089,
+          "ap_over_prevalence": 0.6542808896901032,
+          "budget_1pct": {
+            "tp": 1,
+            "inspected": 324,
+            "precision": 0.0030864197530864196,
+            "thieves_found": 1,
+            "honest_day_rate": 0.010106811438152931,
+            "inspections_per_thief": 324.0
+          },
+          "precision_at_1pct_wilson": {
+            "k": 1,
+            "n": 324,
+            "p": 0.0030864197530864196,
+            "lo": 0.0005450227751171051,
+            "hi": 0.017273338287054383
+          },
+          "ap_ci95": [
+            0.0069641036829564415,
+            0.011740308591078984
+          ],
+          "above_chance_rule": false
+        },
+        "N6": {
+          "average_precision": 0.021542576008836634,
+          "recall_at_precision_0.5": 0.0,
+          "positives": 84,
+          "scored": 5411,
+          "prevalence": 0.015523932729624839,
+          "ap_over_prevalence": 1.3877009379025598,
+          "budget_1pct": {
+            "tp": 9,
+            "inspected": 324,
+            "precision": 0.027777777777777776,
+            "thieves_found": 7,
+            "honest_day_rate": 0.00985714637975391,
+            "inspections_per_thief": 46.285714285714285
+          },
+          "precision_at_1pct_wilson": {
+            "k": 9,
+            "n": 324,
+            "p": 0.027777777777777776,
+            "lo": 0.014681306807198528,
+            "hi": 0.05194111084815698
+          },
+          "ap_ci95": [
+            0.01594447167855457,
+            0.05539430834416695
+          ],
+          "above_chance_rule": true
+        }
+      },
+      "family_sets": {
+        "all_six": {
+          "families": [
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5",
+            "N6"
+          ],
+          "macro_average_precision": 0.11540472666281536,
+          "macro_average_precision_ci95": [
+            0.09946430634886592,
+            0.14851071261474863
+          ],
+          "macro_precision_at_1pct": 0.12139917695473251,
+          "macro_precision_at_1pct_ci95": [
+            0.09443672839506173,
+            0.1553520496992719
+          ],
+          "pooled_thieves_found_at_1pct": 66,
+          "pooled_precision_at_1pct": {
+            "k": 236,
+            "n": 1944,
+            "p": 0.12139917695473251,
+            "lo": 0.10762282103142638,
+            "hi": 0.13666891193084324
+          }
+        },
+        "redrawn_n1_n4": {
+          "families": [
+            "N1",
+            "N2",
+            "N3",
+            "N4"
+          ],
+          "macro_average_precision": 0.16545047844634755,
+          "macro_average_precision_ci95": [
+            0.14161755461317568,
+            0.21366227944849
+          ],
+          "macro_precision_at_1pct": 0.1743827160493827,
+          "macro_precision_at_1pct_ci95": [
+            0.13425925925925927,
+            0.22231906066960413
+          ],
+          "pooled_thieves_found_at_1pct": 58,
+          "pooled_precision_at_1pct": {
+            "k": 226,
+            "n": 1296,
+            "p": 0.1743827160493827,
+            "lo": 0.15469486680605202,
+            "hi": 0.19599524805101973
+          }
+        },
+        "new_forms_n5_n6": {
+          "families": [
+            "N5",
+            "N6"
+          ],
+          "macro_average_precision": 0.015313223095750946,
+          "macro_average_precision_ci95": [
+            0.012561046314740936,
+            0.032213174970884974
+          ],
+          "macro_precision_at_1pct": 0.015432098765432098,
+          "macro_precision_at_1pct_ci95": [
+            0.004648650077880123,
+            0.03449190177638448
+          ],
+          "pooled_thieves_found_at_1pct": 8,
+          "pooled_precision_at_1pct": {
+            "k": 10,
+            "n": 648,
+            "p": 0.015432098765432098,
+            "lo": 0.008403529615018102,
+            "hi": 0.02817222744007013
+          }
+        }
+      },
+      "all_families_one_target": {
+        "label": "every thief of the listed families positive at once (descriptive)",
+        "average_precision": 0.20846540257558338,
+        "recall_at_precision_0.5": 0.12072434607645875,
+        "positives": 497,
+        "scored": 5824,
+        "prevalence": 0.08533653846153846,
+        "ap_over_prevalence": 2.44286218229416,
+        "budget_1pct": {
+          "tp": 227,
+          "inspected": 343,
+          "precision": 0.6618075801749271,
+          "thieves_found": 61,
+          "honest_day_rate": 0.0036350410560318258,
+          "inspections_per_thief": 5.622950819672131
+        },
+        "precision_at_1pct_wilson": {
+          "k": 227,
+          "n": 343,
+          "p": 0.6618075801749271,
+          "lo": 0.6101936039667133,
+          "hi": 0.7098372112526836
+        }
+      }
+    },
+    "frac": {
+      "label": "F3 score frac (src/revision/theft_general.py)",
+      "per_family": {
+        "N1": {
+          "average_precision": 0.4827317424475103,
+          "recall_at_precision_0.5": 0.43902439024390244,
+          "positives": 82,
+          "scored": 5409,
+          "prevalence": 0.015159918654095026,
+          "ap_over_prevalence": 31.842634084129067,
+          "budget_1pct": {
+            "tp": 120,
+            "inspected": 324,
+            "precision": 0.37037037037037035,
+            "thieves_found": 44,
+            "honest_day_rate": 0.0063864938395403695,
+            "inspections_per_thief": 7.363636363636363
+          },
+          "precision_at_1pct_wilson": {
+            "k": 120,
+            "n": 324,
+            "p": 0.37037037037037035,
+            "lo": 0.31959340660336194,
+            "hi": 0.4241852962824219
+          },
+          "ap_ci95": [
+            0.38041489994900846,
+            0.5991152912192871
+          ],
+          "above_chance_rule": true
+        },
+        "N2": {
+          "average_precision": 0.06298620191086116,
+          "recall_at_precision_0.5": 0.03296703296703297,
+          "positives": 91,
+          "scored": 5418,
+          "prevalence": 0.016795865633074936,
+          "ap_over_prevalence": 3.7501015599235794,
+          "budget_1pct": {
+            "tp": 14,
+            "inspected": 324,
+            "precision": 0.043209876543209874,
+            "thieves_found": 12,
+            "honest_day_rate": 0.00970097728972654,
+            "inspections_per_thief": 27.0
+          },
+          "precision_at_1pct_wilson": {
+            "k": 14,
+            "n": 324,
+            "p": 0.043209876543209874,
+            "lo": 0.025910787339700897,
+            "hi": 0.07121416568639463
+          },
+          "ap_ci95": [
+            0.022773603548196512,
+            0.12429231928212034
+          ],
+          "above_chance_rule": true
+        },
+        "N3": {
+          "average_precision": 0.11400688973562481,
+          "recall_at_precision_0.5": 0.07058823529411765,
+          "positives": 85,
+          "scored": 5412,
+          "prevalence": 0.015705838876570583,
+          "ap_over_prevalence": 7.258885732343547,
+          "budget_1pct": {
+            "tp": 27,
+            "inspected": 324,
+            "precision": 0.08333333333333333,
+            "thieves_found": 18,
+            "honest_day_rate": 0.009296170569524012,
+            "inspections_per_thief": 18.0
+          },
+          "precision_at_1pct_wilson": {
+            "k": 27,
+            "n": 324,
+            "p": 0.08333333333333333,
+            "lo": 0.05790155044537075,
+            "hi": 0.11852999454464881
+          },
+          "ap_ci95": [
+            0.07086872934405607,
+            0.22021352223891977
+          ],
+          "above_chance_rule": true
+        },
+        "N4": {
+          "average_precision": 0.025698212863074867,
+          "recall_at_precision_0.5": 0.0,
+          "positives": 80,
+          "scored": 5407,
+          "prevalence": 0.014795635287590161,
+          "ap_over_prevalence": 1.7368779618830725,
+          "budget_1pct": {
+            "tp": 7,
+            "inspected": 324,
+            "precision": 0.021604938271604937,
+            "thieves_found": 4,
+            "honest_day_rate": 0.00991981950140963,
+            "inspections_per_thief": 81.0
+          },
+          "precision_at_1pct_wilson": {
+            "k": 7,
+            "n": 324,
+            "p": 0.021604938271604937,
+            "lo": 0.0105038614103964,
+            "hi": 0.043917542096663105
+          },
+          "ap_ci95": [
+            0.020204801315320906,
+            0.044025150758178894
+          ],
+          "above_chance_rule": true
+        },
+        "N5": {
+          "average_precision": 0.5219873266631738,
+          "recall_at_precision_0.5": 0.49333333333333335,
+          "positives": 75,
+          "scored": 5402,
+          "prevalence": 0.013883746760459089,
+          "ap_over_prevalence": 37.59700718179287,
+          "budget_1pct": {
+            "tp": 87,
+            "inspected": 324,
+            "precision": 0.26851851851851855,
+            "thieves_found": 39,
+            "honest_day_rate": 0.007427278630314886,
+            "inspections_per_thief": 8.307692307692308
+          },
+          "precision_at_1pct_wilson": {
+            "k": 87,
+            "n": 324,
+            "p": 0.26851851851851855,
+            "lo": 0.22317960310313184,
+            "hi": 0.31928236633576795
+          },
+          "ap_ci95": [
+            0.3848869705949261,
+            0.6536183026848356
+          ],
+          "above_chance_rule": true
+        },
+        "N6": {
+          "average_precision": 0.018359930652043104,
+          "recall_at_precision_0.5": 0.0,
+          "positives": 84,
+          "scored": 5411,
+          "prevalence": 0.015523932729624839,
+          "ap_over_prevalence": 1.1826855328357766,
+          "budget_1pct": {
+            "tp": 9,
+            "inspected": 324,
+            "precision": 0.027777777777777776,
+            "thieves_found": 5,
+            "honest_day_rate": 0.009861256092649368,
+            "inspections_per_thief": 64.8
+          },
+          "precision_at_1pct_wilson": {
+            "k": 9,
+            "n": 324,
+            "p": 0.027777777777777776,
+            "lo": 0.014681306807198528,
+            "hi": 0.05194111084815698
+          },
+          "ap_ci95": [
+            0.01403022206187268,
+            0.026287868854631236
+          ],
+          "above_chance_rule": false
+        }
+      },
+      "family_sets": {
+        "all_six": {
+          "families": [
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5",
+            "N6"
+          ],
+          "macro_average_precision": 0.20429505071204798,
+          "macro_average_precision_ci95": [
+            0.17154606973635816,
+            0.25508968341614124
+          ],
+          "macro_precision_at_1pct": 0.13580246913580246,
+          "macro_precision_at_1pct_ci95": [
+            0.11427598517722964,
+            0.18569958847736626
+          ],
+          "pooled_thieves_found_at_1pct": 122,
+          "pooled_precision_at_1pct": {
+            "k": 264,
+            "n": 1944,
+            "p": 0.13580246913580246,
+            "lo": 0.12128993916534962,
+            "hi": 0.1517515648255293
+          }
+        },
+        "redrawn_n1_n4": {
+          "families": [
+            "N1",
+            "N2",
+            "N3",
+            "N4"
+          ],
+          "macro_average_precision": 0.17135576173926778,
+          "macro_average_precision_ci95": [
+            0.13757306035292372,
+            0.22689925532601934
+          ],
+          "macro_precision_at_1pct": 0.12962962962962962,
+          "macro_precision_at_1pct_ci95": [
+            0.10493363216767472,
+            0.18287037037037038
+          ],
+          "pooled_thieves_found_at_1pct": 78,
+          "pooled_precision_at_1pct": {
+            "k": 168,
+            "n": 1296,
+            "p": 0.12962962962962962,
+            "lo": 0.11243085797791325,
+            "hi": 0.14901761389742907
+          }
+        },
+        "new_forms_n5_n6": {
+          "families": [
+            "N5",
+            "N6"
+          ],
+          "macro_average_precision": 0.27017362865760847,
+          "macro_average_precision_ci95": [
+            0.20145106653504238,
+            0.33657033089325034
+          ],
+          "macro_precision_at_1pct": 0.14814814814814817,
+          "macro_precision_at_1pct_ci95": [
+            0.11470284150695124,
+            0.20864859464879387
+          ],
+          "pooled_thieves_found_at_1pct": 44,
+          "pooled_precision_at_1pct": {
+            "k": 96,
+            "n": 648,
+            "p": 0.14814814814814814,
+            "lo": 0.12287116437288567,
+            "hi": 0.17757237896647773
+          }
+        }
+      },
+      "all_families_one_target": {
+        "label": "every thief of the listed families positive at once (descriptive)",
+        "average_precision": 0.3434545099313337,
+        "recall_at_precision_0.5": 0.22535211267605634,
+        "positives": 497,
+        "scored": 5824,
+        "prevalence": 0.08533653846153846,
+        "ap_over_prevalence": 4.024706369899572,
+        "budget_1pct": {
+          "tp": 205,
+          "inspected": 343,
+          "precision": 0.597667638483965,
+          "thieves_found": 95,
+          "honest_day_rate": 0.004333692248259536,
+          "inspections_per_thief": 3.610526315789474
+        },
+        "precision_at_1pct_wilson": {
+          "k": 205,
+          "n": 343,
+          "p": 0.597667638483965,
+          "lo": 0.544967038745668,
+          "hi": 0.648204714584959
+        }
+      }
+    },
+    "fuse6_max": {
+      "label": "fuse6_max: rank fusion (max) of c1, jokar_static, jokar_update, block, peak, frac",
+      "per_family": {
+        "N1": {
+          "average_precision": 0.6162310273342978,
+          "recall_at_precision_0.5": 0.5975609756097561,
+          "positives": 82,
+          "scored": 5409,
+          "prevalence": 0.015159918654095026,
+          "ap_over_prevalence": 40.64870276647826,
+          "budget_1pct": {
+            "tp": 184,
+            "inspected": 324,
+            "precision": 0.5679012345679012,
+            "thieves_found": 52,
+            "honest_day_rate": 0.004378899090109565,
+            "inspections_per_thief": 6.230769230769231
+          },
+          "precision_at_1pct_wilson": {
+            "k": 184,
+            "n": 324,
+            "p": 0.5679012345679012,
+            "lo": 0.5134765698917285,
+            "hi": 0.6207345857395274
+          },
+          "ap_ci95": [
+            0.5214146228521642,
+            0.7326321298975933
+          ],
+          "above_chance_rule": true
+        },
+        "N2": {
+          "average_precision": 0.5350038666573212,
+          "recall_at_precision_0.5": 0.5274725274725275,
+          "positives": 91,
+          "scored": 5418,
+          "prevalence": 0.016795865633074936,
+          "ap_over_prevalence": 31.853307137905126,
+          "budget_1pct": {
+            "tp": 178,
+            "inspected": 324,
+            "precision": 0.5493827160493827,
+            "thieves_found": 47,
+            "honest_day_rate": 0.004568973311524457,
+            "inspections_per_thief": 6.8936170212765955
+          },
+          "precision_at_1pct_wilson": {
+            "k": 178,
+            "n": 324,
+            "p": 0.5493827160493827,
+            "lo": 0.49494105845756803,
+            "hi": 0.6026670547288
+          },
+          "ap_ci95": [
+            0.43830293301552187,
+            0.6573390649648371
+          ],
+          "above_chance_rule": true
+        },
+        "N3": {
+          "average_precision": 0.07232960230745948,
+          "recall_at_precision_0.5": 0.03529411764705882,
+          "positives": 85,
+          "scored": 5412,
+          "prevalence": 0.015705838876570583,
+          "ap_over_prevalence": 4.605268325740832,
+          "budget_1pct": {
+            "tp": 16,
+            "inspected": 324,
+            "precision": 0.04938271604938271,
+            "thieves_found": 13,
+            "honest_day_rate": 0.009648578450309461,
+            "inspections_per_thief": 24.923076923076923
+          },
+          "precision_at_1pct_wilson": {
+            "k": 16,
+            "n": 324,
+            "p": 0.04938271604938271,
+            "lo": 0.030622082899933182,
+            "hi": 0.07870388427445836
+          },
+          "ap_ci95": [
+            0.04163277550091591,
+            0.13089298852910378
+          ],
+          "above_chance_rule": true
+        },
+        "N4": {
+          "average_precision": 0.32436704463046473,
+          "recall_at_precision_0.5": 0.2125,
+          "positives": 80,
+          "scored": 5407,
+          "prevalence": 0.014795635287590161,
+          "ap_over_prevalence": 21.923157628961533,
+          "budget_1pct": {
+            "tp": 97,
+            "inspected": 324,
+            "precision": 0.2993827160493827,
+            "thieves_found": 31,
+            "honest_day_rate": 0.0071077484526930945,
+            "inspections_per_thief": 10.451612903225806
+          },
+          "precision_at_1pct_wilson": {
+            "k": 97,
+            "n": 324,
+            "p": 0.2993827160493827,
+            "lo": 0.2521010926371902,
+            "hi": 0.35136594754318956
+          },
+          "ap_ci95": [
+            0.21168249323472443,
+            0.5194530694739551
+          ],
+          "above_chance_rule": true
+        },
+        "N5": {
+          "average_precision": 0.5812047922565131,
+          "recall_at_precision_0.5": 0.5866666666666667,
+          "positives": 75,
+          "scored": 5402,
+          "prevalence": 0.013883746760459089,
+          "ap_over_prevalence": 41.86224383692912,
+          "budget_1pct": {
+            "tp": 108,
+            "inspected": 324,
+            "precision": 0.3333333333333333,
+            "thieves_found": 45,
+            "honest_day_rate": 0.006769724567041746,
+            "inspections_per_thief": 7.2
+          },
+          "precision_at_1pct_wilson": {
+            "k": 108,
+            "n": 324,
+            "p": 0.3333333333333333,
+            "lo": 0.28421986535013566,
+            "hi": 0.3863527526458721
+          },
+          "ap_ci95": [
+            0.4857209122670764,
+            0.7118652562595297
+          ],
+          "above_chance_rule": true
+        },
+        "N6": {
+          "average_precision": 0.3596411993494211,
+          "recall_at_precision_0.5": 0.32142857142857145,
+          "positives": 84,
+          "scored": 5411,
+          "prevalence": 0.015523932729624839,
+          "ap_over_prevalence": 23.166887258091876,
+          "budget_1pct": {
+            "tp": 92,
+            "inspected": 324,
+            "precision": 0.2839506172839506,
+            "thieves_found": 33,
+            "honest_day_rate": 0.007269054683839787,
+            "inspections_per_thief": 9.818181818181818
+          },
+          "precision_at_1pct_wilson": {
+            "k": 92,
+            "n": 324,
+            "p": 0.2839506172839506,
+            "lo": 0.23760572973529054,
+            "hi": 0.33535877507434914
+          },
+          "ap_ci95": [
+            0.26489303326839947,
+            0.46560261248947676
+          ],
+          "above_chance_rule": true
+        }
+      },
+      "family_sets": {
+        "all_six": {
+          "families": [
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5",
+            "N6"
+          ],
+          "macro_average_precision": 0.41479625542257964,
+          "macro_average_precision_ci95": [
+            0.37116069949380964,
+            0.4971171157574793
+          ],
+          "macro_precision_at_1pct": 0.34722222222222227,
+          "macro_precision_at_1pct_ci95": [
+            0.29827198301003277,
+            0.41153331003959936
+          ],
+          "pooled_thieves_found_at_1pct": 221,
+          "pooled_precision_at_1pct": {
+            "k": 675,
+            "n": 1944,
+            "p": 0.3472222222222222,
+            "lo": 0.32637843364330943,
+            "hi": 0.3686686379460846
+          }
+        },
+        "redrawn_n1_n4": {
+          "families": [
+            "N1",
+            "N2",
+            "N3",
+            "N4"
+          ],
+          "macro_average_precision": 0.38698288523238583,
+          "macro_average_precision_ci95": [
+            0.3393985614312763,
+            0.4754921550132126
+          ],
+          "macro_precision_at_1pct": 0.36651234567901236,
+          "macro_precision_at_1pct_ci95": [
+            0.3109684358636242,
+            0.4399686298574845
+          ],
+          "pooled_thieves_found_at_1pct": 143,
+          "pooled_precision_at_1pct": {
+            "k": 475,
+            "n": 1296,
+            "p": 0.36651234567901236,
+            "lo": 0.3407085375053507,
+            "hi": 0.39310518256638727
+          }
+        },
+        "new_forms_n5_n6": {
+          "families": [
+            "N5",
+            "N6"
+          ],
+          "macro_average_precision": 0.4704229958029671,
+          "macro_average_precision_ci95": [
+            0.40550155194487764,
+            0.5615614154248133
+          ],
+          "macro_precision_at_1pct": 0.30864197530864196,
+          "macro_precision_at_1pct_ci95": [
+            0.24537037037037038,
+            0.3778078503523177
+          ],
+          "pooled_thieves_found_at_1pct": 78,
+          "pooled_precision_at_1pct": {
+            "k": 200,
+            "n": 648,
+            "p": 0.30864197530864196,
+            "lo": 0.2742897415663312,
+            "hi": 0.34524972937262083
+          }
+        }
+      },
+      "all_families_one_target": {
+        "label": "every thief of the listed families positive at once (descriptive)",
+        "average_precision": 0.5945838572824911,
+        "recall_at_precision_0.5": 0.5271629778672032,
+        "positives": 497,
+        "scored": 5824,
+        "prevalence": 0.08533653846153846,
+        "ap_over_prevalence": 6.967517876887783,
+        "budget_1pct": {
+          "tp": 316,
+          "inspected": 343,
+          "precision": 0.9212827988338192,
+          "thieves_found": 101,
+          "honest_day_rate": 0.0008404362871209817,
+          "inspections_per_thief": 3.396039603960396
+        },
+        "precision_at_1pct_wilson": {
+          "k": 316,
+          "n": 343,
+          "p": 0.9212827988338192,
+          "lo": 0.8878937167488683,
+          "hi": 0.9453396670205525
+        }
+      }
+    },
+    "fuse3_mean": {
+      "label": "fuse3_mean: rank fusion (mean) of c1, jokar_static, jokar_update",
+      "per_family": {
+        "N1": {
+          "average_precision": 0.4403964359227775,
+          "recall_at_precision_0.5": 0.36585365853658536,
+          "positives": 82,
+          "scored": 5409,
+          "prevalence": 0.015159918654095026,
+          "ap_over_prevalence": 29.050052706174434,
+          "budget_1pct": {
+            "tp": 146,
+            "inspected": 324,
+            "precision": 0.4506172839506173,
+            "thieves_found": 52,
+            "honest_day_rate": 0.005593319250717145,
+            "inspections_per_thief": 6.230769230769231
+          },
+          "precision_at_1pct_wilson": {
+            "k": 146,
+            "n": 324,
+            "p": 0.4506172839506173,
+            "lo": 0.3973329452712,
+            "hi": 0.5050589415424319
+          },
+          "ap_ci95": [
+            0.32506432246591976,
+            0.6899630541136053
+          ],
+          "above_chance_rule": true
+        },
+        "N2": {
+          "average_precision": 0.0639074424511986,
+          "recall_at_precision_0.5": 0.03296703296703297,
+          "positives": 91,
+          "scored": 5418,
+          "prevalence": 0.016795865633074936,
+          "ap_over_prevalence": 3.804950804402132,
+          "budget_1pct": {
+            "tp": 32,
+            "inspected": 324,
+            "precision": 0.09876543209876543,
+            "thieves_found": 18,
+            "honest_day_rate": 0.009176988895555757,
+            "inspections_per_thief": 18.0
+          },
+          "precision_at_1pct_wilson": {
+            "k": 32,
+            "n": 324,
+            "p": 0.09876543209876543,
+            "lo": 0.07083084970888814,
+            "hi": 0.13610323065187144
+          },
+          "ap_ci95": [
+            0.03068711522149772,
+            0.16159359604897197
+          ],
+          "above_chance_rule": true
+        },
+        "N3": {
+          "average_precision": 0.06802669120422304,
+          "recall_at_precision_0.5": 0.0,
+          "positives": 85,
+          "scored": 5412,
+          "prevalence": 0.015705838876570583,
+          "ap_over_prevalence": 4.33129944467359,
+          "budget_1pct": {
+            "tp": 17,
+            "inspected": 324,
+            "precision": 0.05246913580246913,
+            "thieves_found": 9,
+            "honest_day_rate": 0.009645496165637868,
+            "inspections_per_thief": 36.0
+          },
+          "precision_at_1pct_wilson": {
+            "k": 17,
+            "n": 324,
+            "p": 0.05246913580246913,
+            "lo": 0.033013704756341605,
+            "hi": 0.08241276949219793
+          },
+          "ap_ci95": [
+            0.04817846929364202,
+            0.28724293108870097
+          ],
+          "above_chance_rule": true
+        },
+        "N4": {
+          "average_precision": 0.022137036714202175,
+          "recall_at_precision_0.5": 0.0,
+          "positives": 80,
+          "scored": 5407,
+          "prevalence": 0.014795635287590161,
+          "ap_over_prevalence": 1.4961869689211396,
+          "budget_1pct": {
+            "tp": 10,
+            "inspected": 324,
+            "precision": 0.030864197530864196,
+            "thieves_found": 6,
+            "honest_day_rate": 0.009865365805544824,
+            "inspections_per_thief": 54.0
+          },
+          "precision_at_1pct_wilson": {
+            "k": 10,
+            "n": 324,
+            "p": 0.030864197530864196,
+            "lo": 0.016849423300918206,
+            "hi": 0.05587350142858531
+          },
+          "ap_ci95": [
+            0.018237547238461483,
+            0.0655031635061546
+          ],
+          "above_chance_rule": true
+        },
+        "N5": {
+          "average_precision": 0.2426112775335025,
+          "recall_at_precision_0.5": 0.16,
+          "positives": 75,
+          "scored": 5402,
+          "prevalence": 0.013883746760459089,
+          "ap_over_prevalence": 17.474481616479743,
+          "budget_1pct": {
+            "tp": 70,
+            "inspected": 324,
+            "precision": 0.21604938271604937,
+            "thieves_found": 33,
+            "honest_day_rate": 0.007983117299425461,
+            "inspections_per_thief": 9.818181818181818
+          },
+          "precision_at_1pct_wilson": {
+            "k": 70,
+            "n": 324,
+            "p": 0.21604938271604937,
+            "lo": 0.1747028815226492,
+            "hi": 0.2640504676557345
+          },
+          "ap_ci95": [
+            0.1329735151128695,
+            0.5730215056142322
+          ],
+          "above_chance_rule": true
+        },
+        "N6": {
+          "average_precision": 0.05707968960549327,
+          "recall_at_precision_0.5": 0.011904761904761904,
+          "positives": 84,
+          "scored": 5411,
+          "prevalence": 0.015523932729624839,
+          "ap_over_prevalence": 3.676883338753858,
+          "budget_1pct": {
+            "tp": 26,
+            "inspected": 324,
+            "precision": 0.08024691358024691,
+            "thieves_found": 12,
+            "honest_day_rate": 0.009361925975851327,
+            "inspections_per_thief": 27.0
+          },
+          "precision_at_1pct_wilson": {
+            "k": 26,
+            "n": 324,
+            "p": 0.08024691358024691,
+            "lo": 0.055348470349771986,
+            "hi": 0.11498256756609958
+          },
+          "ap_ci95": [
+            0.03287132761768051,
+            0.19981007129189038
+          ],
+          "above_chance_rule": true
+        }
+      },
+      "family_sets": {
+        "all_six": {
+          "families": [
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5",
+            "N6"
+          ],
+          "macro_average_precision": 0.14902642890523285,
+          "macro_average_precision_ci95": [
+            0.11370218135716804,
+            0.3084490880613382
+          ],
+          "macro_precision_at_1pct": 0.15483539094650206,
+          "macro_precision_at_1pct_ci95": [
+            0.1311852263852734,
+            0.23125507339253545
+          ],
+          "pooled_thieves_found_at_1pct": 130,
+          "pooled_precision_at_1pct": {
+            "k": 301,
+            "n": 1944,
+            "p": 0.15483539094650206,
+            "lo": 0.139436561163965,
+            "hi": 0.17159571168614765
+          }
+        },
+        "redrawn_n1_n4": {
+          "families": [
+            "N1",
+            "N2",
+            "N3",
+            "N4"
+          ],
+          "macro_average_precision": 0.1486169015731003,
+          "macro_average_precision_ci95": [
+            0.11547615177029476,
+            0.28844517421949656
+          ],
+          "macro_precision_at_1pct": 0.15817901234567902,
+          "macro_precision_at_1pct_ci95": [
+            0.1318147038455472,
+            0.22978248314776942
+          ],
+          "pooled_thieves_found_at_1pct": 85,
+          "pooled_precision_at_1pct": {
+            "k": 205,
+            "n": 1296,
+            "p": 0.15817901234567902,
+            "lo": 0.13932566128724794,
+            "hi": 0.17905282421437008
+          }
+        },
+        "new_forms_n5_n6": {
+          "families": [
+            "N5",
+            "N6"
+          ],
+          "macro_average_precision": 0.1498454835694979,
+          "macro_average_precision_ci95": [
+            0.09119806596713492,
+            0.36811879164346484
+          ],
+          "macro_precision_at_1pct": 0.14814814814814814,
+          "macro_precision_at_1pct_ci95": [
+            0.11306699881642487,
+            0.24371069182389937
+          ],
+          "pooled_thieves_found_at_1pct": 45,
+          "pooled_precision_at_1pct": {
+            "k": 96,
+            "n": 648,
+            "p": 0.14814814814814814,
+            "lo": 0.12287116437288567,
+            "hi": 0.17757237896647773
+          }
+        }
+      },
+      "all_families_one_target": {
+        "label": "every thief of the listed families positive at once (descriptive)",
+        "average_precision": 0.32871446477305094,
+        "recall_at_precision_0.5": 0.1710261569416499,
+        "positives": 497,
+        "scored": 5824,
+        "prevalence": 0.08533653846153846,
+        "ap_over_prevalence": 3.8519779533968785,
+        "budget_1pct": {
+          "tp": 197,
+          "inspected": 343,
+          "precision": 0.5743440233236151,
+          "thieves_found": 81,
+          "honest_day_rate": 0.0045895218760017426,
+          "inspections_per_thief": 4.234567901234568
+        },
+        "precision_at_1pct_wilson": {
+          "k": 197,
+          "n": 343,
+          "p": 0.5743440233236151,
+          "lo": 0.5214778387881382,
+          "hi": 0.625563346582936
+        }
+      }
+    }
+  },
+  "paired_differences": {
+    "block_minus_jokar_update": {
+      "per_family_ap": {
+        "N1": {
+          "point": -0.3635327664210049,
+          "ci95": [
+            -0.5217290117032722,
+            -0.27163593108999584
+          ]
+        },
+        "N2": {
+          "point": -0.06481371155656852,
+          "ci95": [
+            -0.1716784173718025,
+            -0.005009812340360818
+          ]
+        },
+        "N3": {
+          "point": -0.05495948332112917,
+          "ci95": [
+            -0.11210760070595217,
+            -0.03206999075133086
+          ]
+        },
+        "N4": {
+          "point": 0.5454550751781122,
+          "ci95": [
+            0.44162043000128526,
+            0.6963904823410727
+          ]
+        },
+        "N5": {
+          "point": 0.2747051196682587,
+          "ci95": [
+            0.10961305303159802,
+            0.46302469481557196
+          ]
+        },
+        "N6": {
+          "point": 0.19028372487922895,
+          "ci95": [
+            0.05309965223594062,
+            0.3358251924398516
+          ]
+        }
+      },
+      "family_sets": {
+        "all_six": {
+          "macro_ap": {
+            "point": 0.0878563264044829,
+            "ci95": [
+              0.010090780110670926,
+              0.15753153288648036
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": -0.009773662551440299,
+            "ci95": [
+              -0.06084335659007242,
+              0.06603013174436412
+            ]
+          },
+          "pooled_thieves_found_difference": -51
+        },
+        "redrawn_n1_n4": {
+          "macro_ap": {
+            "point": 0.015537278469852422,
+            "ci95": [
+              -0.053936113827570756,
+              0.06518753454600615
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": -0.04089506172839505,
+            "ci95": [
+              -0.09560175806956393,
+              0.01785739202650838
+            ]
+          },
+          "pooled_thieves_found_difference": -49
+        },
+        "new_forms_n5_n6": {
+          "macro_ap": {
+            "point": 0.23249442227374387,
+            "ci95": [
+              0.11689266443749598,
+              0.37574409192968167
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.05246913580246915,
+            "ci95": [
+              -0.0185213940648723,
+              0.19135802469135801
+            ]
+          },
+          "pooled_thieves_found_difference": -2
+        }
+      }
+    },
+    "block_minus_jokar_static": {
+      "per_family_ap": {
+        "N1": {
+          "point": -0.23398045458152042,
+          "ci95": [
+            -0.34981145452046103,
+            -0.14673922887035798
+          ]
+        },
+        "N2": {
+          "point": -0.006073131261890633,
+          "ci95": [
+            -0.03631748577536331,
+            0.02792665930148059
+          ]
+        },
+        "N3": {
+          "point": -0.01952087123049731,
+          "ci95": [
+            -0.04006112224164041,
+            -0.011869904996433275
+          ]
+        },
+        "N4": {
+          "point": 0.5239503418118993,
+          "ci95": [
+            0.410174774502788,
+            0.6795674068946163
+          ]
+        },
+        "N5": {
+          "point": 0.038854375833009824,
+          "ci95": [
+            -0.10494088517993104,
+            0.23490626712073076
+          ]
+        },
+        "N6": {
+          "point": 0.2469917407836152,
+          "ci95": [
+            0.13998733817091571,
+            0.3817246973107327
+          ]
+        }
+      },
+      "family_sets": {
+        "all_six": {
+          "macro_ap": {
+            "point": 0.09170366689243598,
+            "ci95": [
+              0.04159072878466901,
+              0.15643116466317059
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.010288065843621408,
+            "ci95": [
+              -0.049994707759655324,
+              0.08282404242974359
+            ]
+          },
+          "pooled_thieves_found_difference": -68
+        },
+        "redrawn_n1_n4": {
+          "macro_ap": {
+            "point": 0.06609397118449771,
+            "ci95": [
+              0.01941164088760218,
+              0.11216369419191685
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.008487654320987637,
+            "ci95": [
+              -0.04267436560164065,
+              0.06395807276591538
+            ]
+          },
+          "pooled_thieves_found_difference": -44
+        },
+        "new_forms_n5_n6": {
+          "macro_ap": {
+            "point": 0.14292305830831253,
+            "ci95": [
+              0.041202776176641726,
+              0.27827410890853777
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.013888888888888867,
+            "ci95": [
+              -0.08779333837658193,
+              0.1525388428373196
+            ]
+          },
+          "pooled_thieves_found_difference": -24
+        }
+      }
+    },
+    "block_minus_c1": {
+      "per_family_ap": {
+        "N1": {
+          "point": -0.4768718763164332,
+          "ci95": [
+            -0.6864347175433121,
+            -0.35760378746960997
+          ]
+        },
+        "N2": {
+          "point": -0.032307338795985005,
+          "ci95": [
+            -0.10116217353877686,
+            0.0013639030243494232
+          ]
+        },
+        "N3": {
+          "point": -0.01126912415897707,
+          "ci95": [
+            -0.040283431597865745,
+            -0.006354417316557873
+          ]
+        },
+        "N4": {
+          "point": 0.5246354118565156,
+          "ci95": [
+            0.4113061631327372,
+            0.6710824854998355
+          ]
+        },
+        "N5": {
+          "point": 0.039978666324753775,
+          "ci95": [
+            -0.20142514061686173,
+            0.23115749352018902
+          ]
+        },
+        "N6": {
+          "point": 0.3357963528627768,
+          "ci95": [
+            0.23328823473202162,
+            0.4884297050438009
+          ]
+        }
+      },
+      "family_sets": {
+        "all_six": {
+          "macro_ap": {
+            "point": 0.06332701529544185,
+            "ci95": [
+              -0.02049042342968964,
+              0.12201112782658081
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.05246913580246915,
+            "ci95": [
+              -0.03827475332243622,
+              0.1251695743674587
+            ]
+          },
+          "pooled_thieves_found_difference": 29
+        },
+        "redrawn_n1_n4": {
+          "macro_ap": {
+            "point": 0.0010467681462801026,
+            "ci95": [
+              -0.0755544914058195,
+              0.04636168406997308
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.006944444444444434,
+            "ci95": [
+              -0.07787611293911238,
+              0.0648180279977863
+            ]
+          },
+          "pooled_thieves_found_difference": 0
+        },
+        "new_forms_n5_n6": {
+          "macro_ap": {
+            "point": 0.18788750959376532,
+            "ci95": [
+              0.06768579275330906,
+              0.31502904297566064
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.1435185185185185,
+            "ci95": [
+              0.01843923194021251,
+              0.2777905198776758
+            ]
+          },
+          "pooled_thieves_found_difference": 29
+        }
+      }
+    },
+    "peak_minus_jokar_update": {
+      "per_family_ap": {
+        "N1": {
+          "point": -0.3628853169232578,
+          "ci95": [
+            -0.5147525723480019,
+            -0.2658541780386858
+          ]
+        },
+        "N2": {
+          "point": 0.529962081089576,
+          "ci95": [
+            0.40145467547458136,
+            0.6780504586318858
+          ]
+        },
+        "N3": {
+          "point": -0.052428602305939515,
+          "ci95": [
+            -0.10613118942039076,
+            -0.023165268508511017
+          ]
+        },
+        "N4": {
+          "point": -0.001805153741425673,
+          "ci95": [
+            -0.005796138539389315,
+            0.00014447015426123842
+          ]
+        },
+        "N5": {
+          "point": -0.035346932356287185,
+          "ci95": [
+            -0.1358650829861869,
+            -0.01729128887593168
+          ]
+        },
+        "N6": {
+          "point": -0.14020388424410385,
+          "ci95": [
+            -0.2576402504832433,
+            -0.06741098365252553
+          ]
+        }
+      },
+      "family_sets": {
+        "all_six": {
+          "macro_ap": {
+            "point": -0.010451301413572964,
+            "ci95": [
+              -0.07773135468212804,
+              0.02024296541783184
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": -0.04835390946502055,
+            "ci95": [
+              -0.09235390925963859,
+              -0.007952078565283988
+            ]
+          },
+          "pooled_thieves_found_difference": -76
+        },
+        "redrawn_n1_n4": {
+          "macro_ap": {
+            "point": 0.0282107520297383,
+            "ci95": [
+              -0.033086604589244346,
+              0.06898516107632802
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.00462962962962965,
+            "ci95": [
+              -0.053414786267025914,
+              0.056482174145433814
+            ]
+          },
+          "pooled_thieves_found_difference": -33
+        },
+        "new_forms_n5_n6": {
+          "macro_ap": {
+            "point": -0.0877754083001955,
+            "ci95": [
+              -0.18608454453695406,
+              -0.05640611682051935
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": -0.15432098765432095,
+            "ci95": [
+              -0.20523107715649835,
+              -0.11110612535612538
+            ]
+          },
+          "pooled_thieves_found_difference": -43
+        }
+      }
+    },
+    "peak_minus_jokar_static": {
+      "per_family_ap": {
+        "N1": {
+          "point": -0.23333300508377336,
+          "ci95": [
+            -0.345920400425264,
+            -0.14290929247413703
+          ]
+        },
+        "N2": {
+          "point": 0.588702661384254,
+          "ci95": [
+            0.4909572191663704,
+            0.7543668699937516
+          ]
+        },
+        "N3": {
+          "point": -0.016989990215307657,
+          "ci95": [
+            -0.034716269427792996,
+            -0.0008189903435356169
+          ]
+        },
+        "N4": {
+          "point": -0.023309887107638656,
+          "ci95": [
+            -0.05610136141447976,
+            -0.005850861951231859
+          ]
+        },
+        "N5": {
+          "point": -0.27119767619153606,
+          "ci95": [
+            -0.3935107076068513,
+            -0.18720237987675276
+          ]
+        },
+        "N6": {
+          "point": -0.0834958683397176,
+          "ci95": [
+            -0.1692353365261386,
+            -0.02761221075786542
+          ]
+        }
+      },
+      "family_sets": {
+        "all_six": {
+          "macro_ap": {
+            "point": -0.006603960925619892,
+            "ci95": [
+              -0.04464165454876707,
+              0.02657363364447588
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": -0.028292181069958844,
+            "ci95": [
+              -0.0787040620341704,
+              0.008414172587700533
+            ]
+          },
+          "pooled_thieves_found_difference": -93
+        },
+        "redrawn_n1_n4": {
+          "macro_ap": {
+            "point": 0.07876744474438359,
+            "ci95": [
+              0.04229723638333043,
+              0.12124563695125633
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.054012345679012336,
+            "ci95": [
+              -0.0015158529741862888,
+              0.10338341598822766
+            ]
+          },
+          "pooled_thieves_found_difference": -28
+        },
+        "new_forms_n5_n6": {
+          "macro_ap": {
+            "point": -0.17734677226562684,
+            "ci95": [
+              -0.2595426915593959,
+              -0.12327445830164568
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": -0.19290123456790126,
+            "ci95": [
+              -0.27457201619680033,
+              -0.14814814814814814
+            ]
+          },
+          "pooled_thieves_found_difference": -65
+        }
+      }
+    },
+    "peak_minus_c1": {
+      "per_family_ap": {
+        "N1": {
+          "point": -0.4762244268186861,
+          "ci95": [
+            -0.6810256620922572,
+            -0.35606426558195026
+          ]
+        },
+        "N2": {
+          "point": 0.5624684538501595,
+          "ci95": [
+            0.4529259197101608,
+            0.7103109274721805
+          ]
+        },
+        "N3": {
+          "point": -0.008738243143787416,
+          "ci95": [
+            -0.035311998514802725,
+            0.004354131183830975
+          ]
+        },
+        "N4": {
+          "point": -0.02262481706302224,
+          "ci95": [
+            -0.07381761766817593,
+            -0.016744817588784162
+          ]
+        },
+        "N5": {
+          "point": -0.2700733856997921,
+          "ci95": [
+            -0.49010077767555665,
+            -0.15876562457096424
+          ]
+        },
+        "N6": {
+          "point": 0.0053087437394440246,
+          "ci95": [
+            -0.00039740060359861495,
+            0.03555463276300304
+          ]
+        }
+      },
+      "family_sets": {
+        "all_six": {
+          "macro_ap": {
+            "point": -0.034980612522614016,
+            "ci95": [
+              -0.09845534558723172,
+              -0.006508580022217746
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.013888888888888895,
+            "ci95": [
+              -0.06971930671317701,
+              0.05300203534590714
+            ]
+          },
+          "pooled_thieves_found_difference": 4
+        },
+        "redrawn_n1_n4": {
+          "macro_ap": {
+            "point": 0.013720241706165981,
+            "ci95": [
+              -0.04526690530989408,
+              0.04685465844392203
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.05246913580246913,
+            "ci95": [
+              -0.033969985103138506,
+              0.1039713275391956
+            ]
+          },
+          "pooled_thieves_found_difference": 16
+        },
+        "new_forms_n5_n6": {
+          "macro_ap": {
+            "point": -0.13238232098017405,
+            "ci95": [
+              -0.23924827787271882,
+              -0.0760383389222018
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": -0.06327160493827161,
+            "ci95": [
+              -0.16975308641975306,
+              -0.020061728395061727
+            ]
+          },
+          "pooled_thieves_found_difference": -12
+        }
+      }
+    },
+    "frac_minus_jokar_update": {
+      "per_family_ap": {
+        "N1": {
+          "point": 0.10364470049658142,
+          "ci95": [
+            -0.04087367321021422,
+            0.21407048265236397
+          ]
+        },
+        "N2": {
+          "point": -0.022992421835493132,
+          "ci95": [
+            -0.14241271151835186,
+            0.04913530618535787
+          ]
+        },
+        "N3": {
+          "point": 0.04293708979433747,
+          "ci95": [
+            -0.013958214796356203,
+            0.1337994023228189
+          ]
+        },
+        "N4": {
+          "point": 0.012874772835208357,
+          "ci95": [
+            0.006488465930826258,
+            0.030129231986849792
+          ]
+        },
+        "N5": {
+          "point": 0.4775565241242214,
+          "ci95": [
+            0.3282070745228973,
+            0.5972094658417051
+          ]
+        },
+        "N6": {
+          "point": -0.14338652960089737,
+          "ci95": [
+            -0.2625442044799838,
+            -0.08055107602200728
+          ]
+        }
+      },
+      "family_sets": {
+        "all_six": {
+          "macro_ap": {
+            "point": 0.07843902263565966,
+            "ci95": [
+              0.008565051693733448,
+              0.12040715693506499
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": -0.0339506172839506,
+            "ci95": [
+              -0.05837507779456711,
+              0.00981978523707393
+            ]
+          },
+          "pooled_thieves_found_difference": -20
+        },
+        "redrawn_n1_n4": {
+          "macro_ap": {
+            "point": 0.03411603532265853,
+            "ci95": [
+              -0.033072218431868236,
+              0.08255326910431769
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": -0.04012345679012344,
+            "ci95": [
+              -0.06603798463498128,
+              0.002389620052149082
+            ]
+          },
+          "pooled_thieves_found_difference": -13
+        },
+        "new_forms_n5_n6": {
+          "macro_ap": {
+            "point": 0.167084997261662,
+            "ci95": [
+              0.06715035103043257,
+              0.22930466448616466
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": -0.021604938271604895,
+            "ci95": [
+              -0.062112036514210406,
+              0.04569780945249355
+            ]
+          },
+          "pooled_thieves_found_difference": -7
+        }
+      }
+    },
+    "frac_minus_jokar_static": {
+      "per_family_ap": {
+        "N1": {
+          "point": 0.23319701233606588,
+          "ci95": [
+            0.09121107553035998,
+            0.36343862557631124
+          ]
+        },
+        "N2": {
+          "point": 0.035748158459184755,
+          "ci95": [
+            -0.019901268783936322,
+            0.09331508342967988
+          ]
+        },
+        "N3": {
+          "point": 0.07837570188496933,
+          "ci95": [
+            0.03213782184784754,
+            0.1803873448386968
+          ]
+        },
+        "N4": {
+          "point": -0.008629960531004628,
+          "ci95": [
+            -0.0415650323467998,
+            0.017790089986031453
+          ]
+        },
+        "N5": {
+          "point": 0.2417057802889725,
+          "ci95": [
+            0.040830029272777096,
+            0.41647696673010365
+          ]
+        },
+        "N6": {
+          "point": -0.08667851369651114,
+          "ci95": [
+            -0.17951965609247292,
+            -0.03248121609078682
+          ]
+        }
+      },
+      "family_sets": {
+        "all_six": {
+          "macro_ap": {
+            "point": 0.08228636312361273,
+            "ci95": [
+              0.02744816192043611,
+              0.13369531751851169
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": -0.013888888888888895,
+            "ci95": [
+              -0.05248806652334259,
+              0.030675313284520535
+            ]
+          },
+          "pooled_thieves_found_difference": -37
+        },
+        "redrawn_n1_n4": {
+          "macro_ap": {
+            "point": 0.08467272803730382,
+            "ci95": [
+              0.03938703250985784,
+              0.13556435205607917
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.009259259259259245,
+            "ci95": [
+              -0.022281635802469127,
+              0.05504191110923425
+            ]
+          },
+          "pooled_thieves_found_difference": -8
+        },
+        "new_forms_n5_n6": {
+          "macro_ap": {
+            "point": 0.07751363329623068,
+            "ci95": [
+              -0.04030305777936784,
+              0.17055682198533928
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": -0.060185185185185175,
+            "ci95": [
+              -0.12962962962962965,
+              0.003031705948372626
+            ]
+          },
+          "pooled_thieves_found_difference": -29
+        }
+      }
+    },
+    "frac_minus_c1": {
+      "per_family_ap": {
+        "N1": {
+          "point": -0.00969440939884686,
+          "ci95": [
+            -0.19687478260696586,
+            0.10862492786907633
+          ]
+        },
+        "N2": {
+          "point": 0.00951395092509038,
+          "ci95": [
+            -0.0649809997691244,
+            0.058803198754066976
+          ]
+        },
+        "N3": {
+          "point": 0.08662744895648956,
+          "ci95": [
+            0.03900861729521693,
+            0.18605039607963253
+          ]
+        },
+        "N4": {
+          "point": -0.00794489048638821,
+          "ci95": [
+            -0.05408890685802388,
+            0.005110153519147013
+          ]
+        },
+        "N5": {
+          "point": 0.24283007078071644,
+          "ci95": [
+            0.037443745165494965,
+            0.37952820701187223
+          ]
+        },
+        "N6": {
+          "point": 0.0021260983826504945,
+          "ci95": [
+            -0.003272366345908717,
+            0.009150189118318107
+          ]
+        }
+      },
+      "family_sets": {
+        "all_six": {
+          "macro_ap": {
+            "point": 0.05390971152661861,
+            "ci95": [
+              -0.014757031003018724,
+              0.09428755643279436
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.028292181069958844,
+            "ci95": [
+              -0.03987312781722349,
+              0.07142213878848219
+            ]
+          },
+          "pooled_thieves_found_difference": 60
+        },
+        "redrawn_n1_n4": {
+          "macro_ap": {
+            "point": 0.019625524999086208,
+            "ci95": [
+              -0.0467290238328332,
+              0.06413228786207925
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.007716049382716042,
+            "ci95": [
+              -0.05248842592592594,
+              0.05402567340067333
+            ]
+          },
+          "pooled_thieves_found_difference": 36
+        },
+        "new_forms_n5_n6": {
+          "macro_ap": {
+            "point": 0.12247808458168347,
+            "ci95": [
+              0.018465196049877265,
+              0.19282950998958143
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.06944444444444446,
+            "ci95": [
+              -0.017242734764693103,
+              0.12656144781144774
+            ]
+          },
+          "pooled_thieves_found_difference": 24
+        }
+      }
+    },
+    "fuse6_max_minus_jokar_update": {
+      "per_family_ap": {
+        "N1": {
+          "point": 0.2371439853833689,
+          "ci95": [
+            0.10676361651523814,
+            0.3354193412685181
+          ]
+        },
+        "N2": {
+          "point": 0.44902524291096696,
+          "ci95": [
+            0.33140332318438803,
+            0.5518394776945239
+          ]
+        },
+        "N3": {
+          "point": 0.0012598023661721386,
+          "ci95": [
+            -0.05662781645769303,
+            0.034214043509002805
+          ]
+        },
+        "N4": {
+          "point": 0.3115436046025982,
+          "ci95": [
+            0.1987510420046986,
+            0.5055710331434616
+          ]
+        },
+        "N5": {
+          "point": 0.5367739897175606,
+          "ci95": [
+            0.42776823357463545,
+            0.6395749867302282
+          ]
+        },
+        "N6": {
+          "point": 0.19789473909648064,
+          "ci95": [
+            0.07099947402308712,
+            0.283816189235316
+          ]
+        }
+      },
+      "family_sets": {
+        "all_six": {
+          "macro_ap": {
+            "point": 0.2889402273461913,
+            "ci95": [
+              0.22416259746060274,
+              0.3513916593470154
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.1774691358024692,
+            "ci95": [
+              0.1360888379916195,
+              0.22531867821633644
+            ]
+          },
+          "pooled_thieves_found_difference": 79
+        },
+        "redrawn_n1_n4": {
+          "macro_ap": {
+            "point": 0.24974315881577658,
+            "ci95": [
+              0.18835566194305745,
+              0.32125601864968223
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.1967592592592593,
+            "ci95": [
+              0.15015330188679246,
+              0.2530358994311355
+            ]
+          },
+          "pooled_thieves_found_difference": 52
+        },
+        "new_forms_n5_n6": {
+          "macro_ap": {
+            "point": 0.3673343644070206,
+            "ci95": [
+              0.27384680965564195,
+              0.4344486921688759
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.1388888888888889,
+            "ci95": [
+              0.08487013295346628,
+              0.19290123456790123
+            ]
+          },
+          "pooled_thieves_found_difference": 27
+        }
+      }
+    },
+    "fuse6_max_minus_jokar_static": {
+      "per_family_ap": {
+        "N1": {
+          "point": 0.36669629722285335,
+          "ci95": [
+            0.2655677424770629,
+            0.46024148308761925
+          ]
+        },
+        "N2": {
+          "point": 0.5077658232056449,
+          "ci95": [
+            0.4043090787472273,
+            0.6225958357500107
+          ]
+        },
+        "N3": {
+          "point": 0.036698414456803996,
+          "ci95": [
+            0.005773936518389247,
+            0.08729354621883957
+          ]
+        },
+        "N4": {
+          "point": 0.2900388712363852,
+          "ci95": [
+            0.16089605424256725,
+            0.4945099502998983
+          ]
+        },
+        "N5": {
+          "point": 0.3009232458823118,
+          "ci95": [
+            0.17558446615120363,
+            0.43891678680932644
+          ]
+        },
+        "N6": {
+          "point": 0.2546027550008669,
+          "ci95": [
+            0.16806123135956355,
+            0.3331961997039043
+          ]
+        }
+      },
+      "family_sets": {
+        "all_six": {
+          "macro_ap": {
+            "point": 0.2927875678341444,
+            "ci95": [
+              0.24480707572840957,
+              0.35997694540164654
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.1975308641975309,
+            "ci95": [
+              0.14345468462441346,
+              0.24842840088516185
+            ]
+          },
+          "pooled_thieves_found_difference": 62
+        },
+        "redrawn_n1_n4": {
+          "macro_ap": {
+            "point": 0.3002998515304219,
+            "ci95": [
+              0.24735190999699774,
+              0.3787773771033709
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.24614197530864199,
+            "ci95": [
+              0.19053687518487405,
+              0.30710257562290316
+            ]
+          },
+          "pooled_thieves_found_difference": 57
+        },
+        "new_forms_n5_n6": {
+          "macro_ap": {
+            "point": 0.2777630004415893,
+            "ci95": [
+              0.19319494806656273,
+              0.36083145196688854
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.10030864197530862,
+            "ci95": [
+              0.021186476566911323,
+              0.15433667682871496
+            ]
+          },
+          "pooled_thieves_found_difference": 5
+        }
+      }
+    },
+    "fuse6_max_minus_c1": {
+      "per_family_ap": {
+        "N1": {
+          "point": 0.12380487548794061,
+          "ci95": [
+            -0.029945125519843085,
+            0.21554186177952678
+          ]
+        },
+        "N2": {
+          "point": 0.48153161567155045,
+          "ci95": [
+            0.36657373606829985,
+            0.5830864666630909
+          ]
+        },
+        "N3": {
+          "point": 0.044950161528324234,
+          "ci95": [
+            0.010124193233590218,
+            0.09732107261103214
+          ]
+        },
+        "N4": {
+          "point": 0.29072394128100165,
+          "ci95": [
+            0.17547084935010676,
+            0.4723484758569988
+          ]
+        },
+        "N5": {
+          "point": 0.30204753637405574,
+          "ci95": [
+            0.11667177511399955,
+            0.42224227412747567
+          ]
+        },
+        "N6": {
+          "point": 0.3434073670800285,
+          "ci95": [
+            0.24801229012517173,
+            0.4473936474074285
+          ]
+        }
+      },
+      "family_sets": {
+        "all_six": {
+          "macro_ap": {
+            "point": 0.2644109162371503,
+            "ci95": [
+              0.21390985170096682,
+              0.3011384460098092
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.23971193415637865,
+            "ci95": [
+              0.17177693547845418,
+              0.27380750276152227
+            ]
+          },
+          "pooled_thieves_found_difference": 159
+        },
+        "redrawn_n1_n4": {
+          "macro_ap": {
+            "point": 0.23525264849220426,
+            "ci95": [
+              0.18246554975652501,
+              0.2847403793851425
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.2445987654320988,
+            "ci95": [
+              0.17578910291943822,
+              0.2947741963661774
+            ]
+          },
+          "pooled_thieves_found_difference": 101
+        },
+        "new_forms_n5_n6": {
+          "macro_ap": {
+            "point": 0.3227274517270421,
+            "ci95": [
+              0.23992068172884787,
+              0.3859739718927565
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.22993827160493824,
+            "ci95": [
+              0.14345581123401024,
+              0.27329549764223
+            ]
+          },
+          "pooled_thieves_found_difference": 58
+        }
+      }
+    },
+    "fuse3_mean_minus_jokar_update": {
+      "per_family_ap": {
+        "N1": {
+          "point": 0.06130939397184859,
+          "ci95": [
+            -0.06533486109613254,
+            0.26724054562185334
+          ]
+        },
+        "N2": {
+          "point": -0.022071181295155687,
+          "ci95": [
+            -0.12258814709173131,
+            0.05015429823818787
+          ]
+        },
+        "N3": {
+          "point": -0.003043108737064301,
+          "ci95": [
+            -0.04832719800316645,
+            0.19898907590132403
+          ]
+        },
+        "N4": {
+          "point": 0.009313596686335666,
+          "ci95": [
+            0.005645154812566571,
+            0.05181136333238252
+          ]
+        },
+        "N5": {
+          "point": 0.19818047499455005,
+          "ci95": [
+            0.07184388206052345,
+            0.47869081125144247
+          ]
+        },
+        "N6": {
+          "point": -0.10466677064744721,
+          "ci95": [
+            -0.20499097625165477,
+            0.00897114348942879
+          ]
+        }
+      },
+      "family_sets": {
+        "all_six": {
+          "macro_ap": {
+            "point": 0.02317040082884453,
+            "ci95": [
+              -0.042693668386664725,
+              0.1655865826690019
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": -0.014917695473251003,
+            "ci95": [
+              -0.04005556706366471,
+              0.04989791073124407
+            ]
+          },
+          "pooled_thieves_found_difference": -12
+        },
+        "redrawn_n1_n4": {
+          "macro_ap": {
+            "point": 0.01137717515649106,
+            "ci95": [
+              -0.046557531588321245,
+              0.13151871266869702
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": -0.011574074074074042,
+            "ci95": [
+              -0.040049382716049374,
+              0.048754122549047846
+            ]
+          },
+          "pooled_thieves_found_difference": -6
+        },
+        "new_forms_n5_n6": {
+          "macro_ap": {
+            "point": 0.04675685217355144,
+            "ci95": [
+              -0.04783539396854593,
+              0.23623246731602424
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": -0.021604938271604923,
+            "ci95": [
+              -0.05709876543209877,
+              0.0634021618625277
+            ]
+          },
+          "pooled_thieves_found_difference": -6
+        }
+      }
+    },
+    "fuse3_mean_minus_jokar_static": {
+      "per_family_ap": {
+        "N1": {
+          "point": 0.19086170581133305,
+          "ci95": [
+            0.08751475009479408,
+            0.44031034175249256
+          ]
+        },
+        "N2": {
+          "point": 0.0366693989995222,
+          "ci95": [
+            -0.006350762735287217,
+            0.12794093629728212
+          ]
+        },
+        "N3": {
+          "point": 0.032395503353567556,
+          "ci95": [
+            0.009202477736511484,
+            0.2479443077774887
+          ]
+        },
+        "N4": {
+          "point": -0.01219113667987732,
+          "ci95": [
+            -0.041149791107096226,
+            0.025804149255544487
+          ]
+        },
+        "N5": {
+          "point": -0.03767026884069882,
+          "ci95": [
+            -0.17684322618012616,
+            0.2854564580906724
+          ]
+        },
+        "N6": {
+          "point": -0.047958754743060966,
+          "ci95": [
+            -0.13019259205218636,
+            0.09399451900269182
+          ]
+        }
+      },
+      "family_sets": {
+        "all_six": {
+          "macro_ap": {
+            "point": 0.0270177413167976,
+            "ci95": [
+              -0.02210402761741547,
+              0.18325528417105044
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.005144032921810704,
+            "ci95": [
+              -0.03306252594003526,
+              0.0723335935456813
+            ]
+          },
+          "pooled_thieves_found_difference": -29
+        },
+        "redrawn_n1_n4": {
+          "macro_ap": {
+            "point": 0.06193386787113635,
+            "ci95": [
+              0.029284506730916135,
+              0.19679074338330793
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.03780864197530864,
+            "ci95": [
+              0.008577121723381998,
+              0.1023555333537153
+            ]
+          },
+          "pooled_thieves_found_difference": -1
+        },
+        "new_forms_n5_n6": {
+          "macro_ap": {
+            "point": -0.042814511791879895,
+            "ci95": [
+              -0.13816832403408416,
+              0.17806954916507048
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": -0.0601851851851852,
+            "ci95": [
+              -0.12544381134312627,
+              0.018867924528301883
+            ]
+          },
+          "pooled_thieves_found_difference": -28
+        }
+      }
+    },
+    "fuse3_mean_minus_c1": {
+      "per_family_ap": {
+        "N1": {
+          "point": -0.05202971592357969,
+          "ci95": [
+            -0.22444795382942365,
+            0.15711476750930942
+          ]
+        },
+        "N2": {
+          "point": 0.010435191465427825,
+          "ci95": [
+            -0.04870591420993808,
+            0.09157475803845645
+          ]
+        },
+        "N3": {
+          "point": 0.040647250425087794,
+          "ci95": [
+            0.014299524162134562,
+            0.2529809788281439
+          ]
+        },
+        "N4": {
+          "point": -0.011506066635260902,
+          "ci95": [
+            -0.06165692932508267,
+            0.023579742192536318
+          ]
+        },
+        "N5": {
+          "point": -0.03654597834895487,
+          "ci95": [
+            -0.24625125832767056,
+            0.2531750143369446
+          ]
+        },
+        "N6": {
+          "point": 0.04084585733610066,
+          "ci95": [
+            0.01686398295054694,
+            0.18136889577600007
+          ]
+        }
+      },
+      "family_sets": {
+        "all_six": {
+          "macro_ap": {
+            "point": -0.0013589102801965236,
+            "ci95": [
+              -0.07336891767726042,
+              0.14308652243979028
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.04732510288065844,
+            "ci95": [
+              -0.013914609053497947,
+              0.1049594294714658
+            ]
+          },
+          "pooled_thieves_found_difference": 68
+        },
+        "redrawn_n1_n4": {
+          "macro_ap": {
+            "point": -0.0031133351670812603,
+            "ci95": [
+              -0.06595625450236213,
+              0.1171260638971442
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.03626543209876544,
+            "ci95": [
+              -0.021958598381087695,
+              0.0911115066116963
+            ]
+          },
+          "pooled_thieves_found_difference": 43
+        },
+        "new_forms_n5_n6": {
+          "macro_ap": {
+            "point": 0.0021499394935728944,
+            "ci95": [
+              -0.09889840935318309,
+              0.2020090481475101
+            ]
+          },
+          "macro_precision_at_1pct": {
+            "point": 0.06944444444444443,
+            "ci95": [
+              -0.007716049382716056,
+              0.14851302230378302
+            ]
+          },
+          "pooled_thieves_found_difference": 25
+        }
+      }
+    }
+  },
+  "thieves_per_family": {
+    "N1": 82,
+    "N2": 91,
+    "N3": 85,
+    "N4": 80,
+    "N5": 75,
+    "N6": 84
+  },
+  "interval": "cluster bootstrap over the 56 source groups, 2000 resamples, stream revision.f3.inj5.boot, percentile 2.5-97.5; detectors paired on the same resample; Wilson for proportions",
+  "descriptive_by_parameter_tercile": {
+    "jokar_update": {
+      "N1": {
+        "s_max": {
+          "tercile_1": {
+            "positives": 27,
+            "range": [
+              0.20250325727734414,
+              0.4619796257013819
+            ],
+            "average_precision": 0.03456229198761747
+          },
+          "tercile_2": {
+            "positives": 27,
+            "range": [
+              0.46928177151732986,
+              0.7112166349916755
+            ],
+            "average_precision": 0.3208030649316082
+          },
+          "tercile_3": {
+            "positives": 28,
+            "range": [
+              0.7207101250381951,
+              0.8994886219476765
+            ],
+            "average_precision": 0.5661662748062284
+          }
+        },
+        "ramp_days": {
+          "tercile_1": {
+            "positives": 27,
+            "range": [
+              28.0,
+              51.0
+            ],
+            "average_precision": 0.31178536799699696
+          },
+          "tercile_2": {
+            "positives": 27,
+            "range": [
+              52.0,
+              72.0
+            ],
+            "average_precision": 0.3397409974548742
+          },
+          "tercile_3": {
+            "positives": 28,
+            "range": [
+              74.0,
+              90.0
+            ],
+            "average_precision": 0.2909688548990708
+          }
+        }
+      },
+      "N2": {
+        "clip_fraction": {
+          "tercile_1": {
+            "positives": 30,
+            "range": [
+              0.20422372392878935,
+              0.4077170994690613
+            ],
+            "average_precision": 0.14972202577913385
+          },
+          "tercile_2": {
+            "positives": 30,
+            "range": [
+              0.4126577389124922,
+              0.5596223875897541
+            ],
+            "average_precision": 0.015106620326195454
+          },
+          "tercile_3": {
+            "positives": 31,
+            "range": [
+              0.5645596970541154,
+              0.7997115983090026
+            ],
+            "average_precision": 0.008714987127149921
+          }
+        }
+      },
+      "N3": {
+        "on_share": {
+          "tercile_1": {
+            "positives": 28,
+            "range": [
+              0.301979552341802,
+              0.34487067165984736
+            ],
+            "average_precision": 0.01407658982551252
+          },
+          "tercile_2": {
+            "positives": 28,
+            "range": [
+              0.3451612585036915,
+              0.40462679236356824
+            ],
+            "average_precision": 0.014250966349044348
+          },
+          "tercile_3": {
+            "positives": 29,
+            "range": [
+              0.40798444442050463,
+              0.49980985307511006
+            ],
+            "average_precision": 0.09869123812664635
+          }
+        }
+      },
+      "N4": {
+        "alpha_mean": {
+          "tercile_1": {
+            "positives": 27,
+            "range": [
+              0.39247845941291903,
+              0.44322176063815816
+            ],
+            "average_precision": 0.0048331376570710785
+          },
+          "tercile_2": {
+            "positives": 26,
+            "range": [
+              0.4433098190121525,
+              0.4568863764444423
+            ],
+            "average_precision": 0.0039272809565694695
+          },
+          "tercile_3": {
+            "positives": 27,
+            "range": [
+              0.457730965855334,
+              0.5567528810356195
+            ],
+            "average_precision": 0.005113071531147692
+          }
+        }
+      },
+      "N5": {
+        "offset_fraction": {
+          "tercile_1": {
+            "positives": 25,
+            "range": [
+              0.2060781372281898,
+              0.35891812467541523
+            ],
+            "average_precision": 0.00887549995701017
+          },
+          "tercile_2": {
+            "positives": 25,
+            "range": [
+              0.3599765059914636,
+              0.5469505208279972
+            ],
+            "average_precision": 0.014630954535105292
+          },
+          "tercile_3": {
+            "positives": 25,
+            "range": [
+              0.5543897449874036,
+              0.7876197229561313
+            ],
+            "average_precision": 0.03731208248822902
+          }
+        }
+      },
+      "N6": {
+        "shift_share": {
+          "tercile_1": {
+            "positives": 28,
+            "range": [
+              0.20111082332704372,
+              0.405025911389862
+            ],
+            "average_precision": 0.08198064928548209
+          },
+          "tercile_2": {
+            "positives": 28,
+            "range": [
+              0.4210767662815708,
+              0.6637235855980044
+            ],
+            "average_precision": 0.15540224337033037
+          },
+          "tercile_3": {
+            "positives": 28,
+            "range": [
+              0.672059238163184,
+              0.8964136492872792
+            ],
+            "average_precision": 0.11580036474806932
+          }
+        }
+      }
+    },
+    "jokar_static": {
+      "N1": {
+        "s_max": {
+          "tercile_1": {
+            "positives": 27,
+            "range": [
+              0.20250325727734414,
+              0.4619796257013819
+            ],
+            "average_precision": 0.050921904982705636
+          },
+          "tercile_2": {
+            "positives": 27,
+            "range": [
+              0.46928177151732986,
+              0.7112166349916755
+            ],
+            "average_precision": 0.17128374423521275
+          },
+          "tercile_3": {
+            "positives": 28,
+            "range": [
+              0.7207101250381951,
+              0.8994886219476765
+            ],
+            "average_precision": 0.37046047453266784
+          }
+        },
+        "ramp_days": {
+          "tercile_1": {
+            "positives": 27,
+            "range": [
+              28.0,
+              51.0
+            ],
+            "average_precision": 0.14891614763735497
+          },
+          "tercile_2": {
+            "positives": 27,
+            "range": [
+              52.0,
+              72.0
+            ],
+            "average_precision": 0.24896534810381418
+          },
+          "tercile_3": {
+            "positives": 28,
+            "range": [
+              74.0,
+              90.0
+            ],
+            "average_precision": 0.20402123001910158
+          }
+        }
+      },
+      "N2": {
+        "clip_fraction": {
+          "tercile_1": {
+            "positives": 30,
+            "range": [
+              0.20422372392878935,
+              0.4077170994690613
+            ],
+            "average_precision": 0.02384849111067901
+          },
+          "tercile_2": {
+            "positives": 30,
+            "range": [
+              0.4126577389124922,
+              0.5596223875897541
+            ],
+            "average_precision": 0.011628202844792953
+          },
+          "tercile_3": {
+            "positives": 31,
+            "range": [
+              0.5645596970541154,
+              0.7997115983090026
+            ],
+            "average_precision": 0.006538385239280482
+          }
+        }
+      },
+      "N3": {
+        "on_share": {
+          "tercile_1": {
+            "positives": 28,
+            "range": [
+              0.301979552341802,
+              0.34487067165984736
+            ],
+            "average_precision": 0.012126701352393094
+          },
+          "tercile_2": {
+            "positives": 28,
+            "range": [
+              0.3451612585036915,
+              0.40462679236356824
+            ],
+            "average_precision": 0.011838438203956702
+          },
+          "tercile_3": {
+            "positives": 29,
+            "range": [
+              0.40798444442050463,
+              0.49980985307511006
+            ],
+            "average_precision": 0.019563614608615342
+          }
+        }
+      },
+      "N4": {
+        "alpha_mean": {
+          "tercile_1": {
+            "positives": 27,
+            "range": [
+              0.39247845941291903,
+              0.44322176063815816
+            ],
+            "average_precision": 0.04528517038618931
+          },
+          "tercile_2": {
+            "positives": 26,
+            "range": [
+              0.4433098190121525,
+              0.4568863764444423
+            ],
+            "average_precision": 0.00910024790202396
+          },
+          "tercile_3": {
+            "positives": 27,
+            "range": [
+              0.457730965855334,
+              0.5567528810356195
+            ],
+            "average_precision": 0.008513442377425455
+          }
+        }
+      },
+      "N5": {
+        "offset_fraction": {
+          "tercile_1": {
+            "positives": 25,
+            "range": [
+              0.2060781372281898,
+              0.35891812467541523
+            ],
+            "average_precision": 0.21485575584603417
+          },
+          "tercile_2": {
+            "positives": 25,
+            "range": [
+              0.3599765059914636,
+              0.5469505208279972
+            ],
+            "average_precision": 0.2866997682155102
+          },
+          "tercile_3": {
+            "positives": 25,
+            "range": [
+              0.5543897449874036,
+              0.7876197229561313
+            ],
+            "average_precision": 0.20233021579617191
+          }
+        }
+      },
+      "N6": {
+        "shift_share": {
+          "tercile_1": {
+            "positives": 28,
+            "range": [
+              0.20111082332704372,
+              0.405025911389862
+            ],
+            "average_precision": 0.00890341424596634
+          },
+          "tercile_2": {
+            "positives": 28,
+            "range": [
+              0.4210767662815708,
+              0.6637235855980044
+            ],
+            "average_precision": 0.11610630165546745
+          },
+          "tercile_3": {
+            "positives": 28,
+            "range": [
+              0.672059238163184,
+              0.8964136492872792
+            ],
+            "average_precision": 0.09310771672380458
+          }
+        }
+      }
+    },
+    "c1": {
+      "N1": {
+        "s_max": {
+          "tercile_1": {
+            "positives": 27,
+            "range": [
+              0.20250325727734414,
+              0.4619796257013819
+            ],
+            "average_precision": 0.034613390358725134
+          },
+          "tercile_2": {
+            "positives": 27,
+            "range": [
+              0.46928177151732986,
+              0.7112166349916755
+            ],
+            "average_precision": 0.5935976347556486
+          },
+          "tercile_3": {
+            "positives": 28,
+            "range": [
+              0.7207101250381951,
+              0.8994886219476765
+            ],
+            "average_precision": 0.6122051500771909
+          }
+        },
+        "ramp_days": {
+          "tercile_1": {
+            "positives": 27,
+            "range": [
+              28.0,
+              51.0
+            ],
+            "average_precision": 0.4624928286862121
+          },
+          "tercile_2": {
+            "positives": 27,
+            "range": [
+              52.0,
+              72.0
+            ],
+            "average_precision": 0.3993033237625261
+          },
+          "tercile_3": {
+            "positives": 28,
+            "range": [
+              74.0,
+              90.0
+            ],
+            "average_precision": 0.4109179954509758
+          }
+        }
+      },
+      "N2": {
+        "clip_fraction": {
+          "tercile_1": {
+            "positives": 30,
+            "range": [
+              0.20422372392878935,
+              0.4077170994690613
+            ],
+            "average_precision": 0.09377318324909137
+          },
+          "tercile_2": {
+            "positives": 30,
+            "range": [
+              0.4126577389124922,
+              0.5596223875897541
+            ],
+            "average_precision": 0.007633143223097239
+          },
+          "tercile_3": {
+            "positives": 31,
+            "range": [
+              0.5645596970541154,
+              0.7997115983090026
+            ],
+            "average_precision": 0.007504876703468246
+          }
+        }
+      },
+      "N3": {
+        "on_share": {
+          "tercile_1": {
+            "positives": 28,
+            "range": [
+              0.301979552341802,
+              0.34487067165984736
+            ],
+            "average_precision": 0.0067173560885138124
+          },
+          "tercile_2": {
+            "positives": 28,
+            "range": [
+              0.3451612585036915,
+              0.40462679236356824
+            ],
+            "average_precision": 0.010438887601293684
+          },
+          "tercile_3": {
+            "positives": 29,
+            "range": [
+              0.40798444442050463,
+              0.49980985307511006
+            ],
+            "average_precision": 0.016012900161278064
+          }
+        }
+      },
+      "N4": {
+        "alpha_mean": {
+          "tercile_1": {
+            "positives": 27,
+            "range": [
+              0.39247845941291903,
+              0.44322176063815816
+            ],
+            "average_precision": 0.0193779301385986
+          },
+          "tercile_2": {
+            "positives": 26,
+            "range": [
+              0.4433098190121525,
+              0.4568863764444423
+            ],
+            "average_precision": 0.008296042434689545
+          },
+          "tercile_3": {
+            "positives": 27,
+            "range": [
+              0.457730965855334,
+              0.5567528810356195
+            ],
+            "average_precision": 0.014267196725210332
+          }
+        }
+      },
+      "N5": {
+        "offset_fraction": {
+          "tercile_1": {
+            "positives": 25,
+            "range": [
+              0.2060781372281898,
+              0.35891812467541523
+            ],
+            "average_precision": 0.05538266154613278
+          },
+          "tercile_2": {
+            "positives": 25,
+            "range": [
+              0.3599765059914636,
+              0.5469505208279972
+            ],
+            "average_precision": 0.1738392438980593
+          },
+          "tercile_3": {
+            "positives": 25,
+            "range": [
+              0.5543897449874036,
+              0.7876197229561313
+            ],
+            "average_precision": 0.45141223428119476
+          }
+        }
+      },
+      "N6": {
+        "shift_share": {
+          "tercile_1": {
+            "positives": 28,
+            "range": [
+              0.20111082332704372,
+              0.405025911389862
+            ],
+            "average_precision": 0.005435384946602742
+          },
+          "tercile_2": {
+            "positives": 28,
+            "range": [
+              0.4210767662815708,
+              0.6637235855980044
+            ],
+            "average_precision": 0.0059008317142840855
+          },
+          "tercile_3": {
+            "positives": 28,
+            "range": [
+              0.672059238163184,
+              0.8964136492872792
+            ],
+            "average_precision": 0.006390864441065437
+          }
+        }
+      }
+    },
+    "fuse6_max": {
+      "N1": {
+        "s_max": {
+          "tercile_1": {
+            "positives": 27,
+            "range": [
+              0.20250325727734414,
+              0.4619796257013819
+            ],
+            "average_precision": 0.09935363585663545
+          },
+          "tercile_2": {
+            "positives": 27,
+            "range": [
+              0.46928177151732986,
+              0.7112166349916755
+            ],
+            "average_precision": 0.667707666572443
+          },
+          "tercile_3": {
+            "positives": 28,
+            "range": [
+              0.7207101250381951,
+              0.8994886219476765
+            ],
+            "average_precision": 0.8715034407959537
+          }
+        },
+        "ramp_days": {
+          "tercile_1": {
+            "positives": 27,
+            "range": [
+              28.0,
+              51.0
+            ],
+            "average_precision": 0.6441689904080465
+          },
+          "tercile_2": {
+            "positives": 27,
+            "range": [
+              52.0,
+              72.0
+            ],
+            "average_precision": 0.4959514289822829
+          },
+          "tercile_3": {
+            "positives": 28,
+            "range": [
+              74.0,
+              90.0
+            ],
+            "average_precision": 0.5428583211659713
+          }
+        }
+      },
+      "N2": {
+        "clip_fraction": {
+          "tercile_1": {
+            "positives": 30,
+            "range": [
+              0.20422372392878935,
+              0.4077170994690613
+            ],
+            "average_precision": 0.8672684132602381
+          },
+          "tercile_2": {
+            "positives": 30,
+            "range": [
+              0.4126577389124922,
+              0.5596223875897541
+            ],
+            "average_precision": 0.36283452545687667
+          },
+          "tercile_3": {
+            "positives": 31,
+            "range": [
+              0.5645596970541154,
+              0.7997115983090026
+            ],
+            "average_precision": 0.1135965140049338
+          }
+        }
+      },
+      "N3": {
+        "on_share": {
+          "tercile_1": {
+            "positives": 28,
+            "range": [
+              0.301979552341802,
+              0.34487067165984736
+            ],
+            "average_precision": 0.013421260110285124
+          },
+          "tercile_2": {
+            "positives": 28,
+            "range": [
+              0.3451612585036915,
+              0.40462679236356824
+            ],
+            "average_precision": 0.014672405950015564
+          },
+          "tercile_3": {
+            "positives": 29,
+            "range": [
+              0.40798444442050463,
+              0.49980985307511006
+            ],
+            "average_precision": 0.10247426838991458
+          }
+        }
+      },
+      "N4": {
+        "alpha_mean": {
+          "tercile_1": {
+            "positives": 27,
+            "range": [
+              0.39247845941291903,
+              0.44322176063815816
+            ],
+            "average_precision": 0.19853280950691862
+          },
+          "tercile_2": {
+            "positives": 26,
+            "range": [
+              0.4433098190121525,
+              0.4568863764444423
+            ],
+            "average_precision": 0.23562559612272907
+          },
+          "tercile_3": {
+            "positives": 27,
+            "range": [
+              0.457730965855334,
+              0.5567528810356195
+            ],
+            "average_precision": 0.2273485864103016
+          }
+        }
+      },
+      "N5": {
+        "offset_fraction": {
+          "tercile_1": {
+            "positives": 25,
+            "range": [
+              0.2060781372281898,
+              0.35891812467541523
+            ],
+            "average_precision": 0.24817978819927974
+          },
+          "tercile_2": {
+            "positives": 25,
+            "range": [
+              0.3599765059914636,
+              0.5469505208279972
+            ],
+            "average_precision": 0.5194900499123403
+          },
+          "tercile_3": {
+            "positives": 25,
+            "range": [
+              0.5543897449874036,
+              0.7876197229561313
+            ],
+            "average_precision": 0.7067783164300758
+          }
+        }
+      },
+      "N6": {
+        "shift_share": {
+          "tercile_1": {
+            "positives": 28,
+            "range": [
+              0.20111082332704372,
+              0.405025911389862
+            ],
+            "average_precision": 0.08354341632472471
+          },
+          "tercile_2": {
+            "positives": 28,
+            "range": [
+              0.4210767662815708,
+              0.6637235855980044
+            ],
+            "average_precision": 0.3680185288660873
+          },
+          "tercile_3": {
+            "positives": 28,
+            "range": [
+              0.672059238163184,
+              0.8964136492872792
+            ],
+            "average_precision": 0.48810830516564685
+          }
+        }
+      }
+    }
+  },
+  "criteria": {
+    "H1_primary_macro_ap_all_six_vs_jokar_update": {
+      "rule": "paired difference fuse6_max - Jokar update, macro AP over N1-N6: lower 95 % bound > 0",
+      "value": {
+        "point": 0.2889402273461913,
+        "ci95": [
+          0.22416259746060274,
+          0.3513916593470154
+        ]
+      },
+      "passed": true
+    },
+    "H2_primary_macro_ap_all_six_vs_c1_and_static": {
+      "rule": "the same against C1 and against Jokar static: both lower bounds > 0",
+      "value": {
+        "c1": {
+          "point": 0.2644109162371503,
+          "ci95": [
+            0.21390985170096682,
+            0.3011384460098092
+          ]
+        },
+        "jokar_static": {
+          "point": 0.2927875678341444,
+          "ci95": [
+            0.24480707572840957,
+            0.35997694540164654
+          ]
+        }
+      },
+      "passed": true
+    },
+    "H3_new_forms_vs_jokar_update": {
+      "rule": "paired difference fuse6_max - Jokar update, macro AP over the new forms N5-N6: lower bound > 0",
+      "value": {
+        "point": 0.3673343644070206,
+        "ci95": [
+          0.27384680965564195,
+          0.4344486921688759
+        ]
+      },
+      "passed": true
+    },
+    "H4_failure_families_vs_jokar_update": {
+      "rule": "paired AP difference fuse6_max - Jokar update on each of N2, N3, N4: lower bound > 0 (each reported separately)",
+      "value": {
+        "N2": {
+          "point": 0.44902524291096696,
+          "ci95": [
+            0.33140332318438803,
+            0.5518394776945239
+          ]
+        },
+        "N3": {
+          "point": 0.0012598023661721386,
+          "ci95": [
+            -0.05662781645769303,
+            0.034214043509002805
+          ]
+        },
+        "N4": {
+          "point": 0.3115436046025982,
+          "ci95": [
+            0.1987510420046986,
+            0.5055710331434616
+          ]
+        }
+      },
+      "passed": {
+        "N2": true,
+        "N3": false,
+        "N4": true
+      }
+    },
+    "H5_above_chance_every_family": {
+      "rule": "fuse6_max above chance (lower AP bound > prevalence) on each of N1-N6",
+      "value": {
+        "N1": true,
+        "N2": true,
+        "N3": true,
+        "N4": true,
+        "N5": true,
+        "N6": true
+      },
+      "passed": true
+    },
+    "H6_budget_vs_jokar_update": {
+      "rule": "paired difference fuse6_max - Jokar update, macro precision at 1 % over N1-N6: lower bound > 0",
+      "value": {
+        "point": 0.1774691358024692,
+        "ci95": [
+          0.1360888379916195,
+          0.22531867821633644
+        ]
+      },
+      "passed": true
+    },
+    "H7_in_family_check": {
+      "rule": "fuse6_max macro AP over the re-drawn N1-N4: the upper 95 % bound is at least the injection 4 development value (no drop beyond the interval)",
+      "value": {
+        "ci95": [
+          0.3393985614312763,
+          0.4754921550132126
+        ],
+        "injection_4_development_value": 0.42573472134012535,
+        "source": "results/revision/f3/dev/design_dev.json detectors.inj4.fuse6_max.macro_ap"
+      },
+      "passed": true
+    },
+    "verdict": {
+      "rule": "pass = H1 and H3 pass; partial = H1 passes but H3 fails; fail = H1 fails. H2 and H4-H7 are reported as secondary criteria, each pass or fail",
+      "value": "pass",
+      "secondary_all_passed": false
+    }
+  },
+  "elapsed_s": 394.8
+}

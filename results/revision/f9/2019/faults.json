@@ -1,0 +1,92 @@
+{
+  "year": 2019,
+  "stream": "revision.f9.2019.faults.events",
+  "events": 400,
+  "documents": 5600,
+  "relay": {
+    "is_a": 261.9461032536608,
+    "tms": 0.1,
+    "ef_is_a": 65.4865258134152,
+    "ef_tms": 0.1,
+    "breaker_s": 0.06
+  },
+  "relay_file": "config/relay.yaml",
+  "network_checks": {
+    "hand_3ph_632": {
+      "hand_ka": 1.7151876665200203,
+      "engine_no_shunt_ka": 1.7151876665200179,
+      "engine_full_ka": 1.6769744483462465,
+      "rel_error": -1.4432899320127035e-15,
+      "passed": true,
+      "tap": 8,
+      "v_pre_pu": 1.0258788639287164,
+      "z_hand_ohm": "(0.7909096786306586+3.7152865451172667j)",
+      "z1_no_shunt_ohm": "(0.7909096786306724+3.715286545117269j)",
+      "z1_full_ohm": "(0.8285845932677852+3.795709989945833j)"
+    },
+    "relay_margins": {
+      "is_a": 261.9461032536608,
+      "ef_is_a": 65.4865258134152,
+      "tms": 0.1,
+      "ef_tms": 0.1,
+      "ampacity_601_a": 730.0,
+      "is_below_ampacity": true,
+      "three_phase_ka": {
+        "632": 1.6769744483462465,
+        "633": 1.4812739118045435,
+        "645": 1.4217565499073632,
+        "646": 1.2951776739296235,
+        "670": 1.4798988464320633,
+        "671": 1.193198966515126,
+        "680": 1.055221509892448,
+        "684": 1.106267364951785,
+        "611": 1.0286528728043298,
+        "652": 0.9429697987331092,
+        "692": 1.193198966515126,
+        "675": 1.1231263746626932
+      },
+      "remote_bus": "652",
+      "remote_3ph_ka": 0.9429697987331092,
+      "remote_margin": 3.5998619067830355,
+      "margin_ok": true
+    },
+    "head_residual_year": {
+      "max_3i0_a": 2.2872965534503283e-13,
+      "at": "2019-07-19 20:45:00",
+      "p99_3i0_a": 1.1457157353758233e-13,
+      "steps": 35040,
+      "ef_pickup_a": 65.4865258134152,
+      "limit_a": 32.7432629067076,
+      "label": "model-symmetry check, not evidence of relay security: residual ~0 because pandapower lines use transposed (symmetric) sequence impedances while the IEEE 13 lines are untransposed, the capacitors are symmetric and every load is behind a Dyn DT",
+      "passed": true
+    },
+    "pickup_margin": {
+      "is_a": 261.9461032536608,
+      "max_head_load_current_year_a": 176.08474756352462,
+      "is_over_max_load": 1.4876138159505308,
+      "passed": true
+    }
+  },
+  "network_asserted": {
+    "hand_3ph_632_within_2pct": true,
+    "is_below_730a": true,
+    "remote_margin_ge_1_5": true,
+    "ef_security_residual_lt_half_pickup": true,
+    "pickup_above_max_load_current": true
+  },
+  "files": {
+    "documents": "results/year_2019_f9/faults/bursts.jsonl.gz",
+    "labels_sealed": "results/year_2019_f9/sealed/fault_events.parquet"
+  },
+  "run_time_s": {
+    "checks_and_draw": 16.6,
+    "simulate": 91.3,
+    "docs": 31.8
+  },
+  "reads": {
+    "reads": 5,
+    "distinct": 3,
+    "forbidden": [],
+    "passed": true
+  }
+}

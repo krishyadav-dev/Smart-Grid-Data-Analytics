@@ -1,0 +1,30 @@
+{
+  "label": "balance engine on F9 year 2023; engine inputs only, no labels",
+  "primary": "bottom-up sum_DT (B_DT - E^_offline,DT) at lambda_assumed = 0 (A2), offline estimate = neighbour ratio (A3); consumer index = head-end roster (Phase 4a)",
+  "ltech": "not computed (secondary feeder-netted estimates out of scope)",
+  "inputs": {
+    "frame": "results/year_2023_f9/meter_frame_metered.parquet",
+    "household_daily": "results/year_2023_f9/hes_archive/household_daily.parquet",
+    "household_daily_sha256": "4734892f685d3284851ffda214c94077f5ac2b9483a34f39ddf898a607db02bd"
+  },
+  "offline_rule_counts": {
+    "ratio_same_month_day_type": 13916,
+    "ratio_nearest_month_day_type": 0,
+    "ratio_all_online_days": 0,
+    "median_rule_no_ratio_days": 0,
+    "median_rule_no_online_neighbour": 0
+  },
+  "head_mwh_year": 10415.180000100881,
+  "files": [
+    "dt_ntl_lambda0_real.parquet",
+    "dt_un_netted_B_real.parquet",
+    "feeder_day_real.parquet"
+  ],
+  "elapsed_s": 13.5,
+  "reads": {
+    "reads": 3,
+    "distinct": 3,
+    "forbidden": [],
+    "passed": true
+  }
+}

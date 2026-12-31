@@ -1,0 +1,14 @@
+{
+  "what": "new ERA5 time-series file against the round-1 time-series file on the overlapping hours, and 2015 processed from the new file against the round-1 2015 parquet",
+  "overlap_hours": 8784,
+  "overlap_first": "2014-12-31 00:00:00",
+  "overlap_last": "2015-12-31 23:00:00",
+  "max_abs_diff_k": 0.0,
+  "hours_diff_gt_1e-4_k": 0,
+  "hours_identical": 8784,
+  "year_2015_max_abs_diff_c": 0.0,
+  "year_2015_steps_diff_gt_1e-4_c": 0,
+  "year_2015_timestamps_identical": true,
+  "rule": "pre-registered: every overlapping hour within 1e-4 K and the 2015 series within 1e-4 degC",
+  "passed": true
+}

@@ -1,0 +1,1946 @@
+{
+  "label": "F2 headline (sealed streams revision.f2.sealed/*, scored once); extension designed after the E5 results were seen, tested on fresh sealed draws (D7). Every value is copied from results/revision/f2/summary.json at the key named in 'source'",
+  "preregistration_commit": "8fe38268f938b861c03aa286f455ae6749231b00",
+  "scored_once_opened_at": "2026-12-28T12:27:07.195387+00:00",
+  "annual_error_band_pct": [
+    -1.8177563769145841,
+    4.314081572867467
+  ],
+  "dt_day_mae_max_kwh": 9.856782434565048,
+  "band_source": "results/revision/f2/preregistration.json criteria",
+  "fix_verdict": {
+    "recommended": "f2",
+    "verdict": "partial",
+    "primary_gap_rule": "sas",
+    "primary_gap_rule_verdict": "fail",
+    "all_variants": {
+      "frozen": "fail",
+      "sas": "fail",
+      "lf": "fail",
+      "gaps": "partial",
+      "f2": "partial",
+      "f2_sas": "fail"
+    }
+  },
+  "fix_verdict_source": "results/revision/f2/summary.json fix_verdict",
+  "group_pass": {
+    "frozen": {
+      "A": {
+        "both": false,
+        "annual": false,
+        "mae": false
+      },
+      "B": {
+        "both": false,
+        "annual": false,
+        "mae": false
+      },
+      "C": {
+        "both": false,
+        "annual": false,
+        "mae": false
+      }
+    },
+    "sas": {
+      "A": {
+        "both": false,
+        "annual": false,
+        "mae": true
+      },
+      "B": {
+        "both": false,
+        "annual": false,
+        "mae": false
+      },
+      "C": {
+        "both": false,
+        "annual": false,
+        "mae": false
+      }
+    },
+    "lf": {
+      "A": {
+        "both": true,
+        "annual": true,
+        "mae": true
+      },
+      "B": {
+        "both": false,
+        "annual": false,
+        "mae": false
+      },
+      "C": {
+        "both": false,
+        "annual": false,
+        "mae": false
+      }
+    },
+    "gaps": {
+      "A": {
+        "both": true,
+        "annual": true,
+        "mae": true
+      },
+      "B": {
+        "both": false,
+        "annual": false,
+        "mae": false
+      },
+      "C": {
+        "both": false,
+        "annual": true,
+        "mae": false
+      }
+    },
+    "f2": {
+      "A": {
+        "both": true,
+        "annual": true,
+        "mae": true
+      },
+      "B": {
+        "both": true,
+        "annual": true,
+        "mae": true
+      },
+      "C": {
+        "both": false,
+        "annual": true,
+        "mae": false
+      }
+    },
+    "f2_sas": {
+      "A": {
+        "both": false,
+        "annual": false,
+        "mae": true
+      },
+      "B": {
+        "both": true,
+        "annual": true,
+        "mae": true
+      },
+      "C": {
+        "both": false,
+        "annual": true,
+        "mae": false
+      }
+    }
+  },
+  "group_pass_source": "results/revision/f2/summary.json group_pass",
+  "drift_flag": {
+    "b_runs_frozen_out_of_band": 43,
+    "flagged": 43,
+    "sensitivity": 1.0,
+    "a_c_runs": 290,
+    "a_c_flagged": 0,
+    "false_flag_rate": 0.0,
+    "pass": true
+  },
+  "drift_flag_source": "results/revision/f2/summary.json drift_flag",
+  "scenarios": {
+    "common_days": {
+      "group": "A",
+      "core_levels": 4,
+      "core_error_pct_range": {
+        "frozen": [
+          -651.0818275138977,
+          -25.309127500339752
+        ],
+        "sas": [
+          0.2153329634560056,
+          2.423963622734117
+        ],
+        "lf": [
+          1.0379197163272014,
+          1.4441359364393684
+        ],
+        "gaps": [
+          0.8972383613734058,
+          1.2984706617176716
+        ],
+        "f2": [
+          0.889608165737213,
+          1.287733729066462
+        ],
+        "f2_sas": [
+          0.041613172213533535,
+          2.2368258950460596
+        ]
+      },
+      "core_mae_kwh_range": {
+        "frozen": [
+          7.885425947652038,
+          289.9238521199885
+        ],
+        "sas": [
+          7.768886151991194,
+          7.957569714126748
+        ],
+        "lf": [
+          7.8132010192719425,
+          8.015978528885913
+        ],
+        "gaps": [
+          7.764476467816559,
+          7.944617820263758
+        ],
+        "f2": [
+          7.762997882049503,
+          7.9431294842552385
+        ],
+        "f2_sas": [
+          7.681301479077737,
+          7.872823133939206
+        ]
+      },
+      "verdict": {
+        "frozen": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 0,
+          "first_failing_level": 0.5,
+          "first_failing_level_annual": 0.5
+        },
+        "sas": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 4,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "lf": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 4,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "gaps": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 4,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "f2": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 4,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "f2_sas": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 4,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        }
+      },
+      "source": "results/revision/f2/summary.json scenarios.common_days"
+    },
+    "group_days": {
+      "group": "A",
+      "core_levels": 3,
+      "core_error_pct_range": {
+        "frozen": [
+          -264.2533882376218,
+          -44.04012502076903
+        ],
+        "sas": [
+          0.16509349296222167,
+          1.7194116627693472
+        ],
+        "lf": [
+          1.114978686430089,
+          1.3326622772897094
+        ],
+        "gaps": [
+          0.9580975652074377,
+          1.1706665694736658
+        ],
+        "f2": [
+          0.9555677402039662,
+          1.1610646769966757
+        ],
+        "f2_sas": [
+          0.0016470543532367567,
+          1.558189682616888
+        ]
+      },
+      "core_mae_kwh_range": {
+        "frozen": [
+          22.2323464506644,
+          145.92015049643135
+        ],
+        "sas": [
+          7.754638003018332,
+          7.967685135452179
+        ],
+        "lf": [
+          7.856785708901982,
+          7.995222104998738
+        ],
+        "gaps": [
+          7.78411827230147,
+          7.915269430387465
+        ],
+        "f2": [
+          7.78242862769046,
+          7.914370562323597
+        ],
+        "f2_sas": [
+          7.673203435917807,
+          7.884173377513746
+        ]
+      },
+      "verdict": {
+        "frozen": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 0,
+          "first_failing_level": 3,
+          "first_failing_level_annual": 3
+        },
+        "sas": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 3,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "lf": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 3,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "gaps": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 3,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "f2": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 3,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "f2_sas": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 3,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        }
+      },
+      "source": "results/revision/f2/summary.json scenarios.group_days"
+    },
+    "blocks_independent": {
+      "group": "A",
+      "core_levels": 3,
+      "core_error_pct_range": {
+        "frozen": [
+          -325.208004133718,
+          -266.6580325460529
+        ],
+        "sas": [
+          0.1794594761960927,
+          2.0259767410614375
+        ],
+        "lf": [
+          0.9344725688598744,
+          1.4184155708579254
+        ],
+        "gaps": [
+          0.7860585128527957,
+          1.2592721614136269
+        ],
+        "f2": [
+          0.8163360946815581,
+          1.2863662658603607
+        ],
+        "f2_sas": [
+          0.04693468609345485,
+          1.8988712349306676
+        ]
+      },
+      "core_mae_kwh_range": {
+        "frozen": [
+          74.58177816334835,
+          157.6680357785598
+        ],
+        "sas": [
+          7.75648524931944,
+          8.009251324875649
+        ],
+        "lf": [
+          7.874950911506776,
+          7.989093649316624
+        ],
+        "gaps": [
+          7.798379794519115,
+          7.918699302367592
+        ],
+        "f2": [
+          7.7992882278410365,
+          7.9162240732377045
+        ],
+        "f2_sas": [
+          7.679416528920275,
+          7.922230665704549
+        ]
+      },
+      "verdict": {
+        "frozen": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 0,
+          "first_failing_level": 3,
+          "first_failing_level_annual": 3
+        },
+        "sas": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 3,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "lf": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 3,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "gaps": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 3,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "f2": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 3,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "f2_sas": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 3,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        }
+      },
+      "source": "results/revision/f2/summary.json scenarios.blocks_independent"
+    },
+    "blocks_common": {
+      "group": "A",
+      "core_levels": 3,
+      "core_error_pct_range": {
+        "frozen": [
+          -399.5997271936025,
+          -209.35307943272628
+        ],
+        "sas": [
+          -1.5861121939047536,
+          4.330499127694824
+        ],
+        "lf": [
+          0.9053610008920705,
+          2.015405417369186
+        ],
+        "gaps": [
+          0.7270617075712765,
+          1.8409037424061152
+        ],
+        "f2": [
+          0.7162800404047494,
+          1.8307221687460264
+        ],
+        "f2_sas": [
+          -1.7657739453491823,
+          4.202596686237724
+        ]
+      },
+      "core_mae_kwh_range": {
+        "frozen": [
+          7.885425947652038,
+          291.2866390765778
+        ],
+        "sas": [
+          7.52814813958788,
+          8.098462616997894
+        ],
+        "lf": [
+          7.787511860989083,
+          8.063778303869212
+        ],
+        "gaps": [
+          7.740832459014967,
+          7.989450741093296
+        ],
+        "f2": [
+          7.739374877166725,
+          7.98781773908648
+        ],
+        "f2_sas": [
+          7.481635283665748,
+          8.013360072897527
+        ]
+      },
+      "verdict": {
+        "frozen": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 0,
+          "first_failing_level": 3,
+          "first_failing_level_annual": 3
+        },
+        "sas": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 2,
+          "first_failing_level": 14,
+          "first_failing_level_annual": 14
+        },
+        "lf": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 3,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "gaps": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 3,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "f2": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 3,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "f2_sas": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 3,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        }
+      },
+      "source": "results/revision/f2/summary.json scenarios.blocks_common"
+    },
+    "peak_months": {
+      "group": "A",
+      "core_levels": 2,
+      "core_error_pct_range": {
+        "frozen": [
+          -522.973640484147,
+          -180.81593997514753
+        ],
+        "sas": [
+          -2.2315409136141584,
+          0.6272074724115514
+        ],
+        "lf": [
+          0.49496982924973115,
+          2.2199656160099392
+        ],
+        "gaps": [
+          0.39297127666102105,
+          2.0594425898168898
+        ],
+        "f2": [
+          0.38277608675150654,
+          2.0533550986241824
+        ],
+        "f2_sas": [
+          -2.4135176502412587,
+          0.46681413174190656
+        ]
+      },
+      "core_mae_kwh_range": {
+        "frozen": [
+          7.885425947652038,
+          363.29422305875397
+        ],
+        "sas": [
+          7.513047372297297,
+          7.885425947652038
+        ],
+        "lf": [
+          7.781750541677691,
+          7.996649615317789
+        ],
+        "gaps": [
+          7.745587493794936,
+          7.8995423377164755
+        ],
+        "f2": [
+          7.74415608707014,
+          7.898598767121351
+        ],
+        "f2_sas": [
+          7.476623709220723,
+          7.806165056585666
+        ]
+      },
+      "verdict": {
+        "frozen": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 0,
+          "first_failing_level": 10.0,
+          "first_failing_level_annual": 10.0
+        },
+        "sas": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 1,
+          "first_failing_level": 25.0,
+          "first_failing_level_annual": 25.0
+        },
+        "lf": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 2,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "gaps": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 2,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "f2": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 2,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "f2_sas": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 1,
+          "first_failing_level": 25.0,
+          "first_failing_level_annual": 25.0
+        }
+      },
+      "source": "results/revision/f2/summary.json scenarios.peak_months"
+    },
+    "long_blocks": {
+      "group": "A",
+      "core_levels": 0,
+      "core_error_pct_range": {
+        "frozen": null,
+        "sas": null,
+        "lf": null,
+        "gaps": null,
+        "f2": null,
+        "f2_sas": null
+      },
+      "core_mae_kwh_range": {
+        "frozen": null,
+        "sas": null,
+        "lf": null,
+        "gaps": null,
+        "f2": null,
+        "f2_sas": null
+      },
+      "verdict": {
+        "frozen": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 0,
+          "first_failing_level": 30,
+          "first_failing_level_annual": 30
+        },
+        "sas": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 0,
+          "first_failing_level": 30,
+          "first_failing_level_annual": 30
+        },
+        "lf": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 0,
+          "first_failing_level": 60,
+          "first_failing_level_annual": 60
+        },
+        "gaps": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 0,
+          "first_failing_level": 60,
+          "first_failing_level_annual": 60
+        },
+        "f2": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 0,
+          "first_failing_level": 60,
+          "first_failing_level_annual": 60
+        },
+        "f2_sas": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 0,
+          "first_failing_level": 30,
+          "first_failing_level_annual": 30
+        }
+      },
+      "source": "results/revision/f2/summary.json scenarios.long_blocks"
+    },
+    "intraday": {
+      "group": "A",
+      "core_levels": 2,
+      "core_error_pct_range": {
+        "frozen": [
+          -92.94057895131323,
+          -29.341055171248875
+        ],
+        "sas": [
+          -0.21165542018779723,
+          2.6827438003672333
+        ],
+        "lf": [
+          1.0615984641908716,
+          1.378167213545528
+        ],
+        "gaps": [
+          0.9037308471035725,
+          1.2300966331487184
+        ],
+        "f2": [
+          0.8944748326567291,
+          1.2260944189396608
+        ],
+        "f2_sas": [
+          -0.37052840792404135,
+          2.5264096362850377
+        ]
+      },
+      "core_mae_kwh_range": {
+        "frozen": [
+          11.046133350191015,
+          52.97409306474511
+        ],
+        "sas": [
+          7.784642115116747,
+          7.9501408128728235
+        ],
+        "lf": [
+          7.868566236229402,
+          7.965696054898658
+        ],
+        "gaps": [
+          7.790251125581919,
+          7.888744412194764
+        ],
+        "f2": [
+          7.788768125077692,
+          7.887465575965827
+        ],
+        "f2_sas": [
+          7.711295729384583,
+          7.867719134122867
+        ]
+      },
+      "verdict": {
+        "frozen": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 0,
+          "first_failing_level": 6,
+          "first_failing_level_annual": 6
+        },
+        "sas": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 2,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "lf": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 2,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "gaps": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 2,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "f2": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 2,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "f2_sas": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 2,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        }
+      },
+      "source": "results/revision/f2/summary.json scenarios.intraday"
+    },
+    "ct_batch": {
+      "group": "B",
+      "core_levels": 4,
+      "core_error_pct_range": {
+        "frozen": [
+          -9.252414064223155,
+          16.37630631022794
+        ],
+        "sas": [
+          -9.252414064223123,
+          16.376306310227957
+        ],
+        "lf": [
+          -9.252414064223123,
+          16.376306310227957
+        ],
+        "gaps": [
+          -9.408908945336844,
+          16.21981142911432
+        ],
+        "f2": [
+          0.21273542948695673,
+          2.6992029058183524
+        ],
+        "f2_sas": [
+          0.21273542948695673,
+          2.6992029058183524
+        ]
+      },
+      "core_mae_kwh_range": {
+        "frozen": [
+          7.36104917185212,
+          10.31892287328792
+        ],
+        "sas": [
+          7.36104917185212,
+          10.31892287328792
+        ],
+        "lf": [
+          7.36104917185212,
+          10.31892287328792
+        ],
+        "gaps": [
+          7.293878198902974,
+          10.243560583464083
+        ],
+        "f2": [
+          7.117351870468866,
+          8.724135598661563
+        ],
+        "f2_sas": [
+          7.117351870468866,
+          8.724135598661563
+        ]
+      },
+      "verdict": {
+        "frozen": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 1,
+          "first_failing_level": [
+            4,
+            0.5
+          ],
+          "first_failing_level_annual": [
+            4,
+            0.5
+          ]
+        },
+        "sas": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 1,
+          "first_failing_level": [
+            4,
+            0.5
+          ],
+          "first_failing_level_annual": [
+            4,
+            0.5
+          ]
+        },
+        "lf": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 1,
+          "first_failing_level": [
+            4,
+            0.5
+          ],
+          "first_failing_level_annual": [
+            4,
+            0.5
+          ]
+        },
+        "gaps": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 1,
+          "first_failing_level": [
+            4,
+            0.5
+          ],
+          "first_failing_level_annual": [
+            4,
+            0.5
+          ]
+        },
+        "f2": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 4,
+          "first_failing_level": [
+            4,
+            1.0
+          ],
+          "first_failing_level_annual": null
+        },
+        "f2_sas": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 4,
+          "first_failing_level": [
+            4,
+            1.0
+          ],
+          "first_failing_level_annual": null
+        }
+      },
+      "source": "results/revision/f2/summary.json scenarios.ct_batch"
+    },
+    "ct_step": {
+      "group": "B",
+      "core_levels": 1,
+      "core_error_pct_range": {
+        "frozen": [
+          -12.444697163547195,
+          11.459998879062043
+        ],
+        "sas": [
+          -12.444697163547213,
+          11.459998879062043
+        ],
+        "lf": [
+          -12.444697163547213,
+          11.459998879062043
+        ],
+        "gaps": [
+          -12.601192044660884,
+          11.303503997948352
+        ],
+        "f2": [
+          0.8203842989959238,
+          1.272811975402467
+        ],
+        "f2_sas": [
+          0.8203842989959238,
+          1.272811975402467
+        ]
+      },
+      "core_mae_kwh_range": {
+        "frozen": [
+          7.663727980419948,
+          10.742528729140298
+        ],
+        "sas": [
+          7.663727980419948,
+          10.742528729140298
+        ],
+        "lf": [
+          7.663727980419948,
+          10.742528729140298
+        ],
+        "gaps": [
+          7.605341669155547,
+          10.674629708071793
+        ],
+        "f2": [
+          7.77371290808207,
+          7.826325889712899
+        ],
+        "f2_sas": [
+          7.77371290808207,
+          7.826325889712899
+        ]
+      },
+      "verdict": {
+        "frozen": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 0,
+          "first_failing_level": [
+            13,
+            0.5
+          ],
+          "first_failing_level_annual": [
+            13,
+            0.5
+          ]
+        },
+        "sas": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 0,
+          "first_failing_level": [
+            13,
+            0.5
+          ],
+          "first_failing_level_annual": [
+            13,
+            0.5
+          ]
+        },
+        "lf": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 0,
+          "first_failing_level": [
+            13,
+            0.5
+          ],
+          "first_failing_level_annual": [
+            13,
+            0.5
+          ]
+        },
+        "gaps": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 0,
+          "first_failing_level": [
+            13,
+            0.5
+          ],
+          "first_failing_level_annual": [
+            13,
+            0.5
+          ]
+        },
+        "f2": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 1,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "f2_sas": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 1,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        }
+      },
+      "source": "results/revision/f2/summary.json scenarios.ct_step"
+    },
+    "hh_episodes": {
+      "group": "C",
+      "core_levels": 2,
+      "core_error_pct_range": {
+        "frozen": [
+          -322.4683250600795,
+          -282.1622859681597
+        ],
+        "sas": [
+          1.6718161250919028,
+          5.382938834468225
+        ],
+        "lf": [
+          1.888880016353327,
+          5.546562212601406
+        ],
+        "gaps": [
+          0.5439202969012457,
+          2.7577801972027958
+        ],
+        "f2": [
+          0.5285160423357709,
+          2.7403010631582863
+        ],
+        "f2_sas": [
+          0.32206585321401265,
+          2.629853085471312
+        ]
+      },
+      "core_mae_kwh_range": {
+        "frozen": [
+          117.06729963886524,
+          144.8496110721429
+        ],
+        "sas": [
+          9.634232201787157,
+          12.685946680094451
+        ],
+        "lf": [
+          9.617748043528014,
+          12.52496666702873
+        ],
+        "gaps": [
+          9.372541905126372,
+          12.008551122063574
+        ],
+        "f2": [
+          9.371207152699915,
+          12.00802830475857
+        ],
+        "f2_sas": [
+          9.395511725816425,
+          12.171082984065363
+        ]
+      },
+      "verdict": {
+        "frozen": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 0,
+          "first_failing_level": 5.0,
+          "first_failing_level_annual": 5.0
+        },
+        "sas": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 0,
+          "first_failing_level": 5.0,
+          "first_failing_level_annual": 10.0
+        },
+        "lf": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 0,
+          "first_failing_level": 5.0,
+          "first_failing_level_annual": 10.0
+        },
+        "gaps": {
+          "scenario_pass": false,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 1,
+          "first_failing_level": 10.0,
+          "first_failing_level_annual": null
+        },
+        "f2": {
+          "scenario_pass": false,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 1,
+          "first_failing_level": 10.0,
+          "first_failing_level_annual": null
+        },
+        "f2_sas": {
+          "scenario_pass": false,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 0,
+          "first_failing_level": 5.0,
+          "first_failing_level_annual": null
+        }
+      },
+      "source": "results/revision/f2/summary.json scenarios.hh_episodes"
+    },
+    "hh_dcu": {
+      "group": "C",
+      "core_levels": 2,
+      "core_error_pct_range": {
+        "frozen": [
+          -318.1201194730838,
+          -283.20163471780677
+        ],
+        "sas": [
+          -1.1425998302105524,
+          7.525783028204926
+        ],
+        "lf": [
+          -1.2337939695143691,
+          7.277441060748556
+        ],
+        "gaps": [
+          0.9119520627415142,
+          1.259428616497451
+        ],
+        "f2": [
+          0.9275532273953914,
+          1.248182572094786
+        ],
+        "f2_sas": [
+          0.5593942045560005,
+          1.4800895796475468
+        ]
+      },
+      "core_mae_kwh_range": {
+        "frozen": [
+          115.58025202483027,
+          143.61538097697874
+        ],
+        "sas": [
+          9.199775719025006,
+          13.854019820425526
+        ],
+        "lf": [
+          9.263628027898847,
+          13.713102203161998
+        ],
+        "gaps": [
+          7.793557746461554,
+          7.941815416189569
+        ],
+        "f2": [
+          7.795018697088262,
+          7.940146237855325
+        ],
+        "f2_sas": [
+          7.701991799566267,
+          7.891993035081528
+        ]
+      },
+      "verdict": {
+        "frozen": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 0,
+          "first_failing_level": 2.0,
+          "first_failing_level_annual": 2.0
+        },
+        "sas": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 0,
+          "first_failing_level": 2.0,
+          "first_failing_level_annual": 2.0
+        },
+        "lf": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 0,
+          "first_failing_level": 2.0,
+          "first_failing_level_annual": 2.0
+        },
+        "gaps": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 2,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "f2": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 2,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "f2_sas": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 2,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        }
+      },
+      "source": "results/revision/f2/summary.json scenarios.hh_dcu"
+    },
+    "hh_dcu_with_dt": {
+      "group": "C",
+      "core_levels": 1,
+      "core_error_pct_range": {
+        "frozen": [
+          -312.2873084017975,
+          -286.2282792141028
+        ],
+        "sas": [
+          0.9412489101237935,
+          1.6279150552369754
+        ],
+        "lf": [
+          1.0795257118958315,
+          1.3735735712649058
+        ],
+        "gaps": [
+          0.9723635979691547,
+          1.1996552032408199
+        ],
+        "f2": [
+          0.9808557083956146,
+          1.1795615320039516
+        ],
+        "f2_sas": [
+          0.8462042701946274,
+          1.4314687578804524
+        ]
+      },
+      "core_mae_kwh_range": {
+        "frozen": [
+          107.99010931288826,
+          126.33003897393935
+        ],
+        "sas": [
+          7.835303818703528,
+          7.969818383114895
+        ],
+        "lf": [
+          7.8633177314749325,
+          7.948978273437861
+        ],
+        "gaps": [
+          7.79371891869139,
+          7.866520641104152
+        ],
+        "f2": [
+          7.792014831401487,
+          7.865589959962093
+        ],
+        "f2_sas": [
+          7.774640974587462,
+          7.873137494302534
+        ]
+      },
+      "verdict": {
+        "frozen": {
+          "scenario_pass": false,
+          "scenario_pass_annual": false,
+          "scenario_pass_mae": false,
+          "core_levels_pass": 0,
+          "first_failing_level": 5.0,
+          "first_failing_level_annual": 5.0
+        },
+        "sas": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 1,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "lf": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 1,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "gaps": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 1,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "f2": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 1,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        },
+        "f2_sas": {
+          "scenario_pass": true,
+          "scenario_pass_annual": true,
+          "scenario_pass_mae": true,
+          "core_levels_pass": 1,
+          "first_failing_level": null,
+          "first_failing_level_annual": null
+        }
+      },
+      "source": "results/revision/f2/summary.json scenarios.hh_dcu_with_dt"
+    }
+  },
+  "g11": {
+    "g11_common_drift": {
+      "breaking": {
+        "frozen": {
+          "in_band_levels": [
+            -0.05,
+            0.05
+          ],
+          "out_of_band_levels": [
+            -1.0,
+            -0.5,
+            -0.25,
+            -0.1,
+            0.1,
+            0.25,
+            0.5,
+            1.0
+          ]
+        },
+        "sas": {
+          "in_band_levels": [
+            -0.05,
+            0.05
+          ],
+          "out_of_band_levels": [
+            -1.0,
+            -0.5,
+            -0.25,
+            -0.1,
+            0.1,
+            0.25,
+            0.5,
+            1.0
+          ]
+        },
+        "lf": {
+          "in_band_levels": [
+            -0.05,
+            0.05
+          ],
+          "out_of_band_levels": [
+            -1.0,
+            -0.5,
+            -0.25,
+            -0.1,
+            0.1,
+            0.25,
+            0.5,
+            1.0
+          ]
+        },
+        "gaps": {
+          "in_band_levels": [
+            -0.05,
+            0.05,
+            0.1
+          ],
+          "out_of_band_levels": [
+            -1.0,
+            -0.5,
+            -0.25,
+            -0.1,
+            0.25,
+            0.5,
+            1.0
+          ]
+        },
+        "f2": {
+          "in_band_levels": [
+            -1.0,
+            -0.5,
+            -0.25,
+            -0.1,
+            -0.05,
+            0.05,
+            0.1,
+            0.25,
+            0.5,
+            1.0
+          ],
+          "out_of_band_levels": []
+        },
+        "f2_sas": {
+          "in_band_levels": [
+            -1.0,
+            -0.5,
+            -0.25,
+            -0.1,
+            -0.05,
+            0.05,
+            0.1,
+            0.25,
+            0.5,
+            1.0
+          ],
+          "out_of_band_levels": []
+        }
+      },
+      "source": "results/revision/f2/summary.json g11.g11_common_drift.breaking"
+    },
+    "g11_head_drift": {
+      "breaking": {
+        "frozen": {
+          "in_band_levels": [
+            -0.5,
+            -0.25,
+            -0.1,
+            -0.05,
+            0.05,
+            0.1,
+            0.25,
+            0.5
+          ],
+          "out_of_band_levels": []
+        },
+        "sas": {
+          "in_band_levels": [
+            -0.5,
+            -0.25,
+            -0.1,
+            -0.05,
+            0.05,
+            0.1,
+            0.25,
+            0.5
+          ],
+          "out_of_band_levels": []
+        },
+        "lf": {
+          "in_band_levels": [
+            -0.5,
+            -0.25,
+            -0.1,
+            -0.05,
+            0.05,
+            0.1,
+            0.25,
+            0.5
+          ],
+          "out_of_band_levels": []
+        },
+        "gaps": {
+          "in_band_levels": [
+            -0.5,
+            -0.25,
+            -0.1,
+            -0.05,
+            0.05,
+            0.1,
+            0.25,
+            0.5
+          ],
+          "out_of_band_levels": []
+        },
+        "f2": {
+          "in_band_levels": [
+            -0.1,
+            -0.05,
+            0.05,
+            0.1
+          ],
+          "out_of_band_levels": [
+            -0.5,
+            -0.25,
+            0.25,
+            0.5
+          ]
+        },
+        "f2_sas": {
+          "in_band_levels": [
+            -0.1,
+            -0.05,
+            0.05,
+            0.1
+          ],
+          "out_of_band_levels": [
+            -0.5,
+            -0.25,
+            0.25,
+            0.5
+          ]
+        }
+      },
+      "source": "results/revision/f2/summary.json g11.g11_head_drift.breaking"
+    },
+    "g11_ltech_scale": {
+      "breaking": {
+        "frozen": {
+          "in_band_levels": [
+            0.5,
+            0.75,
+            1.25,
+            1.5
+          ],
+          "out_of_band_levels": []
+        },
+        "sas": {
+          "in_band_levels": [
+            0.5,
+            0.75,
+            1.25,
+            1.5
+          ],
+          "out_of_band_levels": []
+        },
+        "lf": {
+          "in_band_levels": [
+            0.5,
+            0.75,
+            1.25,
+            1.5
+          ],
+          "out_of_band_levels": []
+        },
+        "gaps": {
+          "in_band_levels": [
+            0.5,
+            0.75,
+            1.25,
+            1.5
+          ],
+          "out_of_band_levels": []
+        },
+        "f2": {
+          "in_band_levels": [
+            0.5,
+            0.75,
+            1.25,
+            1.5
+          ],
+          "out_of_band_levels": []
+        },
+        "f2_sas": {
+          "in_band_levels": [
+            0.5,
+            0.75,
+            1.25,
+            1.5
+          ],
+          "out_of_band_levels": []
+        }
+      },
+      "source": "results/revision/f2/summary.json g11.g11_ltech_scale.breaking"
+    },
+    "g11_ratio_noise": {
+      "breaking": {
+        "frozen": {
+          "in_band_levels": [
+            0.02,
+            0.02,
+            0.02,
+            0.05,
+            0.05,
+            0.05,
+            0.1,
+            0.1,
+            0.1,
+            0.25,
+            0.25,
+            0.25,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "out_of_band_levels": []
+        },
+        "sas": {
+          "in_band_levels": [
+            0.02,
+            0.02,
+            0.02,
+            0.05,
+            0.05,
+            0.05,
+            0.1,
+            0.1,
+            0.1,
+            0.25,
+            0.25,
+            0.25,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "out_of_band_levels": []
+        },
+        "lf": {
+          "in_band_levels": [
+            0.02,
+            0.02,
+            0.02,
+            0.05,
+            0.05,
+            0.05,
+            0.1,
+            0.1,
+            0.1,
+            0.25,
+            0.25,
+            0.25,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "out_of_band_levels": []
+        },
+        "gaps": {
+          "in_band_levels": [
+            0.02,
+            0.02,
+            0.02,
+            0.05,
+            0.05,
+            0.05,
+            0.1,
+            0.1,
+            0.1,
+            0.25,
+            0.25,
+            0.25,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "out_of_band_levels": []
+        },
+        "f2": {
+          "in_band_levels": [
+            0.02,
+            0.02,
+            0.02,
+            0.05,
+            0.05,
+            0.05,
+            0.1,
+            0.1,
+            0.1,
+            0.25,
+            0.25,
+            0.25,
+            0.5
+          ],
+          "out_of_band_levels": [
+            0.5,
+            0.5
+          ]
+        },
+        "f2_sas": {
+          "in_band_levels": [
+            0.02,
+            0.02,
+            0.02,
+            0.05,
+            0.05,
+            0.05,
+            0.1,
+            0.1,
+            0.1,
+            0.25,
+            0.25,
+            0.25,
+            0.5
+          ],
+          "out_of_band_levels": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "source": "results/revision/f2/summary.json g11.g11_ratio_noise.breaking"
+    },
+    "g11_ratio_noise_drift": {
+      "breaking": {
+        "frozen": {
+          "in_band_levels": [],
+          "out_of_band_levels": [
+            0.02,
+            0.02,
+            0.02,
+            0.05,
+            0.05,
+            0.05,
+            0.1,
+            0.1,
+            0.1,
+            0.25,
+            0.25,
+            0.25,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "sas": {
+          "in_band_levels": [],
+          "out_of_band_levels": [
+            0.02,
+            0.02,
+            0.02,
+            0.05,
+            0.05,
+            0.05,
+            0.1,
+            0.1,
+            0.1,
+            0.25,
+            0.25,
+            0.25,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "lf": {
+          "in_band_levels": [],
+          "out_of_band_levels": [
+            0.02,
+            0.02,
+            0.02,
+            0.05,
+            0.05,
+            0.05,
+            0.1,
+            0.1,
+            0.1,
+            0.25,
+            0.25,
+            0.25,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "gaps": {
+          "in_band_levels": [],
+          "out_of_band_levels": [
+            0.02,
+            0.02,
+            0.02,
+            0.05,
+            0.05,
+            0.05,
+            0.1,
+            0.1,
+            0.1,
+            0.25,
+            0.25,
+            0.25,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "f2": {
+          "in_band_levels": [
+            0.02,
+            0.02,
+            0.02,
+            0.05,
+            0.05,
+            0.05,
+            0.1,
+            0.1,
+            0.1,
+            0.25,
+            0.25,
+            0.5,
+            0.5
+          ],
+          "out_of_band_levels": [
+            0.25,
+            0.5
+          ]
+        },
+        "f2_sas": {
+          "in_band_levels": [
+            0.02,
+            0.02,
+            0.02,
+            0.05,
+            0.05,
+            0.05,
+            0.1,
+            0.1,
+            0.1,
+            0.25,
+            0.25,
+            0.5,
+            0.5
+          ],
+          "out_of_band_levels": [
+            0.25,
+            0.5
+          ]
+        }
+      },
+      "source": "results/revision/f2/summary.json g11.g11_ratio_noise_drift.breaking"
+    }
+  },
+  "recommended": "f2",
+  "primary_gap_rule": "sas"
+}

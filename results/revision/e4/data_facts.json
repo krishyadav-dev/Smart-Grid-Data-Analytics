@@ -1,0 +1,42 @@
+{
+  "label": "label-free facts of the raw SGCC matrix (sgcc.load_matrix); FLAG not read",
+  "file": "data/fallback/SGCC_theft_detecton_data/data set.csv",
+  "file_sha256": "99ba49d416238b400771b97aea71975706ce94989dd5440202402441cbcc4579",
+  "consumers": 42372,
+  "days": 1034,
+  "first_day": "2014-01-01",
+  "last_day": "2016-10-31",
+  "consumer_ids_unique": true,
+  "missing_share": 0.2563992023490568,
+  "all_missing_rows": 5,
+  "negative_values": 0,
+  "zero_share_of_present": 0.17767831052526895,
+  "max_kwh": 800003.3125,
+  "cleaned_max_kwh": 27180.0,
+  "present_kwh_quantiles": {
+    "50": 4.590000152587891,
+    "90": 17.309999465942383,
+    "99": 69.79000091552734,
+    "99.9": 371.8587951660156
+  },
+  "consumer_median_kwh_quantiles": {
+    "10": 0.0,
+    "25": 1.0,
+    "50": 4.78000020980835,
+    "75": 9.03499984741211,
+    "90": 14.364999771118164
+  },
+  "consumer_mean_of_median_kwh": 8.670278549194336,
+  "valid_days_per_consumer_quantiles": {
+    "5": 299.0,
+    "25": 392.75,
+    "50": 924.0,
+    "75": 1021.0
+  },
+  "consumers_below_2L_valid_days": 13,
+  "test_rows": 8474,
+  "test_rows_match_cnn_npz": true,
+  "test_all_missing_rows": 3,
+  "test_below_2L_valid_days": 5,
+  "elapsed_s": 18.1
+}

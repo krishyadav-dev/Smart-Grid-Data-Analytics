@@ -1,0 +1,143 @@
+{
+  "package": "F5",
+  "files": {
+    "counts": "results/revision/f5/part1_counts.json",
+    "sweep": "results/revision/f5/part1_f_sweep.json",
+    "repro": "results/revision/f5/era5_2024_reproduction.json",
+    "meta": "results/revision/f5/era5_years_meta.json",
+    "ts": "results/revision/f5/era5_timeseries_validation.json",
+    "desc": "results/revision/f5/descriptive_event_days.json"
+  },
+  "headline": [
+    {
+      "name": "ERA5 2024 frozen raw re-processed equals frozen parquet (bit-identical)",
+      "value": true,
+      "source": "results/revision/f5/era5_2024_reproduction.json a_frozen_raw_reprocessed_vs_frozen_parquet.bit_identical"
+    },
+    {
+      "name": "ERA5 2024 from the time-series route: max abs difference to frozen parquet (degC)",
+      "value": 6.103515625e-05,
+      "source": "results/revision/f5/era5_2024_reproduction.json c_time_series_route_vs_frozen_parquet.max_abs_diff_c"
+    },
+    {
+      "name": "ERA5 time-series route validation passed",
+      "value": true,
+      "source": "results/revision/f5/era5_timeseries_validation.json passed"
+    },
+    {
+      "name": "2024 reproduction check passed",
+      "value": true,
+      "source": "results/revision/f5/era5_2024_reproduction.json reproduced"
+    },
+    {
+      "name": "2024 reproduces E2 counts",
+      "value": true,
+      "source": "results/revision/f5/part1_counts.json reproduction_2024.passed"
+    },
+    {
+      "name": "main 98 degC test-origin event DT-days, weather year 2015",
+      "value": 1,
+      "source": "results/revision/f5/part1_counts.json years.2015.main.98.test_origins"
+    },
+    {
+      "name": "main 98 degC test-origin event DT-days, weather year 2016",
+      "value": 1,
+      "source": "results/revision/f5/part1_counts.json years.2016.main.98.test_origins"
+    },
+    {
+      "name": "main 98 degC test-origin event DT-days, weather year 2017",
+      "value": 1,
+      "source": "results/revision/f5/part1_counts.json years.2017.main.98.test_origins"
+    },
+    {
+      "name": "main 98 degC test-origin event DT-days, weather year 2018",
+      "value": 2,
+      "source": "results/revision/f5/part1_counts.json years.2018.main.98.test_origins"
+    },
+    {
+      "name": "main 98 degC test-origin event DT-days, weather year 2019",
+      "value": 3,
+      "source": "results/revision/f5/part1_counts.json years.2019.main.98.test_origins"
+    },
+    {
+      "name": "main 98 degC test-origin event DT-days, weather year 2020",
+      "value": 1,
+      "source": "results/revision/f5/part1_counts.json years.2020.main.98.test_origins"
+    },
+    {
+      "name": "main 98 degC test-origin event DT-days, weather year 2021",
+      "value": 1,
+      "source": "results/revision/f5/part1_counts.json years.2021.main.98.test_origins"
+    },
+    {
+      "name": "main 98 degC test-origin event DT-days, weather year 2022",
+      "value": 4,
+      "source": "results/revision/f5/part1_counts.json years.2022.main.98.test_origins"
+    },
+    {
+      "name": "main 98 degC test-origin event DT-days, weather year 2023",
+      "value": 2,
+      "source": "results/revision/f5/part1_counts.json years.2023.main.98.test_origins"
+    },
+    {
+      "name": "pooled 2015-2023 main 98 degC test-origin event DT-days",
+      "value": 16,
+      "source": "results/revision/f5/part1_counts.json pooled_2015_2023.main.98.test_origins"
+    },
+    {
+      "name": "pooled 2015-2023 main 98 degC events starting >= 15 min",
+      "value": 15,
+      "source": "results/revision/f5/part1_counts.json pooled_2015_2023.main.98.test_origins_start_after_15min"
+    },
+    {
+      "name": "pooled 2015-2023 main 120 degC test-origin event DT-days",
+      "value": 0,
+      "source": "results/revision/f5/part1_counts.json pooled_2015_2023.main.120.test_origins"
+    },
+    {
+      "name": "pooled 2015-2023 table_e1 98 degC test-origin event DT-days",
+      "value": 584,
+      "source": "results/revision/f5/part1_counts.json pooled_2015_2023.table_e1.98.test_origins"
+    },
+    {
+      "name": "pooled 2015-2023 table_e1 98 degC events starting >= 15 min",
+      "value": 443,
+      "source": "results/revision/f5/part1_counts.json pooled_2015_2023.table_e1.98.test_origins_start_after_15min"
+    },
+    {
+      "name": "pooled 2015-2023 table_e1 120 degC test-origin event DT-days",
+      "value": 0,
+      "source": "results/revision/f5/part1_counts.json pooled_2015_2023.table_e1.120.test_origins"
+    },
+    {
+      "name": "P1 (S6) passed",
+      "value": false,
+      "source": "results/revision/f5/part1_counts.json P1_S6.passed"
+    },
+    {
+      "name": "P2 (S7) count gate passed (pooled main 98 starting >= 15 min)",
+      "value": false,
+      "source": "results/revision/f5/part1_counts.json P2_S7_count.passed"
+    },
+    {
+      "name": "after results, descriptive: distinct calendar days among the pooled 2015-2023 main 98 events",
+      "value": 5,
+      "source": "results/revision/f5/descriptive_event_days.json distinct_calendar_days_2015_2023"
+    },
+    {
+      "name": "after results, descriptive: pooled main 98 events on 16 August (one load-driven day, every year)",
+      "value": 9,
+      "source": "results/revision/f5/descriptive_event_days.json pooled_2015_2023_by_calendar_day.08-16.n"
+    },
+    {
+      "name": "leave-one-year-out minimum pooled main 98",
+      "value": 12,
+      "source": "results/revision/f5/part1_counts.json leave_one_year_out_min"
+    },
+    {
+      "name": "smallest grid f with pooled main 98 >= 20",
+      "value": null,
+      "source": "results/revision/f5/part1_f_sweep.json smallest_grid_f_with_pooled_main_98_ge_gate"
+    }
+  ]
+}

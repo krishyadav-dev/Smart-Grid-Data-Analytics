@@ -1,0 +1,559 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper 1010 revision: shortcomings and fix plan (draft for approval)</title><style>  :root {
+    --bg: #fbfbfa; --fg: #1d1d1f; --muted: #6b6b70; --line: #e3e3e0; --card: #ffffff;
+    --accent: #2457c5; --p1: #b42318; --p2: #b54708; --p3: #475467;
+    --good: #067647; --part: #b54708; --open: #b42318; --code: #f2f2ef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161618; --fg: #ececee; --muted: #9a9aa2; --line: #2e2e33; --card: #1e1e21;
+      --accent: #7aa2ff; --p1: #ff8a7a; --p2: #f6b45a; --p3: #a8b3c4;
+      --good: #4fd69c; --part: #f6b45a; --open: #ff8a7a; --code: #26262a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 15.5px/1.6 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); max-width: 1200px; margin: 0 auto; }
+  nav { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+        padding: 32px 16px 32px 24px; border-right: 1px solid var(--line); font-size: 14px; }
+  nav b { display: block; margin-bottom: 10px; font-size: 12px; text-transform: uppercase;
+          letter-spacing: .06em; color: var(--muted); }
+  nav a { display: block; padding: 4px 0; color: var(--fg); text-decoration: none; }
+  nav a:hover { color: var(--accent); }
+  nav a.sub { padding-left: 12px; color: var(--muted); font-size: 13.5px; }
+  main { padding: 32px 40px 80px; min-width: 0; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } nav { display: none; } main { padding: 20px; } }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0 0 6px; }
+  h2 { font-size: 21px; margin: 48px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 17px; margin: 0 0 4px; }
+  h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 18px 0 6px; }
+  p { margin: 8px 0; }
+  ul, ol { margin: 6px 0; padding-left: 22px; }
+  li { margin: 3px 0; }
+  code { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: var(--code);
+         padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  .lede { color: var(--muted); margin-bottom: 20px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 18px 0 8px; }
+  .fact { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+  .fact span { display: block; font-size: 12px; color: var(--muted); }
+  .fact strong { font-size: 17px; }
+  .note { border-left: 3px solid var(--accent); background: var(--card); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+  .warn { border-left-color: var(--open); }
+  .table-wrap { overflow-x: auto; margin: 10px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 99px;
+           border: 1px solid currentColor; white-space: nowrap; }
+  .good { color: var(--good); } .part { color: var(--part); } .open { color: var(--open); }
+  .p1 { color: var(--p1); } .p2 { color: var(--p2); } .p3 { color: var(--p3); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin: 18px 0; }
+  .card-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; margin-bottom: 8px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .meta .badge { font-weight: 500; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+  @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+  .timeline { list-style: none; padding: 0; margin: 12px 0; }
+  .timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .timeline li span { font-weight: 600; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+  nav .sub { font-weight: 600; margin-top: 10px; }
+  nav .toc { margin: 2px 0 4px 10px; border-left: 1px solid var(--line); padding-left: 8px; }
+  nav .sub2 { font-size: 12.5px; color: var(--muted); padding: 2px 0; line-height: 1.35; }
+  section.report { border-top: 2px solid var(--line); margin-top: 48px; padding-top: 8px; }
+  section.report h2 { font-size: 24px; margin-top: 12px; }
+  section.report h3 { font-size: 19px; margin: 28px 0 6px; }
+  section.report h4 { font-size: 14px; margin: 20px 0 6px; }
+  .kicker { font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .src { font-size: 13px; color: var(--muted); }
+  details.review { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; margin: 12px 0 4px; }
+  details.review summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+  details.review li { font-size: 14px; }
+  details.review small { color: var(--muted); }
+  pre { background: var(--code); padding: 10px 12px; border-radius: 8px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  blockquote { margin: 10px 0; padding: 4px 14px; border-left: 3px solid var(--line); color: var(--muted); }
+  figure { margin: 14px 0; } figure img { max-width: 100%; background: #fff; border-radius: 8px; border: 1px solid var(--line); }
+  figcaption { font-size: 12.5px; color: var(--muted); }
+  td code, th code { font-size: 12.5px; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } nav { position: static; height: auto; border-right: 0; } }
+  .layout { grid-template-columns: 280px minmax(0, 1fr); max-width: 1320px; }
+  nav a.sub { padding-left: 0; color: var(--fg); font-size: 14px; }
+
+nav a.sub2 { padding-left: 10px; }</style></head><body><div class="layout"><nav><b>Contents</b><a class="sub" href="#0-ground-rules-for-the-fix-phase">0. Ground rules for the fix phase</a><a class="sub" href="#1-shortcoming-register">1. Shortcoming register</a><a class="sub" href="#2-fix-packages">2. Fix packages</a><a class="sub2" href="#f1-fault-detection-and-discrimination-rules-s1-s2-">F1: Fault detection and discrimination rules (S1, S2, S3, S4, S14 swell part, S16)</a><a class="sub2" href="#f2-balance-with-missing-and-correlated-meter-data-">F2: Balance with missing and correlated meter data (S13, S15)</a><a class="sub2" href="#f3-theft-detection-on-unseen-attack-forms-s9-s10-s">F3: Theft detection on unseen attack forms (S9, S10, S11)</a><a class="sub2" href="#f4-why-c1-fails-on-sgcc-s12">F4: Why C1 fails on SGCC (S12)</a><a class="sub2" href="#f5-thermal-events-with-more-weather-years-s6-s7">F5: Thermal events with more weather years (S6, S7)</a><a class="sub2" href="#f6-zone-and-type-robustness-s14-zone-and-type-part">F6: Zone and type robustness (S14 zone and type part, S17)</a><a class="sub2" href="#f7-stretch-a-second-topology-s18">F7 (stretch): A second topology (S18)</a><a class="sub2" href="#f8-search-for-public-real-event-data-s19">F8: Search for public real event data (S19)</a><a class="sub2" href="#cannot-be-fixed-before-the-deadline-state-as-limit">Cannot be fixed before the deadline: state as limitations</a><a class="sub" href="#3-schedule-heavy-jobs-one-at-a-time">3. Schedule (heavy jobs one at a time)</a><a class="sub" href="#4-decisions-needed-before-starting">4. Decisions needed before starting</a></nav><main><h1 id="paper-1010-revision-shortcomings-and-fix-plan-draf">Paper 1010 revision: shortcomings and fix plan (draft for approval)</h1>
+<p>28 Dec 2026, 10:50. Inputs: <code>results/revision/e0..e6/report.md</code> on <code>revision/integration</code> (commit 52da17c, tag
+<code>revision-int-cp1</code>). Experiment freeze: end of 29 Dec. Authors write on 30 Dec; upload on 31 Dec.</p>
+<p>The present results stay the <strong>results of record</strong>. Nothing in this plan changes them. A fix is reported as
+an <strong>extension, designed after the results were seen</strong>, next to the original result. Tag <code>revision-int-cp1</code> is the
+fallback: if a fix fails or does not finish by the freeze, the paper uses the current results and states the limitation.</p>
+<h2 id="0-ground-rules-for-the-fix-phase">0. Ground rules for the fix phase</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Rule</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G7</td>
+<td>Every fix is designed only on development data: tune halves, development draws, the SGCC training split.</td>
+<td>The test halves of E1, E3, E5, E6a and E4 have been seen. Designing on them and testing on them again would be circular.</td>
+</tr>
+<tr>
+<td>G8</td>
+<td>Every fix is scored once, on a <strong>fresh sealed test set</strong> drawn after its pre-registration commit (new random stream, new seed, never opened).</td>
+<td>This is the only honest way to claim that a fix works.</td>
+</tr>
+<tr>
+<td>G9</td>
+<td>Pass and fail criteria are written into the pre-registration before the scoring. A fix that fails is reported as failed.</td>
+<td>Nothing is made up to satisfy a result.</td>
+</tr>
+<tr>
+<td>G10</td>
+<td>Frozen engine files are not edited (G4 still applies). New logic goes in <code>src/revision/</code> as a layer on top of the frozen engines.</td>
+<td>The v2 results stay reproducible.</td>
+</tr>
+<tr>
+<td>G11</td>
+<td>Where a fix relies on a modelling assumption (for example, inrush decay), a stress test sweeps that assumption until the fix breaks, and the breaking point is reported.</td>
+<td>Otherwise a fix that exploits our own model only &quot;works&quot; by construction.</td>
+</tr>
+<tr>
+<td>G1–G6</td>
+<td>The guard, the heavy queue, v2 only, references from <code>docs/References</code> or valid downloaded sources, and no paper prose by Claude.</td>
+<td>Unchanged from the original plan.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-shortcoming-register">1. Shortcoming register</h2>
+<p>Severity: <strong>High</strong> = contradicts what the reviewer asked about; <strong>Med</strong> = weakens a claim; <strong>Low</strong> = a stated limitation.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Exp</th>
+<th>Shortcoming (from the report)</th>
+<th>Cause</th>
+<th>Comment</th>
+<th>Sev.</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>E1</td>
+<td>Transformer inrush false-alarms 30/30 under R1–R3</td>
+<td>Head ρ 2.2–17.8 overlaps the fault range; RMS data carry no 2nd harmonic</td>
+<td>5</td>
+<td><span class="badge open">High</span></td>
+<td>F1</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>E1</td>
+<td>Capacitor energising false-alarms 13/30 (Cap_675 8/8)</td>
+<td>First-sample head current spike above ρ* 2.0</td>
+<td>5</td>
+<td><span class="badge open">High</span></td>
+<td>F1</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>E1</td>
+<td>DOL motor starts on small DTs give real dips (3/30)</td>
+<td>One DT dips with no head rise; no rule separates this from a fault</td>
+<td>5</td>
+<td><span class="badge part">Med</span></td>
+<td>F1</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>E1</td>
+<td>Rules cannot lose a fault &quot;by construction&quot;: no switch-onto-fault or coincident events in the set</td>
+<td>Event set lacks those cases</td>
+<td>5</td>
+<td><span class="badge open">High (hidden)</span></td>
+<td>F1</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>E1</td>
+<td>RMS model, not EMT; IEEE C37.91 / 242 / 399, IEC 60034-12, IEEE 1036 not read</td>
+<td>No EMT tool or paywalled sources</td>
+<td>5</td>
+<td><span class="badge p3">Low</span></td>
+<td>State; F1 tries open sources</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>E2</td>
+<td>Event-count check failed (8 &lt; 20): no precision, recall or lead time</td>
+<td>The 1.5 pu limit comes soon after 98 °C; one weather year</td>
+<td>2</td>
+<td><span class="badge part">Med–High</span></td>
+<td>F5</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>E2</td>
+<td>Events already under way at 00:00 are detected trivially; LSTM not shown better than persistence</td>
+<td>Forecast starts from the reference state</td>
+<td>2</td>
+<td><span class="badge part">Med</span></td>
+<td>F5</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>E2</td>
+<td>Uniform growth, no augmentation, system peak used as DT growth</td>
+<td>No DT-level source</td>
+<td>2</td>
+<td><span class="badge p3">Low</span></td>
+<td>State</td>
+</tr>
+<tr>
+<td>S9</td>
+<td>E3</td>
+<td>Generalisation weak: Jokar update macro AP 0.504 → 0.156 on new families</td>
+<td>Detectors learn day shapes; N3 and N4 change <em>when</em> theft happens</td>
+<td>1, 4</td>
+<td><span class="badge open">High</span></td>
+<td>F3</td>
+</tr>
+<tr>
+<td>S10</td>
+<td>E3</td>
+<td>N4 night-only: Jokar update below chance; N3 intermittent ≤ 0.057 AP; deep peak clipping at chance</td>
+<td>Day-level features dilute part-day and part-time theft</td>
+<td>1</td>
+<td><span class="badge open">High</span></td>
+<td>F3</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>E3</td>
+<td>Only the circular fold; one draw of 497 thieves</td>
+<td>Plan scope</td>
+<td>1</td>
+<td><span class="badge p3">Low</span></td>
+<td>F3 (descriptive)</td>
+</tr>
+<tr>
+<td>S12</td>
+<td>E4</td>
+<td>C1 below chance on real SGCC labels (AUC 0.424); cause not established</td>
+<td>Untested: whole-record theft with no onset, label-related missingness, random peers</td>
+<td>1, 3, 4</td>
+<td><span class="badge open">High</span></td>
+<td>F4</td>
+</tr>
+<tr>
+<td>S13</td>
+<td>E5</td>
+<td>Balance fails on missing DT-days: −56 % at 1 % missing, −619 % at 10 %</td>
+<td>A missing DT-day enters as 0 kWh</td>
+<td>3</td>
+<td><span class="badge open">High</span></td>
+<td>F2 (fix already pre-registered and tested: +0.7 to +1.5 %)</td>
+</tr>
+<tr>
+<td>S14</td>
+<td>E5</td>
+<td>Swell false alarms at ≥ 2 % noise; zone flips at 0.1 % noise or one missing DT burst; LL/LLG type flips at 0.2 %</td>
+<td>One noisy sample can cross 110 %; zone margin δ 1.75 pp; LL/LLG tolerance 0.10</td>
+<td>3</td>
+<td><span class="badge part">Med</span></td>
+<td>F1 (persistence), F6 (zone and type margins)</td>
+</tr>
+<tr>
+<td>S15</td>
+<td>E5</td>
+<td>Only independent errors tested (no shared comms outage, CT batch or clock)</td>
+<td>Design scope</td>
+<td>3</td>
+<td><span class="badge part">Med</span></td>
+<td>F2, F6</td>
+</tr>
+<tr>
+<td>S16</td>
+<td>E6a</td>
+<td>Load ×1.3: fault 152 head ρ 1.979 &lt; ρ* 2.0; detected late, with no type</td>
+<td>ρ is relative to pre-fault load, so higher load means a smaller ratio</td>
+<td>6</td>
+<td><span class="badge part">Med</span></td>
+<td>F1</td>
+</tr>
+<tr>
+<td>S17</td>
+<td>E6a</td>
+<td>Lines ×0.5: zone 91 → 83</td>
+<td>δ was tuned on the frozen line lengths</td>
+<td>6</td>
+<td><span class="badge part">Med</span></td>
+<td>F6</td>
+</tr>
+<tr>
+<td>S18</td>
+<td>E6a</td>
+<td>One topology only (scalings of the same tree)</td>
+<td>Scope</td>
+<td>6</td>
+<td><span class="badge part">Med–High</span></td>
+<td>F7 (stretch)</td>
+</tr>
+<tr>
+<td>S19</td>
+<td>all</td>
+<td>No field or hardware data</td>
+<td>Cannot be done in 4 days</td>
+<td>3</td>
+<td><span class="badge open">High</span></td>
+<td>Cannot be fixed; F8 searches public real data</td>
+</tr>
+<tr>
+<td>S20</td>
+<td>E0</td>
+<td>20× wording; 28 Oct and 18 Nov dates not in git; data model amended at 00e75cb</td>
+<td>Records</td>
+<td>–</td>
+<td>–</td>
+<td>Author decisions (no experiment)</td>
+</tr>
+<tr>
+<td>S21</td>
+<td>code</td>
+<td>v1 defaults (<code>run_live.py</code>, <code>dashboard/trigger.py</code>, <code>--dataset</code>); full suite not re-run after the inj4 copy; ERA5 wording in the final report</td>
+<td>Housekeeping</td>
+<td>–</td>
+<td><span class="badge p3">Low</span></td>
+<td>Housekeeping</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-fix-packages">2. Fix packages</h2>
+<h3 id="f1-fault-detection-and-discrimination-rules-s1-s2-">F1: Fault detection and discrimination rules (S1, S2, S3, S4, S14 swell part, S16)</h3>
+<p><strong>Idea.</strong> Use the time shape of the 1.5 s records, which the frozen engine ignores. A fault current holds until the
+breaker opens; transients do not.</p>
+<ul>
+<li><strong>R4 persistence:</strong> a ρ, swell or dip criterion must hold for <strong>m consecutive 10 ms samples</strong>, not one. This targets
+the capacitor spike (one sample), single noisy swell samples (E5) and noise.</li>
+<li><strong>R5 decay:</strong> if the head ρ falls below a fraction q of its first value within T ms (before the breaker operates),
+classify the event as an energising transient, not a fault. Inrush decays with τ ≈ 0.08–0.12 s (Mersen and NPAG
+§16.3); a fault does not.</li>
+<li><strong>R6 single-DT event:</strong> a dip at exactly one DT, with no head rise and a current rise at that DT, is classed as an
+LV/PQ event, not an 11 kV fault. Check on the fault tune half: does any 11 kV fault dip only one DT?</li>
+<li><strong>R7 load-aware current criterion (S16):</strong> alarm if ρ ≥ ρ* <strong>or</strong> ΔI ≥ ΔI*. ΔI* is derived from protection physics
+(a stated fraction of the relay pickup Is), not fitted.</li>
+</ul>
+<p><strong>Development data only:</strong> the E1 switching tune half, <code>faults_tune</code> and <code>quiet_tune</code> of <code>config/fault_split.yaml</code>,
+and E5's noise seeds re-run on the tune half.</p>
+<p><strong>New sealed test sets (G8):</strong></p>
+<ol>
+<li>A fresh switching set: same generator, new stream <code>revision.f1.switching</code>, 300 windows.</li>
+<li>A new <strong>switch-onto-fault</strong> set: a DT or line energised onto an existing fault (inrush and fault current superposed;
+NPAG §16.9.1 names this trade-off) and faults during a motor start. This is the set that can show a rule <strong>losing</strong> a
+fault, which E1 could not.</li>
+<li>A fresh fault draw (new stream, 200 events), shared with F6.</li>
+<li>E5-style noise levels on these sets.</li>
+</ol>
+<p><strong>Stress test (G11):</strong> sweep the inrush τ from 0.1 s to 1 s, the inrush severity, and the capacitor transient length, to
+find where R4 and R5 break.</p>
+<p><strong>Pre-stated criteria:</strong></p>
+<ul>
+<li><strong>Pass:</strong> no fault or switch-onto-fault lost (Wilson upper bound reported), and false alarms per switching type with
+intervals.</li>
+<li><strong>Report regardless:</strong> the trade-off curve (m, q, T) on development data, with the chosen point fixed before the test.</li>
+</ul>
+<p><strong>What it can claim:</strong> in this RMS model, the time-shape rules separate switching from faults to a stated extent.
+<strong>What it cannot claim:</strong> EMT or field behaviour, or protection-grade inrush restraint.</p>
+<p><strong>References:</strong></p>
+<ul>
+<li>Have: NPAG §16.3 and §16.9; Mersen WP-AFN6; IS 17036.</li>
+<li>Try to fetch: open sources on inrush decay and switch-onto-fault logic.</li>
+</ul>
+<p><strong>Compute and time:</strong> set build and scoring about 1.5 h heavy; 8–10 h wall-clock including verification.</p>
+<h3 id="f2-balance-with-missing-and-correlated-meter-data-">F2: Balance with missing and correlated meter data (S13, S15)</h3>
+<p><strong>Idea.</strong> E5 already pre-registered and tested <strong>skip-and-scale</strong>. It drops missing DT-days and scales each DT's
+estimate by its share of observed days, giving +0.7 to +1.5 % error from 1 % to 10 % missing.</p>
+<p>Steps:</p>
+<ol>
+<li>Implement it as a layer on the frozen balance (<code>src/revision/balance_gaps.py</code>).</li>
+<li>Add a data-completeness output (DT-days used, DT-days missing) to the balance result.</li>
+</ol>
+<p><strong>New sealed test (G8):</strong> scenarios E5 did not test, each with fresh seeds:</p>
+<ul>
+<li>correlated outages: several DTs missing on the same days, multi-day blocks, outages concentrated in peak months;</li>
+<li>correlated gain drift (a shared CT batch);</li>
+<li>household-meter gaps combined with DT gaps.</li>
+</ul>
+<p><strong>Pre-stated criterion:</strong> the annual error stays within the stated band, or the failing scenario is reported.</p>
+<p><strong>Compute and time:</strong> light, run outside the queue; 3–4 h wall-clock.</p>
+<h3 id="f3-theft-detection-on-unseen-attack-forms-s9-s10-s">F3: Theft detection on unseen attack forms (S9, S10, S11)</h3>
+<p><strong>Idea.</strong> Injection 4 (N1–N4) becomes <strong>development</strong> data. The test is a new sealed injection 5, built from attack
+forms not used in the design.</p>
+<p>Steps:</p>
+<ol>
+<li><strong>Descriptive first (cheap):</strong> leave-one-family-out on injection 4.</li>
+<li><strong>Features aimed at the failure causes:</strong>
+<ul>
+<li>time-of-day blocks: night-share and peak-share ratios against DT peers (N4, N2);</li>
+<li>the fraction of days with a downward deviation, instead of a single step (N3).</li>
+</ul>
+</li>
+<li><strong>Fusion fixed in advance, with no weights tuned:</strong> mean rank of C1, Jokar static and Jokar update. Static found 20
+N4 thieves where update found 4.</li>
+<li><strong>Injection 5 (sealed):</strong>
+<ul>
+<li><strong>New forms:</strong> Zheng Table I <strong>FDI3</strong>, the offset attack (x − γ, floored at 0; not among h1–h6 or N1–N4); further
+forms to be taken from F-DETA (Krishna et al. 2016, Table I) and Bhattacharjee and Das (TDSC 2021, deductive and
+camouflage attacks). Each form is used only if its source defines it.</li>
+<li><strong>Re-drawn N1–N4</strong> with new parameters (in-family check).</li>
+</ul>
+</li>
+</ol>
+<p><strong>Pre-stated criteria:</strong> the E3 metrics (per-family AP against prevalence, macro AP, precision at 1 %, thieves found),
+paired against the frozen detectors on injection 5.</p>
+<p><strong>What it cannot claim:</strong> real-world theft. Injection 5 is still synthetic (comment 4 stays partly open).</p>
+<p><strong>Compute and time:</strong> injection 5 archive and engines about 1.5–2 h heavy (E3's resumed run took 53 min for 9 of the 12 archive
+months plus the engines); 10–12 h wall-clock.</p>
+<h3 id="f4-why-c1-fails-on-sgcc-s12">F4: Why C1 fails on SGCC (S12)</h3>
+<p><strong>Idea.</strong> Diagnose on the <strong>SGCC training split only</strong> (33,898 labelled consumers; the E4 test rows are not touched),
+then test once.</p>
+<ol>
+<li>Test the three causes E4 named:
+<ul>
+<li>(a) whole-record theft with no onset: the distribution of the best-step position and its t-value among labelled
+thieves against honest consumers;</li>
+<li>(b) missingness: C1 on masked against imputed data;</li>
+<li>(c) peers: random groups against groups matched by consumption level.</li>
+</ul>
+</li>
+<li>If a cause is supported on the training split, build the matching C1 variant there. Examples: a level-against-peers
+score for theft with no onset; missingness-aware scoring.</li>
+<li>Score it <strong>once</strong> on the 8,474 E4 test rows. C1 stays unsupervised; the CNN comparison is unchanged.</li>
+</ol>
+<p><strong>Pre-stated:</strong> if no cause is supported on the training split, report that and stop; no variant is scored.</p>
+<p><strong>What it cannot claim:</strong> validation on Indian AMI data.</p>
+<p><strong>Compute and time:</strong> about 1 h heavy (C1 full-data runs); 5–6 h wall-clock.</p>
+<h3 id="f5-thermal-events-with-more-weather-years-s6-s7">F5: Thermal events with more weather years (S6, S7)</h3>
+<p><strong>Idea.</strong> The gate failed for lack of events in <strong>one</strong> weather year.</p>
+<ol>
+<li>Download ERA5 2-m temperature for <strong>2015–2023</strong> at the same grid point (28.50 N, 77.25 E) through the same
+Copernicus CDS API and dataset (<code>reanalysis-era5-single-levels</code>); the key is present in <code>~/.cdsapirc</code>.</li>
+<li>Run the frozen thermal model with v2 2024 load × each weather year at the pre-registered alert scale f = 1.387.
+Count the 98 °C events.</li>
+<li>If the pooled count is ≥ 20, score the <strong>frozen</strong> forecasters (no retrain) with the pre-registered part-3 metrics.</li>
+<li><strong>Carry-over fix:</strong> a new pre-registered scoring that counts only events starting ≥ 15 min after the forecast
+origin.</li>
+</ol>
+<p><strong>Stated caveat:</strong> 2024 load combined with other years' temperatures breaks the load-weather link (cooling load). It
+is a weather-sensitivity test, not a load forecast.</p>
+<p><strong>Pre-stated:</strong> if the pooled events stay below 20, report the counts only.</p>
+<p><strong>Compute and time:</strong> downloads about 30–60 min (CDS queue); thermal runs and LSTM inference about 1 h heavy;
+5–7 h wall-clock.</p>
+<h3 id="f6-zone-and-type-robustness-s14-zone-and-type-part">F6: Zone and type robustness (S14 zone and type part, S17)</h3>
+<p><strong>Idea.</strong></p>
+<ol>
+<li>Derive the zone margin δ from the <strong>network model's impedances</strong> by a fixed procedure, instead of a fixed 1.75 pp
+tuned on the frozen line lengths, so that it scales with the line lengths.</li>
+<li>Add an <strong>ambiguity output</strong>: when the margin is below a noise-derived bound, return a zone set or &quot;LL/LLG&quot;, and
+report accuracy together with coverage.</li>
+</ol>
+<p><strong>Data:</strong> develop on the fault tune half. Test on the F1 fresh fault draw, across the E6a line and load variants and
+the E5 noise levels (sealed).</p>
+<p><strong>Compute and time:</strong> shares F1's fault simulations; about 1 h heavy; 5–6 h wall-clock.</p>
+<p>F1 and F6 change the same engine path, so they are <strong>pre-registered and scored as one final rule set</strong> in one joint
+test run.</p>
+<h3 id="f7-stretch-a-second-topology-s18">F7 (stretch): A second topology (S18)</h3>
+<p>Steps:</p>
+<ol>
+<li>Take the IEEE 123-node test feeder (official IEEE PES data) and re-base it to 11 kV.</li>
+<li>Place DTs by a stated rule.</li>
+<li>Draw faults with the same generator.</li>
+<li>Run the <strong>fault engine only</strong>, with frozen parameters (and F1/F6 rules if they pass).</li>
+</ol>
+<p><strong>Go/no-go:</strong> 29 Dec 10:00. It runs only if F1–F6 are through the heavy queue by then. 12–16 h wall-clock; high risk.</p>
+<h3 id="f8-search-for-public-real-event-data-s19">F8: Search for public real event data (S19)</h3>
+<p>A 2 h desk search for public, licensed, labelled distribution-level event data (µPMU, PQ event sets). Use it only if
+the labels and licence allow. Most likely it yields material for the response letter only.</p>
+<h3 id="cannot-be-fixed-before-the-deadline-state-as-limit">Cannot be fixed before the deadline: state as limitations</h3>
+<ul>
+<li>Hardware or field validation.</li>
+<li>EMT switching studies.</li>
+<li>Real Indian theft labels.</li>
+<li>DT augmentation and uneven growth (E2).</li>
+<li>The paywalled standards.</li>
+</ul>
+<h2 id="3-schedule-heavy-jobs-one-at-a-time">3. Schedule (heavy jobs one at a time)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>When</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>28 Dec, from approval</td>
+<td>Agents in parallel (light): pre-registrations for F1+F6, F2, F3, F4 and F5; F3 leave-one-family-out; F4 training-split diagnosis; F5 ERA5 download; F8 search</td>
+</tr>
+<tr>
+<td>Heavy queue, in this order</td>
+<td>F4 diagnosis runs (~0.5 h) → F1 set builds (switching, switch-onto-fault, faults; ~1.5 h) → F3 injection 5 archive and engines (~2 h) → F5 thermal years (~1 h) → <strong>final scoring runs</strong>: F1+F6 joint, F3, F4, F5 (~1.5 h)</td>
+</tr>
+<tr>
+<td>29 Dec, morning</td>
+<td>Adversarial verification and one repair round per package; F7 go/no-go at 10:00</td>
+</tr>
+<tr>
+<td>29 Dec, evening</td>
+<td>Merge into <code>revision/integration</code>, full suite once, strict guard, regenerate <code>results/revision/reports.html</code></td>
+</tr>
+<tr>
+<td>30 Dec</td>
+<td>Authors write</td>
+</tr>
+</tbody>
+</table></div>
+<p>Total heavy compute is about 6.5–7.5 h, plus F7 if it goes ahead. Checkpoints: tags <code>revision-f&lt;n&gt;-cp1</code>
+(pre-registration) and <code>revision-f&lt;n&gt;-cp2</code> (results), and the integration fallback <code>revision-int-cp1</code>.</p>
+<h2 id="4-decisions-needed-before-starting">4. Decisions needed before starting</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision</th>
+<th>Default if not answered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D6</td>
+<td>Which packages to run</td>
+<td>F1+F6, F2, F3, F4, F5, F8; F7 only at the go/no-go</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>How fixes appear in the paper: as an &quot;extension designed after the results, tested on fresh data&quot;, next to the original results, or only as future work</td>
+<td>Extension next to the original results</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>F5: is pairing the 2024 load with other years' weather acceptable, with the caveat stated?</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>D9</td>
+<td>F1: is a decay rule acceptable, given that it relies on the modelled inrush decay (with the G11 stress test)?</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+
+<footer>Source: <code>docs/revision_fix_plan.md</code></footer></main></div></body></html>

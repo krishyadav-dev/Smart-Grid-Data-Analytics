@@ -1,0 +1,161 @@
+{
+  "definition": {
+    "what": "smallest f with at least one 98 degC DT-day (reference run, 2024 without 2024-01-01)",
+    "sets": [
+      {
+        "param_set": "main",
+        "ambient_shift_k": 0.0
+      },
+      {
+        "param_set": "main",
+        "ambient_shift_k": 2.0
+      },
+      {
+        "param_set": "table_e1",
+        "ambient_shift_k": 0.0
+      },
+      {
+        "param_set": "table_e1",
+        "ambient_shift_k": 2.0
+      }
+    ],
+    "method": "multisection on [1.0, 1.6], 7 interior points per round, stop at bracket width <= 0.0001",
+    "f_1p5_pu": {
+      "metered": 1.3935071982998342,
+      "true": 1.387604070305273
+    }
+  },
+  "metered_kp_max_pu": 1.076420704414081,
+  "true_loading_max_pu": 1.081,
+  "f_1p5_pu_metered": 1.3935071982998342,
+  "f_1p5_pu_true": 1.387604070305273,
+  "unscaled_check": {
+    "main": {
+      "event_dt_days": {
+        "98": 0,
+        "120": 0,
+        "140": 0
+      },
+      "event_days_any_dt_98": 0,
+      "theta_h_max_c": 78.348370206348,
+      "lol_mean_h_per_dt_day": 0.05963275320703041,
+      "lol_max_h_per_dt_day": 1.2436522300501691,
+      "lol_max_dt_annual_h": 40.53755841400965
+    },
+    "table_e1": {
+      "event_dt_days": {
+        "98": 0,
+        "120": 0,
+        "140": 0
+      },
+      "event_days_any_dt_98": 0,
+      "theta_h_max_c": 86.05507285837041,
+      "lol_mean_h_per_dt_day": 0.1089669532593127,
+      "lol_max_h_per_dt_day": 2.9315533293089153,
+      "lol_max_dt_annual_h": 81.05692630066926
+    }
+  },
+  "f_star": [
+    {
+      "param_set": "main",
+      "ambient_shift_k": 0.0,
+      "f_lo_no_event": 1.335577392578125,
+      "f_hi_event": 1.3355957031249999,
+      "rounds": 5,
+      "f_star": 1.3356,
+      "kp_max_at_f_star_pu": 1.437662867570232,
+      "true_loading_at_f_star_pu": 1.4437789550781248,
+      "f_star_over_f_1p5_metered": 0.9584419117134881,
+      "at_f_star": {
+        "event_dt_days": {
+          "98": 1,
+          "120": 0,
+          "140": 0
+        },
+        "event_days_any_dt_98": 1,
+        "theta_h_max_c": 98.00083273570552,
+        "lol_mean_h_per_dt_day": 0.16356836195050997,
+        "lol_max_h_per_dt_day": 8.324614367086541,
+        "lol_max_dt_annual_h": 167.4968766514329
+      }
+    },
+    {
+      "param_set": "main",
+      "ambient_shift_k": 2.0,
+      "f_lo_no_event": 1.3084045410156249,
+      "f_hi_event": 1.3084228515624998,
+      "rounds": 5,
+      "f_star": 1.3084,
+      "kp_max_at_f_star_pu": 1.4084134475503867,
+      "true_loading_at_f_star_pu": 1.4144051025390623,
+      "f_star_over_f_1p5_metered": 0.9389422983669244,
+      "at_f_star": {
+        "event_dt_days": {
+          "98": 1,
+          "120": 0,
+          "140": 0
+        },
+        "event_days_any_dt_98": 1,
+        "theta_h_max_c": 98.00044915372374,
+        "lol_mean_h_per_dt_day": 0.18688587929098566,
+        "lol_max_h_per_dt_day": 8.840026238582464,
+        "lol_max_dt_annual_h": 184.84963860646752
+      }
+    },
+    {
+      "param_set": "table_e1",
+      "ambient_shift_k": 0.0,
+      "f_lo_no_event": 1.183251953125,
+      "f_hi_event": 1.183270263671875,
+      "rounds": 5,
+      "f_star": 1.1833,
+      "kp_max_at_f_star_pu": 1.2736966107339152,
+      "true_loading_at_f_star_pu": 1.279115155029297,
+      "f_star_over_f_1p5_metered": 0.8491310738226101,
+      "at_f_star": {
+        "event_dt_days": {
+          "98": 1,
+          "120": 0,
+          "140": 0
+        },
+        "event_days_any_dt_98": 1,
+        "theta_h_max_c": 98.00109820198243,
+        "lol_mean_h_per_dt_day": 0.20845667553822156,
+        "lol_max_h_per_dt_day": 9.627182278454466,
+        "lol_max_dt_annual_h": 198.64250977360712
+      }
+    },
+    {
+      "param_set": "table_e1",
+      "ambient_shift_k": 2.0,
+      "f_lo_no_event": 1.1539733886718748,
+      "f_hi_event": 1.1539916992187498,
+      "rounds": 5,
+      "f_star": 1.154,
+      "kp_max_at_f_star_pu": 1.242180557761049,
+      "true_loading_at_f_star_pu": 1.2474650268554686,
+      "f_star_over_f_1p5_metered": 0.8281203718406993,
+      "at_f_star": {
+        "event_dt_days": {
+          "98": 1,
+          "120": 0,
+          "140": 0
+        },
+        "event_days_any_dt_98": 1,
+        "theta_h_max_c": 98.00077231210072,
+        "lol_mean_h_per_dt_day": 0.2341867211579612,
+        "lol_max_h_per_dt_day": 9.903731477340049,
+        "lol_max_dt_annual_h": 214.32543718595838
+      }
+    }
+  ],
+  "first_event_main_as_is": [
+    {
+      "dt": "dt_634_1",
+      "day": "2024-08-16",
+      "first_cross_min": 480.0,
+      "theta_h_max_c": 98.00083273570552
+    }
+  ],
+  "elapsed_s": 263.7
+}

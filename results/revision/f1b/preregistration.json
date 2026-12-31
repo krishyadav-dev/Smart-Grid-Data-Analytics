@@ -1,0 +1,186 @@
+{
+  "package": "f1b (round 2 of f1 = F1 + F6), paper revision 1010; extension designed AFTER the round-1 sealed results were seen; round 1 stays the result of record",
+  "round1": {
+    "prereg_commit": "e6b7313b2bfe5a81c905aa52b21770ec77610e17",
+    "report": "results/revision/f1/report.md"
+  },
+  "dataset": "v2",
+  "solution_log": "results/revision/f1b/solution_log.md",
+  "rules": {
+    "code": "src/revision/f1b_rules.py",
+    "docstring": "F1b (paper revision, round 2 of package f1 = F1 + F6): changes to the round-1 final rule set.\n\nRound 1 (``src/revision/f1_rules.py``, frozen at tag ``revision-f1-cp1``) is reused unchanged: this module calls\nits helpers (``persistent``, ``moving_max``, ``moving_min``, ``decay_transient``, ``zone_answer``, ``type_answer``,\n``_reinterrupted``, ``_rise_phase``) and the frozen engine's own ``analyse``, ``merge`` and ``finalise``.  With every\noption below at its round-1 value (``F1bConfig.round1``), :func:`run_batch` reproduces ``f1_rules.run_batch``\nexactly (unit test).\n\nOptions (each one is a candidate of ``results/revision/f1b/solution_log.md``; the chosen values are frozen in the\npre-registration):\n\n- ``m_mode = \"adaptive\"`` (**R4a, noise-adaptive persistence**).  For each burst the relative noise of the\n  meter is estimated from its own 50 pre-trigger samples (robust: 1.4826 x median absolute deviation of the\n  first differences / sqrt(2), relative to the phase mean, per phase and quantity; the median over the three\n  phases), and the persistence of that burst's voltage signals (dip, swell) is the smallest m in\n  [m_min, m_max] for which the expected number of noise-only runs of m samples in the record,\n  n x p^m, is at most ``alpha``; p is the probability that one sample of the record crosses the IS 17036 dip\n  (90 %) or swell (110 %) threshold under Gaussian noise of that level around the pre-trigger phase means.  The\n  current-rise signal (head) uses the same rule on the current noise and the rise threshold.  A burst with a\n  dead or zero pre-window gets m_min.  With zero estimated noise, m = m_min (round 1: m = 2).\n- ``pretrigger`` (**R8**): a run of any signal that ends before the record's trigger sample (sample N_PRE = 50,\n  the end of the meter's fixed 0.5 s pre-trigger buffer, which the frozen engine already uses as the pre-event\n  reference) is ignored.\n- ``type_source = \"frozen\"`` (**T1**): the type step reads the frozen engine's own fault quantities of the head\n  burst (phases above rho*, dip phases, highest fault-sample current per phase), not the m-sample persistent\n  ones; R5 still empties the overcurrent phases when it removes the head rise, and R7 still supplies the dI*\n  phases when no phase passes rho*.  (Round 1: ``\"persistent\"``.)\n- ``r5_abrupt`` (**R5c**, continuity): R5 may call a rise an energising transient only if its excess current\n  (max over phases of I - I_pre) never falls abruptly: for every split point k from the second sample of the\n  run to the first sample after it, the mean excess of the m samples from k must be at least\n  ``r5_abrupt`` x exp(-m x 10 ms / tau_min) x the mean excess of the m samples before k (tau_min =\n  ``TAU_MIN_S``).  A magnetising inrush envelope with time constant tau >= tau_min falls by at most\n  exp(-m x 10 ms / tau) over m samples; a fuse operation, an arc extinction or a downstream device opening\n  drops the excess at once and keeps the rise as a fault rise.  ``None`` = off (round 1).\n- ``r5_slow`` (**R5s**, slow-decay path): an additional R5 window (T_ms, q) pair; the rise is an energising\n  transient if either the round-1 pair or this pair confirms the decay (each with the same breaker and, if on,\n  end-continuity conditions).  ``None`` = off (round 1).\n- ``b_type_mode = \"scaled\"`` (**F6t**, noise-scaled type ambiguity): the round-1 LL / LLG ambiguity bound b_type\n  (derived at the reference noise sigma_ref = 0.5 %) is multiplied by max(1, sigma_i / sigma_ref), sigma_i the\n  relative current noise of the head burst estimated from its pre-trigger samples (R4a estimator).  At or below\n  the reference noise the round-1 bound is unchanged.  ``b_type_mode = \"none\"``: no LL / LLG ambiguity output\n  (b_type = 0; the type answer is always the single type).\n- ``cap_dv_pp`` (**R9**, capacitive rise): a persistent head rise during which no meter (head and every DT\n  meter with a live pre-window) has any phase whose mean voltage over the rise run lies more than\n  ``cap_dv_pp`` percentage points below its pre-trigger mean is a capacitive (leading) switching current, not a\n  fault: every short-circuit current depresses the phase voltages along its path, while energising a capacitor\n  raises them.  It is removed like an R5 transient.  ``None`` = off (round 1).\n"
+  },
+  "f1b_rule_set": {
+    "options": {
+      "m": 2,
+      "m_mode": "adaptive",
+      "m_max": 8,
+      "alpha": 0.0001,
+      "pretrigger": false,
+      "type_source": "frozen",
+      "r5_abrupt": 0.7,
+      "r5_slow": [
+        50,
+        0.9512
+      ],
+      "cap_dv_pp": 0.5,
+      "b_type_mode": "none"
+    },
+    "base": "round-1 final rule set per network (results/revision/f1/preregistration.json final_rule_set, eps_per_network)",
+    "tau_min_s_R5c": 0.05
+  },
+  "development": {
+    "curves": "results/revision/f1b/dev/curves.json",
+    "selection_rules": {
+      "A_persistence": "Candidates STAGE_A (R5c, R5s, R9 off; type source persistent). Feasible: on every development fault run (tune, noise 0.1-5 % x 3 seeds, 1 missing DT x 3 seeds, 4 variants) first-alert untyped <= frozen engine, late <= frozen, quiet windows with an alarm <= frozen, no fault detected by the frozen engine lost; no development switch-onto-fault window lost vs the frozen engine; no development new-case window lost that the round-1 rule set (fixed_m2) detects; zero S3 capacitor alarms on the clean switching tune half; on every development fault run zone set accuracy >= frozen zone accuracy (count) and zone accuracy on single-zone answers >= frozen (proportion) (C5 a, c definitions); on every development switching run (clean, 0.5 % x 2, 2 % x 2, 5 % x 2) alarms per type <= engine + R1-R3. Choice: fewest quiet alarms summed over the three 5 % noise runs; ties: smallest mean voltage persistence over the bursts of the three 0.5 % noise runs (detection latency at the reference noise); then the order of STAGE_A.",
+      "B_type_source": "At the A choice: type source 'persistent' (round 1) or 'frozen' (T1), each with the round-1 type ambiguity bound ('fixed') or the noise-scaled bound (F6t, 'scaled') (STAGE_B). A candidate is admissible if on every development fault run its type set accuracy >= the frozen engine's 4-class type accuracy (count) and its accuracy on single-type answers >= the frozen engine's (proportion) (C6 a, c definitions). Choice: among admissible candidates (all candidates if none is admissible) the largest minimum over the development fault runs of the smaller of the two C6 margins (set accuracy - frozen, in faults / 100; single-answer accuracy - frozen accuracy); ties: the order frozen, persistent, frozen_scaled, persistent_scaled (no change beyond round 1 first).",
+      "C_r5_continuity": "At A + B: R5c ratio r in STAGE_C. Choice: fewest development new-case and switch-onto-fault windows lost vs the frozen engine (summed); among those, no development fault lost vs frozen on any run; then fewest S1 + S3 alarms summed over the development switching runs; ties: the largest r (keeps more rises as faults).",
+      "D_r5_slow": "At A + B + C: R5s in STAGE_D. Admissible: development new-case, switch-onto-fault (development set and development stress SOF_DT) and fault losses vs the frozen engine not above the C choice on any set. Choice: fewest alarms in the development stress inrush windows with tau >= 0.5 s; then fewest S1 + S3 alarms summed over the development switching runs; if no setting has fewer stress alarms than 'off', 'off'; ties: smaller T, then smaller tau.",
+      "E_capacitive": "At A-D: R9 in STAGE_E. Admissible: development new-case, switch-onto-fault and fault losses vs the frozen engine not above the D choice on any set. Choice: fewest alarms in the development stress capacitor windows (all L) plus S3 alarms over the development switching runs; if none has fewer than 'off', 'off'; ties: the smallest cap_dv_pp."
+    },
+    "choices": {
+      "A": "adaptive_a1e-4",
+      "B": "persistent_scaled",
+      "C": "r0.7",
+      "D": "T50_tau1",
+      "E": "dv0.5",
+      "B2": "frozen_noflag"
+    }
+  },
+  "comparisons": {
+    "frozen": "fault_engine.run_batch",
+    "r1r3": "fault_rules.run_batch_rules (E1)",
+    "f1": "round-1 final rule set (f1_rules.run_batch, round-1 pre-registered config)"
+  },
+  "sealed_sets": {
+    "streams": {
+      "switching": "revision.f1b.switching",
+      "switching_noise": "revision.f1b.switching_noise.<level>.<seed>",
+      "sotf": "revision.f1b.sotf",
+      "faults": "revision.f1b.faults",
+      "noise": "revision.f1b.sealed_noise.<level>.<seed>",
+      "missing_dt": "revision.f1b.sealed_missing_dt.1.<seed>",
+      "newcase": "revision.f1b.newcase",
+      "stress": "revision.f1b.stress",
+      "duration_sweep": "revision.f1b.duration_sweep",
+      "noise_sweep": "revision.f1b.g11_noise.<kind>.<level>"
+    },
+    "retired_streams_dry_run": [
+      "revision.f1b.noise.5.0",
+      "revision.f1b.missing_dt.1.0",
+      "revision.f1b.noise_sweep.white.10",
+      "revision.f1b.noise_sweep.ar1_0.8.2"
+    ],
+    "round1_streams_not_reused": [
+      "revision.f1.switching",
+      "revision.f1.sotf",
+      "revision.f1.faults",
+      "revision.f1.noise.*",
+      "revision.f1.missing_dt.1.*",
+      "revision.f1.stress",
+      "revision.f1.dev.*"
+    ],
+    "switching": "switching.draw_events, rng revision.f1b.switching, 300 windows, ids + 40000",
+    "switching_noise": "E5 noise model on the sealed switching records at [(0.5, 0), (0.5, 1), (2.0, 0), (2.0, 1), (5.0, 0), (5.0, 1)] (level %, seed)",
+    "sotf": "f1_sets.draw_sotf, 50 per sub-type, ids from 33001",
+    "faults": "faults.make_event_set(n_faults=100, n_quiet=100), ids + 35000, on ['base', 'lines_x0.5', 'lines_x2', 'load_x1.3', 'load_x0.5'] with f1_sets.simulate_events",
+    "noise": "base-network records: noise [0.1, 0.5, 1.0, 2.0, 5.0] % x seeds [0, 1, 2, 3, 4]; 1 missing DT x seeds",
+    "newcase": "f1b_sets.draw_newcases, 40 per sub-type ['FUSE_DT', 'SOF_FUSE', 'ARC_SELF', 'SOF_ARC'], ids from 36001; t_dev log-uniform (0.03, 0.3) s; arc elongation (2.0, 40.0) m/s",
+    "stress": {
+      "round1_grid": {
+        "inrush_tau_s": [
+          0.1,
+          0.2,
+          0.3,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "inrush_severity": [
+          0.25,
+          0.5,
+          1.0,
+          1.5
+        ],
+        "sof_tau_s": [
+          0.1,
+          0.3,
+          0.5,
+          1.0
+        ],
+        "sof_severity": [
+          0.5,
+          1.0,
+          1.5
+        ],
+        "cap_transient_samples": [
+          1,
+          2,
+          3,
+          5,
+          8,
+          12
+        ],
+        "repeats": 3
+      },
+      "duration_sweep_s": [
+        0.01,
+        0.02,
+        0.03,
+        0.05,
+        0.08
+      ],
+      "duration_repeats": 4,
+      "noise_sweep": [
+        [
+          "white",
+          7.5
+        ],
+        [
+          "white",
+          10.0
+        ],
+        [
+          "white",
+          15.0
+        ],
+        [
+          "ar1_0.5",
+          2.0
+        ],
+        [
+          "ar1_0.8",
+          2.0
+        ],
+        [
+          "ar1_0.95",
+          2.0
+        ],
+        [
+          "ar1_0.8",
+          5.0
+        ]
+      ],
+      "breaking_points": "inrush: smallest tau per severity with an alarm; capacitor: smallest L with an alarm; duration: largest t_dev with a frozen-detected window lost; noise: smallest level with quiet alarms > frozen or > 5 / 100"
+    },
+    "order": "generated only after this file is committed and tagged revision-f1b-cp1; scored once"
+  },
+  "criteria": {
+    "C1_no_fault_lost": "every sealed fault run (fresh draw on base, lines x0.5, lines x2, load x1.3, load x0.5; noise 0.1/0.5/1/2/5 % x 5 seeds; 1 missing DT burst x 5 seeds): no fault detected by the frozen engine is missed by the final rule set (lost = 0); Wilson interval of lost / frozen-detected reported",
+    "C2_no_sotf_lost": "sealed switch-onto-fault set (150 windows): no window detected by the frozen engine is missed by the final rule set (lost = 0); Wilson interval reported, per sub-type",
+    "C3_quiet_not_worse": "every sealed fault run: quiet windows with an alarm, final rule set <= frozen engine",
+    "C4_switching_better": "sealed switching set (300 windows): for every switching type the final rule set has no more false-alarm windows than engine + R1-R3, and S1 + S3 together strictly fewer with an exact one-sided McNemar p < 0.05 (windows paired); Wilson intervals per type reported",
+    "C5_zone": "every sealed fault run: (a) zone set accuracy of the final rule set (true zone in the returned set, over its detected faults) >= frozen zone accuracy (count); (c) zone accuracy on single-zone answers >= frozen zone accuracy (proportion); (b) fresh draw on the base network: zone coverage (single-zone answers / detected) >= the threshold thresholds.zone_coverage_base (rule: COVERAGE_RULE); (d) S17: single-answer zone accuracy of the final rule set (eps rule, no ambiguity) >= frozen zone accuracy (count) on base, lines x0.5, lines x2, load x1.3 and load x0.5",
+    "C6_type": "every sealed fault run: (a) type set accuracy >= frozen 4-class type accuracy (count); (c) type accuracy on single-type answers >= frozen (proportion); (b) base: type coverage >= the threshold thresholds.type_coverage_base (rule: COVERAGE_RULE)",
+    "C7_late_untyped": "every sealed fault run: late detections (first alert at or after breaker opening) and untyped detections of the final rule set <= frozen engine",
+    "verdict_primary": "unchanged from round 1: F1 rules pass = C1 and C2 and C3 and C4 and C7; F6 passes = C5 and C6; 'final' = the F1b rule set; every run including the 5 % noise runs; thresholds thresholds.zone_coverage_base and type_coverage_base of the round-1 pre-registration",
+    "C8_newcase_not_lost": "new-case set (FUSE_DT, SOF_FUSE, ARC_SELF, SOF_ARC; 40 windows each): no window detected by the frozen engine is missed by the F1b rule set (lost = 0); Wilson interval of lost / frozen-detected and losses per sub-type reported",
+    "C9_switching_noise": "sealed switching set with noise (0.5, 2, 5 % x 2 seeds): in every noisy run, for every switching type, windows with an alarm under the F1b rule set <= engine + R1-R3",
+    "verdict_extended": "primary verdict and C8 and C9 (extended, on sets that round 1 did not have)"
+  },
+  "thresholds": {
+    "zone_coverage_base": 0.55,
+    "type_coverage_base": 0.85
+  },
+  "metrics_code": "src/revision/f1b_score.py, src/revision/f1_score.py, scripts/revision_f1.evaluate_criteria"
+}

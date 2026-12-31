@@ -1,0 +1,11 @@
+{
+  "written": "2026-12-28 16:49:53",
+  "preregistration_commit": "3acb00ce432e95ffc7dd451271c0e61564e85985",
+  "alert_scoring_done": false,
+  "why": "pre-registered gate failed: pooled main-set 98 degC test-origin event DT-days 16 < 20 (part1_counts.json P1_S6); counts only",
+  "counts_file": "results/revision/f5/part1_counts.json",
+  "counts_sha256": "831e514693522b75314d6c66b1db0d7abf95fa3a3c0ec13bb58eb2abe86beb9f",
+  "sweep_file": "results/revision/f5/part1_f_sweep.json",
+  "sweep_sha256": "e0cf9be5cad20fb49a27645c619c18638803ba82b1381a97afc14754e1d45737",
+  "lock": "this file makes revision_f5_thermal_years.py run refuse to run again; the 2015-2023 weather years must not be alert-scored later under this pre-registration"
+}

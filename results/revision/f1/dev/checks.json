@@ -1,0 +1,46 @@
+{
+  "what": "after the E1 / Stage 5 results, development data only (G7)",
+  "R6_tune_faults_by_dts_dipping_before_breaker": {
+    "0": 8,
+    "1": 1,
+    "9": 2,
+    "13": 89
+  },
+  "R6_tune_faults_dipping_exactly_one_dt": [
+    {
+      "event": 84,
+      "ftype": "SLG",
+      "rf_class": "20",
+      "zone": "G",
+      "fault_on_samples": 54,
+      "dts_dipping_before_breaker": 1,
+      "head_dI_max_a": 271.025,
+      "head_rho_max": 6.8886474741988
+    }
+  ],
+  "R6_tune_faults_dipping_no_dt": [
+    10,
+    15,
+    69,
+    96,
+    100,
+    122,
+    166,
+    171
+  ],
+  "R7_dI_star_a": 43.65768387561013,
+  "R7_tune_faults_head_dI_min_a": 120.84600000000003,
+  "R7_tune_faults_head_rho_min": 2.0267551867219917,
+  "R7_switching_tune_head_dI_max_by_sub_a": {
+    "S1_inrush/inrush": 794.6260000000001,
+    "S2_motor/DOL": 16.18800000000003,
+    "S2_motor/star-delta": 3.782000000000039,
+    "S3_capacitor/Cap_611_off": 2.5380000000001246,
+    "S3_capacitor/Cap_611_on": 106.44899999999998,
+    "S3_capacitor/Cap_675_off": 16.424000000000035,
+    "S3_capacitor/Cap_675_on": 494.7400000000001,
+    "S5_step/block": 4.782000000000053,
+    "S5_step/tap": 1.7039999999999935
+  },
+  "fault_on_samples_min": 30
+}

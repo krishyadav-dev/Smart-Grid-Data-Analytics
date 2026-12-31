@@ -1,0 +1,32 @@
+{
+  "file": "results\\layer3_v2\\ntl_inj5\\c1_scores.npz",
+  "sha256": "4a5d28cfc0db54dd1c1eb862e2413c93628a169cf36c67fe1aff0c50e1037369",
+  "arrays": 60,
+  "input_sha256": "6737bec793e36e2bcdf7cb0820548ce2f26e20b03378fa309850ba3121e6896f",
+  "kinds": [
+    "C1"
+  ],
+  "lambdas_true_pct": [
+    0
+  ],
+  "cutoffs": [
+    "2024-07-31",
+    "2024-08-31",
+    "2024-09-30",
+    "2024-10-31",
+    "2024-11-30",
+    "2024-12-31"
+  ],
+  "job_s": {
+    "2024-07-31": 1.6,
+    "2024-08-31": 2.0,
+    "2024-09-30": 2.2,
+    "2024-10-31": 2.3,
+    "2024-11-30": 2.3,
+    "2024-12-31": 2.6
+  },
+  "elapsed_s": 8.6,
+  "source": "injection 5 (revision F3), consumer data from the Phase 2 head-end path (results/layer3_v2/ntl_inj5/hes_archive)",
+  "configuration": "C1__t__whole",
+  "frozen_sha256": "41ce822128cb834c7b1dc1b6084130756669cc2d34f3dd8d500cfe35b76c8965"
+}

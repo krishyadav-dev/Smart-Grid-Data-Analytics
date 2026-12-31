@@ -1,0 +1,32 @@
+{
+  "noise_0.5_s0": {
+    "documents": 4200,
+    "rejected": 0,
+    "stream": "revision.f1b.switching_noise.0.5.0"
+  },
+  "noise_0.5_s1": {
+    "documents": 4200,
+    "rejected": 0,
+    "stream": "revision.f1b.switching_noise.0.5.1"
+  },
+  "noise_2_s0": {
+    "documents": 4200,
+    "rejected": 0,
+    "stream": "revision.f1b.switching_noise.2.0"
+  },
+  "noise_2_s1": {
+    "documents": 4200,
+    "rejected": 0,
+    "stream": "revision.f1b.switching_noise.2.1"
+  },
+  "noise_5_s0": {
+    "documents": 4200,
+    "rejected": 0,
+    "stream": "revision.f1b.switching_noise.5.0"
+  },
+  "noise_5_s1": {
+    "documents": 4200,
+    "rejected": 0,
+    "stream": "revision.f1b.switching_noise.5.1"
+  }
+}

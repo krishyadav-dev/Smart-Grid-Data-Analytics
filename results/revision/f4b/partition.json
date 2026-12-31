@@ -1,0 +1,11 @@
+{
+  "label": "F4b partition of the 33,898 training rows (label-free, fixed before any F4b label read)",
+  "at": "2026-12-28T23:53:59",
+  "stream": "revision.f4b.partition",
+  "h_share": 0.4,
+  "d_rows": 20339,
+  "h_rows": 13559,
+  "d_sha256": "14b04ce241fc3c833653124c799c16dab862c20488ed5e7aac51109e70561fdd",
+  "h_sha256": "0e3ce5d459644c3b9ed951edc595dec3deb1e9b501abd92d25e7498d9b38d466",
+  "rule": "permutation of the training rows (zheng_cnn.random_split order) by the stream; the first round(0.40 n) are H, the rest D"
+}

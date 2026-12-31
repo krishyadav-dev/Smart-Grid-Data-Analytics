@@ -1,0 +1,38 @@
+{
+  "package": "f4c",
+  "status": "descriptive (labels of the training split already read in aggregate by F4/F4b)",
+  "question": "Do labelled SGCC thieves show a drop followed later by a recovery (dip-then-recovery) more than honest consumers, as the 'theft ended inside the record' reading predicts?",
+  "data": {
+    "file": "data/fallback/SGCC_theft_detecton_data/data set.csv",
+    "rows": "Zheng training split (33,898); test rows never labelled",
+    "peer_groups": "random groups of 448 over all rows (E4/F4 rule)"
+  },
+  "scores": {
+    "t_up": "largest-t upward step, whole record (f4b_sgcc.scan_up, L 14)",
+    "t_down_pre": "largest-t downward step before tau_up (frozen step_scan, L 14)",
+    "t_recovery": "largest-t upward step on the days from tau_down_pre on",
+    "dip": "min(t_down_pre, t_recovery)",
+    "bump (control)": "min(t_up_pre, t_fall): rise before the largest drop, then the largest drop after that rise"
+  },
+  "streams": {
+    "peers": "revision.f4c.peers/g448/{draw}",
+    "bootstrap": "revision.f4c.boot"
+  },
+  "draws": 3,
+  "bootstrap_resamples": 2000,
+  "rules": {
+    "Q1_dip_separates": "AUC of dip over the training rows (draw 0, raw kWh), 95 % bootstrap interval: lo > 0.5 -> thieves show the dip-then-recovery shape more than honest consumers; hi < 0.5 -> less; else no difference shown.",
+    "Q2_dip_vs_rise": "paired AUC(dip) - AUC(t_up), 95 % interval: lo > 0 -> the dip shape is more thief-specific than the rise alone; hi < 0 -> the rise alone separates better (a preceding drop adds nothing or dilutes); else no difference shown.",
+    "Q3_drop_before_rise": "AUC of t_down_pre among rows that have an upward step, 95 % interval: lo > 0.5 -> thieves' rises are more often preceded by a drop than honest consumers' rises; hi < 0.5 -> less often; else no difference shown.",
+    "reading": "caught-thief reading SUPPORTED if Q1 lo > 0.5 and Q3 lo > 0.5; NOT SUPPORTED if Q3 hi <= 0.5; otherwise INCONCLUSIVE.  Whatever the outcome, the result is descriptive (labels already read in aggregate by F4/F4b) and is not a validation of the simulated attack models.",
+    "control": "AUC of bump (rise then fall) is reported next to dip; no rule.",
+    "secondary": "the same Q1-Q3 on zero-masked kWh (F4b rule: 0-kWh days treated as missing), draw 0; reported, no separate reading.",
+    "stability": "point AUCs of dip, t_up and t_down_pre on draws 1-2 reported; no rule."
+  },
+  "hashes": {
+    "module": "c7fd33cb86f24eefd817f4256d0820f813b6477e7f4c7ef60b19fe424ea8a5fc",
+    "script": "02f4e07607f1cfbbc3d282d37d3166388b2c08a3702646c54a2fc48ed88cfdbb"
+  },
+  "registered_at": "2026-12-30T00:10:15",
+  "head_at_registration": "ca51ebb2db06b66dd8e898aaacabe2863a7d26ab"
+}

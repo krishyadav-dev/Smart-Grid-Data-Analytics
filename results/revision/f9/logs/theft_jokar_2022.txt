@@ -1,0 +1,8 @@
+2026-12-30 19:58:37,110 INFO root: jokar_parts_96_circular: 292 chunks, 292 to do
+[Parallel(n_jobs=7)]: Using backend LokyBackend with 7 concurrent workers.
+[Parallel(n_jobs=7)]: Done   4 tasks      | elapsed:  1.2min
+[Parallel(n_jobs=7)]: Done  58 tasks      | elapsed:  9.6min
+[Parallel(n_jobs=7)]: Done 148 tasks      | elapsed: 23.0min
+[Parallel(n_jobs=7)]: Done 274 tasks      | elapsed: 42.0min
+[Parallel(n_jobs=7)]: Done 292 out of 292 | elapsed: 44.3min finished
+[f9] 2022 theft_jokar: done

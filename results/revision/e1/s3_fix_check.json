@@ -1,0 +1,570 @@
+{
+  "what": "rebuild after the S3 units fix compared with the cp2 build (cp2_before_s3_fix/)",
+  "records": 4200,
+  "documents": 4200,
+  "s3_on_windows": 31,
+  "records_changed_outside_s3_on_head_first_sample": [],
+  "documents_changed_outside_s3_on_head_current": [],
+  "s3_on_head_documents_changed": 31,
+  "s3_on_head_first_sample": [
+    {
+      "event_id": 1122,
+      "first_sample_old_a": [
+        293.685,
+        293.646,
+        293.674
+      ],
+      "first_sample_new_a": [
+        336.768,
+        330.59,
+        335.004
+      ],
+      "next_sample_a": [
+        43.359,
+        37.18,
+        41.595
+      ]
+    },
+    {
+      "event_id": 1123,
+      "first_sample_old_a": [
+        102.812,
+        102.792,
+        102.806
+      ],
+      "first_sample_new_a": [
+        138.407,
+        135.177,
+        137.426
+      ],
+      "next_sample_a": [
+        35.822,
+        32.593,
+        34.841
+      ]
+    },
+    {
+      "event_id": 1125,
+      "first_sample_old_a": [
+        210.004,
+        209.965,
+        209.985
+      ],
+      "first_sample_new_a": [
+        251.935,
+        245.909,
+        249.044
+      ],
+      "next_sample_a": [
+        42.199,
+        36.174,
+        39.309
+      ]
+    },
+    {
+      "event_id": 1128,
+      "first_sample_old_a": [
+        58.657,
+        58.607,
+        58.618
+      ],
+      "first_sample_new_a": [
+        116.68,
+        108.792,
+        110.611
+      ],
+      "next_sample_a": [
+        58.394,
+        50.506,
+        52.325
+      ]
+    },
+    {
+      "event_id": 1131,
+      "first_sample_old_a": [
+        304.119,
+        304.079,
+        304.084
+      ],
+      "first_sample_new_a": [
+        358.716,
+        352.34,
+        353.252
+      ],
+      "next_sample_a": [
+        54.946,
+        48.57,
+        49.481
+      ]
+    },
+    {
+      "event_id": 1132,
+      "first_sample_old_a": [
+        384.874,
+        384.82,
+        384.828
+      ],
+      "first_sample_new_a": [
+        450.931,
+        442.424,
+        443.636
+      ],
+      "next_sample_a": [
+        66.478,
+        57.972,
+        59.183
+      ]
+    },
+    {
+      "event_id": 1133,
+      "first_sample_old_a": [
+        104.757,
+        104.698,
+        104.698
+      ],
+      "first_sample_new_a": [
+        198.348,
+        188.926,
+        188.933
+      ],
+      "next_sample_a": [
+        94.189,
+        84.767,
+        84.774
+      ]
+    },
+    {
+      "event_id": 1134,
+      "first_sample_old_a": [
+        34.823,
+        34.742,
+        34.73
+      ],
+      "first_sample_new_a": [
+        140.427,
+        127.8,
+        125.799
+      ],
+      "next_sample_a": [
+        106.279,
+        93.652,
+        91.652
+      ]
+    },
+    {
+      "event_id": 1135,
+      "first_sample_old_a": [
+        609.86,
+        609.762,
+        609.787
+      ],
+      "first_sample_new_a": [
+        721.532,
+        706.026,
+        709.99
+      ],
+      "next_sample_a": [
+        112.385,
+        96.88,
+        100.844
+      ]
+    },
+    {
+      "event_id": 1138,
+      "first_sample_old_a": [
+        45.464,
+        45.409,
+        45.409
+      ],
+      "first_sample_new_a": [
+        125.242,
+        116.437,
+        116.441
+      ],
+      "next_sample_a": [
+        80.288,
+        71.482,
+        71.487
+      ]
+    },
+    {
+      "event_id": 1140,
+      "first_sample_old_a": [
+        414.509,
+        414.428,
+        414.408
+      ],
+      "first_sample_new_a": [
+        529.974,
+        517.181,
+        514.077
+      ],
+      "next_sample_a": [
+        116.203,
+        103.41,
+        100.305
+      ]
+    },
+    {
+      "event_id": 1142,
+      "first_sample_old_a": [
+        57.559,
+        57.504,
+        57.474
+      ],
+      "first_sample_new_a": [
+        159.815,
+        151.181,
+        146.331
+      ],
+      "next_sample_a": [
+        102.91,
+        94.275,
+        89.425
+      ]
+    },
+    {
+      "event_id": 1143,
+      "first_sample_old_a": [
+        19.938,
+        19.856,
+        19.876
+      ],
+      "first_sample_new_a": [
+        111.648,
+        98.728,
+        101.963
+      ],
+      "next_sample_a": [
+        92.296,
+        79.377,
+        82.611
+      ]
+    },
+    {
+      "event_id": 1145,
+      "first_sample_old_a": [
+        114.025,
+        113.964,
+        113.968
+      ],
+      "first_sample_new_a": [
+        186.86,
+        177.176,
+        177.875
+      ],
+      "next_sample_a": [
+        73.3,
+        63.617,
+        64.315
+      ]
+    },
+    {
+      "event_id": 1146,
+      "first_sample_old_a": [
+        527.27,
+        527.214,
+        527.225
+      ],
+      "first_sample_new_a": [
+        586.813,
+        577.913,
+        579.647
+      ],
+      "next_sample_a": [
+        59.923,
+        51.023,
+        52.757
+      ]
+    },
+    {
+      "event_id": 1148,
+      "first_sample_old_a": [
+        239.319,
+        239.237,
+        239.247
+      ],
+      "first_sample_new_a": [
+        339.899,
+        326.943,
+        328.486
+      ],
+      "next_sample_a": [
+        101.222,
+        88.266,
+        89.809
+      ]
+    },
+    {
+      "event_id": 1149,
+      "first_sample_old_a": [
+        92.111,
+        92.057,
+        92.078
+      ],
+      "first_sample_new_a": [
+        150.906,
+        142.284,
+        145.695
+      ],
+      "next_sample_a": [
+        59.171,
+        50.548,
+        53.959
+      ]
+    },
+    {
+      "event_id": 1150,
+      "first_sample_old_a": [
+        49.038,
+        48.975,
+        48.975
+      ],
+      "first_sample_new_a": [
+        149.259,
+        139.293,
+        139.326
+      ],
+      "next_sample_a": [
+        100.861,
+        90.895,
+        90.928
+      ]
+    },
+    {
+      "event_id": 1152,
+      "first_sample_old_a": [
+        37.197,
+        37.125,
+        37.132
+      ],
+      "first_sample_new_a": [
+        107.871,
+        96.505,
+        97.495
+      ],
+      "next_sample_a": [
+        71.125,
+        59.759,
+        60.749
+      ]
+    },
+    {
+      "event_id": 1153,
+      "first_sample_old_a": [
+        228.114,
+        228.064,
+        228.052
+      ],
+      "first_sample_new_a": [
+        304.888,
+        296.994,
+        295.131
+      ],
+      "next_sample_a": [
+        77.265,
+        69.371,
+        67.508
+      ]
+    },
+    {
+      "event_id": 1158,
+      "first_sample_old_a": [
+        601.701,
+        601.651,
+        601.664
+      ],
+      "first_sample_new_a": [
+        663.687,
+        655.721,
+        657.789
+      ],
+      "next_sample_a": [
+        62.382,
+        54.415,
+        56.484
+      ]
+    },
+    {
+      "event_id": 1159,
+      "first_sample_old_a": [
+        283.603,
+        283.573,
+        283.595
+      ],
+      "first_sample_new_a": [
+        321.006,
+        316.273,
+        319.835
+      ],
+      "next_sample_a": [
+        37.643,
+        32.91,
+        36.471
+      ]
+    },
+    {
+      "event_id": 1160,
+      "first_sample_old_a": [
+        79.331,
+        79.282,
+        79.293
+      ],
+      "first_sample_new_a": [
+        138.897,
+        131.184,
+        133.024
+      ],
+      "next_sample_a": [
+        59.947,
+        52.234,
+        54.074
+      ]
+    },
+    {
+      "event_id": 1163,
+      "first_sample_old_a": [
+        67.595,
+        67.547,
+        67.567
+      ],
+      "first_sample_new_a": [
+        114.879,
+        107.389,
+        110.511
+      ],
+      "next_sample_a": [
+        47.586,
+        40.096,
+        43.218
+      ]
+    },
+    {
+      "event_id": 1165,
+      "first_sample_old_a": [
+        73.883,
+        73.861,
+        73.878
+      ],
+      "first_sample_new_a": [
+        110.479,
+        106.985,
+        109.656
+      ],
+      "next_sample_a": [
+        36.83,
+        33.336,
+        36.007
+      ]
+    },
+    {
+      "event_id": 1167,
+      "first_sample_old_a": [
+        101.936,
+        101.885,
+        101.9
+      ],
+      "first_sample_new_a": [
+        167.215,
+        159.191,
+        161.48
+      ],
+      "next_sample_a": [
+        65.696,
+        57.671,
+        59.961
+      ]
+    },
+    {
+      "event_id": 1168,
+      "first_sample_old_a": [
+        70.141,
+        70.09,
+        70.105
+      ],
+      "first_sample_new_a": [
+        133.974,
+        125.838,
+        128.255
+      ],
+      "next_sample_a": [
+        64.24,
+        56.105,
+        58.522
+      ]
+    },
+    {
+      "event_id": 1169,
+      "first_sample_old_a": [
+        504.293,
+        504.225,
+        504.236
+      ],
+      "first_sample_new_a": [
+        585.345,
+        574.579,
+        576.44
+      ],
+      "next_sample_a": [
+        81.57,
+        70.804,
+        72.665
+      ]
+    },
+    {
+      "event_id": 1171,
+      "first_sample_old_a": [
+        43.068,
+        43.033,
+        43.051
+      ],
+      "first_sample_new_a": [
+        84.627,
+        79.002,
+        81.953
+      ],
+      "next_sample_a": [
+        41.825,
+        36.199,
+        39.15
+      ]
+    },
+    {
+      "event_id": 1176,
+      "first_sample_old_a": [
+        98.229,
+        98.185,
+        98.206
+      ],
+      "first_sample_new_a": [
+        145.133,
+        138.246,
+        141.591
+      ],
+      "next_sample_a": [
+        47.204,
+        40.317,
+        43.662
+      ]
+    },
+    {
+      "event_id": 1178,
+      "first_sample_old_a": [
+        35.021,
+        34.986,
+        35.006
+      ],
+      "first_sample_new_a": [
+        77.171,
+        71.723,
+        74.917
+      ],
+      "next_sample_a": [
+        42.42,
+        36.972,
+        40.166
+      ]
+    }
+  ],
+  "pass": true
+}

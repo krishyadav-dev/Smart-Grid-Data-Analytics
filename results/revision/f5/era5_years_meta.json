@@ -1,0 +1,302 @@
+{
+  "what": "ERA5 2 m temperature, grid point 28.50 N 77.25 E, weather years on the 2024 calendar",
+  "dataset": "reanalysis-era5-single-levels (Copernicus CDS), variable 2m_temperature",
+  "hourly_source": "amendment 1: CDS reanalysis-era5-single-levels-timeseries point file (validated in era5_timeseries_validation.json)",
+  "processing": "download_era5.py logic: K - 273.15; UTC + 5:30 = IST (naive); linear in time to 15-min steps; then aligned to the 2024 calendar by (month, day, time of day); non-leap years: 29 Feb = 28 Feb repeated [our choice]",
+  "years": {
+    "2015": {
+      "file": "data/era5_years/era5_t2m_delhi_2015_on2024calendar_ist_15min.parquet",
+      "grid_point": {
+        "grid_lat": 28.5,
+        "grid_lon": 77.25,
+        "distance_km": 12.14
+      },
+      "steps": 35136,
+      "leap_year": false,
+      "feb29_filled_from_feb28": true,
+      "t2m_c": {
+        "min": 5.32,
+        "max": 44.44,
+        "mean": 24.76,
+        "max_at_source": "2015-05-25 14:30:00"
+      },
+      "monthly_mean_c": {
+        "1": 12.48,
+        "2": 18.28,
+        "3": 21.12,
+        "4": 27.62,
+        "5": 33.22,
+        "6": 32.49,
+        "7": 29.8,
+        "8": 29.75,
+        "9": 29.62,
+        "10": 26.41,
+        "11": 21.04,
+        "12": 15.24
+      },
+      "days_max_ge_45c": 0
+    },
+    "2016": {
+      "file": "data/era5_years/era5_t2m_delhi_2016_on2024calendar_ist_15min.parquet",
+      "grid_point": {
+        "grid_lat": 28.5,
+        "grid_lon": 77.25,
+        "distance_km": 12.14
+      },
+      "steps": 35136,
+      "leap_year": true,
+      "feb29_filled_from_feb28": false,
+      "t2m_c": {
+        "min": 5.75,
+        "max": 44.11,
+        "mean": 25.53,
+        "max_at_source": "2016-05-18 14:30:00"
+      },
+      "monthly_mean_c": {
+        "1": 14.41,
+        "2": 17.82,
+        "3": 23.68,
+        "4": 30.83,
+        "5": 33.23,
+        "6": 33.6,
+        "7": 30.0,
+        "8": 29.5,
+        "9": 29.76,
+        "10": 26.58,
+        "11": 20.64,
+        "12": 16.22
+      },
+      "days_max_ge_45c": 0
+    },
+    "2017": {
+      "file": "data/era5_years/era5_t2m_delhi_2017_on2024calendar_ist_15min.parquet",
+      "grid_point": {
+        "grid_lat": 28.5,
+        "grid_lon": 77.25,
+        "distance_km": 12.14
+      },
+      "steps": 35136,
+      "leap_year": false,
+      "feb29_filled_from_feb28": true,
+      "t2m_c": {
+        "min": 4.31,
+        "max": 44.91,
+        "mean": 25.2,
+        "max_at_source": "2017-06-04 14:30:00"
+      },
+      "monthly_mean_c": {
+        "1": 14.28,
+        "2": 18.11,
+        "3": 22.72,
+        "4": 30.8,
+        "5": 33.31,
+        "6": 32.56,
+        "7": 30.6,
+        "8": 29.93,
+        "9": 29.04,
+        "10": 25.91,
+        "11": 19.65,
+        "12": 15.35
+      },
+      "days_max_ge_45c": 0
+    },
+    "2018": {
+      "file": "data/era5_years/era5_t2m_delhi_2018_on2024calendar_ist_15min.parquet",
+      "grid_point": {
+        "grid_lat": 28.5,
+        "grid_lon": 77.25,
+        "distance_km": 12.14
+      },
+      "steps": 35136,
+      "leap_year": false,
+      "feb29_filled_from_feb28": true,
+      "t2m_c": {
+        "min": 4.69,
+        "max": 44.34,
+        "mean": 25.13,
+        "max_at_source": "2018-05-26 14:30:00"
+      },
+      "monthly_mean_c": {
+        "1": 13.32,
+        "2": 18.01,
+        "3": 24.3,
+        "4": 29.65,
+        "5": 33.01,
+        "6": 33.73,
+        "7": 30.93,
+        "8": 30.14,
+        "9": 28.15,
+        "10": 25.42,
+        "11": 20.53,
+        "12": 14.23
+      },
+      "days_max_ge_45c": 0
+    },
+    "2019": {
+      "file": "data/era5_years/era5_t2m_delhi_2019_on2024calendar_ist_15min.parquet",
+      "grid_point": {
+        "grid_lat": 28.5,
+        "grid_lon": 77.25,
+        "distance_km": 12.14
+      },
+      "steps": 35136,
+      "leap_year": false,
+      "feb29_filled_from_feb28": true,
+      "t2m_c": {
+        "min": 3.7,
+        "max": 45.72,
+        "mean": 24.84,
+        "max_at_source": "2019-06-10 14:30:00"
+      },
+      "monthly_mean_c": {
+        "1": 13.57,
+        "2": 15.9,
+        "3": 21.2,
+        "4": 30.06,
+        "5": 33.01,
+        "6": 34.74,
+        "7": 30.95,
+        "8": 29.97,
+        "9": 29.24,
+        "10": 25.7,
+        "11": 21.06,
+        "12": 12.59
+      },
+      "days_max_ge_45c": 2
+    },
+    "2020": {
+      "file": "data/era5_years/era5_t2m_delhi_2020_on2024calendar_ist_15min.parquet",
+      "grid_point": {
+        "grid_lat": 28.5,
+        "grid_lon": 77.25,
+        "distance_km": 12.14
+      },
+      "steps": 35136,
+      "leap_year": true,
+      "feb29_filled_from_feb28": false,
+      "t2m_c": {
+        "min": 2.43,
+        "max": 44.76,
+        "mean": 24.39,
+        "max_at_source": "2020-05-26 14:30:00"
+      },
+      "monthly_mean_c": {
+        "1": 12.86,
+        "2": 16.43,
+        "3": 20.81,
+        "4": 27.41,
+        "5": 31.06,
+        "6": 32.4,
+        "7": 31.21,
+        "8": 29.92,
+        "9": 30.6,
+        "10": 26.03,
+        "11": 18.96,
+        "12": 14.89
+      },
+      "days_max_ge_45c": 0
+    },
+    "2021": {
+      "file": "data/era5_years/era5_t2m_delhi_2021_on2024calendar_ist_15min.parquet",
+      "grid_point": {
+        "grid_lat": 28.5,
+        "grid_lon": 77.25,
+        "distance_km": 12.14
+      },
+      "steps": 35136,
+      "leap_year": false,
+      "feb29_filled_from_feb28": true,
+      "t2m_c": {
+        "min": 4.42,
+        "max": 43.07,
+        "mean": 25.05,
+        "max_at_source": "2021-06-09 14:30:00"
+      },
+      "monthly_mean_c": {
+        "1": 13.28,
+        "2": 18.92,
+        "3": 25.14,
+        "4": 29.77,
+        "5": 30.53,
+        "6": 32.54,
+        "7": 31.68,
+        "8": 30.38,
+        "9": 28.64,
+        "10": 25.82,
+        "11": 19.2,
+        "12": 14.59
+      },
+      "days_max_ge_45c": 0
+    },
+    "2022": {
+      "file": "data/era5_years/era5_t2m_delhi_2022_on2024calendar_ist_15min.parquet",
+      "grid_point": {
+        "grid_lat": 28.5,
+        "grid_lon": 77.25,
+        "distance_km": 12.14
+      },
+      "steps": 35136,
+      "leap_year": false,
+      "feb29_filled_from_feb28": true,
+      "t2m_c": {
+        "min": 6.68,
+        "max": 44.67,
+        "mean": 25.37,
+        "max_at_source": "2022-05-15 14:30:00"
+      },
+      "monthly_mean_c": {
+        "1": 12.68,
+        "2": 16.48,
+        "3": 25.0,
+        "4": 31.72,
+        "5": 33.3,
+        "6": 34.37,
+        "7": 30.84,
+        "8": 30.32,
+        "9": 29.62,
+        "10": 24.93,
+        "11": 20.28,
+        "12": 14.86
+      },
+      "days_max_ge_45c": 0
+    },
+    "2023": {
+      "file": "data/era5_years/era5_t2m_delhi_2023_on2024calendar_ist_15min.parquet",
+      "grid_point": {
+        "grid_lat": 28.5,
+        "grid_lon": 77.25,
+        "distance_km": 12.14
+      },
+      "steps": 35136,
+      "leap_year": false,
+      "feb29_filled_from_feb28": true,
+      "t2m_c": {
+        "min": 3.69,
+        "max": 43.83,
+        "mean": 24.84,
+        "max_at_source": "2023-05-23 14:30:00"
+      },
+      "monthly_mean_c": {
+        "1": 12.42,
+        "2": 19.46,
+        "3": 23.16,
+        "4": 27.88,
+        "5": 30.14,
+        "6": 32.15,
+        "7": 30.06,
+        "8": 30.93,
+        "9": 29.79,
+        "10": 25.96,
+        "11": 20.53,
+        "12": 15.62
+      },
+      "days_max_ge_45c": 0
+    }
+  },
+  "year_2024_frozen": {
+    "min": 4.66,
+    "max": 46.46,
+    "mean": 25.15,
+    "days_max_ge_45c": 7
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "definition": {
+    "event": "test-origin DT-day of the UNSCALED v2 data with K_hs = max_p K_p > 1.0 pu at any 15-min step (metered current / i_rated_a); first crossing = start of the first such step",
+    "threshold_source": "nameplate rating (K = 1), not chosen from data (decision D3)",
+    "forecasters": "persistence, seasonal_naive and the frozen v2 test LSTM forecasts (results/layer3_v2/thermal/forecasts_test.npz: lstm seed-mean, its three seeds, lstm_no_temp), read only; these are the forecasts of the v2 test run itself, so no retraining is needed (deviation from the task text, stated in the report)",
+    "alert": "forecast K_hs > 1.0 pu at any step of the day",
+    "gate": "precision / recall only if >= 20 event DT-days; counts also for 2024 (without 2024-01-01)",
+    "metrics": "as part 3 (evaluate.event_metrics, Wilson 95 %)"
+  },
+  "events_test_origins": 8,
+  "events_year_2024": 8,
+  "events_test_origins_per_dt": {
+    "dt_634_1": 2,
+    "dt_645_1": 0,
+    "dt_646_1": 0,
+    "dt_652_1": 1,
+    "dt_671_1": 0,
+    "dt_671_2": 0,
+    "dt_671_3": 0,
+    "dt_675_1": 0,
+    "dt_675_2": 0,
+    "dt_675_3": 0,
+    "dt_692_1": 1,
+    "dt_611_1": 4,
+    "dt_670_1": 0
+  },
+  "events_year_2024_per_dt": {
+    "dt_634_1": 2,
+    "dt_645_1": 0,
+    "dt_646_1": 0,
+    "dt_652_1": 1,
+    "dt_671_1": 0,
+    "dt_671_2": 0,
+    "dt_671_3": 0,
+    "dt_675_1": 0,
+    "dt_675_2": 0,
+    "dt_675_3": 0,
+    "dt_692_1": 1,
+    "dt_611_1": 4,
+    "dt_670_1": 0
+  },
+  "steps_over_1pu_year_2024": 11,
+  "k_hs_max_pu": 1.076420704414081,
+  "n_origins": 244,
+  "gate_dt_days": 20,
+  "gate_passed": false,
+  "models": {
+    "persistence": {
+      "event_dt_days": 8,
+      "detected": 0,
+      "forecast_crossing_dt_days": 8,
+      "forecast_only_dt_days": 8,
+      "lead_time_h": null,
+      "crossing_time_error_min": null,
+      "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+    },
+    "seasonal_naive": {
+      "event_dt_days": 8,
+      "detected": 1,
+      "forecast_crossing_dt_days": 8,
+      "forecast_only_dt_days": 7,
+      "lead_time_h": {
+        "mean": 7.5,
+        "median": 7.5,
+        "min": 7.5,
+        "max": 7.5
+      },
+      "crossing_time_error_min": {
+        "mean": 30.0,
+        "median": 30.0,
+        "mae": 30.0
+      },
+      "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+    },
+    "lstm": {
+      "event_dt_days": 8,
+      "detected": 0,
+      "forecast_crossing_dt_days": 8,
+      "forecast_only_dt_days": 8,
+      "lead_time_h": null,
+      "crossing_time_error_min": null,
+      "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+    },
+    "lstm_seed_20261028": {
+      "event_dt_days": 8,
+      "detected": 0,
+      "forecast_crossing_dt_days": 8,
+      "forecast_only_dt_days": 8,
+      "lead_time_h": null,
+      "crossing_time_error_min": null,
+      "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+    },
+    "lstm_seed_20261029": {
+      "event_dt_days": 8,
+      "detected": 0,
+      "forecast_crossing_dt_days": 8,
+      "forecast_only_dt_days": 8,
+      "lead_time_h": null,
+      "crossing_time_error_min": null,
+      "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+    },
+    "lstm_seed_20261030": {
+      "event_dt_days": 8,
+      "detected": 0,
+      "forecast_crossing_dt_days": 10,
+      "forecast_only_dt_days": 10,
+      "lead_time_h": null,
+      "crossing_time_error_min": null,
+      "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+    },
+    "lstm_no_temp": {
+      "event_dt_days": 8,
+      "detected": 0,
+      "forecast_crossing_dt_days": 7,
+      "forecast_only_dt_days": 7,
+      "lead_time_h": null,
+      "crossing_time_error_min": null,
+      "precision_recall": "not reported: fewer than 20 event DT-days (E2 gate)"
+    }
+  },
+  "elapsed_s": 1.4
+}

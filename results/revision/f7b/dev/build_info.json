@@ -1,0 +1,78 @@
+{
+ "started_utc": "2026-12-28T18:29:40+00:00",
+ "head": "66d9689014380eff4d5651eca5af9f075c1d4f9f",
+ "n123": {
+  "stream": "revision.f7b.dev",
+  "faults": 300,
+  "documents": 27520,
+  "detected": 300,
+  "not_cleared": 0,
+  "class_mismatches": 0,
+  "run_s": 429.76602482795715
+ },
+ "n13": {
+  "base": {
+   "stream": "revision.f7b.dev13",
+   "faults": 150,
+   "documents": 2240,
+   "detected": 150,
+   "not_cleared": 0,
+   "class_mismatches": 0,
+   "run_s": 55.02842164039612
+  },
+  "lines_x0.5": {
+   "stream": "revision.f7b.dev13",
+   "faults": 150,
+   "documents": 2240,
+   "detected": 150,
+   "not_cleared": 0,
+   "class_mismatches": 0,
+   "run_s": 44.539623498916626
+  },
+  "lines_x2": {
+   "stream": "revision.f7b.dev13",
+   "faults": 150,
+   "documents": 2240,
+   "detected": 150,
+   "not_cleared": 0,
+   "class_mismatches": 0,
+   "run_s": 49.41457152366638
+  }
+ },
+ "run_s": 610.6355202198029,
+ "noise": {
+  "n123_noise_0.5": {
+   "stream": "revision.f7b.dev.noise.123.0.5",
+   "documents": 27520,
+   "detected": 300,
+   "run_s": 164.14667654037476
+  },
+  "n123_noise_1": {
+   "stream": "revision.f7b.dev.noise.123.1",
+   "documents": 27520,
+   "detected": 300,
+   "run_s": 154.40494465827942
+  },
+  "n123_noise_2": {
+   "stream": "revision.f7b.dev.noise.123.2",
+   "documents": 27520,
+   "detected": 300,
+   "run_s": 170.44950532913208
+  },
+  "n13_noise_0.5": {
+   "stream": "revision.f7b.dev.noise.13.0.5",
+   "documents": 2240,
+   "detected": 150
+  },
+  "n13_noise_1": {
+   "stream": "revision.f7b.dev.noise.13.1",
+   "documents": 2240,
+   "detected": 150
+  },
+  "n13_noise_2": {
+   "stream": "revision.f7b.dev.noise.13.2",
+   "documents": 2240,
+   "detected": 150
+  }
+ }
+}

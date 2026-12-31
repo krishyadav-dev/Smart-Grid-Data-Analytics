@@ -1,0 +1,351 @@
+{
+  "what": "ERA5 2 m temperature, 28.50 N 77.25 E, new sealed weather years on the 2024 calendar (input description only)",
+  "processing": "identical to round 1 (scripts/revision_f5_era5_years.py to_ist_15min and on_2024_calendar, imported unchanged): K - 273.15; UTC + 5:30 = IST (naive); linear in time to 15-min steps; aligned to the 2024 calendar by (month, day, time of day); non-leap years: 29 Feb = the 96 values of 28 Feb of the same year [our choice, round 1]; leap years use their own 29 Feb",
+  "years": {
+    "1992": {
+      "file": "data/era5_years_f5b/era5_t2m_delhi_1992_on2024calendar_ist_15min.parquet",
+      "steps": 35136,
+      "leap_year": true,
+      "feb29_filled_from_feb28": false,
+      "t2m_c": {
+        "min": 4.69,
+        "max": 44.35,
+        "mean": 24.77
+      },
+      "days_max_ge_45c": 0,
+      "test_window_max_c": 44.35,
+      "days_max_ge_40c_test_window": 27,
+      "june_mean_c": 34.59
+    },
+    "1993": {
+      "file": "data/era5_years_f5b/era5_t2m_delhi_1993_on2024calendar_ist_15min.parquet",
+      "steps": 35136,
+      "leap_year": false,
+      "feb29_filled_from_feb28": true,
+      "t2m_c": {
+        "min": 5.19,
+        "max": 44.89,
+        "mean": 25.02
+      },
+      "days_max_ge_45c": 0,
+      "test_window_max_c": 44.89,
+      "days_max_ge_40c_test_window": 31,
+      "june_mean_c": 33.8
+    },
+    "1994": {
+      "file": "data/era5_years_f5b/era5_t2m_delhi_1994_on2024calendar_ist_15min.parquet",
+      "steps": 35136,
+      "leap_year": false,
+      "feb29_filled_from_feb28": true,
+      "t2m_c": {
+        "min": 5.29,
+        "max": 44.91,
+        "mean": 24.92
+      },
+      "days_max_ge_45c": 0,
+      "test_window_max_c": 44.91,
+      "days_max_ge_40c_test_window": 34,
+      "june_mean_c": 33.88
+    },
+    "1995": {
+      "file": "data/era5_years_f5b/era5_t2m_delhi_1995_on2024calendar_ist_15min.parquet",
+      "steps": 35136,
+      "leap_year": false,
+      "feb29_filled_from_feb28": true,
+      "t2m_c": {
+        "min": 4.2,
+        "max": 46.74,
+        "mean": 25.07
+      },
+      "days_max_ge_45c": 11,
+      "test_window_max_c": 46.74,
+      "days_max_ge_40c_test_window": 47,
+      "june_mean_c": 35.56
+    },
+    "1996": {
+      "file": "data/era5_years_f5b/era5_t2m_delhi_1996_on2024calendar_ist_15min.parquet",
+      "steps": 35136,
+      "leap_year": true,
+      "feb29_filled_from_feb28": false,
+      "t2m_c": {
+        "min": 4.58,
+        "max": 43.85,
+        "mean": 24.15
+      },
+      "days_max_ge_45c": 0,
+      "test_window_max_c": 43.85,
+      "days_max_ge_40c_test_window": 20,
+      "june_mean_c": 31.6
+    },
+    "1997": {
+      "file": "data/era5_years_f5b/era5_t2m_delhi_1997_on2024calendar_ist_15min.parquet",
+      "steps": 35136,
+      "leap_year": false,
+      "feb29_filled_from_feb28": true,
+      "t2m_c": {
+        "min": 3.81,
+        "max": 42.41,
+        "mean": 23.38
+      },
+      "days_max_ge_45c": 0,
+      "test_window_max_c": 42.41,
+      "days_max_ge_40c_test_window": 12,
+      "june_mean_c": 31.37
+    },
+    "1998": {
+      "file": "data/era5_years_f5b/era5_t2m_delhi_1998_on2024calendar_ist_15min.parquet",
+      "steps": 35136,
+      "leap_year": false,
+      "feb29_filled_from_feb28": true,
+      "t2m_c": {
+        "min": 3.59,
+        "max": 45.97,
+        "mean": 24.49
+      },
+      "days_max_ge_45c": 5,
+      "test_window_max_c": 45.97,
+      "days_max_ge_40c_test_window": 38,
+      "june_mean_c": 33.16
+    },
+    "1999": {
+      "file": "data/era5_years_f5b/era5_t2m_delhi_1999_on2024calendar_ist_15min.parquet",
+      "steps": 35136,
+      "leap_year": false,
+      "feb29_filled_from_feb28": true,
+      "t2m_c": {
+        "min": 4.64,
+        "max": 44.18,
+        "mean": 25.03
+      },
+      "days_max_ge_45c": 0,
+      "test_window_max_c": 44.18,
+      "days_max_ge_40c_test_window": 28,
+      "june_mean_c": 33.51
+    },
+    "2000": {
+      "file": "data/era5_years_f5b/era5_t2m_delhi_2000_on2024calendar_ist_15min.parquet",
+      "steps": 35136,
+      "leap_year": true,
+      "feb29_filled_from_feb28": false,
+      "t2m_c": {
+        "min": 5.04,
+        "max": 43.44,
+        "mean": 24.72
+      },
+      "days_max_ge_45c": 0,
+      "test_window_max_c": 43.44,
+      "days_max_ge_40c_test_window": 20,
+      "june_mean_c": 31.65
+    },
+    "2001": {
+      "file": "data/era5_years_f5b/era5_t2m_delhi_2001_on2024calendar_ist_15min.parquet",
+      "steps": 35136,
+      "leap_year": false,
+      "feb29_filled_from_feb28": true,
+      "t2m_c": {
+        "min": 4.6,
+        "max": 43.88,
+        "mean": 24.64
+      },
+      "days_max_ge_45c": 0,
+      "test_window_max_c": 43.88,
+      "days_max_ge_40c_test_window": 14,
+      "june_mean_c": 30.59
+    },
+    "2002": {
+      "file": "data/era5_years_f5b/era5_t2m_delhi_2002_on2024calendar_ist_15min.parquet",
+      "steps": 35136,
+      "leap_year": false,
+      "feb29_filled_from_feb28": true,
+      "t2m_c": {
+        "min": 5.35,
+        "max": 45.85,
+        "mean": 25.68
+      },
+      "days_max_ge_45c": 1,
+      "test_window_max_c": 45.85,
+      "days_max_ge_40c_test_window": 53,
+      "june_mean_c": 33.82
+    },
+    "2003": {
+      "file": "data/era5_years_f5b/era5_t2m_delhi_2003_on2024calendar_ist_15min.parquet",
+      "steps": 35136,
+      "leap_year": false,
+      "feb29_filled_from_feb28": true,
+      "t2m_c": {
+        "min": 4.21,
+        "max": 45.53,
+        "mean": 24.26
+      },
+      "days_max_ge_45c": 2,
+      "test_window_max_c": 45.53,
+      "days_max_ge_40c_test_window": 29,
+      "june_mean_c": 34.24
+    },
+    "2004": {
+      "file": "data/era5_years_f5b/era5_t2m_delhi_2004_on2024calendar_ist_15min.parquet",
+      "steps": 35136,
+      "leap_year": true,
+      "feb29_filled_from_feb28": false,
+      "t2m_c": {
+        "min": 5.11,
+        "max": 44.39,
+        "mean": 25.45
+      },
+      "days_max_ge_45c": 0,
+      "test_window_max_c": 44.39,
+      "days_max_ge_40c_test_window": 22,
+      "june_mean_c": 32.26
+    },
+    "2005": {
+      "file": "data/era5_years_f5b/era5_t2m_delhi_2005_on2024calendar_ist_15min.parquet",
+      "steps": 35136,
+      "leap_year": false,
+      "feb29_filled_from_feb28": true,
+      "t2m_c": {
+        "min": 5.26,
+        "max": 44.7,
+        "mean": 25.02
+      },
+      "days_max_ge_45c": 0,
+      "test_window_max_c": 44.7,
+      "days_max_ge_40c_test_window": 40,
+      "june_mean_c": 34.55
+    },
+    "2006": {
+      "file": "data/era5_years_f5b/era5_t2m_delhi_2006_on2024calendar_ist_15min.parquet",
+      "steps": 35136,
+      "leap_year": false,
+      "feb29_filled_from_feb28": true,
+      "t2m_c": {
+        "min": 3.28,
+        "max": 44.47,
+        "mean": 25.62
+      },
+      "days_max_ge_45c": 0,
+      "test_window_max_c": 44.47,
+      "days_max_ge_40c_test_window": 19,
+      "june_mean_c": 31.91
+    },
+    "2007": {
+      "file": "data/era5_years_f5b/era5_t2m_delhi_2007_on2024calendar_ist_15min.parquet",
+      "steps": 35136,
+      "leap_year": false,
+      "feb29_filled_from_feb28": true,
+      "t2m_c": {
+        "min": 5.14,
+        "max": 45.76,
+        "mean": 25.1
+      },
+      "days_max_ge_45c": 1,
+      "test_window_max_c": 45.76,
+      "days_max_ge_40c_test_window": 20,
+      "june_mean_c": 33.4
+    },
+    "2008": {
+      "file": "data/era5_years_f5b/era5_t2m_delhi_2008_on2024calendar_ist_15min.parquet",
+      "steps": 35136,
+      "leap_year": true,
+      "feb29_filled_from_feb28": false,
+      "t2m_c": {
+        "min": 4.08,
+        "max": 42.58,
+        "mean": 24.65
+      },
+      "days_max_ge_45c": 0,
+      "test_window_max_c": 42.58,
+      "days_max_ge_40c_test_window": 6,
+      "june_mean_c": 29.86
+    },
+    "2009": {
+      "file": "data/era5_years_f5b/era5_t2m_delhi_2009_on2024calendar_ist_15min.parquet",
+      "steps": 35136,
+      "leap_year": false,
+      "feb29_filled_from_feb28": true,
+      "t2m_c": {
+        "min": 6.65,
+        "max": 43.52,
+        "mean": 25.65
+      },
+      "days_max_ge_45c": 0,
+      "test_window_max_c": 43.52,
+      "days_max_ge_40c_test_window": 34,
+      "june_mean_c": 34.92
+    },
+    "2010": {
+      "file": "data/era5_years_f5b/era5_t2m_delhi_2010_on2024calendar_ist_15min.parquet",
+      "steps": 35136,
+      "leap_year": false,
+      "feb29_filled_from_feb28": true,
+      "t2m_c": {
+        "min": 5.98,
+        "max": 45.09,
+        "mean": 25.68
+      },
+      "days_max_ge_45c": 1,
+      "test_window_max_c": 45.09,
+      "days_max_ge_40c_test_window": 40,
+      "june_mean_c": 34.58
+    },
+    "2011": {
+      "file": "data/era5_years_f5b/era5_t2m_delhi_2011_on2024calendar_ist_15min.parquet",
+      "steps": 35136,
+      "leap_year": false,
+      "feb29_filled_from_feb28": true,
+      "t2m_c": {
+        "min": 3.82,
+        "max": 42.76,
+        "mean": 24.51
+      },
+      "days_max_ge_45c": 0,
+      "test_window_max_c": 42.76,
+      "days_max_ge_40c_test_window": 21,
+      "june_mean_c": 32.05
+    },
+    "2012": {
+      "file": "data/era5_years_f5b/era5_t2m_delhi_2012_on2024calendar_ist_15min.parquet",
+      "steps": 35136,
+      "leap_year": true,
+      "feb29_filled_from_feb28": false,
+      "t2m_c": {
+        "min": 4.18,
+        "max": 44.88,
+        "mean": 24.6
+      },
+      "days_max_ge_45c": 0,
+      "test_window_max_c": 44.88,
+      "days_max_ge_40c_test_window": 43,
+      "june_mean_c": 36.08
+    },
+    "2013": {
+      "file": "data/era5_years_f5b/era5_t2m_delhi_2013_on2024calendar_ist_15min.parquet",
+      "steps": 35136,
+      "leap_year": false,
+      "feb29_filled_from_feb28": true,
+      "t2m_c": {
+        "min": 3.99,
+        "max": 45.05,
+        "mean": 24.4
+      },
+      "days_max_ge_45c": 1,
+      "test_window_max_c": 45.05,
+      "days_max_ge_40c_test_window": 28,
+      "june_mean_c": 32.3
+    },
+    "2014": {
+      "file": "data/era5_years_f5b/era5_t2m_delhi_2014_on2024calendar_ist_15min.parquet",
+      "steps": 35136,
+      "leap_year": false,
+      "feb29_filled_from_feb28": true,
+      "t2m_c": {
+        "min": 5.12,
+        "max": 44.88,
+        "mean": 24.73
+      },
+      "days_max_ge_45c": 0,
+      "test_window_max_c": 44.88,
+      "days_max_ge_40c_test_window": 29,
+      "june_mean_c": 34.76
+    }
+  }
+}

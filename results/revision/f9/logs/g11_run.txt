@@ -1,0 +1,4 @@
+[heavy] f9-g11: running (waited 0 s)
+{"2023": 0, "2022": 0, "2019": 0}
+[g11] analyse done in 529.5 s; reads passed True
+[heavy] f9-g11: exit 0 after 6663 s

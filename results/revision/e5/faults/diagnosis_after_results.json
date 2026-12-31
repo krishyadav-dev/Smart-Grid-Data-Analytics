@@ -1,0 +1,50 @@
+{
+  "label": "after results, descriptive (not pre-registered)",
+  "quiet_headroom_unperturbed": {
+    "feeder_head": {
+      "u_min_pct": 101.15204141864513,
+      "u_max_pct": 104.4369123938831,
+      "u_min_p01_pct": 101.18015568600804,
+      "u_max_p99_pct": 103.9974663831942,
+      "windows_x_meters": 100
+    },
+    "dt": {
+      "u_min_pct": 97.70113693454628,
+      "u_max_pct": 102.62377067274957,
+      "u_min_p01_pct": 98.01966415108973,
+      "u_max_p99_pct": 102.56306805652675,
+      "windows_x_meters": 1300
+    }
+  },
+  "noise_quiet_detections": {
+    "2.0": {
+      "detections_by_signal": {
+        "swell": 70
+      },
+      "detections_by_role": {
+        "dt": 30,
+        "feeder_head": 40
+      },
+      "quiet_meter_detections_per_seed": [
+        15,
+        12,
+        12,
+        17,
+        14
+      ]
+    },
+    "5.0": {
+      "detections_by_signal": {
+        "is17036+swell": 1388,
+        "swell": 12
+      },
+      "detections_by_role": {
+        "dt": 1300,
+        "feeder_head": 100
+      },
+      "quiet_meter_detections_per_seed": [
+        1400
+      ]
+    }
+  }
+}

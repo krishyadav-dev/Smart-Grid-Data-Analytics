@@ -1,0 +1,399 @@
+{
+  "label": "F2b headline numbers (copied from results/revision/f2b/summary.json by scripts/revision_f2b_tables.py)",
+  "source": "results/revision/f2b/summary.json",
+  "primary_fix_verdict": {
+    "recommended": "f2b",
+    "verdict": "partial",
+    "primary_gap_rule": "sas",
+    "primary_gap_rule_verdict": "fail",
+    "all_variants": {
+      "frozen": "fail",
+      "sas": "fail",
+      "lf": "fail",
+      "gaps": "partial",
+      "f2": "partial",
+      "f2_sas": "fail",
+      "f2b": "partial"
+    }
+  },
+  "primary_group_pass": {
+    "frozen": {
+      "A": {
+        "both": false,
+        "annual": false,
+        "mae": false
+      },
+      "B": {
+        "both": false,
+        "annual": false,
+        "mae": false
+      },
+      "C": {
+        "both": false,
+        "annual": false,
+        "mae": false
+      }
+    },
+    "sas": {
+      "A": {
+        "both": false,
+        "annual": false,
+        "mae": true
+      },
+      "B": {
+        "both": false,
+        "annual": false,
+        "mae": false
+      },
+      "C": {
+        "both": false,
+        "annual": false,
+        "mae": false
+      }
+    },
+    "lf": {
+      "A": {
+        "both": true,
+        "annual": true,
+        "mae": true
+      },
+      "B": {
+        "both": false,
+        "annual": false,
+        "mae": false
+      },
+      "C": {
+        "both": false,
+        "annual": false,
+        "mae": false
+      }
+    },
+    "gaps": {
+      "A": {
+        "both": true,
+        "annual": true,
+        "mae": true
+      },
+      "B": {
+        "both": false,
+        "annual": false,
+        "mae": false
+      },
+      "C": {
+        "both": false,
+        "annual": true,
+        "mae": false
+      }
+    },
+    "f2": {
+      "A": {
+        "both": true,
+        "annual": true,
+        "mae": true
+      },
+      "B": {
+        "both": false,
+        "annual": false,
+        "mae": true
+      },
+      "C": {
+        "both": false,
+        "annual": true,
+        "mae": false
+      }
+    },
+    "f2_sas": {
+      "A": {
+        "both": false,
+        "annual": false,
+        "mae": true
+      },
+      "B": {
+        "both": false,
+        "annual": false,
+        "mae": true
+      },
+      "C": {
+        "both": false,
+        "annual": false,
+        "mae": false
+      }
+    },
+    "f2b": {
+      "A": {
+        "both": true,
+        "annual": true,
+        "mae": true
+      },
+      "B": {
+        "both": false,
+        "annual": false,
+        "mae": true
+      },
+      "C": {
+        "both": true,
+        "annual": true,
+        "mae": true
+      }
+    }
+  },
+  "primary_drift_flag": {
+    "b_runs_frozen_out_of_band": 61,
+    "flagged": 59,
+    "sensitivity": 0.9672131147540983,
+    "a_c_runs": 290,
+    "a_c_flagged": 0,
+    "false_flag_rate": 0.0,
+    "pass": true
+  },
+  "secondary_fix_verdict": {
+    "recommended": "f2b",
+    "verdict": "fail",
+    "primary_gap_rule": "sas",
+    "primary_gap_rule_verdict": "fail",
+    "all_variants": {
+      "frozen": "fail",
+      "sas": "fail",
+      "lf": "fail",
+      "gaps": "fail",
+      "f2": "fail",
+      "f2_sas": "fail",
+      "f2b": "fail"
+    }
+  },
+  "secondary_criteria": {
+    "annual_error_band": {
+      "source": "sealed base unperturbed frozen engine (summary.json sealed_base_unperturbed)",
+      "unperturbed_error_pct": 2.1634793555101632,
+      "half_width_pp": 3.0659189748910256,
+      "lo_pct": -0.9024396193808624,
+      "hi_pct": 5.229398330401189
+    },
+    "dt_day_mae_band": {
+      "source": "sealed base unperturbed frozen engine Jul-Dec DT-day MAE",
+      "unperturbed_mae_kwh": 7.910407324773582,
+      "factor": 1.25,
+      "max_kwh": 9.888009155966978
+    }
+  },
+  "sealed_base_unperturbed": {
+    "frozen": {
+      "error_pct": 2.1634793555101632,
+      "mae_kwh": 7.910407324773582
+    },
+    "sas": {
+      "error_pct": 2.163479355510178,
+      "mae_kwh": 7.910407324773582
+    },
+    "lf": {
+      "error_pct": 2.163479355510178,
+      "mae_kwh": 7.910407324773582
+    },
+    "gaps": {
+      "error_pct": 1.8928117818861838,
+      "mae_kwh": 7.830793966241377
+    },
+    "f2": {
+      "error_pct": 1.8757665886865738,
+      "mae_kwh": 7.829483654733604
+    },
+    "f2_sas": {
+      "error_pct": 1.8757665886865738,
+      "mae_kwh": 7.829483654733604
+    },
+    "f2b": {
+      "error_pct": 1.7221875908062083,
+      "mae_kwh": 7.686337467927103
+    },
+    "truth_mwh": 97.08490323536364
+  },
+  "by_construction": {
+    "frozen_unperturbed_error_in_primary_band": true,
+    "frozen_unperturbed_mae_within_primary_mae_band": true
+  },
+  "band_pct": [
+    -1.8177563769145841,
+    4.314081572867467
+  ],
+  "mae_max_kwh": 9.856782434565048,
+  "hh_episodes": {
+    "5.0": {
+      "frozen": {
+        "error_pct_min_median_max": [
+          -551.5883590022928,
+          -533.9137719836633,
+          -492.6075347664256
+        ],
+        "mae_kwh_min_median_max": [
+          106.43122131873416,
+          125.0570063788448,
+          138.03020870073328
+        ],
+        "pass": false
+      },
+      "sas": {
+        "error_pct_min_median_max": [
+          2.757923420751861,
+          4.2774085546054055,
+          5.759740495477928
+        ],
+        "mae_kwh_min_median_max": [
+          9.806527718457525,
+          10.127683642196562,
+          10.327957177216243
+        ],
+        "pass": false
+      },
+      "f2": {
+        "error_pct_min_median_max": [
+          1.179576666847455,
+          1.9596291214866843,
+          3.4510446457483237
+        ],
+        "mae_kwh_min_median_max": [
+          9.45755862159832,
+          9.63707161530332,
+          9.884620744875242
+        ],
+        "pass": false
+      },
+      "f2b": {
+        "error_pct_min_median_max": [
+          1.1475124345556682,
+          1.966233414365418,
+          3.377742752748277
+        ],
+        "mae_kwh_min_median_max": [
+          7.86219387202903,
+          7.991102963045715,
+          8.329883763195657
+        ],
+        "pass": true
+      }
+    },
+    "10.0": {
+      "frozen": {
+        "error_pct_min_median_max": [
+          -536.2998405092862,
+          -520.3834358518534,
+          -479.1985340890197
+        ],
+        "mae_kwh_min_median_max": [
+          109.10548344440055,
+          124.36438341874705,
+          139.49403997314445
+        ],
+        "pass": false
+      },
+      "sas": {
+        "error_pct_min_median_max": [
+          2.985042132886404,
+          6.168736547879689,
+          10.11058363879973
+        ],
+        "mae_kwh_min_median_max": [
+          11.904791722795439,
+          12.371116599035478,
+          12.854690571951894
+        ],
+        "pass": false
+      },
+      "f2": {
+        "error_pct_min_median_max": [
+          -1.43618726832053,
+          2.3558134073824486,
+          4.141069573021514
+        ],
+        "mae_kwh_min_median_max": [
+          11.216420500663212,
+          11.58706169123315,
+          12.015287177344852
+        ],
+        "pass": false
+      },
+      "f2b": {
+        "error_pct_min_median_max": [
+          -1.369780746338282,
+          2.311547244150901,
+          4.101568760247897
+        ],
+        "mae_kwh_min_median_max": [
+          7.734967759502941,
+          8.146130443993734,
+          8.716694744376634
+        ],
+        "pass": true
+      }
+    },
+    "20.0": {
+      "frozen": {
+        "error_pct_min_median_max": [
+          -545.5438393007969,
+          -517.4173618836865,
+          -484.97299747098003
+        ],
+        "mae_kwh_min_median_max": [
+          122.70292469352071,
+          129.85112714907746,
+          146.70109182096036
+        ],
+        "pass": false
+      },
+      "sas": {
+        "error_pct_min_median_max": [
+          6.228109530059066,
+          10.351914822823787,
+          15.315716358296202
+        ],
+        "mae_kwh_min_median_max": [
+          16.97850070759834,
+          17.44635225869805,
+          18.004030768212075
+        ],
+        "pass": false
+      },
+      "f2": {
+        "error_pct_min_median_max": [
+          -1.346774535764795,
+          1.8079288501515125,
+          6.103422643377632
+        ],
+        "mae_kwh_min_median_max": [
+          15.746326933233414,
+          16.256051762641818,
+          16.558552719569665
+        ],
+        "pass": false
+      },
+      "f2b": {
+        "error_pct_min_median_max": [
+          -1.4109776415902677,
+          1.8385805038882022,
+          6.055636671736448
+        ],
+        "mae_kwh_min_median_max": [
+          8.114388611029034,
+          8.599424470342218,
+          8.978232113449327
+        ],
+        "pass": false
+      }
+    }
+  },
+  "g11b_breaking": {
+    "g11b_hh_episodes": {
+      "f2": 30.0,
+      "f2b": 40.0
+    },
+    "g11b_spikes": {
+      "f2": 10.0,
+      "f2b": 40.0
+    }
+  },
+  "engine_check": {
+    "runs_checked": 83,
+    "max_abs_diff_kwh": 4.547473508864641e-13,
+    "runs_real_engine": 84,
+    "runs": 446
+  }
+}

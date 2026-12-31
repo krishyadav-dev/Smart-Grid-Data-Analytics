@@ -1,0 +1,11 @@
+{
+  "scored": "2026-12-30 21:36:24",
+  "cp1_commit": "7a14d8f51f0720335bf63e31cae9e819489544ec",
+  "parts": [
+    "faults",
+    "theft",
+    "thermal_counts"
+  ],
+  "missing_parts": [],
+  "scored_sha256": "cfd8b176710e732d72a4f12c9b9a643bad69b62d4cce12fbe5a31562b70c1400"
+}

@@ -1,0 +1,4 @@
+[Parallel(n_jobs=6)]: Using backend LokyBackend with 6 concurrent workers.
+[Parallel(n_jobs=6)]: Done   3 out of   6 | elapsed:    7.0s remaining:    7.0s
+[Parallel(n_jobs=6)]: Done   6 out of   6 | elapsed:    7.4s finished
+[f9] 2023 theft_c1: done

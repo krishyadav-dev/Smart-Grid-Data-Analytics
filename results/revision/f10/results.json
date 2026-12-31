@@ -1,0 +1,812 @@
+{
+  "lstm_label": {
+    "2024": "stored v2 test forecasts (frozen run)",
+    "2023": "recipe re-run (2024 reproduction passed)",
+    "2022": "recipe re-run (2024 reproduction passed)",
+    "2019": "recipe re-run (2024 reproduction passed)"
+  },
+  "headline": [
+    {
+      "name": "2024 LSTM recipe reproduction passed",
+      "value": true,
+      "file": "results/revision/f10/repro_2024.json",
+      "key": "verdict.passed"
+    },
+    {
+      "name": "2024 re-run vs stored seed-mean K_p max abs difference",
+      "value": 0.0,
+      "file": "results/revision/f10/repro_2024.json",
+      "key": "k_difference_rerun_minus_stored.lstm.max_abs"
+    },
+    {
+      "name": "2024 re-run seed-mean hot-spot RMSE (K)",
+      "value": 1.430278490252983,
+      "file": "results/revision/f10/repro_2024.json",
+      "key": "hot_spot_rmse_k.lstm.rerun"
+    },
+    {
+      "name": "2024 event DT-days (test origins)",
+      "value": 8,
+      "file": "results/revision/f10/scored.json",
+      "key": "years.2024.events_test_origins"
+    },
+    {
+      "name": "2024 carry-over event DT-days",
+      "value": 0,
+      "file": "results/revision/f10/scored.json",
+      "key": "years.2024.events_test_origins_carryover_first_15min"
+    },
+    {
+      "name": "2024 K_hs max (pu)",
+      "value": 1.076420704414081,
+      "file": "results/revision/f10/scored.json",
+      "key": "years.2024.k_hs_max_pu_year"
+    },
+    {
+      "name": "2023 event DT-days (test origins)",
+      "value": 11,
+      "file": "results/revision/f10/scored.json",
+      "key": "years.2023.events_test_origins"
+    },
+    {
+      "name": "2023 carry-over event DT-days",
+      "value": 0,
+      "file": "results/revision/f10/scored.json",
+      "key": "years.2023.events_test_origins_carryover_first_15min"
+    },
+    {
+      "name": "2023 K_hs max (pu)",
+      "value": 1.0918432722186426,
+      "file": "results/revision/f10/scored.json",
+      "key": "years.2023.k_hs_max_pu_year"
+    },
+    {
+      "name": "2022 event DT-days (test origins)",
+      "value": 1,
+      "file": "results/revision/f10/scored.json",
+      "key": "years.2022.events_test_origins"
+    },
+    {
+      "name": "2022 carry-over event DT-days",
+      "value": 0,
+      "file": "results/revision/f10/scored.json",
+      "key": "years.2022.events_test_origins_carryover_first_15min"
+    },
+    {
+      "name": "2022 K_hs max (pu)",
+      "value": 1.1531068204753727,
+      "file": "results/revision/f10/scored.json",
+      "key": "years.2022.k_hs_max_pu_year"
+    },
+    {
+      "name": "2019 event DT-days (test origins)",
+      "value": 4,
+      "file": "results/revision/f10/scored.json",
+      "key": "years.2019.events_test_origins"
+    },
+    {
+      "name": "2019 carry-over event DT-days",
+      "value": 0,
+      "file": "results/revision/f10/scored.json",
+      "key": "years.2019.events_test_origins_carryover_first_15min"
+    },
+    {
+      "name": "2019 K_hs max (pu)",
+      "value": 1.0481957443355645,
+      "file": "results/revision/f10/scored.json",
+      "key": "years.2019.k_hs_max_pu_year"
+    },
+    {
+      "name": "pooled event DT-days",
+      "value": 24,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.events_test_origins"
+    },
+    {
+      "name": "pooled carry-over event DT-days",
+      "value": 0,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.events_carryover_first_15min"
+    },
+    {
+      "name": "pooled gate passed",
+      "value": true,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.gate_passed"
+    },
+    {
+      "name": "pooled gate passed, carry-over-free",
+      "value": true,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.gate_passed_carryover_free"
+    },
+    {
+      "name": "pooled persistence all_events detected",
+      "value": 0,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.persistence.all_events.detected"
+    },
+    {
+      "name": "pooled persistence all_events forecast_only_dt_days",
+      "value": 24,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.persistence.all_events.forecast_only_dt_days"
+    },
+    {
+      "name": "pooled persistence all_events missed",
+      "value": 24,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.persistence.all_events.missed"
+    },
+    {
+      "name": "pooled persistence all_events precision",
+      "value": {
+        "k": 0,
+        "n": 24,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.13798057582897535
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.persistence.all_events.precision"
+    },
+    {
+      "name": "pooled persistence all_events recall",
+      "value": {
+        "k": 0,
+        "n": 24,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.13798057582897535
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.persistence.all_events.recall"
+    },
+    {
+      "name": "pooled persistence all_events f1",
+      "value": 0.0,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.persistence.all_events.f1"
+    },
+    {
+      "name": "pooled persistence carryover_free detected",
+      "value": 0,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.persistence.carryover_free.detected"
+    },
+    {
+      "name": "pooled persistence carryover_free forecast_only_dt_days",
+      "value": 24,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.persistence.carryover_free.forecast_only_dt_days"
+    },
+    {
+      "name": "pooled persistence carryover_free missed",
+      "value": 24,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.persistence.carryover_free.missed"
+    },
+    {
+      "name": "pooled persistence carryover_free precision",
+      "value": {
+        "k": 0,
+        "n": 24,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.13798057582897535
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.persistence.carryover_free.precision"
+    },
+    {
+      "name": "pooled persistence carryover_free recall",
+      "value": {
+        "k": 0,
+        "n": 24,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.13798057582897535
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.persistence.carryover_free.recall"
+    },
+    {
+      "name": "pooled persistence carryover_free f1",
+      "value": 0.0,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.persistence.carryover_free.f1"
+    },
+    {
+      "name": "pooled seasonal_naive all_events detected",
+      "value": 3,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.seasonal_naive.all_events.detected"
+    },
+    {
+      "name": "pooled seasonal_naive all_events forecast_only_dt_days",
+      "value": 21,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.seasonal_naive.all_events.forecast_only_dt_days"
+    },
+    {
+      "name": "pooled seasonal_naive all_events missed",
+      "value": 21,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.seasonal_naive.all_events.missed"
+    },
+    {
+      "name": "pooled seasonal_naive all_events precision",
+      "value": {
+        "k": 3,
+        "n": 24,
+        "p": 0.125,
+        "lo": 0.04344255039315584,
+        "hi": 0.3100428814785757
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.seasonal_naive.all_events.precision"
+    },
+    {
+      "name": "pooled seasonal_naive all_events recall",
+      "value": {
+        "k": 3,
+        "n": 24,
+        "p": 0.125,
+        "lo": 0.04344255039315584,
+        "hi": 0.3100428814785757
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.seasonal_naive.all_events.recall"
+    },
+    {
+      "name": "pooled seasonal_naive all_events f1",
+      "value": 0.125,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.seasonal_naive.all_events.f1"
+    },
+    {
+      "name": "pooled seasonal_naive carryover_free detected",
+      "value": 3,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.seasonal_naive.carryover_free.detected"
+    },
+    {
+      "name": "pooled seasonal_naive carryover_free forecast_only_dt_days",
+      "value": 21,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.seasonal_naive.carryover_free.forecast_only_dt_days"
+    },
+    {
+      "name": "pooled seasonal_naive carryover_free missed",
+      "value": 21,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.seasonal_naive.carryover_free.missed"
+    },
+    {
+      "name": "pooled seasonal_naive carryover_free precision",
+      "value": {
+        "k": 3,
+        "n": 24,
+        "p": 0.125,
+        "lo": 0.04344255039315584,
+        "hi": 0.3100428814785757
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.seasonal_naive.carryover_free.precision"
+    },
+    {
+      "name": "pooled seasonal_naive carryover_free recall",
+      "value": {
+        "k": 3,
+        "n": 24,
+        "p": 0.125,
+        "lo": 0.04344255039315584,
+        "hi": 0.3100428814785757
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.seasonal_naive.carryover_free.recall"
+    },
+    {
+      "name": "pooled seasonal_naive carryover_free f1",
+      "value": 0.125,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.seasonal_naive.carryover_free.f1"
+    },
+    {
+      "name": "pooled lstm all_events detected",
+      "value": 0,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm.all_events.detected"
+    },
+    {
+      "name": "pooled lstm all_events forecast_only_dt_days",
+      "value": 27,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm.all_events.forecast_only_dt_days"
+    },
+    {
+      "name": "pooled lstm all_events missed",
+      "value": 24,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm.all_events.missed"
+    },
+    {
+      "name": "pooled lstm all_events precision",
+      "value": {
+        "k": 0,
+        "n": 27,
+        "p": 0.0,
+        "lo": 6.938893903907228e-18,
+        "hi": 0.12455903714463581
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm.all_events.precision"
+    },
+    {
+      "name": "pooled lstm all_events recall",
+      "value": {
+        "k": 0,
+        "n": 24,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.13798057582897535
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm.all_events.recall"
+    },
+    {
+      "name": "pooled lstm all_events f1",
+      "value": 0.0,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm.all_events.f1"
+    },
+    {
+      "name": "pooled lstm carryover_free detected",
+      "value": 0,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm.carryover_free.detected"
+    },
+    {
+      "name": "pooled lstm carryover_free forecast_only_dt_days",
+      "value": 27,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm.carryover_free.forecast_only_dt_days"
+    },
+    {
+      "name": "pooled lstm carryover_free missed",
+      "value": 24,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm.carryover_free.missed"
+    },
+    {
+      "name": "pooled lstm carryover_free precision",
+      "value": {
+        "k": 0,
+        "n": 27,
+        "p": 0.0,
+        "lo": 6.938893903907228e-18,
+        "hi": 0.12455903714463581
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm.carryover_free.precision"
+    },
+    {
+      "name": "pooled lstm carryover_free recall",
+      "value": {
+        "k": 0,
+        "n": 24,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.13798057582897535
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm.carryover_free.recall"
+    },
+    {
+      "name": "pooled lstm carryover_free f1",
+      "value": 0.0,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm.carryover_free.f1"
+    },
+    {
+      "name": "pooled lstm_seed_20261028 all_events detected",
+      "value": 1,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261028.all_events.detected"
+    },
+    {
+      "name": "pooled lstm_seed_20261028 all_events forecast_only_dt_days",
+      "value": 28,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261028.all_events.forecast_only_dt_days"
+    },
+    {
+      "name": "pooled lstm_seed_20261028 all_events missed",
+      "value": 23,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261028.all_events.missed"
+    },
+    {
+      "name": "pooled lstm_seed_20261028 all_events precision",
+      "value": {
+        "k": 1,
+        "n": 29,
+        "p": 0.034482758620689655,
+        "lo": 0.006113056614032261,
+        "hi": 0.1717589106470025
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261028.all_events.precision"
+    },
+    {
+      "name": "pooled lstm_seed_20261028 all_events recall",
+      "value": {
+        "k": 1,
+        "n": 24,
+        "p": 0.041666666666666664,
+        "lo": 0.007393265354805126,
+        "hi": 0.20242226248842232
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261028.all_events.recall"
+    },
+    {
+      "name": "pooled lstm_seed_20261028 all_events f1",
+      "value": 0.03773584905660377,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261028.all_events.f1"
+    },
+    {
+      "name": "pooled lstm_seed_20261028 carryover_free detected",
+      "value": 1,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261028.carryover_free.detected"
+    },
+    {
+      "name": "pooled lstm_seed_20261028 carryover_free forecast_only_dt_days",
+      "value": 28,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261028.carryover_free.forecast_only_dt_days"
+    },
+    {
+      "name": "pooled lstm_seed_20261028 carryover_free missed",
+      "value": 23,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261028.carryover_free.missed"
+    },
+    {
+      "name": "pooled lstm_seed_20261028 carryover_free precision",
+      "value": {
+        "k": 1,
+        "n": 29,
+        "p": 0.034482758620689655,
+        "lo": 0.006113056614032261,
+        "hi": 0.1717589106470025
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261028.carryover_free.precision"
+    },
+    {
+      "name": "pooled lstm_seed_20261028 carryover_free recall",
+      "value": {
+        "k": 1,
+        "n": 24,
+        "p": 0.041666666666666664,
+        "lo": 0.007393265354805126,
+        "hi": 0.20242226248842232
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261028.carryover_free.recall"
+    },
+    {
+      "name": "pooled lstm_seed_20261028 carryover_free f1",
+      "value": 0.03773584905660377,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261028.carryover_free.f1"
+    },
+    {
+      "name": "pooled lstm_seed_20261029 all_events detected",
+      "value": 0,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261029.all_events.detected"
+    },
+    {
+      "name": "pooled lstm_seed_20261029 all_events forecast_only_dt_days",
+      "value": 26,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261029.all_events.forecast_only_dt_days"
+    },
+    {
+      "name": "pooled lstm_seed_20261029 all_events missed",
+      "value": 24,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261029.all_events.missed"
+    },
+    {
+      "name": "pooled lstm_seed_20261029 all_events precision",
+      "value": {
+        "k": 0,
+        "n": 26,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.12873304380462175
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261029.all_events.precision"
+    },
+    {
+      "name": "pooled lstm_seed_20261029 all_events recall",
+      "value": {
+        "k": 0,
+        "n": 24,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.13798057582897535
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261029.all_events.recall"
+    },
+    {
+      "name": "pooled lstm_seed_20261029 all_events f1",
+      "value": 0.0,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261029.all_events.f1"
+    },
+    {
+      "name": "pooled lstm_seed_20261029 carryover_free detected",
+      "value": 0,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261029.carryover_free.detected"
+    },
+    {
+      "name": "pooled lstm_seed_20261029 carryover_free forecast_only_dt_days",
+      "value": 26,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261029.carryover_free.forecast_only_dt_days"
+    },
+    {
+      "name": "pooled lstm_seed_20261029 carryover_free missed",
+      "value": 24,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261029.carryover_free.missed"
+    },
+    {
+      "name": "pooled lstm_seed_20261029 carryover_free precision",
+      "value": {
+        "k": 0,
+        "n": 26,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.12873304380462175
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261029.carryover_free.precision"
+    },
+    {
+      "name": "pooled lstm_seed_20261029 carryover_free recall",
+      "value": {
+        "k": 0,
+        "n": 24,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.13798057582897535
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261029.carryover_free.recall"
+    },
+    {
+      "name": "pooled lstm_seed_20261029 carryover_free f1",
+      "value": 0.0,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261029.carryover_free.f1"
+    },
+    {
+      "name": "pooled lstm_seed_20261030 all_events detected",
+      "value": 0,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261030.all_events.detected"
+    },
+    {
+      "name": "pooled lstm_seed_20261030 all_events forecast_only_dt_days",
+      "value": 27,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261030.all_events.forecast_only_dt_days"
+    },
+    {
+      "name": "pooled lstm_seed_20261030 all_events missed",
+      "value": 24,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261030.all_events.missed"
+    },
+    {
+      "name": "pooled lstm_seed_20261030 all_events precision",
+      "value": {
+        "k": 0,
+        "n": 27,
+        "p": 0.0,
+        "lo": 6.938893903907228e-18,
+        "hi": 0.12455903714463581
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261030.all_events.precision"
+    },
+    {
+      "name": "pooled lstm_seed_20261030 all_events recall",
+      "value": {
+        "k": 0,
+        "n": 24,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.13798057582897535
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261030.all_events.recall"
+    },
+    {
+      "name": "pooled lstm_seed_20261030 all_events f1",
+      "value": 0.0,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261030.all_events.f1"
+    },
+    {
+      "name": "pooled lstm_seed_20261030 carryover_free detected",
+      "value": 0,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261030.carryover_free.detected"
+    },
+    {
+      "name": "pooled lstm_seed_20261030 carryover_free forecast_only_dt_days",
+      "value": 27,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261030.carryover_free.forecast_only_dt_days"
+    },
+    {
+      "name": "pooled lstm_seed_20261030 carryover_free missed",
+      "value": 24,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261030.carryover_free.missed"
+    },
+    {
+      "name": "pooled lstm_seed_20261030 carryover_free precision",
+      "value": {
+        "k": 0,
+        "n": 27,
+        "p": 0.0,
+        "lo": 6.938893903907228e-18,
+        "hi": 0.12455903714463581
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261030.carryover_free.precision"
+    },
+    {
+      "name": "pooled lstm_seed_20261030 carryover_free recall",
+      "value": {
+        "k": 0,
+        "n": 24,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.13798057582897535
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261030.carryover_free.recall"
+    },
+    {
+      "name": "pooled lstm_seed_20261030 carryover_free f1",
+      "value": 0.0,
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.models.lstm_seed_20261030.carryover_free.f1"
+    },
+    {
+      "name": "pooled all_events lstm_vs_persistence f1_lstm_minus_persistence",
+      "value": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "finite_resamples": 2000,
+        "reading": "not shown different"
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.bootstrap.all_events.lstm_vs_persistence.f1_lstm_minus_persistence"
+    },
+    {
+      "name": "pooled all_events lstm_vs_persistence recall_lstm_minus_persistence",
+      "value": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "finite_resamples": 2000,
+        "reading": "not shown different"
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.bootstrap.all_events.lstm_vs_persistence.recall_lstm_minus_persistence"
+    },
+    {
+      "name": "pooled all_events lstm_vs_seasonal_naive f1_lstm_minus_seasonal_naive",
+      "value": {
+        "point": -0.125,
+        "ci95": [
+          -0.28584415584415584,
+          0.0
+        ],
+        "finite_resamples": 2000,
+        "reading": "not shown different"
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.bootstrap.all_events.lstm_vs_seasonal_naive.f1_lstm_minus_seasonal_naive"
+    },
+    {
+      "name": "pooled all_events lstm_vs_seasonal_naive recall_lstm_minus_seasonal_naive",
+      "value": {
+        "point": -0.125,
+        "ci95": [
+          -0.3103448275862069,
+          0.0
+        ],
+        "finite_resamples": 2000,
+        "reading": "not shown different"
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.bootstrap.all_events.lstm_vs_seasonal_naive.recall_lstm_minus_seasonal_naive"
+    },
+    {
+      "name": "pooled carryover_free lstm_vs_persistence f1_lstm_minus_persistence",
+      "value": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "finite_resamples": 2000,
+        "reading": "not shown different"
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.bootstrap.carryover_free.lstm_vs_persistence.f1_lstm_minus_persistence"
+    },
+    {
+      "name": "pooled carryover_free lstm_vs_persistence recall_lstm_minus_persistence",
+      "value": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "finite_resamples": 2000,
+        "reading": "not shown different"
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.bootstrap.carryover_free.lstm_vs_persistence.recall_lstm_minus_persistence"
+    },
+    {
+      "name": "pooled carryover_free lstm_vs_seasonal_naive f1_lstm_minus_seasonal_naive",
+      "value": {
+        "point": -0.125,
+        "ci95": [
+          -0.28584415584415584,
+          0.0
+        ],
+        "finite_resamples": 2000,
+        "reading": "not shown different"
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.bootstrap.carryover_free.lstm_vs_seasonal_naive.f1_lstm_minus_seasonal_naive"
+    },
+    {
+      "name": "pooled carryover_free lstm_vs_seasonal_naive recall_lstm_minus_seasonal_naive",
+      "value": {
+        "point": -0.125,
+        "ci95": [
+          -0.3103448275862069,
+          0.0
+        ],
+        "finite_resamples": 2000,
+        "reading": "not shown different"
+      },
+      "file": "results/revision/f10/scored.json",
+      "key": "pooled.bootstrap.carryover_free.lstm_vs_seasonal_naive.recall_lstm_minus_seasonal_naive"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "package": "F5b, round 2 of F5 (reviewer comment 2; shortcomings S6, S7)",
+  "registered": "2026-12-29 00:15:52",
+  "status": "extension designed AFTER the round-1 (f5) results were seen; the round-1 result (FAIL, 16 < 20) stays the result of record for f5; round 2 is reported next to it.  The years were chosen by the rule in design_years.json from development data (the round-1 years' counts, already seen; no forecaster result has ever been computed on any weather year other than 2024)",
+  "status_of_data": "written before any temperature of the new years was downloaded; the new years have never been downloaded, converted, looked at or run in this project",
+  "caveat": "the 2024 load combined with another year's temperature breaks the load-weather link (cooling load does not follow the weather year); this is a weather-sensitivity test of the event count and of the alert scoring, not a load forecast (decision D8)",
+  "sealed_set": {
+    "weather_years": [
+      1992,
+      1993,
+      1994,
+      1995,
+      1996,
+      1997,
+      1998,
+      1999,
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014
+    ],
+    "rule": "the smallest N such that the N contiguous ERA5 years ending 2014 give, with probability >= 0.95 under both a year bootstrap and a Poisson model of the development per-year counts with the ambient shifted by -1 K (allowance for older years being cooler) [our choice], a pooled main-set 98 degC count >= 20 for all events and for events starting >= 15 min, ON THE NEW YEARS ALONE; years not before 1979",
+    "rule_file": "results/revision/f5b/design_years.json",
+    "source": "ERA5 2 m temperature, CDS dataset reanalysis-era5-single-levels-timeseries (the round-1 amendment-1 route, validated in results/revision/f5/era5_timeseries_validation.json), point 28.50 N 77.25 E",
+    "request": {
+      "variable": [
+        "2m_temperature"
+      ],
+      "location": {
+        "longitude": 77.25,
+        "latitude": 28.5
+      },
+      "date": [
+        "1991-12-31/2015-12-31"
+      ],
+      "data_format": "netcdf"
+    },
+    "overlap_check": "the request runs through 2015-12-31 only so that the hours it shares with the round-1 time-series file (2014-12-31 and 2015, not part of the sealed set) can be compared with that file: every overlapping hour within 1e-4 K and the 2015 15-min series on the 2024 calendar within 1e-4 degC of the round-1 parquet; otherwise STOP (blocked)",
+    "processing": "identical to round 1 (scripts/revision_f5_era5_years.py to_ist_15min and on_2024_calendar, imported unchanged): K - 273.15; UTC + 5:30 = IST (naive); linear in time to 15-min steps; aligned to the 2024 calendar by (month, day, time of day); non-leap years: 29 Feb = the 96 values of 28 Feb of the same year [our choice, round 1]; leap years use their own 29 Feb",
+    "storage": "data/era5_years_f5b/ (git-ignored; never data/era5)"
+  },
+  "thermal": {
+    "engine": "frozen src/analytics/thermal.py through scripts/run_layer3_thermal.py helpers (set_dataset('v2'); config/layer3_thermal_params_v2.yaml) and scripts/revision_e2_thermal.py",
+    "load": "v2 2024 metered DT currents, inp['k'] = inp['k'] * f with f = 1.387 (E2 alert scale, results/revision/e2/part3_events.json alert_scale_f)",
+    "ambient": "inp['ta'] = the weather year's ERA5 series on the 2024 calendar",
+    "reference": "thermal.reference_run per weather year and parameter set (steady state at the first step; 2024-01-01 is the warm-up day, excluded)",
+    "limit_check": {
+      "rule": "f * metered K_p max <= 1.5 and f * true loading max <= 1.5 (E2)",
+      "metered_kp_max_pu": 1.076420704414081,
+      "true_loading_max_pu": 1.081,
+      "passes_at_f": true,
+      "note": "the load is the same in every weather year, so the check is year-independent"
+    }
+  },
+  "events": {
+    "definition": "test-origin DT-day (origins 2024-05-01 .. 2024-12-30 on the calendar, 244 per weather year) whose reference theta_h exceeds the threshold at any 0.1-min sub-step (v2 / E2)",
+    "primary": "main parameter set (IS 1180), 98 degC",
+    "secondary": "table_e1 (55 K) 98 degC; 120 and 140 degC for both sets (reported, gated the same way on their own counts)",
+    "pooled": "sum over the new sealed years 1992-2014"
+  },
+  "forecasters": {
+    "decision": "persistence, previous week, and the FROZEN v2 LSTM through its stored test forecasts",
+    "why_lstm_stored_forecasts": "the frozen v2 LSTM weights were not saved (forecast.py keeps best_state in memory; results/layer3_v2/thermal holds forecasts_test.npz and no checkpoint), so the LSTM cannot be run on new inputs without retraining.  The frozen pipeline uses temperature only as an LSTM input channel (ERA5 now and one day later, forecast.features), i.e. as a predictor of the load.  In F5 the load is the same 2024 load in every weather year, so the frozen LSTM's stored day-ahead forecasts of that load (with the 2024 temperature that belongs to it) multiplied by the known constant f are the frozen model's forecasts of exactly the load simulated.  The weather year enters only the thermal step (actual ambient, as in the v2 protocol).  No retraining, no inference.  Limitation: f * forecast is not what an LSTM trained on scaled data would output (E2 descriptive retrain); lstm_no_temp (frozen ablation, no temperature input) is reported as a secondary model.",
+    "arrays": "results/layer3_v2/thermal/forecasts_test.npz [origin 244, 96, series 39] * f; persistence and seasonal_naive are asserted equal to forecast.persistence / seasonal_naive of the scaled data",
+    "primary_models": [
+      "persistence",
+      "seasonal_naive",
+      "lstm"
+    ],
+    "all_models": [
+      "persistence",
+      "seasonal_naive",
+      "lstm",
+      "lstm_seed_20261028",
+      "lstm_seed_20261029",
+      "lstm_seed_20261030",
+      "lstm_no_temp"
+    ],
+    "alert": "forecast trajectory (forecast K_p through the same parameter set, from the weather year's scaled reference state at 00:00, with that year's actual ambient) exceeds the threshold at any sub-step (E2 / v2)"
+  },
+  "criteria": {
+    "rule": "PRIMARY = the round-1 criteria of f5 unchanged (definitions, thresholds, gate 20, f = 1.387) applied to the new sealed set alone",
+    "R0_reproduction": "2024 through this pipeline gives E2's 8 (main) and 85 (table_e1); and 2015 processed from the NEW file through this pipeline gives round 1's 1 (main) and 61 (table_e1); else STOP before scoring",
+    "P1_S6_primary": "PASS if the pooled main-set 98 degC test-origin event DT-days over the new years at f = 1.387 >= 20; else FAIL (counts only)",
+    "P2_S7_primary": "PASS if, after the carry-over fix (events starting >= 15 min after 00:00), the pooled main-set 98 degC events over the new years >= 20; else FAIL",
+    "P3_LSTM": "not a pass/fail of the fix: the claim rule above decides whether the paper may say the LSTM is better than persistence / previous week on carry-over-free events",
+    "secondary_A_all_years": "(the task's alternative; WEAKER than the primary because it adds the seen 2015-2023 counts) pooled main 98 over 2015-2023 (round-1 counts, results/revision/f5/part1_counts.json) + the new years >= 20, and the same for events starting >= 15 min; reported, not used for the scoring gate",
+    "secondary_B_independent_units": "(STRICTER than the primary) the number of distinct (calendar day, DT) units with a main 98 degC event, carry-over-free, over the new years >= 20.  A-priori justification (solution_log.md section 5): every weather year carries the same 2024 load, so events on the same calendar day and DT in different weather years share their load and are not independent (round-1 pre-registration, dependence note); the round-1 gate of 20 was set (plan F5, E2) for events of one year, i.e. for distinct day-DT units"
+  },
+  "gate_for_scoring": "the forecasters are scored once iff P1 (primary) passes; per block, precision and recall (Wilson 95 %) only if its own event count >= 20 (round 1)",
+  "scoring": {
+    "original": "evaluate.event_metrics on all events (the E2 definition, carry-over included), pooled over 2015-2023: detected, forecast-only DT-days, precision / recall with Wilson 95 %, lead time (00:00 to the reference first crossing, median / max)",
+    "carryover_fix_primary": "every DT-day whose reference exceeds the threshold before 15 min after the origin (00:00) is removed from scoring (neither event nor alert); the same metrics on the rest.  This is the primary scoring for S7",
+    "cut_sweep_G11": "the carry-over cut swept over [15.0, 60.0, 120.0, 240.0, 480.0] min (secondary)",
+    "paired": "pairs [['lstm', 'persistence'], ['lstm', 'seasonal_naive']]: exact two-sided McNemar on events (detected by one forecaster only); cluster bootstrap (10000 resamples, clusters = calendar test-origin day, all weather years and DTs of that day together, named stream 'revision.f5b.cluster-bootstrap') 95 % percentile CIs of each model's precision, recall, F1 and of the pair differences",
+    "claim_rule": "LSTM 'shown better' than a baseline only if the cluster-bootstrap 95 % CI of the F1 difference lies entirely above 0; otherwise 'not shown better'",
+    "per_year": "event counts and detections per weather year are reported (no per-year P/R unless >= gate)",
+    "dependence_note": "the nine years share one load series, so pooled events are not independent draws; the Wilson intervals assume independence, the cluster bootstrap does not",
+    "pooled_over": "the new sealed years 1992-2014 only (2015-2023 are not scored: their counts were seen; 2024 is reported descriptively as in round 1)",
+    "bootstrap_stream_note": "the round-1 scoring functions are reused unchanged; only their module-level stream name is set to 'revision.f5b.cluster-bootstrap' (new stream)"
+  },
+  "g11_sweeps": {
+    "f_sweep": {
+      "values": [
+        1.2,
+        1.25,
+        1.28,
+        1.3,
+        1.31,
+        1.32,
+        1.33,
+        1.34,
+        1.35,
+        1.36,
+        1.37,
+        1.38,
+        1.387
+      ],
+      "what": "pooled main-set 98 degC test-origin event DT-days at each f (counts only), to report the smallest grid f at which the pooled count reaches the gate (the breaking point of the more-years fix)"
+    },
+    "leave_one_year_out": "pooled count without each year in turn (smallest reported), to show whether the gate depends on one hot year",
+    "carryover_cut": "see scoring.cut_sweep_G11",
+    "ambient_shift": "the assumption behind the year rule (older years at most -1 K cooler; the 2024 load is meaningful with any year's weather): the new years re-run with the ambient shifted by [-3.0, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0] K, main set, counts only; the breaking point is the largest cooling at which the pooled new-year count is still >= 20"
+  },
+  "comparisons": "the round-1 method IS the round-2 method (same pipeline, frozen engine, same forecasters); the comparison is round-1 (2015-2023) against round-2 (new years) side by side",
+  "markers": "sealed.json (written by download: job id, file sha256, this commit); labels_opened.json (written when the first thermal run with the new years starts); scored_once.json (written when the run finishes, with or without scoring; the run refuses to run again)",
+  "code": "scripts/revision_f5b_thermal_years.py, src/revision/f5b_design.py; round-1 scripts imported unchanged (scripts/revision_f5_thermal_years.py, scripts/revision_f5_era5_years.py)",
+  "dry_run": "before this file was written, the run and g11 code paths were executed once on the 2024 weather only (E2's year, as a fake year 9999, gate set to 1 so the scoring path runs; R0 with the round-1 2015 file), outputs in a scratch folder, through the heavy queue (label f5b-dryrun2024): scripts/revision_f5b_dryrun.py.  No new weather year was touched",
+  "order": "register -> commit + tag revision-f5b-cp1 -> download (sealed.json) -> convert (validation) -> run (labels_opened.json, counts, gate, scoring once, scored_once.json) -> g11 -> collect"
+}

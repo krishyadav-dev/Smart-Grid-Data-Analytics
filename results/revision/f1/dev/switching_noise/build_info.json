@@ -1,0 +1,18 @@
+{
+  "noise_0.5_s0": {
+    "documents": 2100,
+    "rejected": 0
+  },
+  "noise_0.5_s1": {
+    "documents": 2100,
+    "rejected": 0
+  },
+  "noise_2_s0": {
+    "documents": 2100,
+    "rejected": 0
+  },
+  "noise_2_s1": {
+    "documents": 2100,
+    "rejected": 0
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "file": "results/year_2022_f9/theft/jokar_test_circular.npz",
+  "sha256": "4544ea9d7411593714618facdb385bb25d06302a612ca4d3a8e46c21513289f0",
+  "params_file": "config/layer3_ntl_params_v2.yaml",
+  "params_sha256": "1c5a2b87d79fa115d5d65c96c43c9272eb9318e8c4442e4617779b3a754b7091",
+  "params": {
+    "update": {
+      "C": 256.0,
+      "gamma": 0.0001220703125,
+      "mean_auc": 0.8329764716673536,
+      "q": 0.5409836065573771,
+      "q_gated": 0.5409836065573771
+    },
+    "static": {
+      "C": 4.0,
+      "gamma": 0.125,
+      "mean_auc": 0.8458044823579468,
+      "q": 0.9180327868852459,
+      "q_gated": 0.9180327868852459
+    }
+  },
+  "fold": "circular",
+  "fold_attacks": [
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "h6"
+  ],
+  "variants": [
+    "update",
+    "static"
+  ],
+  "samples_per_day": 96,
+  "households": 5824,
+  "windows": {
+    "validation": [
+      [
+        "2022-01-01",
+        "2022-04-30"
+      ],
+      [
+        "2022-05-01",
+        "2022-06-30"
+      ],
+      [
+        "2022-01-01",
+        "2022-06-30"
+      ]
+    ],
+    "test": [
+      [
+        "2022-01-01",
+        "2022-06-30"
+      ],
+      [
+        "2022-07-01",
+        "2022-12-31"
+      ],
+      [
+        "2022-07-01",
+        "2022-12-31"
+      ]
+    ]
+  },
+  "skipped_fewer_than_min_train_days": 0,
+  "ami": "results/year_2022_f9/hes_archive/ami",
+  "elapsed_s": 2672.3,
+  "reads": {
+    "reads": 12,
+    "distinct": 12,
+    "forbidden": [],
+    "passed": true
+  }
+}

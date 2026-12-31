@@ -94,3 +94,21 @@ results/layer3_v2/ntl_4b/**/*.parquet
 results/layer3_v2/ntl_inj3/**/*.parquet
 results/layer3_v2/ntl_inj3/**/*.npz
 results/layer3_v2/ntl_inj3/*_parts*/
+
+# Paper revision (results/final/revision/paper_revision_plan.md): JSON/MD records are versioned,
+# regenerable data are not.  Injection 4 year folder is covered by results/year_2024*/ above.
+results/revision/**/*.parquet
+results/revision/**/*.npz
+results/revision/**/*.pt
+results/revision/**/*.pkl
+results/revision/**/*.jsonl.gz
+results/revision/**/*_parts*/
+results/layer3_v2/ntl_inj4/**/*.parquet
+results/layer3_v2/ntl_inj4/**/*.npz
+results/layer3_v2/ntl_inj4/*_parts*/
+results/layer3_v2/ntl_inj5/**/*.parquet
+results/layer3_v2/ntl_inj5/**/*.npz
+results/layer3_v2/ntl_inj5/*_parts*/
+# paper revision F9 (load years): generated year folders and transcribed SLDC input
+results/year_*_f9/
+!data/delhi_sldc_monthly_f9.csv

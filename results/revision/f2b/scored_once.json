@@ -1,0 +1,8 @@
+{
+  "opened_at": "2026-12-28T20:39:03.757336+00:00",
+  "preregistration_commit": "7e848a5c305f15c4bcbbfb93da6eed6adaabfa40",
+  "head": "7e848a5c305f15c4bcbbfb93da6eed6adaabfa40",
+  "streams": "revision.f2b.sealed/*",
+  "sealed_base": "inj5",
+  "note": "written before the first sealed draw; the sealed sets are drawn and scored once"
+}

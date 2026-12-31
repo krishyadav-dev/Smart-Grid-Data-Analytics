@@ -1,0 +1,72 @@
+{
+  "year": 2023,
+  "window": [
+    "2023-09-17",
+    "2023-09-19 23:45"
+  ],
+  "day_of_max_loading": 260,
+  "variants": {
+    "sldc_2024": {
+      "population_s": 38.5,
+      "time_power_flow_s": 53.0,
+      "steps": 288,
+      "streams": {
+        "day": "revision.f9.2023.day",
+        "theft_pick": "revision.f9.2023.theft.pick",
+        "theft_attack": "revision.f9.2023.theft.attack",
+        "frozen_kept": [
+          "households.shape",
+          "households.placement",
+          "sgcc.feeder_pool",
+          "sgcc.detector_split",
+          "meters.household",
+          "meters.dt",
+          "meters.feeder_head"
+        ]
+      },
+      "weekend_days": 119,
+      "delhi_holidays_weekdays": 14,
+      "seasonal_factor": {
+        "min": 0.6683982279920987,
+        "max": 1.5566732083744268,
+        "sldc_calendar_years": [
+          2023
+        ]
+      }
+    },
+    "alpha_2.0": {
+      "population_s": 21.7,
+      "time_power_flow_s": 58.4,
+      "steps": 288,
+      "streams": {
+        "day": "revision.f9.2023.day",
+        "theft_pick": "revision.f9.2023.theft.pick",
+        "theft_attack": "revision.f9.2023.theft.attack",
+        "frozen_kept": [
+          "households.shape",
+          "households.placement",
+          "sgcc.feeder_pool",
+          "sgcc.detector_split",
+          "meters.household",
+          "meters.dt",
+          "meters.feeder_head"
+        ]
+      },
+      "weekend_days": 119,
+      "delhi_holidays_weekdays": 14,
+      "seasonal_factor": {
+        "min": 0.31171469471292923,
+        "max": 2.1589753484953436,
+        "sldc_calendar_years": [
+          2023
+        ]
+      }
+    }
+  },
+  "reads": {
+    "reads": 19,
+    "distinct": 14,
+    "forbidden": [],
+    "passed": true
+  }
+}

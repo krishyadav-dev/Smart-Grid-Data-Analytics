@@ -1,0 +1,76 @@
+{
+  "script": "scripts/revision_f4b_sgcc.py",
+  "script_sha256_lf": "6b83ad0debac2aa0365c81b61bc5157385e998c68300225e5ad8aeaa3dbb5065",
+  "module_f4b_sgcc_sha256_lf": "715590421b05b3ff31b1b975cbcff0d21a51d45b15731993e110773bad17e8e5",
+  "module_f4_sgcc_sha256_lf": "0f54486302963f7181bb7b75ade66ef8cc6e77f91e161c8a49e20b2ede25cb44",
+  "settings": {
+    "n_score_draws": 20,
+    "n_boot": 2000,
+    "score_peers": "revision.f4b.score.peers/g448/{draw}",
+    "score_matched": "revision.f4b.score.matched/{draw}",
+    "score_boot": "revision.f4b.score.boot",
+    "robust_boot": "revision.f4b.robust.boot/{kind}/{stratum}",
+    "n_robust_boot": 500,
+    "sweep_peers": "revision.f4b.dev.sweep.peers/g{size}",
+    "sweep_boot": "revision.f4b.dev.sweep.boot/{kind}/{value}",
+    "n_sweep_boot": 500,
+    "sweep_q": [
+      0.0,
+      0.1,
+      0.5,
+      1.0,
+      2.0,
+      5.0
+    ],
+    "sweep_windows": [
+      1034,
+      730,
+      365,
+      180,
+      90
+    ],
+    "sweep_groups": [
+      50,
+      2000
+    ],
+    "sweep_l": [
+      30,
+      60,
+      120,
+      240
+    ],
+    "top_shares": [
+      0.01,
+      0.05
+    ],
+    "alpha": 0.05,
+    "k_round1": 3,
+    "new": "f4b_up_t_nz",
+    "round1": [
+      "d_up_t",
+      "c_c1_matched",
+      "b1_c1_imputed_zheng_eq1"
+    ],
+    "years": [
+      2014,
+      2015,
+      2016
+    ],
+    "group_size": 448,
+    "zero_kwh": 0.0,
+    "zero_strata_edges": [
+      0.0,
+      0.05,
+      0.25
+    ],
+    "missing_edges": [
+      0.01,
+      0.1,
+      0.3,
+      0.6
+    ],
+    "h_share": 0.4,
+    "partition_stream": "revision.f4b.partition"
+  },
+  "locked_at": "2026-12-29T00:11:47"
+}

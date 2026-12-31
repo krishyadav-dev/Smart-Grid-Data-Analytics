@@ -1,0 +1,137 @@
+{
+  "scenario": "unperturbed",
+  "level": null,
+  "meta": {},
+  "truth_mwh": 97.08490323536364,
+  "variants": {
+    "frozen": {
+      "mwh": 99.18531507417775,
+      "error_mwh": 2.100411838814111,
+      "error_pct": 2.1634793555101632,
+      "dt_day_jul_dec": {
+        "n": 2392,
+        "bias_kwh": 0.3698599825701373,
+        "mae_kwh": 7.910407324773582
+      }
+    },
+    "sas": {
+      "mwh": 99.18531507417777,
+      "error_mwh": 2.100411838814125,
+      "error_pct": 2.163479355510178,
+      "dt_day_jul_dec": {
+        "n": 2392,
+        "bias_kwh": 0.3698599825701373,
+        "mae_kwh": 7.910407324773582
+      }
+    },
+    "lf": {
+      "mwh": 99.18531507417777,
+      "error_mwh": 2.100411838814125,
+      "error_pct": 2.163479355510178,
+      "dt_day_jul_dec": {
+        "n": 2392,
+        "bias_kwh": 0.3698599825701373,
+        "mae_kwh": 7.910407324773582
+      },
+      "dt_day_jul_dec_filled_only": {
+        "n": 0,
+        "bias_kwh": null,
+        "mae_kwh": null
+      }
+    },
+    "gaps": {
+      "mwh": 98.9225377222354,
+      "error_mwh": 1.8376344868717638,
+      "error_pct": 1.8928117818861838,
+      "dt_day_jul_dec": {
+        "n": 2392,
+        "bias_kwh": 0.3535613833020719,
+        "mae_kwh": 7.830793966241377
+      },
+      "dt_day_jul_dec_filled_only": {
+        "n": 0,
+        "bias_kwh": null,
+        "mae_kwh": null
+      }
+    },
+    "f2": {
+      "mwh": 98.90598941291128,
+      "error_mwh": 1.8210861775476417,
+      "error_pct": 1.8757665886865738,
+      "dt_day_jul_dec": {
+        "n": 2392,
+        "bias_kwh": 0.34565713495966427,
+        "mae_kwh": 7.829483654733604
+      },
+      "dt_day_jul_dec_filled_only": {
+        "n": 0,
+        "bias_kwh": null,
+        "mae_kwh": null
+      }
+    },
+    "f2_sas": {
+      "mwh": 98.90598941291128,
+      "error_mwh": 1.8210861775476417,
+      "error_pct": 1.8757665886865738,
+      "dt_day_jul_dec": {
+        "n": 2392,
+        "bias_kwh": 0.34565713495966427,
+        "mae_kwh": 7.829483654733604
+      }
+    },
+    "f2b": {
+      "mwh": 98.75688739142929,
+      "error_mwh": 1.6719841560656477,
+      "error_pct": 1.7221875908062083,
+      "dt_day_jul_dec": {
+        "n": 2392,
+        "bias_kwh": 0.34420177441176364,
+        "mae_kwh": 7.686337467927103
+      },
+      "dt_day_jul_dec_filled_only": {
+        "n": 0,
+        "bias_kwh": null,
+        "mae_kwh": null
+      }
+    }
+  },
+  "f2b_info": {
+    "V_mean_jul_dec": 10.05711996962327,
+    "w_mean_jul_dec": 0.8319216636464529,
+    "w_median_jul_dec": 0.9114931701097366
+  },
+  "completeness": {
+    "total": {
+      "dt_days": 4758,
+      "dt_days_used": 4758,
+      "dt_days_missing": 0,
+      "share_missing": 0.0
+    },
+    "per_dt_missing": {
+      "dt_634_1": 0,
+      "dt_645_1": 0,
+      "dt_646_1": 0,
+      "dt_652_1": 0,
+      "dt_671_1": 0,
+      "dt_671_2": 0,
+      "dt_671_3": 0,
+      "dt_675_1": 0,
+      "dt_675_2": 0,
+      "dt_675_3": 0,
+      "dt_692_1": 0,
+      "dt_611_1": 0,
+      "dt_670_1": 0
+    },
+    "household_days_offline": 13924,
+    "used_dt_days_no_household_online": 0
+  },
+  "drift": {
+    "days_used": 366,
+    "max_abs_dev": 2.7724781531679454e-05,
+    "end_factor": 1.0000087016434052,
+    "mean_factor": 0.9999992369512265,
+    "threshold": 0.0005,
+    "flag": false,
+    "linear_beta_per_year": 3.7366313628296785e-06
+  }
+}

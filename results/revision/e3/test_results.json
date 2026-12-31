@@ -1,0 +1,1280 @@
+{
+  "label": "E3 test on injection 4 (theft families N1-N4), labels opened once after the pre-registration was committed",
+  "opened": {
+    "opened_at": "2026-12-28T06:44:35",
+    "head_commit": "30097f5",
+    "inputs_sha256": {
+      "results/layer3_v2/ntl_inj4/jokar_test_circular.npz": "7fa5f296fa3fd1b8a81cb9a1ad6858ca5021c1737a40fc33376277529e1ae9e0",
+      "results/layer3_v2/ntl_inj4/c1_scores.npz": "8092f698ea86b50cc65e8725876a533e4be987950adda2349ca24faf1f03dde6",
+      "results/revision/e3/balance/feeder_day_real.parquet": "eb98c42d0fb6808a975b7c76bd68d90bcf5db640a8888ecbd585e8390dd83373",
+      "results/revision/e3/balance/dt_ntl_lambda0_real.parquet": "f670ff15eeed14ae8bcfc31ec414c3872961776b31cb58f396a5537b533dd814",
+      "results/revision/e3/balance/feeder_day_ideal.parquet": "3d985dec1abcdf739137ce261d4da2217e816854aee4b14a2e6b98f47ce3e184"
+    },
+    "scoring_code_sha256": "0e9f44195afcd5ae768df867686caaaf47bea6c75b807c9e389edb25885c4d34",
+    "preregistration_sha256": "f9e837bef8439998b54b13dc000df4188b568b1b604910adfd37fbcb25123277"
+  },
+  "detectors": {
+    "jokar_update": {
+      "label": "Stage 5 Jokar, fold circular (trained on h1-h6), variant update",
+      "per_family": {
+        "N1": {
+          "average_precision": 0.3926994727321819,
+          "recall_at_precision_0.5": 0.37209302325581395,
+          "positives": 129,
+          "scored": 5456,
+          "prevalence": 0.023643695014662756,
+          "ap_over_prevalence": 16.60905676919988,
+          "budget_1pct": {
+            "tp": 189,
+            "inspected": 325,
+            "precision": 0.5815384615384616,
+            "thieves_found": 66,
+            "honest_day_rate": 0.004272103615465467,
+            "inspections_per_thief": 4.924242424242424
+          },
+          "precision_at_1pct_wilson": {
+            "k": 189,
+            "n": 325,
+            "p": 0.5815384615384616,
+            "lo": 0.5272586862143482,
+            "hi": 0.6339131363287851
+          }
+        },
+        "N2": {
+          "average_precision": 0.15491492259354694,
+          "recall_at_precision_0.5": 0.09523809523809523,
+          "positives": 126,
+          "scored": 5453,
+          "prevalence": 0.023106546854942234,
+          "ap_over_prevalence": 6.704373594465171,
+          "budget_1pct": {
+            "tp": 72,
+            "inspected": 325,
+            "precision": 0.22153846153846155,
+            "thieves_found": 32,
+            "honest_day_rate": 0.007947263459746366,
+            "inspections_per_thief": 10.15625
+          },
+          "precision_at_1pct_wilson": {
+            "k": 72,
+            "n": 325,
+            "p": 0.22153846153846155,
+            "lo": 0.17978830672777998,
+            "hi": 0.26979471439850083
+          }
+        },
+        "N3": {
+          "average_precision": 0.05673504401008944,
+          "recall_at_precision_0.5": 0.008264462809917356,
+          "positives": 121,
+          "scored": 5448,
+          "prevalence": 0.022209985315712187,
+          "ap_over_prevalence": 2.554483634437746,
+          "budget_1pct": {
+            "tp": 18,
+            "inspected": 324,
+            "precision": 0.05555555555555555,
+            "thieves_found": 15,
+            "honest_day_rate": 0.009595280342672438,
+            "inspections_per_thief": 21.6
+          },
+          "precision_at_1pct_wilson": {
+            "k": 18,
+            "n": 324,
+            "p": 0.05555555555555555,
+            "lo": 0.03542679276526406,
+            "hi": 0.08610018855742349
+          }
+        },
+        "N4": {
+          "average_precision": 0.019493357850707764,
+          "recall_at_precision_0.5": 0.0,
+          "positives": 121,
+          "scored": 5448,
+          "prevalence": 0.022209985315712187,
+          "ap_over_prevalence": 0.8776844096748422,
+          "budget_1pct": {
+            "tp": 6,
+            "inspected": 324,
+            "precision": 0.018518518518518517,
+            "thieves_found": 4,
+            "honest_day_rate": 0.009967214327472463,
+            "inspections_per_thief": 81.0
+          },
+          "precision_at_1pct_wilson": {
+            "k": 6,
+            "n": 324,
+            "p": 0.018518518518518517,
+            "lo": 0.008514036540127189,
+            "hi": 0.03980685989278432
+          }
+        }
+      },
+      "macro": {
+        "average_precision": 0.1559606992966315,
+        "precision_at_1pct": 0.2192877492877493,
+        "recall_at_precision_0.5": 0.11889889532595663
+      },
+      "pooled": {
+        "average_precision": 0.15226137280972346,
+        "precision_at_1pct": {
+          "k": 285,
+          "n": 1298,
+          "p": 0.21956856702619415,
+          "lo": 0.19789397649628107,
+          "hi": 0.24289820590133168
+        },
+        "thieves_found_at_1pct": 117,
+        "inspections": 1298
+      },
+      "all_families_one_target": {
+        "label": "every thief of the listed groups positive at once (descriptive)",
+        "average_precision": 0.2697582221554255,
+        "recall_at_precision_0.5": 0.14688128772635814,
+        "positives": 497,
+        "scored": 5824,
+        "prevalence": 0.08533653846153846,
+        "ap_over_prevalence": 3.1611104342720284,
+        "budget_1pct": {
+          "tp": 234,
+          "inspected": 342,
+          "precision": 0.6842105263157895,
+          "thieves_found": 87,
+          "honest_day_rate": 0.003389530983025632,
+          "inspections_per_thief": 3.9310344827586206
+        },
+        "precision_at_1pct_wilson": {
+          "k": 234,
+          "n": 342,
+          "p": 0.6842105263157895,
+          "lo": 0.6331311872796712,
+          "hi": 0.7311974533465577
+        }
+      },
+      "ci95": {
+        "macro_average_precision": [
+          0.12679784891237053,
+          0.20952394021878543
+        ],
+        "macro_precision_at_1pct": [
+          0.18332902270804866,
+          0.26980368081876954
+        ],
+        "pooled_honest_day_rate_at_1pct": [
+          0.007440772236304066,
+          0.008321586734850879
+        ],
+        "per_family_average_precision": {
+          "N1": [
+            0.29851250915972877,
+            0.5164434848174191
+          ],
+          "N2": [
+            0.085931884776284,
+            0.2644802842870281
+          ],
+          "N3": [
+            0.04284590292180652,
+            0.10916818976415757
+          ],
+          "N4": [
+            0.015746922872380397,
+            0.02550565191436169
+          ]
+        }
+      },
+      "honest_day_flag_rate_b": {
+        "definition": "(b) honest households' scored online July-December days flagged",
+        "k": 222891,
+        "n": 973291,
+        "p": 0.22900756300017158,
+        "lo": 0.22817382924846136,
+        "hi": 0.22984343596910867
+      }
+    },
+    "jokar_static": {
+      "label": "Stage 5 Jokar, fold circular (trained on h1-h6), variant static",
+      "per_family": {
+        "N1": {
+          "average_precision": 0.19362874736647948,
+          "recall_at_precision_0.5": 0.13953488372093023,
+          "positives": 129,
+          "scored": 5456,
+          "prevalence": 0.023643695014662756,
+          "ap_over_prevalence": 8.18944531497296,
+          "budget_1pct": {
+            "tp": 128,
+            "inspected": 325,
+            "precision": 0.39384615384615385,
+            "thieves_found": 62,
+            "honest_day_rate": 0.006156432146192659,
+            "inspections_per_thief": 5.241935483870968
+          },
+          "precision_at_1pct_wilson": {
+            "k": 128,
+            "n": 325,
+            "p": 0.39384615384615385,
+            "lo": 0.34226155425320515,
+            "hi": 0.4479109786623383
+          }
+        },
+        "N2": {
+          "average_precision": 0.1231161539012859,
+          "recall_at_precision_0.5": 0.07936507936507936,
+          "positives": 126,
+          "scored": 5453,
+          "prevalence": 0.023106546854942234,
+          "ap_over_prevalence": 5.328193549394539,
+          "budget_1pct": {
+            "tp": 55,
+            "inspected": 325,
+            "precision": 0.16923076923076924,
+            "thieves_found": 33,
+            "honest_day_rate": 0.008431188616765182,
+            "inspections_per_thief": 9.848484848484848
+          },
+          "precision_at_1pct_wilson": {
+            "k": 55,
+            "n": 325,
+            "p": 0.16923076923076924,
+            "lo": 0.13238426545132725,
+            "hi": 0.21380551102464168
+          }
+        },
+        "N3": {
+          "average_precision": 0.034649228595644205,
+          "recall_at_precision_0.5": 0.0,
+          "positives": 121,
+          "scored": 5448,
+          "prevalence": 0.022209985315712187,
+          "ap_over_prevalence": 1.5600743585873524,
+          "budget_1pct": {
+            "tp": 14,
+            "inspected": 324,
+            "precision": 0.043209876543209874,
+            "thieves_found": 13,
+            "honest_day_rate": 0.00969288732763377,
+            "inspections_per_thief": 24.923076923076923
+          },
+          "precision_at_1pct_wilson": {
+            "k": 14,
+            "n": 324,
+            "p": 0.043209876543209874,
+            "lo": 0.025910787339700897,
+            "hi": 0.07121416568639463
+          }
+        },
+        "N4": {
+          "average_precision": 0.0408282271511194,
+          "recall_at_precision_0.5": 0.008264462809917356,
+          "positives": 121,
+          "scored": 5448,
+          "prevalence": 0.022209985315712187,
+          "ap_over_prevalence": 1.8382824918950291,
+          "budget_1pct": {
+            "tp": 27,
+            "inspected": 324,
+            "precision": 0.08333333333333333,
+            "thieves_found": 20,
+            "honest_day_rate": 0.009282937990796176,
+            "inspections_per_thief": 16.2
+          },
+          "precision_at_1pct_wilson": {
+            "k": 27,
+            "n": 324,
+            "p": 0.08333333333333333,
+            "lo": 0.05790155044537075,
+            "hi": 0.11852999454464881
+          }
+        }
+      },
+      "macro": {
+        "average_precision": 0.09805558925363224,
+        "precision_at_1pct": 0.17240503323836656,
+        "recall_at_precision_0.5": 0.05679110647398174
+      },
+      "pooled": {
+        "average_precision": 0.09698983446836563,
+        "precision_at_1pct": {
+          "k": 224,
+          "n": 1298,
+          "p": 0.17257318952234207,
+          "lo": 0.1529895248698718,
+          "hi": 0.19408925952294528
+        },
+        "thieves_found_at_1pct": 128,
+        "inspections": 1298
+      },
+      "all_families_one_target": {
+        "label": "every thief of the listed groups positive at once (descriptive)",
+        "average_precision": 0.2051857629666789,
+        "recall_at_precision_0.5": 0.08651911468812877,
+        "positives": 497,
+        "scored": 5824,
+        "prevalence": 0.08533653846153846,
+        "ap_over_prevalence": 2.4044303491306596,
+        "budget_1pct": {
+          "tp": 151,
+          "inspected": 342,
+          "precision": 0.4415204678362573,
+          "thieves_found": 79,
+          "honest_day_rate": 0.005967382827951764,
+          "inspections_per_thief": 4.329113924050633
+        },
+        "precision_at_1pct_wilson": {
+          "k": 151,
+          "n": 342,
+          "p": 0.4415204678362573,
+          "lo": 0.38983051029364346,
+          "hi": 0.494509603793268
+        }
+      },
+      "honest_day_flag_rate_b": {
+        "definition": "(b) honest households' scored online July-December days flagged",
+        "k": 519433,
+        "n": 973291,
+        "p": 0.5336872528359966,
+        "lo": 0.5326960234164231,
+        "hi": 0.5346782163280321
+      }
+    },
+    "c1": {
+      "label": "Phase 4b C1 (frozen, C1__t__whole)",
+      "per_family": {
+        "N1": {
+          "average_precision": 0.4604717876322721,
+          "recall_at_precision_0.5": 0.3875968992248062,
+          "positives": 129,
+          "scored": 5456,
+          "prevalence": 0.023643695014662756,
+          "ap_over_prevalence": 19.475457932726176,
+          "budget_1pct": {
+            "tp": 170,
+            "inspected": 325,
+            "precision": 0.5230769230769231,
+            "thieves_found": 47,
+            "honest_day_rate": 0.004858772967180422,
+            "inspections_per_thief": 6.914893617021277
+          },
+          "precision_at_1pct_wilson": {
+            "k": 170,
+            "n": 325,
+            "p": 0.5230769230769231,
+            "lo": 0.46882209056674057,
+            "hi": 0.5767925761907501
+          }
+        },
+        "N2": {
+          "average_precision": 0.0942631021065573,
+          "recall_at_precision_0.5": 0.047619047619047616,
+          "positives": 126,
+          "scored": 5453,
+          "prevalence": 0.023106546854942234,
+          "ap_over_prevalence": 4.079497585611564,
+          "budget_1pct": {
+            "tp": 25,
+            "inspected": 325,
+            "precision": 0.07692307692307693,
+            "thieves_found": 9,
+            "honest_day_rate": 0.00940417614053762,
+            "inspections_per_thief": 36.111111111111114
+          },
+          "precision_at_1pct_wilson": {
+            "k": 25,
+            "n": 325,
+            "p": 0.07692307692307693,
+            "lo": 0.05264339103810847,
+            "hi": 0.11108771840789836
+          }
+        },
+        "N3": {
+          "average_precision": 0.054520509463712924,
+          "recall_at_precision_0.5": 0.008264462809917356,
+          "positives": 121,
+          "scored": 5448,
+          "prevalence": 0.022209985315712187,
+          "ap_over_prevalence": 2.4547746740356033,
+          "budget_1pct": {
+            "tp": 6,
+            "inspected": 324,
+            "precision": 0.018518518518518517,
+            "thieves_found": 2,
+            "honest_day_rate": 0.009956939908002848,
+            "inspections_per_thief": 162.0
+          },
+          "precision_at_1pct_wilson": {
+            "k": 6,
+            "n": 324,
+            "p": 0.018518518518518517,
+            "lo": 0.008514036540127189,
+            "hi": 0.03980685989278432
+          }
+        },
+        "N4": {
+          "average_precision": 0.040676413049291524,
+          "recall_at_precision_0.5": 0.0,
+          "positives": 121,
+          "scored": 5448,
+          "prevalence": 0.022209985315712187,
+          "ap_over_prevalence": 1.8314470933267788,
+          "budget_1pct": {
+            "tp": 14,
+            "inspected": 324,
+            "precision": 0.043209876543209874,
+            "thieves_found": 3,
+            "honest_day_rate": 0.009704189189050345,
+            "inspections_per_thief": 108.0
+          },
+          "precision_at_1pct_wilson": {
+            "k": 14,
+            "n": 324,
+            "p": 0.043209876543209874,
+            "lo": 0.025910787339700897,
+            "hi": 0.07121416568639463
+          }
+        }
+      },
+      "macro": {
+        "average_precision": 0.16248295306295843,
+        "precision_at_1pct": 0.1654320987654321,
+        "recall_at_precision_0.5": 0.1108701024134428
+      },
+      "pooled": {
+        "average_precision": 0.16234347747189243,
+        "precision_at_1pct": {
+          "k": 215,
+          "n": 1298,
+          "p": 0.16563944530046226,
+          "lo": 0.1464073963606977,
+          "hi": 0.18684482111337905
+        },
+        "thieves_found_at_1pct": 61,
+        "inspections": 1298
+      },
+      "all_families_one_target": {
+        "label": "every thief of the listed groups positive at once (descriptive)",
+        "average_precision": 0.2993673681503915,
+        "recall_at_precision_0.5": 0.13279678068410464,
+        "positives": 497,
+        "scored": 5824,
+        "prevalence": 0.08533653846153846,
+        "ap_over_prevalence": 3.508079581705996,
+        "budget_1pct": {
+          "tp": 201,
+          "inspected": 342,
+          "precision": 0.5877192982456141,
+          "thieves_found": 56,
+          "honest_day_rate": 0.0044200552558279075,
+          "inspections_per_thief": 6.107142857142857
+        },
+        "precision_at_1pct_wilson": {
+          "k": 201,
+          "n": 342,
+          "p": 0.5877192982456141,
+          "lo": 0.534855888422769,
+          "hi": 0.638633940446864
+        }
+      },
+      "ci95": {
+        "macro_average_precision": [
+          0.13623475260507006,
+          0.247236620527761
+        ],
+        "macro_precision_at_1pct": [
+          0.12639151281757374,
+          0.3020853901221166
+        ],
+        "pooled_honest_day_rate_at_1pct": [
+          0.007101067127343203,
+          0.008885933751262886
+        ],
+        "per_family_average_precision": {
+          "N1": [
+            0.3598253182730011,
+            0.6469287058916189
+          ],
+          "N2": [
+            0.06592703532274723,
+            0.1931344165038741
+          ],
+          "N3": [
+            0.04244596059203459,
+            0.10559665067025878
+          ],
+          "N4": [
+            0.03263993930709521,
+            0.09711412044198388
+          ]
+        }
+      }
+    }
+  },
+  "descriptive": {
+    "jokar_update": {
+      "by_parameter_tercile": {
+        "N1": {
+          "s_max": {
+            "tercile_1": {
+              "positives": 43,
+              "range": [
+                0.2031177717211595,
+                0.41236534919228945
+              ],
+              "average_precision": 0.06304196820095204
+            },
+            "tercile_2": {
+              "positives": 43,
+              "range": [
+                0.413736498455211,
+                0.6704872644123949
+              ],
+              "average_precision": 0.3295853161235884
+            },
+            "tercile_3": {
+              "positives": 43,
+              "range": [
+                0.6769156469517432,
+                0.8934964223755186
+              ],
+              "average_precision": 0.5621688651157005
+            }
+          },
+          "ramp_days": {
+            "tercile_1": {
+              "positives": 43,
+              "range": [
+                28.0,
+                49.0
+              ],
+              "average_precision": 0.3605329646772549
+            },
+            "tercile_2": {
+              "positives": 43,
+              "range": [
+                50.0,
+                69.0
+              ],
+              "average_precision": 0.2647207998056973
+            },
+            "tercile_3": {
+              "positives": 43,
+              "range": [
+                70.0,
+                91.0
+              ],
+              "average_precision": 0.3409233502477317
+            }
+          }
+        },
+        "N2": {
+          "clip_fraction": {
+            "tercile_1": {
+              "positives": 42,
+              "range": [
+                0.20859123313808178,
+                0.3799638460991085
+              ],
+              "average_precision": 0.2513358783867776
+            },
+            "tercile_2": {
+              "positives": 42,
+              "range": [
+                0.3818730131606247,
+                0.5767604482375477
+              ],
+              "average_precision": 0.06887347289479308
+            },
+            "tercile_3": {
+              "positives": 42,
+              "range": [
+                0.5769555586602433,
+                0.7907870797101251
+              ],
+              "average_precision": 0.010038107748449602
+            }
+          }
+        },
+        "N3": {
+          "on_share": {
+            "tercile_1": {
+              "positives": 40,
+              "range": [
+                0.30022006793300055,
+                0.3658652414415527
+              ],
+              "average_precision": 0.015173129542941872
+            },
+            "tercile_2": {
+              "positives": 40,
+              "range": [
+                0.36775750799586227,
+                0.42565584608665163
+              ],
+              "average_precision": 0.019369558003371073
+            },
+            "tercile_3": {
+              "positives": 41,
+              "range": [
+                0.42707037045155927,
+                0.49704369721721964
+              ],
+              "average_precision": 0.04347906132254667
+            }
+          }
+        },
+        "N4": {
+          "alpha_mean": {
+            "tercile_1": {
+              "positives": 40,
+              "range": [
+                0.34022955978578934,
+                0.4422460081140731
+              ],
+              "average_precision": 0.008148163808183808
+            },
+            "tercile_2": {
+              "positives": 40,
+              "range": [
+                0.44227442994067884,
+                0.458990008606089
+              ],
+              "average_precision": 0.005572078392211683
+            },
+            "tercile_3": {
+              "positives": 41,
+              "range": [
+                0.45944624901880315,
+                0.5069442596616704
+              ],
+              "average_precision": 0.008191179499851228
+            }
+          }
+        }
+      },
+      "by_onset_half": {
+        "N1": {
+          "onset_jan_jun": {
+            "positives": 62,
+            "average_precision": 0.4626018448374399
+          },
+          "onset_jul_dec": {
+            "positives": 67,
+            "average_precision": 0.22873827199433128
+          }
+        },
+        "N2": {
+          "onset_jan_jun": {
+            "positives": 60,
+            "average_precision": 0.1567943250199305
+          },
+          "onset_jul_dec": {
+            "positives": 66,
+            "average_precision": 0.08526858567087543
+          }
+        },
+        "N3": {
+          "onset_jan_jun": {
+            "positives": 53,
+            "average_precision": 0.047166975887966506
+          },
+          "onset_jul_dec": {
+            "positives": 68,
+            "average_precision": 0.02377223843790998
+          }
+        },
+        "N4": {
+          "onset_jan_jun": {
+            "positives": 61,
+            "average_precision": 0.008751441754103176
+          },
+          "onset_jul_dec": {
+            "positives": 60,
+            "average_precision": 0.01215516496317821
+          }
+        }
+      }
+    },
+    "jokar_static": {
+      "by_parameter_tercile": {
+        "N1": {
+          "s_max": {
+            "tercile_1": {
+              "positives": 43,
+              "range": [
+                0.2031177717211595,
+                0.41236534919228945
+              ],
+              "average_precision": 0.01615333104431585
+            },
+            "tercile_2": {
+              "positives": 43,
+              "range": [
+                0.413736498455211,
+                0.6704872644123949
+              ],
+              "average_precision": 0.07466755970658252
+            },
+            "tercile_3": {
+              "positives": 43,
+              "range": [
+                0.6769156469517432,
+                0.8934964223755186
+              ],
+              "average_precision": 0.33227303504397193
+            }
+          },
+          "ramp_days": {
+            "tercile_1": {
+              "positives": 43,
+              "range": [
+                28.0,
+                49.0
+              ],
+              "average_precision": 0.19962626378979997
+            },
+            "tercile_2": {
+              "positives": 43,
+              "range": [
+                50.0,
+                69.0
+              ],
+              "average_precision": 0.09398785539177286
+            },
+            "tercile_3": {
+              "positives": 43,
+              "range": [
+                70.0,
+                91.0
+              ],
+              "average_precision": 0.13072255158949964
+            }
+          }
+        },
+        "N2": {
+          "clip_fraction": {
+            "tercile_1": {
+              "positives": 42,
+              "range": [
+                0.20859123313808178,
+                0.3799638460991085
+              ],
+              "average_precision": 0.1768035786036145
+            },
+            "tercile_2": {
+              "positives": 42,
+              "range": [
+                0.3818730131606247,
+                0.5767604482375477
+              ],
+              "average_precision": 0.05284108522693971
+            },
+            "tercile_3": {
+              "positives": 42,
+              "range": [
+                0.5769555586602433,
+                0.7907870797101251
+              ],
+              "average_precision": 0.02483714404905208
+            }
+          }
+        },
+        "N3": {
+          "on_share": {
+            "tercile_1": {
+              "positives": 40,
+              "range": [
+                0.30022006793300055,
+                0.3658652414415527
+              ],
+              "average_precision": 0.012498260541446728
+            },
+            "tercile_2": {
+              "positives": 40,
+              "range": [
+                0.36775750799586227,
+                0.42565584608665163
+              ],
+              "average_precision": 0.015084530503148725
+            },
+            "tercile_3": {
+              "positives": 41,
+              "range": [
+                0.42707037045155927,
+                0.49704369721721964
+              ],
+              "average_precision": 0.010921940513861757
+            }
+          }
+        },
+        "N4": {
+          "alpha_mean": {
+            "tercile_1": {
+              "positives": 40,
+              "range": [
+                0.34022955978578934,
+                0.4422460081140731
+              ],
+              "average_precision": 0.01710418057116873
+            },
+            "tercile_2": {
+              "positives": 40,
+              "range": [
+                0.44227442994067884,
+                0.458990008606089
+              ],
+              "average_precision": 0.00717756352682525
+            },
+            "tercile_3": {
+              "positives": 41,
+              "range": [
+                0.45944624901880315,
+                0.5069442596616704
+              ],
+              "average_precision": 0.034037812995054706
+            }
+          }
+        }
+      },
+      "by_onset_half": {
+        "N1": {
+          "onset_jan_jun": {
+            "positives": 62,
+            "average_precision": 0.2099402283113589
+          },
+          "onset_jul_dec": {
+            "positives": 67,
+            "average_precision": 0.10084964752870222
+          }
+        },
+        "N2": {
+          "onset_jan_jun": {
+            "positives": 60,
+            "average_precision": 0.09057140839978917
+          },
+          "onset_jul_dec": {
+            "positives": 66,
+            "average_precision": 0.10762617551754364
+          }
+        },
+        "N3": {
+          "onset_jan_jun": {
+            "positives": 53,
+            "average_precision": 0.01651488426782723
+          },
+          "onset_jul_dec": {
+            "positives": 68,
+            "average_precision": 0.019733918747175776
+          }
+        },
+        "N4": {
+          "onset_jan_jun": {
+            "positives": 61,
+            "average_precision": 0.012411420555774495
+          },
+          "onset_jul_dec": {
+            "positives": 60,
+            "average_precision": 0.038600540538686515
+          }
+        }
+      }
+    },
+    "c1": {
+      "by_parameter_tercile": {
+        "N1": {
+          "s_max": {
+            "tercile_1": {
+              "positives": 43,
+              "range": [
+                0.2031177717211595,
+                0.41236534919228945
+              ],
+              "average_precision": 0.08754372763578565
+            },
+            "tercile_2": {
+              "positives": 43,
+              "range": [
+                0.413736498455211,
+                0.6704872644123949
+              ],
+              "average_precision": 0.38157254846478067
+            },
+            "tercile_3": {
+              "positives": 43,
+              "range": [
+                0.6769156469517432,
+                0.8934964223755186
+              ],
+              "average_precision": 0.6547926966484031
+            }
+          },
+          "ramp_days": {
+            "tercile_1": {
+              "positives": 43,
+              "range": [
+                28.0,
+                49.0
+              ],
+              "average_precision": 0.45370065763104594
+            },
+            "tercile_2": {
+              "positives": 43,
+              "range": [
+                50.0,
+                69.0
+              ],
+              "average_precision": 0.42716072365070584
+            },
+            "tercile_3": {
+              "positives": 43,
+              "range": [
+                70.0,
+                91.0
+              ],
+              "average_precision": 0.2461449085523003
+            }
+          }
+        },
+        "N2": {
+          "clip_fraction": {
+            "tercile_1": {
+              "positives": 42,
+              "range": [
+                0.20859123313808178,
+                0.3799638460991085
+              ],
+              "average_precision": 0.16996977858186452
+            },
+            "tercile_2": {
+              "positives": 42,
+              "range": [
+                0.3818730131606247,
+                0.5767604482375477
+              ],
+              "average_precision": 0.014850034719778055
+            },
+            "tercile_3": {
+              "positives": 42,
+              "range": [
+                0.5769555586602433,
+                0.7907870797101251
+              ],
+              "average_precision": 0.010692056252276459
+            }
+          }
+        },
+        "N3": {
+          "on_share": {
+            "tercile_1": {
+              "positives": 40,
+              "range": [
+                0.30022006793300055,
+                0.3658652414415527
+              ],
+              "average_precision": 0.012587414406447646
+            },
+            "tercile_2": {
+              "positives": 40,
+              "range": [
+                0.36775750799586227,
+                0.42565584608665163
+              ],
+              "average_precision": 0.022133875850022966
+            },
+            "tercile_3": {
+              "positives": 41,
+              "range": [
+                0.42707037045155927,
+                0.49704369721721964
+              ],
+              "average_precision": 0.04112119206526061
+            }
+          }
+        },
+        "N4": {
+          "alpha_mean": {
+            "tercile_1": {
+              "positives": 40,
+              "range": [
+                0.34022955978578934,
+                0.4422460081140731
+              ],
+              "average_precision": 0.019624340846481906
+            },
+            "tercile_2": {
+              "positives": 40,
+              "range": [
+                0.44227442994067884,
+                0.458990008606089
+              ],
+              "average_precision": 0.017572983756151038
+            },
+            "tercile_3": {
+              "positives": 41,
+              "range": [
+                0.45944624901880315,
+                0.5069442596616704
+              ],
+              "average_precision": 0.01166182435411365
+            }
+          }
+        }
+      },
+      "by_onset_half": {
+        "N1": {
+          "onset_jan_jun": {
+            "positives": 62,
+            "average_precision": 0.508597298880863
+          },
+          "onset_jul_dec": {
+            "positives": 67,
+            "average_precision": 0.30135957341909375
+          }
+        },
+        "N2": {
+          "onset_jan_jun": {
+            "positives": 60,
+            "average_precision": 0.07009521605306608
+          },
+          "onset_jul_dec": {
+            "positives": 66,
+            "average_precision": 0.06740973467414131
+          }
+        },
+        "N3": {
+          "onset_jan_jun": {
+            "positives": 53,
+            "average_precision": 0.04555392516468868
+          },
+          "onset_jul_dec": {
+            "positives": 68,
+            "average_precision": 0.022747815163865228
+          }
+        },
+        "N4": {
+          "onset_jan_jun": {
+            "positives": 61,
+            "average_precision": 0.024800427064391097
+          },
+          "onset_jul_dec": {
+            "positives": 60,
+            "average_precision": 0.020058913412012984
+          }
+        }
+      }
+    }
+  },
+  "c1_minus_jokar_update_macro_ap": {
+    "point": 0.006522253766326924,
+    "ci95": [
+      -0.043414431017400314,
+      0.0926354641494825
+    ]
+  },
+  "thieves_per_family": {
+    "N1": 129,
+    "N2": 126,
+    "N3": 121,
+    "N4": 121
+  },
+  "balance": {
+    "annual_mwh": {
+      "year": {
+        "true_theft_all_thieves_mwh": 101.72847570897662,
+        "bottom_up_primary": {
+          "estimate_mwh": 103.70677993775656,
+          "error_mwh": 1.9783042287799475,
+          "error_pct": 1.944690722034853
+        },
+        "head_netted_corrected": {
+          "estimate_mwh": 103.69336731572206,
+          "error_mwh": 1.9648916067454394,
+          "error_pct": 1.9315059948077602
+        },
+        "un_netted_C": {
+          "estimate_mwh": 329.71417736691046,
+          "error_mwh": 227.98570165793384,
+          "error_pct": 224.11198051384562
+        },
+        "ideal_bottom_up": {
+          "estimate_mwh": 101.96699714836532,
+          "error_mwh": 0.2385214393887054,
+          "error_pct": 0.2344687047814067
+        }
+      },
+      "jul_dec_test": {
+        "true_theft_all_thieves_mwh": 78.11893967218505,
+        "bottom_up_primary": {
+          "estimate_mwh": 78.93388381550508,
+          "error_mwh": 0.8149441433200337,
+          "error_pct": 1.0432094274958545
+        },
+        "head_netted_corrected": {
+          "estimate_mwh": 78.92047119347102,
+          "error_mwh": 0.8015315212859662,
+          "error_pct": 1.0260399394173532
+        },
+        "un_netted_C": {
+          "estimate_mwh": 205.86239006027338,
+          "error_mwh": 127.74345038808833,
+          "error_pct": 163.52430143591994
+        },
+        "ideal_bottom_up": {
+          "estimate_mwh": 77.97607777273566,
+          "error_mwh": -0.142861899449386,
+          "error_pct": -0.18287741749809394
+        }
+      },
+      "jan_jun_reference": {
+        "true_theft_all_thieves_mwh": 23.609536036791578,
+        "bottom_up_primary": {
+          "estimate_mwh": 24.772896122251485,
+          "error_mwh": 1.1633600854599067,
+          "error_pct": 4.927500835454798
+        },
+        "head_netted_corrected": {
+          "estimate_mwh": 24.772896122251048,
+          "error_mwh": 1.1633600854594697,
+          "error_pct": 4.927500835452947
+        },
+        "un_netted_C": {
+          "estimate_mwh": 123.85178730663704,
+          "error_mwh": 100.24225126984545,
+          "error_pct": 424.5837407123732
+        },
+        "ideal_bottom_up": {
+          "estimate_mwh": 23.99091937562966,
+          "error_mwh": 0.38138333883808073,
+          "error_pct": 1.615378371873795
+        }
+      }
+    },
+    "feeder_day": {
+      "jul_dec_test": {
+        "bottom_up_primary": {
+          "n": 184,
+          "bias_kwh": 4.42904425717403,
+          "mae_kwh": 9.104109152963506,
+          "corr": 0.9692270991529028,
+          "mean_truth_kwh": 424.5594547401361,
+          "mean_estimate_kwh": 428.9884989973103
+        },
+        "head_netted_corrected": {
+          "n": 184,
+          "bias_kwh": 4.356149572206283,
+          "mae_kwh": 9.038669193606445,
+          "corr": 0.9691668704173395,
+          "mean_truth_kwh": 424.5594547401361,
+          "mean_estimate_kwh": 428.9156043123425
+        },
+        "un_netted_C": {
+          "n": 184,
+          "bias_kwh": 694.2578825439583,
+          "mae_kwh": 694.2578825439583,
+          "corr": 0.14429289435324788,
+          "mean_truth_kwh": 424.5594547401361,
+          "mean_estimate_kwh": 1118.8173372840945
+        },
+        "ideal_bottom_up": {
+          "n": 184,
+          "bias_kwh": -0.7764233665728126,
+          "mae_kwh": 7.838955350445809,
+          "corr": 0.9679003258937596,
+          "mean_truth_kwh": 424.5594547401361,
+          "mean_estimate_kwh": 423.7830313735634
+        }
+      },
+      "jan_jun_reference": {
+        "bottom_up_primary": {
+          "n": 182,
+          "bias_kwh": 6.392088381647826,
+          "mae_kwh": 8.851375343622195,
+          "corr": 0.9944412969817185,
+          "mean_truth_kwh": 129.7227254768768,
+          "mean_estimate_kwh": 136.11481385852463
+        },
+        "head_netted_corrected": {
+          "n": 182,
+          "bias_kwh": 6.392088381645443,
+          "mae_kwh": 8.809012428896201,
+          "corr": 0.9945231084846458,
+          "mean_truth_kwh": 129.7227254768768,
+          "mean_estimate_kwh": 136.11481385852224
+        },
+        "un_netted_C": {
+          "n": 182,
+          "bias_kwh": 550.7816003837663,
+          "mae_kwh": 550.7816003837663,
+          "corr": 0.7863299489950468,
+          "mean_truth_kwh": 129.7227254768768,
+          "mean_estimate_kwh": 680.504325860643
+        },
+        "ideal_bottom_up": {
+          "n": 182,
+          "bias_kwh": 2.0955128507586545,
+          "mae_kwh": 7.9005266733252215,
+          "corr": 0.9944557706698371,
+          "mean_truth_kwh": 129.7227254768768,
+          "mean_estimate_kwh": 131.8182383276355
+        }
+      }
+    },
+    "dt_day": {
+      "jul_dec_test": {
+        "netted_lambda_0": {
+          "all_dt_days": {
+            "n": 2392,
+            "bias_kwh": 0.3406957120903102,
+            "mae_kwh": 7.88313927445007,
+            "corr": 0.8719642771078353,
+            "mean_truth_kwh": 32.6584195953951,
+            "mean_estimate_kwh": 32.999115307485404
+          },
+          "fully_online_dt_days": {
+            "n": 604,
+            "bias_kwh": -0.3078797821374047,
+            "mae_kwh": 6.651560460197127,
+            "corr": 0.8919794732934805,
+            "mean_truth_kwh": 30.293316944148433,
+            "mean_estimate_kwh": 29.985437162011028
+          }
+        }
+      },
+      "jan_jun_reference": {
+        "netted_lambda_0": {
+          "all_dt_days": {
+            "n": 2366,
+            "bias_kwh": 0.49169910628060204,
+            "mae_kwh": 6.947846934787695,
+            "corr": 0.8115775888630431,
+            "mean_truth_kwh": 9.978671190528983,
+            "mean_estimate_kwh": 10.470370296809588
+          },
+          "fully_online_dt_days": {
+            "n": 625,
+            "bias_kwh": 0.7567456292340302,
+            "mae_kwh": 6.40414711278053,
+            "corr": 0.8458004702363928,
+            "mean_truth_kwh": 11.318071946992358,
+            "mean_estimate_kwh": 12.074817576226387
+          }
+        }
+      }
+    },
+    "true_theft_per_attack_mwh": {
+      "year": {
+        "N1": 46.07552012997628,
+        "N2": 16.937926552383356,
+        "N3": 22.191893536815332,
+        "N4": 16.523135489801668
+      },
+      "jul_dec": {
+        "N1": 37.6413080458596,
+        "N2": 12.309680846356622,
+        "N3": 16.8642913477355,
+        "N4": 11.30365943223334
+      }
+    }
+  },
+  "interval": "cluster bootstrap over the 56 source groups, 2000 resamples, stream revision.e3.inj4.boot, percentile 2.5-97.5; detectors paired on the same resample; Wilson for proportions",
+  "elapsed_s": 19.2
+}
